@@ -37,7 +37,7 @@ The viewer loads three.js from jsDelivr, so it needs internet access. Clicking a
 extents in house coordinates. Layer toggles, a cutaway and solar overlays are in the panel on the left.
 The date and time sliders place the sun with a NOAA approximation for the site and cast real-time
 shadows, so you can check panel shading. A red arrow beside the street marks north.
-The **Rooftop dimensions** toggle draws lengths and widths on the main roof and the front pergola roof.
+The **Roof & terrace dimensions** toggle draws lengths and widths on the rear terrace, the main roof and the front pergola roof.
 Its panel gives overall, clear and fixture-free areas, and a button copies them as text for a quote.
 
 ## Coordinate system (metres)

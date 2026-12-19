@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>House 3D model — 5 × 20 m townhouse, Đà Nẵng</title>
-<meta name="description" content="Interactive 3D model of a 5 × 20 m three-storey townhouse in Đà Nẵng, built in Blender from its construction drawings. Rooftop dimensions, sun shadows and solar planning data.">
+<meta name="description" content="Interactive 3D model of a 5 × 20 m three-storey townhouse in Đà Nẵng, built in Blender from its construction drawings. Roof and terrace dimensions, sun shadows and solar planning data.">
 <meta property="og:title" content="5 × 20 m townhouse — interactive 3D model">
 <meta property="og:description" content="Orbit the house, cut it open, move the sun, and read the rooftop dimensions.">
 <meta property="og:image" content="https://manhtai.github.io/house/assets/hero-aerial.webp">
@@ -66,7 +66,7 @@
   <label><input type="checkbox" id="zones" checked> Solar candidate surfaces</label>
   <label><input type="checkbox" id="equipment" checked> Highlight equipment</label>
   <label><input type="checkbox" id="grid"> Grid axes 1–5</label>
-  <label><b><input type="checkbox" id="dims"> Rooftop dimensions</b></label>
+  <label><b><input type="checkbox" id="dims"> Roof &amp; terrace dimensions</b></label>
   <h2>Sun (Đà Nẵng, UTC+7)</h2>
   <label>Date <input type="range" id="doy" min="1" max="365" style="width:120px"> <span id="doyLabel"></span></label>
   <label>Time <input type="range" id="hour" min="5" max="19" step="0.25" style="width:120px"> <span id="hourLabel"></span></label>
@@ -201,7 +201,7 @@ const VIEWS = {
   aerial: [[34, -16, 24], [10, 2.5, 5]],
   rear:   [[-13, -10, 17], [7, 2.5, 6]],
   roof:   [[10, -9, 28], [10, 2.5, 11]],
-  dims:   [[12.4, -5.5, 31], [12.4, 2.0, 11.1]],
+  dims:   [[10.6, -10.5, 35], [10.6, 2.2, 9.5]],
 };
 function setView(name) {
   const [p, t] = VIEWS[name];
@@ -353,58 +353,63 @@ function freeArea(region, obstacles) {
 let metricsText = "";
 function buildRoofMetrics(data) {
   const byName = Object.fromEntries(data.solar_candidate_surfaces.map(s => [s.name, s]));
-  const roof = byName.main_roof, perg = byName.front_terrace_pergola;
-  const Z = data.levels.parapet_top + 0.12;
-  const rc = roof.usable_bbox, ro = roof.outer_bbox, pc = perg.usable_bbox;
   const L = r => r.x[1] - r.x[0], W = r => r.y[1] - r.y[0];
-
-  // main roof: clear (inside parapets) and overall
-  dimLine([rc.x[0], -0.55, Z], [rc.x[1], -0.55, Z], `${fmt(L(rc))} m clear`);
-  dimLine([ro.x[0], -1.45, Z], [ro.x[1], -1.45, Z], `${fmt(L(ro))} m overall`, 0x6b7280, { border: "#9aa0a8" });
-  dimLine([rc.x[0] - 0.55, rc.y[0], Z], [rc.x[0] - 0.55, rc.y[1], Z], `${fmt(W(rc))} m clear`);
-  // pergola roof
-  dimLine([pc.x[0], -0.55, Z], [pc.x[1], -0.55, Z], `${fmt(L(pc))} m`, 0x2563eb, { border: "#2563eb" });
-  dimLine([pc.x[1] + 0.55, pc.y[0], Z], [pc.x[1] + 0.55, pc.y[1], Z], `${fmt(W(pc))} m`, 0x2563eb, { border: "#2563eb" });
-
-  const obstacles = data.objects
-    .filter(o => o.layer === "Roof" && o.kind === "obstruction" && o.bbox.z[1] > data.levels.roof_slab_top + 0.01)
-    .map(o => o.bbox);
-  const roofClear = L(rc) * W(rc), roofOverall = L(ro) * W(ro), roofFree = freeArea(rc, obstacles);
-  const pergArea = L(pc) * W(pc);
-
-  const roofLabel = labelSprite(`Main roof ${roofClear.toFixed(1)} m²`, { size: 0.55, bg: "#1c1d1f", fg: "#fff", border: "#1c1d1f" });
-  roofLabel.position.set((rc.x[0] + rc.x[1]) / 2, rc.y[0] + 1.2, Z + 0.6);
-  const pergLabel = labelSprite(`Pergola roof ${pergArea.toFixed(1)} m²`, { size: 0.55, bg: "#2563eb", fg: "#fff", border: "#2563eb" });
-  pergLabel.position.set((pc.x[0] + pc.x[1]) / 2, pc.y[0] + 1.2, Z + 0.6);
-  dimGroup.add(roofLabel, pergLabel);
-
   const lvl = v => `+${v.toFixed(2)} m`;
+  const SURFACES = [
+    { key: "rear_terrace", title: "Rear terrace · tiled floor", short: "Rear terrace", color: "#15803d",
+      sub: s => `Level ${lvl(s.top_z)} · 0.92 m parapets · floor-3 block on its north side`,
+      fixtures: "AC outdoor unit", widthAt: "inside" },
+    { key: "main_roof", title: "Main roof · concrete slab", short: "Main roof", color: "#b45309",
+      sub: s => `Level ${lvl(s.top_z)} · 1.10 m parapets all round`,
+      fixtures: "tank, heater, skylights, hatch", widthAt: "rear" },
+    { key: "front_terrace_pergola", title: "Front terrace pergola · steel slats", short: "Pergola roof", color: "#2563eb",
+      sub: s => `Level ${lvl(s.top_z)} · between the two side walls`, widthAt: "front" },
+  ];
+  const rows = [], lines = ["Roof & terrace dimensions (5 × 20 m townhouse, Đà Nẵng)"];
+  let totalClear = 0;
   const row = (k, v) => `<tr><td>${k}</td><td class="v">${v}</td></tr>`;
-  document.getElementById("metricsBody").innerHTML = `
-    <h3>Main roof · concrete slab</h3>
-    <div class="sub">Level ${lvl(data.levels.roof_slab_top)} · parapets 1.10 m high all round</div>
-    <table>
-      ${row("Overall (outer wall faces)", `${fmt(L(ro))} × ${fmt(W(ro))} m = ${roofOverall.toFixed(1)} m²`)}
-      ${row("Clear inside parapets", `${fmt(L(rc))} × ${fmt(W(rc))} m = ${roofClear.toFixed(1)} m²`)}
-      ${row("Free of tank, heater, skylights, hatch", `≈ ${roofFree.toFixed(1)} m²`)}
-    </table>
-    <h3 style="color:#2563eb">Front terrace pergola · steel slats</h3>
-    <div class="sub">Level ${lvl(data.levels.roof_slab_top)} · between the two side walls</div>
-    <table>
-      ${row("Span", `${fmt(L(pc))} × ${fmt(W(pc))} m = ${pergArea.toFixed(1)} m²`)}
-    </table>
-    <div class="total"><span>Both rooftops, clear</span><b>${(roofClear + pergArea).toFixed(1)} m²</b></div>
+  for (const cfg of SURFACES) {
+    const s = byName[cfg.key];
+    if (!s) continue;
+    const c = s.usable_bbox, o = s.outer_bbox;
+    const col = new THREE.Color(cfg.color).getHex();
+    const parapet = s.parapet_height ?? (cfg.key === "main_roof" ? data.levels.parapet_top - s.top_z : 0);
+    const Z = s.top_z + parapet + 0.12;
+    const lo = { border: cfg.color };
+    dimLine([c.x[0], -0.55, Z], [c.x[1], -0.55, Z], `${fmt(L(c))} m${o ? " clear" : ""}`, col, lo);
+    if (o && cfg.key !== "front_terrace_pergola")
+      dimLine([o.x[0], -1.45, Z], [o.x[1], -1.45, Z], `${fmt(L(o))} m overall`, 0x6b7280, { border: "#9aa0a8" });
+    const wx = { rear: c.x[0] - 0.55, inside: c.x[0] + 0.9, front: c.x[1] + 0.55 }[cfg.widthAt];
+    dimLine([wx, c.y[0], Z], [wx, c.y[1], Z], `${fmt(W(c))} m${cfg.widthAt !== "front" ? " clear" : ""}`, col, lo);
+
+    // fixtures standing on this surface, as 2D footprints
+    const obstacles = data.objects
+      .filter(ob => ["obstruction", "ac_outdoor_unit"].includes(ob.kind))
+      .filter(ob => ob.bbox.z[0] < s.top_z + 1.0 && ob.bbox.z[1] > s.top_z + 0.01)
+      .filter(ob => ob.bbox.x[1] > c.x[0] && ob.bbox.x[0] < c.x[1] && ob.bbox.y[1] > c.y[0] && ob.bbox.y[0] < c.y[1])
+      .map(ob => ob.bbox);
+    const clear = L(c) * W(c), free = obstacles.length ? freeArea(c, obstacles) : clear;
+    totalClear += clear;
+
+    const label = labelSprite(`${cfg.short} ${clear.toFixed(1)} m²`, { size: 0.5, bg: cfg.color, fg: "#fff", border: cfg.color });
+    label.position.set((c.x[0] + c.x[1]) / 2 + (cfg.widthAt === "inside" ? 0.5 : 0), c.y[0] + 1.2, Z + 0.5);
+    dimGroup.add(label);
+
+    rows.push(`<h3 style="color:${cfg.color}">${cfg.title}</h3><div class="sub">${cfg.sub(s)}</div><table>
+      ${o && cfg.key !== "front_terrace_pergola" ? row("Overall (outer faces)", `${fmt(L(o))} × ${fmt(W(o))} m = ${(L(o) * W(o)).toFixed(1)} m²`) : ""}
+      ${row(o && cfg.key !== "front_terrace_pergola" ? "Clear inside parapets" : "Span", `${fmt(L(c))} × ${fmt(W(c))} m = ${clear.toFixed(1)} m²`)}
+      ${cfg.fixtures && obstacles.length ? row(`Free of ${cfg.fixtures}`, `≈ ${free.toFixed(1)} m²`) : ""}
+    </table>`);
+    lines.push(`${cfg.title} (${cfg.sub(s)}):`);
+    if (o && cfg.key !== "front_terrace_pergola") lines.push(`  overall ${fmt(L(o))} × ${fmt(W(o))} m = ${(L(o) * W(o)).toFixed(1)} m²`);
+    lines.push(`  clear ${fmt(L(c))} × ${fmt(W(c))} m = ${clear.toFixed(1)} m²`);
+    if (cfg.fixtures && obstacles.length) lines.push(`  free of ${cfg.fixtures} ≈ ${free.toFixed(1)} m²`);
+  }
+  document.getElementById("metricsBody").innerHTML = rows.join("") + `
+    <div class="total"><span>All three, clear</span><b>${totalClear.toFixed(1)} m²</b></div>
     <div class="note">Length runs rear → street, width runs side to side. From the construction drawings, ±0.1–0.2 m. Measure on site before ordering.</div>`;
-  metricsText = [
-    "Rooftop dimensions (5 × 20 m townhouse, Đà Nẵng)",
-    `Main roof (concrete slab, ${lvl(data.levels.roof_slab_top)}, 1.10 m parapets):`,
-    `  overall ${fmt(L(ro))} × ${fmt(W(ro))} m = ${roofOverall.toFixed(1)} m²`,
-    `  clear inside parapets ${fmt(L(rc))} × ${fmt(W(rc))} m = ${roofClear.toFixed(1)} m²`,
-    `  free of fixtures ≈ ${roofFree.toFixed(1)} m²`,
-    `Front terrace pergola (steel, ${lvl(data.levels.roof_slab_top)}): ${fmt(L(pc))} × ${fmt(W(pc))} m = ${pergArea.toFixed(1)} m²`,
-    `Both rooftops, clear: ${(roofClear + pergArea).toFixed(1)} m²`,
-    "Dimensions from construction drawings, ±0.1–0.2 m.",
-  ].join("\n");
+  lines.push(`All three, clear: ${totalClear.toFixed(1)} m²`, "Dimensions from construction drawings, ±0.1–0.2 m.");
+  metricsText = lines.join("\n");
 }
 document.getElementById("copyMetrics").addEventListener("click", async () => {
   await navigator.clipboard.writeText(metricsText);

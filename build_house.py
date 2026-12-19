@@ -499,6 +499,8 @@ def write_house_data():
              "note": "north of a 12 m building, in its shadow most of the year; poor candidate"},
             {"name": "rear_terrace", "type": "tiled terrace floor (sân thượng)", "top_z": 7.48,
              "usable_bbox": {"x": [1.3, 5.9], "y": [0.15, 4.85]},
+             "outer_bbox": {"x": [1.15, 6.3], "y": [0.0, 5.0]},
+             "parapet_height": 0.92,
              "edges": "parapets 0.92 m; roof mass up to z 12.2 directly on the +x (north) side",
              "note": "south-facing and open to the sun, except for the parapets and whatever stands on the neighbouring rear lot (unknown)"},
         ],
