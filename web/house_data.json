@@ -147,22 +147,23 @@
     "pitch_deg": 10.0,
     "faces_bearing_deg": 195,
     "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
-    "battery": "16 kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid + wall-mounted hybrid inverter and isolators under a rain hood, on the front terrace in the grid-A corner along the stone wall (x 14.0-15.3, y 0.2-0.7, floor +7.48)",
-    "battery_why": "the shadiest outdoor spot: north of the roof mass, side walls to 12.2 on both sides, steel pergola above; TD-T1 is almost directly below (~10 m AC run); out of the garage (front yard) and the only exit route; kept behind grid 1 (not on the cantilevered slab) and clear of the altar-room window and door",
+    "battery": "16 kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid + wall-mounted hybrid inverter and isolators under a rain hood, on the front terrace in the grid-B corner (x 14.45-15.9, y 4.15-4.8, floor +7.48)",
+    "battery_why": "the shadiest outdoor spot: north of the roof mass, side walls to 12.2 on both sides (the B wall blocks the WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the altar-room door swing, the B-wall rainwater downpipes and the floor drain; behind grid 1",
+    "battery_fixing": "battery is floor-standing on a skid (no wall anchors); the inverter's anchors avoid the concealed rainwater downpipe at x ~15.03 in the B wall: locate pipes with the ME drawing and a detector before drilling",
     "battery_watch": "NE-monsoon rain through the open front and the pergola slats: IP65 unit + rain hood; summer midday sun through the slats; carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall A: engineer to confirm",
     "dc_route": "PV strings run ~20 m from the rear-terrace pergola over the roof to the front terrace",
     "status": "concept only; steel sizes are trial sizes and not checked for this scheme"
   },
   "battery_location": {
-    "name": "front_terrace_grid_A_corner",
+    "name": "front_terrace_grid_B_corner",
     "bbox": {
       "x": [
-        13.9,
-        15.35
+        14.45,
+        15.9
       ],
       "y": [
-        0.2,
-        0.85
+        4.15,
+        4.8
       ],
       "z": [
         7.48,
@@ -286,6 +287,215 @@
         "z": [
           1.25,
           1.85
+        ]
+      }
+    },
+    {
+      "name": "water_risers_CN25_NN20_CM32",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          13.47,
+          13.74
+        ],
+        "y": [
+          0.05,
+          0.18
+        ],
+        "z": [
+          7.35,
+          10.95
+        ]
+      }
+    },
+    {
+      "name": "water_tap_terrace",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          14.8,
+          14.9
+        ],
+        "y": [
+          0.2,
+          0.3
+        ],
+        "z": [
+          8.05,
+          8.15
+        ]
+      }
+    },
+    {
+      "name": "tap_supply_in_wall",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          13.5,
+          14.85
+        ],
+        "y": [
+          0.08,
+          0.12
+        ],
+        "z": [
+          8.08,
+          8.12
+        ]
+      }
+    },
+    {
+      "name": "drain_stack_TH42_TNM90_corner",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          13.47,
+          13.66
+        ],
+        "y": [
+          0.02,
+          0.18
+        ],
+        "z": [
+          3.9,
+          10.95
+        ]
+      }
+    },
+    {
+      "name": "drain_stack_TH42_TNM90_col_1A",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          15.16,
+          15.32
+        ],
+        "y": [
+          0.02,
+          0.18
+        ],
+        "z": [
+          3.9,
+          7.5
+        ]
+      }
+    },
+    {
+      "name": "drain_line_A_under_floor",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          13.5,
+          15.24
+        ],
+        "y": [
+          0.3,
+          0.38
+        ],
+        "z": [
+          7.38,
+          7.45
+        ]
+      }
+    },
+    {
+      "name": "rain_downpipe_TNM60_B1",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          13.55,
+          13.63
+        ],
+        "y": [
+          4.82,
+          4.92
+        ],
+        "z": [
+          3.9,
+          10.95
+        ]
+      }
+    },
+    {
+      "name": "rain_downpipe_TNM60_B2",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          14.99,
+          15.07
+        ],
+        "y": [
+          4.82,
+          4.92
+        ],
+        "z": [
+          3.9,
+          10.95
+        ]
+      }
+    },
+    {
+      "name": "drain_line_B_under_floor",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          13.6,
+          16.0
+        ],
+        "y": [
+          4.62,
+          4.7
+        ],
+        "z": [
+          7.38,
+          7.45
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_front_terrace_1",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          15.99,
+          16.09
+        ],
+        "y": [
+          1.3,
+          1.4
+        ],
+        "z": [
+          7.5,
+          7.505
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_front_terrace_2",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          15.99,
+          16.09
+        ],
+        "y": [
+          4.59,
+          4.69
+        ],
+        "z": [
+          7.5,
+          7.505
         ]
       }
     },
@@ -1378,12 +1588,12 @@
       "layer": "Battery",
       "bbox": {
         "x": [
-          14.03,
-          14.62
+          14.58,
+          15.17
         ],
         "y": [
-          0.25,
-          0.64
+          4.36,
+          4.75
         ],
         "z": [
           7.5,
@@ -1397,12 +1607,12 @@
       "layer": "Battery",
       "bbox": {
         "x": [
-          14.0,
-          14.65
+          14.55,
+          15.2
         ],
         "y": [
-          0.22,
-          0.67
+          4.33,
+          4.78
         ],
         "z": [
           7.6,
@@ -1416,12 +1626,12 @@
       "layer": "Battery",
       "bbox": {
         "x": [
-          14.75,
-          15.23
+          15.3,
+          15.78
         ],
         "y": [
-          0.2,
-          0.43
+          4.57,
+          4.8
         ],
         "z": [
           8.05,
@@ -1435,12 +1645,12 @@
       "layer": "Battery",
       "bbox": {
         "x": [
-          14.8,
-          15.18
+          15.35,
+          15.73
         ],
         "y": [
-          0.2,
-          0.32
+          4.68,
+          4.8
         ],
         "z": [
           8.83,
@@ -1454,12 +1664,12 @@
       "layer": "Battery",
       "bbox": {
         "x": [
-          13.9,
-          15.33
+          14.45,
+          15.88
         ],
         "y": [
-          0.2,
-          0.85
+          4.15,
+          4.8
         ],
         "z": [
           9.25,
@@ -1473,12 +1683,12 @@
       "layer": "Battery",
       "bbox": {
         "x": [
-          13.93,
-          13.97
+          14.48,
+          14.52
         ],
         "y": [
-          0.2,
-          0.85
+          4.15,
+          4.8
         ],
         "z": [
           9.17,
@@ -1492,12 +1702,12 @@
       "layer": "Battery",
       "bbox": {
         "x": [
-          15.26,
-          15.3
+          15.81,
+          15.85
         ],
         "y": [
-          0.2,
-          0.85
+          4.15,
+          4.8
         ],
         "z": [
           9.17,

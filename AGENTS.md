@@ -117,30 +117,30 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - AC outdoor unit (`ac_outdoor_unit`), 9000 BTU, in the rear light well, x ≈ 0.9.
   The ME drawings also show one on each floor-3 terrace, but **the owner confirmed they are not there** (Dec 2026), so they are not modelled.
 
-**Battery: chosen location (owner, Dec 2026: 16 kWh, front terrace).** The pack goes on the **floor-3 front terrace, in the grid-A corner along the stone wall** (x 14.0–15.3, y 0.2–0.7; `house_data.json → battery_location`).
+**Battery: chosen location (owner, Dec 2026: 16 kWh, front terrace).** The pack goes on the **floor-3 front terrace, in the grid-B corner** (x 14.45–15.9, y 4.15–4.8; `house_data.json → battery_location`).
 - **What's there:**
   - a 16 kWh LFP floor-standing pack on a 0.1 m skid, about 0.65 × 0.45 × 0.95 m and about 140 kg (modular, model TBC)
-  - a wall-mounted hybrid inverter beside it, with AC/DC isolators above
+  - a hybrid inverter on the B wall beside it, with AC/DC isolators above
   - a rain hood over all three
 - **Why there:**
-  - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.2 on both sides and the steel pergola above.
-  - TĐ-T1 is almost directly below, so the AC run is about 10 m.
+  - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.2 on both sides, and the B wall blocks the WNW afternoon sun.
+  - The AC run to TĐ-T1 is about 10 m.
   - It is outdoors, out of the garage, and away from the only exit route and the stair.
   - It is hidden from the street.
-  - It sits behind grid 1, not on the cantilevered slab, and clear of the altar-room window and door.
+- **Why not the A-side corner of the same terrace:** the ME sheets put the terrace water tap there (vòi nước, H=600, x ≈ 14.85), along with the cold, hot and roof-tank water risers, two drain stacks, and a drain line along the wall. That is no place for an inverter.
+- **Clearances:** the set stays clear of the altar-room door swing, the floor drain at x ≈ 16.04, and the concealed rainwater downpipe at x ≈ 15.03 in the B wall. The battery stands free and needs no wall anchors. The inverter's anchors avoid the downpipe.
 - **Watch out for:**
   - NE-monsoon rain comes in through the open front and the pergola slats, so the unit needs to be IP65 and keep its rain hood.
-  - In summer, the midday sun comes through the slats.
   - The pack is carried up three floors.
-  - The 140 kg point load near wall A needs an engineer to confirm.
+  - The 140 kg point load on the slab needs an engineer to confirm.
 - **DC run:** about 20 m from the rear-terrace PV pergola, over the roof.
 - **Places considered and rejected:**
-  - The front yard: it is the garage and the only exit, with vehicles, fuel vapour and flooding.
-  - The rear terrace (`../rooftop` v3's cabinet spot): afternoon sun from the WNW, and a 30 m AC run.
-  - The floor-3 storage room: hot under the roof slab, beside the only stair.
+  - The front yard: it is the garage and the only exit.
+  - The rear terrace: afternoon sun, and a 30 m AC run.
+  - The floor-3 storage room: hot, beside the only stair.
   - The porch: it would sit on the way out of the only exit.
 
-  The remaining options are in `battery_candidate_locations`.
+**Plumbing on the front terrace** (`kind: "plumbing"`, from ME sheets CTN-03 and CTN-07): water risers, the tap, drain stacks, rainwater downpipes, drain lines and floor drains. Most of these are concealed, so they are modelled inside the walls and the slab. Check them before drilling anything on this terrace.
 
 **Vertical cable routes**: the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5. The ME drawings also show uPVC risers through the WC 02 corner (front, A side) and the WC 03 corner (rear, A side).
 
@@ -178,7 +178,7 @@ box("battery_1", 14.4, 14.6, 0.25, 0.85, -0.05, 1.05, "battery", "Battery", kind
 
 - **Collections:** put panels and their structure in `"Solar"`, and batteries and inverters in `"Battery"`. The viewer has a toggle for each.
 - **`kind` values:**
-  - `pv_array` (modules), `pv_frame`, `pv_structure`, `battery` and `inverter`.
+  - `pv_array` (modules), `pv_frame`, `pv_structure`, `battery`, `inverter` and `plumbing`.
   - With "Highlight equipment" on, the viewer colours `pv_array`, `battery` and `inverter`.
   - `house_data.json → objects` lists every kind except `pergola`.
 - **Tilting a single panel:** either use `sloped_box()`, or call `recenter(ob)` and then set `ob.rotation_euler`. The solar water heater collector is an example of the second.
