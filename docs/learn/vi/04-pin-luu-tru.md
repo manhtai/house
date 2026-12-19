@@ -1,0 +1,72 @@
+# 04 · Pin lưu trữ LFP
+
+[← 03 Biến tần hybrid](03-bien-tan-hybrid.md) · [Mục lục khóa học](../README.md) · Bài sau: [05 Hệ thống điện của nhà →](05-he-thong-dien-nha.md) · [English](../en/04-battery.md)
+
+## Bên trong khối pin có gì
+
+Pin lưu trữ (battery) là một khối gồm nhiều cell pin lithium sắt phốt phát (**LFP**, LiFePO₄). LFP là loại dùng cho nhà ở vì đây là loại pin lithium khó bắt lửa nhất và chịu được hàng nghìn chu kỳ sạc-xả. Mỗi cell 3.2 V; 16 cell mắc nối tiếp tạo thành **51.2 V** của cả khối. Trong khối pin còn có **BMS (hệ thống quản lý pin, battery management system)**: một máy tính nhỏ theo dõi điện áp và nhiệt độ của từng cell, và ngắt một công tắc nếu có gì vượt ngưỡng.
+
+> **Trong ngôi nhà này** — `battery_LFP_16kWh`, khối pin đặt sàn kích thước khoảng 0.65 × 0.45 × 0.95 m, nặng khoảng 140 kg, kê trên đế cao 0.1 m ở góc phía trục B của sân thượng trước, cạnh biến tần. Model TBC. Lớp trong mô hình: "Battery".
+
+## Các thuật ngữ trên datasheet
+
+| Thuật ngữ | Ý nghĩa | Pin này |
+|---|---|---|
+| **Dung lượng danh định (nominal capacity)** | Tổng điện năng lưu trữ | 16 kWh (= 51.2 V × ~312 Ah) |
+| **Dung lượng sử dụng được / DoD** | Lượng điện thực sự được phép dùng. DoD = độ xả sâu (depth of discharge). | ~90 % → khoảng **14.4 kWh** (kiểm tra datasheet) |
+| **SOC** (mức sạc, state of charge) | Pin đang đầy bao nhiêu, 0–100 %, như đồng hồ xăng | Hiển thị trong ứng dụng |
+| **C-rate** (tốc độ sạc/xả) | Tốc độ sạc/xả so với dung lượng. 0.5 C = từ đầy đến cạn trong 2 giờ. | 0.5 C ≈ 8 kW; thường biến tần mới là giới hạn |
+| **Tuổi thọ chu kỳ (cycle life)** | Số chu kỳ sạc-xả đầy trước khi dung lượng còn khoảng 70–80 % | ~6000 chu kỳ ở DoD 80–90 %: khoảng 16 năm nếu mỗi ngày một chu kỳ |
+| **Nhiệt độ hoạt động** | Sạc thường ở 0–50 °C, xả khoảng −10 đến 55 °C | Bền nhất ở 15–30 °C |
+
+## BMS bảo vệ pin như thế nào
+
+```mermaid
+flowchart TD
+  C["Các cell (16 × 3.2 V)"] --> BMS["BMS theo dõi điện áp,<br/>dòng điện và nhiệt độ<br/>của từng cell"]
+  BMS -->|"mọi thứ bình thường"| ON["Contactor đóng:<br/>pin sẵn sàng"]
+  BMS -->|"quá nóng / quá lạnh /<br/>một cell quá cao hoặc quá thấp /<br/>dòng quá lớn"| OFF["Giới hạn dòng hoặc<br/>mở contactor"]
+  BMS <-->|"dây tín hiệu CAN / RS485"| INV["Biến tần điều chỉnh<br/>sạc và xả"]
+```
+
+- BMS còn **cân bằng cell (cell balancing)**: kéo các cell về cùng mức sạc để một cell yếu không làm giới hạn cả khối pin. Việc cân bằng chủ yếu diễn ra khi pin gần 100 %, đó là một lý do pin nên được sạc đầy thường xuyên (một ngày nắng sẽ tự làm việc này).
+- Nếu dây tín hiệu giữa pin và biến tần bị hỏng, hầu hết biến tần sẽ ngừng dùng pin và báo lỗi "BMS communication" (lỗi giao tiếp BMS, bài 08).
+
+## Vì sao nhiệt độ là kẻ thù
+
+Nhiệt làm cell lithium già nhanh hơn: theo kinh nghiệm, cứ mỗi 10 °C trên khoảng 25 °C thì tuổi thọ theo thời gian giảm gần một nửa. Đó là lý do khối pin được đặt ở chỗ ngoài trời râm mát nhất của nhà: phía bắc khối mái, có tường hai bên, tránh nắng chiều hướng Tây-Tây Bắc, kê trên đế để nước trên sân thượng không chạm tới. Giữ hai bên pin thông thoáng, và không bao giờ trùm phủ lên pin.
+
+## Mức pin dự phòng khi mất điện
+
+Ở chế độ tự dùng bình thường, mỗi tối biến tần dùng pin cho đến một ngưỡng do anh/chị cài: **mức pin dự phòng (reserve SOC)** (còn gọi là "backup SOC" hay "discharge cut-off"). Phần trên ngưỡng đó dùng để giảm tiền điện; phần dưới ngưỡng được giữ lại cho lúc mất điện.
+
+- Mức dự phòng **20–30 %** giữ lại khoảng 3–5 kWh cho các mạch ưu tiên khi EVN mất điện ban đêm, đủ cho tủ lạnh, đèn và wifi đến khi có nắng trở lại.
+- Nâng lên 80–100 % (hoặc chuyển sang chế độ dự phòng) trước bão hoặc trước lịch cắt điện của EVN.
+- Khi pin đầy và không có nắng, các mạch ưu tiên dùng trung bình 0.5–1 kW sẽ chạy được khoảng **15–30 giờ** (14.4 kWh sử dụng được). [AGENTS.md](../../../AGENTS.md) ghi 15–25 giờ; ở mức đều 0.5 kW thì gần 29 giờ.
+
+## Sạc từ lưới buổi sáng, dùng buổi tối?
+
+Về kỹ thuật thì được: chế độ theo khung giờ cho phép hẹn giờ sạc từ lưới. Có tiết kiệm hay không là tùy biểu giá điện:
+
+- **Giá điện sinh hoạt của EVN là biểu giá bậc thang theo số kWh mỗi tháng, không theo giờ trong ngày.** Một kWh lúc 8 giờ sáng và 8 giờ tối giá như nhau, nên sạc từ lưới không tiết kiệm được gì mà còn mất khoảng 10–15 % do hao hụt khi sạc-xả qua pin.
+- **Với công tơ theo khung giờ (3 giá)** thì có thể có lợi, nhưng chỉ khi chênh lệch giá lớn hơn chi phí của mỗi kWh đi qua pin:
+  - hao mòn pin: ~45 triệu VND ÷ (6000 chu kỳ × 14.4 kWh) ≈ **500 VND/kWh**
+  - hao hụt sạc-xả: ≈ **300–400 VND/kWh**
+  - vậy cần **giá giờ cao điểm − giá giờ sạc ≥ khoảng 900–1000 VND/kWh**
+- Giờ thấp điểm (giá rẻ) của EVN thường là ban đêm, không phải buổi sáng. Nếu sau này đổi biểu giá, hãy cài khung giờ sạc đúng giờ thấp điểm thật, giới hạn công suất sạc từ lưới khoảng 3 kW để không bao giờ làm quá tải aptomat tổng 50 A của TĐ-T1, và giữ nguyên mức pin dự phòng.
+- Ngày nắng thì tấm pin vẫn sạc đầy pin miễn phí. Giá và khung giờ có thể thay đổi: hãy xem biểu giá EVN hiện hành trước khi quyết định.
+
+## Tự kiểm tra
+
+1. Ứng dụng báo SOC 25 % lúc 6 giờ sáng và mức dự phòng đang cài 25 %. Nếu EVN mất điện ngay lúc này thì sao?
+2. Vì sao pin cần thỉnh thoảng được sạc đến 100 %?
+3. Ở Đà Nẵng, điều gì làm giảm tuổi thọ pin này nhiều nhất?
+4. Với giá điện sinh hoạt thông thường, có nên hẹn giờ sạc từ lưới lúc 6 giờ sáng không?
+
+<details><summary>Đáp án</summary>
+
+1. Các mạch ưu tiên chạy bằng 25 % đó (khoảng 3.5–4 kWh) cộng với nắng buổi sáng.
+2. BMS cân bằng cell chủ yếu khi pin đầy; nếu không, các cell lệch dần và dung lượng sử dụng được giảm đi.
+3. Nhiệt độ: giữ pin trong bóng râm và thông thoáng.
+4. Không. Giá điện như nhau cả ngày, nên chỉ mất thêm điện năng do hao hụt sạc-xả.
+</details>

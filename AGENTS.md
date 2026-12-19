@@ -15,6 +15,7 @@ battery and inverter go, and how the cables run between them.
 | `index.html` | Browser viewer (three.js), published at https://manhtai.github.io/house/. Loads `web/house.glb` and `web/house_data.json`. Open it with `?dims` to start in the rooftop-dimensions view. |
 | `web/` | Copies of `house.glb` and `house_data.json` that the viewer loads, plus a redirect from the old viewer URL. |
 | `renders/` | PNG previews (street, aerial, rear, roof overhang, cutaway, floor plans). |
+| `docs/learn/` | Owner's course on the solar + battery system, in English (`en/`) and Vietnamese (`vi/`), with an owner card in `README.md`. It quotes the house facts here; when a system fact changes (equipment, circuits, routes, settings), update both languages. |
 
 The drawings are in `~/Library/Mobile Documents/com~apple~CloudDocs/House/`:
 - `1.KT … 14.12.23.pdf`: architecture (plans, elevation, section, door schedule).

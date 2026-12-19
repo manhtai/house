@@ -1,0 +1,86 @@
+# 05 · Hệ thống điện của nhà
+
+[← 04 Pin lưu trữ LFP](04-pin-luu-tru.md) · [Mục lục khóa học](../README.md) · Bài sau: [06 Vận hành hằng ngày →](06-van-hanh-hang-ngay.md) · [English](../en/05-house-wiring.md)
+
+Bài này ghép mọi thứ lại trên một sơ đồ, gọi là **sơ đồ nguyên lý một sợi** (single-line diagram): mỗi đường kẻ là một tuyến cáp, dù bên trong có bao nhiêu sợi dây. Thợ điện vẽ hệ thống theo cách này; đọc được sơ đồ này thì anh/chị cũng đọc được bản vẽ của họ.
+
+## Toàn bộ hệ thống trên một trang
+
+```mermaid
+flowchart TD
+  POLE["Cột điện EVN + công tơ<br/>(vỉa hè, cao ~6 m)"] -->|"cáp ngầm, 2 × 10 mm², 18.2 m"| MAIN
+  subgraph TD1["Tủ điện tổng TĐ-T1 (phòng khách, tường trục A)"]
+    MAIN["Aptomat tổng MCB-2P 50 A<br/>+ đồng hồ thông minh CT"] --> BUS["Thanh cái TĐ-T1"]
+    BUS --> GO["Mạch chỉ dùng lưới<br/>P1 tầng 2 · P5 lò nướng · P6 bếp từ<br/>P7/P8 phòng ngủ 1 + máy lạnh · P10 máy bơm"]
+    BUS --> INVCB["CB cổng GRID của biến tần"]
+    BUS -.->|"đường bypass"| BYP
+  end
+  INVCB -->|"tuyến cáp mặt tiền, 15.3 m<br/>lưới vào 2 × 16 mm²"| ACISO
+  subgraph TER["Sân thượng trước, tường trục B"]
+    ACISO["Cầu dao cách ly AC<br/>(+ SPD AC)"] --> INV["Biến tần hybrid"]
+    DCISO["Cầu dao cách ly DC<br/>+ SPD DC"] --> INV
+    BAT["Pin LFP 16 kWh<br/>+ CB pin"] <--> INV
+  end
+  PV["Chuỗi pin sau 4.8 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 6 mm² PV1-F, 17 m"| DCISO
+  INV -->|"ngõ ra dự phòng, 2 × 16 mm²<br/>chung ống luồn dây"| BYP["Công tắc chuyển nguồn (bypass)<br/>INVERTER · OFF · GRID"]
+  BYP --> ESS["Tủ tải ưu tiên<br/>P2 tầng 3 · P3 ổ cắm phòng khách · P4 tủ lạnh<br/>P9 đèn phòng khách + bếp · P11 wifi, camera"]
+  CT["CT"] -.-> INV
+  EARTH["4 cọc tiếp địa, ≤ 4 Ω"] --- MAIN
+```
+
+Dây lưới vào và dây dự phòng ra đi chung **một** ống luồn dây PVC sơn màu chạy dọc mặt tiền, cùng với dây tiếp địa và cáp dữ liệu của đồng hồ thông minh. Trong ống, đó vẫn là hai mạch riêng biệt.
+
+**Cầu dao cách ly AC.** Tuyến cáp vẽ trong mô hình 3D chỉ là phương án sơ bộ: cáp đi thẳng ra từ hông biến tần, ngang qua hộp cầu dao cách ly phía trên. Khi lắp thực tế, cáp bắt buộc phải đi **qua** cầu dao cách ly AC trước, để có thể ngắt biến tần ngay tại sân thượng. Nhớ kiểm tra điểm này lúc bàn giao.
+
+**Chống sét lan truyền (surge protective device, SPD).** Mô hình và bản vẽ ME đều chưa thể hiện, nhưng nhà mình nên có: một SPD DC trong hộp cầu dao cách ly phía tấm pin (tấm pin đặt cao, lộ thiên, mà Đà Nẵng lại nhiều giông sét), và một SPD AC tại TĐ-T1 hoặc trong hộp AC của biến tần. Mỗi SPD có một ô cửa sổ nhỏ, chuyển sang màu đỏ khi nó đã cắt sét xong và cần thay (bài 07).
+
+## Mạch nào có điện dự phòng, mạch nào không
+
+| Trong tủ tải ưu tiên (vẫn có điện khi cúp điện) | Chỉ dùng lưới (mất điện khi cúp điện) |
+|---|---|
+| P2 tuyến cấp tầng 3: phòng thờ, sân thượng, ổ cắm tầng 3 | P1 tầng 2: máy lạnh phòng ngủ chính và phòng ngủ 3, máy nước nóng |
+| P3 ổ cắm phòng khách | P5 lò nướng |
+| P4 tủ lạnh | P6 bếp từ |
+| P9 đèn phòng khách và bếp | P7 / P8 phòng ngủ 1 và máy lạnh của phòng |
+| P11 điện nhẹ: wifi, camera | P10 máy bơm nước (bồn nước mái tự chảy xuống) |
+
+Số mạch lấy theo bản vẽ ME tờ E 11. Khi chuyển các mạch ưu tiên sang tủ mới, nhờ thợ điện dán nhãn lại cả hai tủ.
+
+Ngay cả các mạch chỉ dùng lưới cũng được giảm tiền điện: nhờ CT, biến tần cấp điện cho cả nhà từ nắng và pin lưu trữ chừng nào còn đủ; chỉ riêng phần dự phòng khi cúp điện là giới hạn ở các mạch ưu tiên.
+
+## Thiết bị nằm ở đâu
+
+| Thiết bị | Vị trí | Đối tượng trong mô hình (viewer) |
+|---|---|---|
+| Công tơ EVN | Trên cột điện ngoài vỉa hè, thẳng hàng với tường A, cách cổng 3.5 m | `evn_meter_box` |
+| TĐ-T1 | Phòng khách, tường trục A, cạnh cửa chính, cao 1.5 m | `main_switchboard_TD_T1` |
+| Tủ tải ưu tiên + công tắc chuyển nguồn | Ngay cạnh TĐ-T1 | `backup_loads_panel`, `bypass_changeover_switch` |
+| Tủ điện phụ TĐ-T2 / TĐ-T3 | Mặt trước lõi cầu thang, tầng 2 và tầng 3 | `sub_board_TD_T2`, `sub_board_TD_T3` |
+| Biến tần, cầu dao cách ly | Sân thượng trước, tường trục B | `hybrid_inverter`, `ac_dc_isolators` |
+| Pin lưu trữ | Sân thượng trước, góc trục B, đặt trên đế kê | `battery_LFP_16kWh` |
+| Cọc tiếp địa | Sân trước | `earth_rod_1…4` |
+
+## Cách dùng công tắc chuyển nguồn (bypass)
+
+Công tắc chuyển nguồn là loại 3 vị trí: **1 = INVERTER, 0 = OFF, 2 = GRID**. Hai vị trí "đóng" được khóa liên động với nhau, nên ngõ ra biến tần và lưới điện không bao giờ bị nối chung.
+
+- **Bình thường:** để ở vị trí 1. Các mạch ưu tiên lấy điện từ cổng dự phòng của biến tần.
+- **Biến tần báo lỗi hoặc cần bảo trì:** gạt về **0**, chờ vài giây rồi gạt sang **2**. Lúc này các mạch ưu tiên lấy điện thẳng từ EVN qua TĐ-T1. Mất chức năng dự phòng khi cúp điện, nhưng tủ lạnh và đèn vẫn chạy.
+- **Trở lại bình thường:** chỉ khi biến tần đã hiện trạng thái hoạt động bình thường: 2 → 0 → 1.
+
+Lúc bàn giao, tập thao tác một lần cùng đơn vị lắp đặt để quen tay.
+
+## Tự kiểm tra
+
+1. Biến tần báo lỗi và đã tắt. Tủ lạnh bắt đầu ấm. Anh/chị làm gì?
+2. Những mạch nào vẫn có điện khi cúp điện ban đêm?
+3. Cáp từ biến tần phải đi qua thiết bị nào trước khi vào ống luồn dây?
+4. Ô cửa sổ nhỏ trên một SPD chuyển sang màu đỏ. Điều đó có nghĩa là gì?
+
+<details><summary>Đáp án</summary>
+
+1. Gạt công tắc chuyển nguồn 1 → 0 → 2 để các mạch ưu tiên chạy bằng điện lưới, rồi gọi đơn vị lắp đặt.
+2. P2 (tầng 3), P3, P4, P9 và P11.
+3. Qua cầu dao cách ly AC phía trên biến tần.
+4. SPD đã hấp thụ một xung sét và phải thay; nó không còn bảo vệ nữa.
+</details>
