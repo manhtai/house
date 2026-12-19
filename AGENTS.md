@@ -170,12 +170,11 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 
 **Grid connection** (`electrical.grid_connection` and `electrical.retrofit`; owner, Dec 2026). The house is finished. Bill savings come first, essentials stay on during outages, and visible conduit is OK.
 - **Supply:** the existing buried service still feeds TĐ-T1. A smart meter (CT) on TĐ-T1's incoming main lets the inverter offset whole-house use. Zero export until EVN approves.
-- **Inverter feeder (15.5 m, surface-mounted on the facade):**
+- **Inverter feeder (14.7 m, surface-mounted on the facade):**
   - From the inverter, along the B wall and the inside of the front parapet above the planter, to the A corner.
-  - Along the top of the A-side parapet.
-  - Down the open void in front of the flat timber-clad window wall, in the corner between the stone fin (wall A) and that wall, to the porch (z ≈ 2.9). It is mostly out of sight from the street.
-  - Along wall A in front of the porch shaft.
-  - One core hole through the front-wall pier (y 0.2–0.7, clear of door D1), then down into TĐ-T1.
+  - Over the white box's side wall, then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street.
+  - Under the porch soffit (z ≈ 3.45) to the front wall, along it to the pier.
+  - One core hole through the front-wall pier above door D1 (y 0.2–0.7), then down inside to TĐ-T1.
   - Conduit: one heavy-duty PVC D40–50, UV-stable and painted.
 - **Essentials panel:** `backup_loads_panel` + `bypass_changeover_switch` beside TĐ-T1, fed from the inverter's LOAD port. Circuit numbers follow ME sheet E 11.
   - **On backup:** P3 living-room sockets, P4 fridge, P9 living and kitchen lighting, P11 wifi and cameras, P2 floor-3 feeder.
@@ -186,7 +185,7 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
   | Item | M VND |
   |---|---|
   | Core through the front-wall pier, plus patch | 0.2–0.4 |
-  | Facade conduit installed (mostly hidden in the corner by the stone fin), clips, paint touch-up | 1.5–2.5 |
+  | Facade conduit installed (mostly hidden in the corner by the white box), clips, paint touch-up | 1.5–2.5 |
   | TĐ-T1 / essentials panel rework (electrician) | 1–1.5 |
   | **Total** | **≈3–4.5** |
 
@@ -201,7 +200,7 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 | Route | Length | What it carries |
 |---|---|---|
 | `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
-| `cable_ac_TD_T1_to_inverter` | 15.5 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
+| `cable_ac_TD_T1_to_inverter` | 14.7 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
 | `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |

@@ -635,18 +635,17 @@ cable("cable_service_meter_to_TD_T1",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
 cable("cable_ac_TD_T1_to_inverter",
-      [(inv_x1, 4.70, 8.50), (16.60, 4.70, 8.50), (16.60, 1.95, 8.50), (16.30, 1.95, 8.50), (16.30, 1.95, 8.47),
-       (16.30, 0.30, 8.47), (16.50, 0.30, 8.47), (16.50, 0.27, 8.47), (16.50, 0.27, 2.90), (15.50, 0.27, 2.90), (15.50, 0.48, 2.90),
-       (13.75, 0.48, 2.90), (13.75, 0.30, 2.90), (13.75, 0.30, 1.85)],
+      [(inv_x1, 4.70, 8.50), (16.60, 4.70, 8.50), (16.60, 1.95, 8.50), (16.49, 1.95, 8.50), (16.49, 1.87, 8.50),
+       (16.49, 1.87, 3.45), (14.35, 1.87, 3.45), (14.35, 0.48, 3.45), (13.75, 0.48, 3.45), (13.75, 0.30, 3.45),
+       (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
       "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
       "PE, shielded RS485 pair",
       "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall "
-      "and the inside of the front parapet above the planter to the A corner, along the top of the "
-      "A-side parapet, then down the open void in front of the flat timber-clad window wall, in the corner between "
-      "the stone fin (wall A) and that wall, to the porch, along wall A in front of the "
-      "porch shaft, one core through the front-wall pier (clear of door D1) and down into TD-T1")
+      "and the inside of the front parapet, over the white box's side wall, down the open void in the corner "
+      "between the flat timber-clad window wall and the white box side, under the porch soffit to the front "
+      "wall, one core through the pier above door D1, and down inside to TD-T1")
 cable("cable_pv_dc_array_to_isolator",
       [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
        (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.95, 4.72, 12.30), (13.95, 4.74, 10.90),
@@ -822,9 +821,9 @@ def write_house_data():
                                 "feeds the essentials panel next to TD-T1 through the bypass / changeover switch"),
             "retrofit": {
                 "context": "house finished (Dec 2026): bill savings first, essentials kept on in outages, visible conduit OK",
-                "route": "facade: inverter -> front parapet -> A-side parapet top -> down the open void in the corner "
-                         "between the stone fin and the flat window wall -> porch along wall A -> core through the "
-                         "front-wall pier -> TD-T1",
+                "route": "facade: inverter -> front parapet -> down the open void in the corner between the flat "
+                         "window wall and the white box side -> under the porch soffit -> core through the front-wall "
+                         "pier above door D1 -> TD-T1",
                 "essential_circuits": ["P3 living-room sockets", "P4 fridge", "P9 living + kitchen lighting",
                                        "P11 low-voltage (wifi, cameras)", "P2 floor-3 feeder (altar room, terrace)"],
                 "grid_only_circuits": ["P1 floor 2 (bedroom ACs, water heater)", "P5 oven", "P6 hob",
@@ -832,7 +831,7 @@ def write_house_data():
                 "backup_estimate": "essentials ~0.5-1 kW average -> 16 kWh lasts ~15-25 h with no sun",
                 "breaking_costs_vnd_million": {
                     "core through the front-wall pier + patch": [0.2, 0.4],
-                    "facade conduit installed (mostly hidden in the corner by the stone fin), clips, paint touch-up": [1.5, 2.5],
+                    "facade conduit installed (mostly hidden in the corner by the white box), clips, paint touch-up": [1.5, 2.5],
                     "TD-T1 / essentials panel rework (electrician)": [1.0, 1.5],
                 },
                 "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3-4.5 M VND",

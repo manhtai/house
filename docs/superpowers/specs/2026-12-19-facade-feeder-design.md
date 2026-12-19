@@ -23,9 +23,9 @@ The run uses one heavy-duty PVC conduit (D40–50), UV-stable and painted to mat
 
 Path:
 1. From the inverter, along the B wall to the front parapet. It runs above the planter, along the inside face of the front parapet, to the A corner.
-2. Along the top of the A-side parapet, then down the open void in front of the flat timber-clad window wall, in the corner between the stone fin (wall A) and that wall, to the porch (z ≈ 2.9). The owner pointed out this corner on the design render.
-3. Along wall A on the porch side, passing in front of the porch shaft (y ≈ 0.45).
-4. Through the solid pier of the front wall (y 0.2–0.7, clear of door D1), with one core hole.
+2. Over the white box's side wall, then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street; the owner picked this corner.
+3. Under the porch soffit (z ≈ 3.45) to the front wall.
+4. Through the solid pier of the front wall above door D1 (y 0.2–0.7), with one core hole.
 5. Down into TĐ-T1.
 
 ### Essentials panel
@@ -53,7 +53,7 @@ Use the existing `backup_loads_panel` + `bypass_changeover_switch` at x 12.9–1
 | Item | Cost |
 |---|---|
 | Core through the front-wall pier, plus patch | 0.2–0.4 M |
-| Facade conduit installed (mostly hidden in the corner by the stone fin), with clips and paint touch-up | 1.5–2.5 M |
+| Facade conduit installed (mostly hidden in the corner by the white box), with clips and paint touch-up | 1.5–2.5 M |
 | TĐ-T1 / backup-panel rework (electrician) | 1–1.5 M |
 
 Equipment and cable are extra.
