@@ -117,24 +117,30 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - AC outdoor unit (`ac_outdoor_unit`), 9000 BTU, in the rear light well, x ≈ 0.9.
   The ME drawings also show one on each floor-3 terrace, but **the owner confirmed they are not there** (Dec 2026), so they are not modelled.
 
-**Battery: chosen location (owner, Dec 2026: 16 kWh).** The pack goes in the **front yard's grid-A corner, under the floor-2 cantilever** (`house_data.json → battery_location`).
+**Battery: chosen location (owner, Dec 2026: 16 kWh, front terrace).** The pack goes on the **floor-3 front terrace, in the grid-A corner along the stone wall** (x 14.0–15.3, y 0.2–0.7; `house_data.json → battery_location`).
 - **What's there:**
-  - a 16 kWh LFP floor-standing pack, about 0.65 × 0.45 × 0.95 m and about 140 kg (model TBC)
-  - a concrete plinth with its top at +0.15, 0.5 m above the yard, for flooding
-  - a wall-mounted hybrid inverter beside the pack, with its AC/DC isolators above it
-  - a steel guard rail in front, against vehicles
+  - a 16 kWh LFP floor-standing pack on a 0.1 m skid, about 0.65 × 0.45 × 0.95 m and about 140 kg (modular, model TBC)
+  - a wall-mounted hybrid inverter beside it, with AC/DC isolators above
+  - a rain hood over all three
 - **Why there:**
-  - It faces north and is shaded, and the floor-2 slab overhead keeps rain off.
-  - It is about 2 m from TĐ-T1 through the front wall, next to where the grid cable and earth rods come in.
-  - It is at ground level, so nothing has to be carried upstairs, and service is easy.
-  - It is out of the path from the front door to the gate.
-- **Trade-off:** the PV DC strings run about 30 m down from the terrace, along the route `../rooftop` v3 planned for its feeders. That is fine at string voltage.
+  - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.2 on both sides and the steel pergola above.
+  - TĐ-T1 is almost directly below, so the AC run is about 10 m.
+  - It is outdoors, out of the garage, and away from the only exit route and the stair.
+  - It is hidden from the street.
+  - It sits behind grid 1, not on the cantilevered slab, and clear of the altar-room window and door.
+- **Watch out for:**
+  - NE-monsoon rain comes in through the open front and the pergola slats, so the unit needs to be IP65 and keep its rain hood.
+  - In summer, the midday sun comes through the slats.
+  - The pack is carried up three floors.
+  - The 140 kg point load near wall A needs an engineer to confirm.
+- **DC run:** about 20 m from the rear-terrace PV pergola, over the roof.
 - **Places considered and rejected:**
-  - The rear terrace (`../rooftop` v3's cabinet spot): afternoon sun from the WNW, and a three-floor lift.
+  - The front yard: it is the garage and the only exit, with vehicles, fuel vapour and flooding.
+  - The rear terrace (`../rooftop` v3's cabinet spot): afternoon sun from the WNW, and a 30 m AC run.
   - The floor-3 storage room: hot under the roof slab, beside the only stair.
   - The porch: it would sit on the way out of the only exit.
 
-  The other options remain in `battery_candidate_locations`.
+  The remaining options are in `battery_candidate_locations`.
 
 **Vertical cable routes**: the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5. The ME drawings also show uPVC risers through the WC 02 corner (front, A side) and the WC 03 corner (rear, A side).
 
@@ -147,12 +153,12 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
   - **High edge:** a ledger on the floor-3 back wall (x 6.2–6.3, top z 10.84), just under the roof slab overhang.
   - **Supports:** three rear columns, a mid beam on two posts against the parapets, three rafters and purlins.
 - **Strip cover:** a plain metal sheet covers the access strip between the modules and the wall, cut around the service shaft.
-- **Battery and inverter:** not on the terrace. `../rooftop` v3 put an outdoor cabinet along the grid-B parapet there, but this model uses the owner's later choice of a 16 kWh pack in the front yard (see "Battery: chosen location" above). Its parameters are in the `BAT` dict.
+- **Battery and inverter:** not on the terrace. `../rooftop` v3 put an outdoor cabinet along the grid-B parapet there, but this model uses the owner's later choice of a 16 kWh pack on the front terrace (see "Battery: chosen location" above). Its parameters are in the `BAT` dict.
 
 How it's built and shown:
 - **Code:** `build_sample_pv()` in `build_house.py`. The parameters are in the `PV` dict, in the rooftop project's millimetre frame. `rt(X, Y, Z)` converts rooftop coordinates to house metres: x = 1.15 + X/1000, y = Y/1000, z = 7.48 + Z/1000.
 - **Sloped parts:** they use `sloped_box()`, where u runs up the slope and w is normal to it.
-- **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, inverter, plinth and guard rail.
+- **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, inverter, isolators and rain hood.
 - **Viewer toggles:** both have their own checkboxes under "Sample solar layout".
 - **Data:** a summary is in `house_data.json → sample_pv_layout`.
 - **Steel sizes:** trial sizes copied from rooftop's v2 screening check, **not checked** for this scheme. It is a concept, not a design.

@@ -414,10 +414,11 @@ PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, l
           pv_long=2278, pv_short=1134, pv_t=35, pv_wp=600, rows=2, cols=4, gap=20, margin=30,
           column=120, main_beam=100, rafter=90, purlin=60, shaft_x0=4750, shaft_y1=500)
 
-# 16 kWh LFP + hybrid inverter in the front yard's grid-A corner, under the floor-2 cantilever:
-# shaded (north side), rain-covered, ~2 m from TD-T1 through the front wall, next to the grid entry.
-BAT = dict(kwh=16, x=(15.65, 16.30), y=(0.22, 0.67), plinth_top=0.15, h=0.95,
-           inverter_x=(16.40, 16.88), inverter_z=(0.80, 1.50))
+# 16 kWh LFP + hybrid inverter on the front terrace, grid-A corner along the stone wall: the shadiest
+# outdoor spot (north of the roof mass, walls to 12.2 on both sides), ~10 m above-and-along to TD-T1,
+# out of the garage and the exit route. Kept behind grid 1 and clear of the altar-room window and door.
+BAT = dict(kwh=16, x=(14.00, 14.65), y=(0.22, 0.67), skid=0.10, h=0.95,
+           inverter_x=(14.75, 15.23), inverter_z=(L3 + 0.55, L3 + 1.25))
 
 
 def rt(X, Y, Z):
@@ -498,15 +499,17 @@ def build_sample_pv():
     sloped_box("pv_strip_cover_shaft_corner", u_pv1 + 10, notch_u, y_pv0, notch_y, pd, pd + 30, "sheet", C, "pv_structure")
 
     B, b = "Battery", BAT
-    pt = b["plinth_top"]
-    box("battery_plinth", b["x"][0] - 0.05, b["x"][1] + 0.05, 0.2, b["y"][1] + 0.05, -0.35, pt, "concrete", B, kind="pv_structure")
-    box(f"battery_LFP_{b['kwh']}kWh", *b["x"], *b["y"], pt, pt + b["h"], "battery", B, kind="battery")
+    z0 = L3 + b["skid"]
+    box("battery_skid", b["x"][0] + 0.03, b["x"][1] - 0.03, b["y"][0] + 0.03, b["y"][1] - 0.03, L3, z0, "aluminium", B, kind="pv_structure")
+    box(f"battery_LFP_{b['kwh']}kWh", *b["x"], *b["y"], z0, z0 + b["h"], "battery", B, kind="battery")
     box("hybrid_inverter", *b["inverter_x"], 0.2, 0.43, *b["inverter_z"], "inverter", B, kind="inverter")
     box("ac_dc_isolators", b["inverter_x"][0] + 0.05, b["inverter_x"][1] - 0.05, 0.2, 0.32,
-        b["inverter_z"][1] + 0.1, b["inverter_z"][1] + 0.4, "sheet", B, kind="pv_structure")
-    box("battery_guard_rail", 15.55, 16.92, 0.88, 0.94, 0.25, 0.31, "steel", B, kind="pv_structure")
-    for i, x in enumerate((15.58, 16.24, 16.89)):
-        box(f"battery_guard_post_{i + 1}", x - 0.03, x + 0.03, 0.88, 0.94, -0.35, 0.31, "steel", B, kind="pv_structure")
+        b["inverter_z"][1] + 0.08, b["inverter_z"][1] + 0.38, "sheet", B, kind="pv_structure")
+    # the pergola slats let rain through and the street side is open to the NE monsoon
+    hood_z = b["inverter_z"][1] + 0.5
+    box("battery_rain_hood", b["x"][0] - 0.1, b["inverter_x"][1] + 0.1, 0.2, 0.85, hood_z, hood_z + 0.03, "sheet", B, kind="pv_structure")
+    for i, x in enumerate((b["x"][0] - 0.05, b["inverter_x"][1] + 0.05)):
+        box(f"battery_rain_hood_bracket_{i + 1}", x - 0.02, x + 0.02, 0.2, 0.85, hood_z - 0.08, hood_z, "steel", B, kind="pv_structure")
     return n
 
 
@@ -621,16 +624,19 @@ def write_house_data():
             "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
             "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
             "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
-            "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, model TBC) on a plinth "
-                        "+ wall-mounted hybrid inverter, in the front yard's grid-A corner under the floor-2 cantilever "
-                        "(x 15.65-16.9, y 0.2-0.7), ~2 m from TD-T1 through the front wall"),
-            "battery_why": ("north-facing and shaded, rain-covered by the floor-2 slab, short AC run to TD-T1 and the grid "
-                            "entry, ground level for install and service, out of the door-to-gate path; "
-                            "needs a raised plinth (flooding) and a guard rail (vehicles)"),
-            "dc_route": "PV strings run ~30 m from the terrace to the front grid-A corner (the route ../rooftop v3 planned for its feeders)",
+            "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid "
+                        "+ wall-mounted hybrid inverter and isolators under a rain hood, on the front terrace in the grid-A corner "
+                        "along the stone wall (x 14.0-15.3, y 0.2-0.7, floor +7.48)"),
+            "battery_why": ("the shadiest outdoor spot: north of the roof mass, side walls to 12.2 on both sides, steel pergola above; "
+                            "TD-T1 is almost directly below (~10 m AC run); out of the garage (front yard) and the only exit route; "
+                            "kept behind grid 1 (not on the cantilevered slab) and clear of the altar-room window and door"),
+            "battery_watch": ("NE-monsoon rain through the open front and the pergola slats: IP65 unit + rain hood; "
+                              "summer midday sun through the slats; carried up three floors (modular pack); "
+                              "~140 kg point load on the floor-3 slab near wall A: engineer to confirm"),
+            "dc_route": "PV strings run ~20 m from the rear-terrace pergola over the roof to the front terrace",
             "status": "concept only; steel sizes are trial sizes and not checked for this scheme",
         },
-        "battery_location": {"name": "front_yard_grid_A_corner", "bbox": {"x": [15.6, 16.9], "y": [0.2, 0.7], "z": [-0.35, 1.9]}},
+        "battery_location": {"name": "front_terrace_grid_A_corner", "bbox": {"x": [13.9, 15.35], "y": [0.2, 0.85], "z": [7.48, 9.3]}},
         "battery_candidate_locations": [
             {"name": "porch", "bbox": {"x": [14.3, 15.5], "y": [0.2, 4.8], "z": [-0.05, 3.75]},
              "note": "covered outdoor porch right outside the front door, ~0.5 m from the main switchboard"},
