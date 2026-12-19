@@ -330,7 +330,7 @@ box("f2_wc3_wall", 3.75, 3.85, 0.2, 1.7, L2, L3 - SLAB, "white", F, holes=[
 
 # master bedroom 02, WC 02, balcony
 box("f2_master_wall_x", 10.35, 10.5, 2.0, 4.8, L2, L3 - SLAB, "white", F)
-box("f2_master_wall_y", 10.35, 16.8, 1.85, 2.0, L2, L3 - SLAB, "white", F, holes=[
+box("f2_master_wall_y", 10.35, WC2_FRONT[1], 1.85, 2.0, L2, L3 - SLAB, "white", F, holes=[
     (11.0, 11.91, 1.8, 2.05, L2 - 0.01, L2 + 2.2),
 ])
 box("f2_wc2_wall", 13.6, 13.7, 0.2, 1.85, L2, L3 - SLAB, "white", F, holes=[
@@ -347,7 +347,7 @@ box("f2_wc2_front", *WC2_FRONT, 0.2, 1.85, L2, L3 - SLAB, "white", F, holes=[
 ])
 win_x("f2_S1", WC2_FRONT[1] - 0.02, 0.5, 1.4, L2 + 0.9, L2 + 2.6, F)
 box("f2_recess_edge", WC2_FRONT[0], WC2_FRONT[1], 0.2, RECESS_Y[1], L2 - 0.4, L2, "white", F)
-box("f2_recess_return_wall", WC2_FRONT[1], 16.9, RECESS_Y[1], 1.85, L2 - 0.4, 8.42, "white", F)
+box("f2_recess_return_wall", WC2_FRONT[1], 16.9, RECESS_Y[1], 2.0, L2 - 0.4, 8.42, "white", F)
 box("f2_wood_cladding", WC2_FRONT[1], WC2_FRONT[1] + 0.04, 0.23, RECESS_Y[1], L2 - 0.4, 8.42, "wood", F, holes=[
     (WC2_FRONT[1] - 0.05, WC2_FRONT[1] + 0.1, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
 ])
@@ -358,7 +358,7 @@ for i in range(int((8.42 - L2 + 0.4) / 0.12)):
         box(f"f2_wood_lap{i}", WC2_FRONT[1] + 0.04, WC2_FRONT[1] + 0.06, 0.23, RECESS_Y[1], z, z + 0.02, "wood", F)
 
 # white box frame around the balcony
-box("f2_box_jamb_A", 16.9, 17.15, 1.9, 2.1, L2 - 0.4, 8.42, "white", F)
+box("f2_box_jamb_A", 16.9, 17.15, RECESS_Y[1], 2.1, L2 - 0.4, 8.42, "white", F)
 box("f2_box_jamb_B", 16.9, 17.15, 4.8, 5.0, L2 - 0.4, 8.42, "white", F, tags=B)
 box("f2_box_bottom", 16.9, 17.15, 2.1, 4.8, L2 - 0.4, L2, "white", F)
 box("f2_box_top", 16.9, 17.15, 2.1, 4.8, 6.9, 8.42, "white", F)
@@ -411,9 +411,9 @@ box("f3_altar", 10.6, 11.1, 2.9, 4.5, L3, L3 + 1.2, "wood", F)
 box("f3_front_wall_A", 13.45, 16.9, 0, 0.2, L3, TOP, "stone", F)
 box("f3_front_wall_B", 13.45, 16.9, 4.8, 5.0, L3, TOP, "white", F, tags=B)
 box("f3_stone_fin_face", 16.9, 16.93, 0, 0.2, L2 - 0.4, TOP, "stone", F)
-box("f3_front_parapet", 16.7, 16.9, 1.9, 4.8, L3, 8.42, "white", F)
+box("f3_front_parapet", 16.7, 16.9, 2.0, 4.8, L3, 8.42, "white", F)
 box("f3_front_parapet_A", *WC2_FRONT, 0.2, RECESS_Y[1], L3, 8.42, "white", F)
-box("f3_planter", 16.2, 16.7, RECESS_Y[1] + 0.2, 4.8, L3, L3 + 0.5, "white", F)
+box("f3_planter", 16.2, 16.7, 2.0, 4.8, L3, L3 + 0.5, "white", F)
 
 box("f3_guard", 8.7, 10.35, 1.33, 1.35, L3, L3 + 0.95, "glass", F)
 
