@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House 3D model</title>
+<style>
+  :root { color-scheme: light; font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe6ee; }
+  #view { position: fixed; inset: 0; }
+  .panel {
+    position: fixed; background: rgba(255,255,255,.92); border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12); padding: 10px 12px;
+  }
+  #controls { top: 12px; left: 12px; width: 210px; }
+  #controls h1 { font-size: 14px; margin: 0 0 8px; }
+  #controls h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #667; margin: 10px 0 4px; }
+  #controls label { display: block; cursor: pointer; padding: 1px 0; }
+  #controls button { margin: 2px 2px 0 0; padding: 3px 8px; border: 1px solid #bbc; border-radius: 4px; background: #fff; cursor: pointer; }
+  #controls button:hover { background: #eef; }
+  #info { bottom: 12px; left: 12px; min-width: 260px; max-width: 360px; white-space: pre; font: 12px/1.45 ui-monospace, Menlo, monospace; }
+  #legend { top: 12px; right: 12px; font-size: 12px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="view"></div>
+
+<div id="controls" class="panel">
+  <h1>House 3D model</h1>
+  <h2>Layers</h2>
+  <div id="layers"></div>
+  <h2>Overlays</h2>
+  <label><input type="checkbox" id="cutaway"> Cutaway (hide grid-B side)</label>
+  <label><input type="checkbox" id="zones" checked> Solar candidate surfaces</label>
+  <label><input type="checkbox" id="equipment" checked> Highlight equipment</label>
+  <label><input type="checkbox" id="grid"> Grid axes 1–5</label>
+  <h2>Sun (Đà Nẵng, UTC+7)</h2>
+  <label>Date <input type="range" id="doy" min="1" max="365" style="width:120px"> <span id="doyLabel"></span></label>
+  <label>Time <input type="range" id="hour" min="5" max="19" step="0.25" style="width:120px"> <span id="hourLabel"></span></label>
+  <div id="sunInfo" style="color:#667;font-size:12px"></div>
+  <h2>Views</h2>
+  <button data-view="street">Street</button><button data-view="aerial">Aerial</button>
+  <button data-view="rear">Rear</button><button data-view="roof">Roof</button>
+</div>
+
+<div id="legend" class="panel">
+  <div><span class="sw" style="background:#f5b301"></span>solar candidate surface</div>
+  <div><span class="sw" style="background:#e5484d"></span>roof obstruction</div>
+  <div><span class="sw" style="background:#3e8ef7"></span>AC outdoor unit</div>
+  <div><span class="sw" style="background:#9b51e0"></span>electrical panel / power point</div>
+  <div><span class="sw" style="background:#1f3a93"></span>PV array</div>
+  <div><span class="sw" style="background:#2fb36b"></span>battery</div>
+  <div><span class="sw" style="background:#ff8a1f"></span>inverter</div>
+  <div style="margin-top:6px;color:#667">+x → street (faces N15°E) · red arrow = north<br>click an object for its extents</div>
+</div>
+
+<div id="info" class="panel">Click an object…</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+view.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe6ee);
+
+// Work in house coordinates: x to street, y across the lot, z up.
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 500);
+camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xf4f7ff, 0x8a8f80, 1.3));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.target.position.set(10, 2.5, 4);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 150 });
+sun.shadow.bias = -0.0003;
+sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+
+// glTF is Y-up; rotating +90° about X restores the house's Z-up coordinates.
+const root = new THREE.Group();
+root.rotation.x = Math.PI / 2;
+scene.add(root);
+
+// ---- sun position (NOAA approximation) for the site
+const LAT = 16.0, LON = 108.25, TZ = 7;
+let NORTH_BEARING_X = 15;  // overwritten from house_data.json
+const D2R = Math.PI / 180;
+function solarPosition(doy, hour) {
+  const g = 2 * Math.PI / 365 * (doy - 1 + (hour - 12) / 24);
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g)
+    + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g)
+    - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const tst = hour * 60 + eqt + 4 * LON - 60 * TZ;
+  const ha = (tst / 4 - 180) * D2R, lat = LAT * D2R;
+  const alt = Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha));
+  const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(decl) * Math.cos(lat)) + Math.PI;
+  return { alt, az };  // az: radians clockwise from north
+}
+function bearingToHouse(azRad) {
+  const t = -(azRad - NORTH_BEARING_X * D2R);  // house xy angle, counter-clockwise from +x
+  return [Math.cos(t), Math.sin(t)];
+}
+const doyEl = document.getElementById("doy"), hourEl = document.getElementById("hour");
+const now = new Date();
+doyEl.value = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+hourEl.value = 10;
+function updateSun() {
+  const doy = +doyEl.value, hour = +hourEl.value;
+  const { alt, az } = solarPosition(doy, hour);
+  const [dx, dy] = bearingToHouse(az);
+  const c = Math.cos(Math.max(alt, 0.02));
+  sun.position.set(10 + dx * c * 60, 2.5 + dy * c * 60, 4 + Math.sin(Math.max(alt, 0.02)) * 60);
+  sun.intensity = alt > 0 ? 2.4 : 0;
+  const d = new Date(2026, 0, doy);
+  document.getElementById("doyLabel").textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const hh = Math.floor(hour), mm = Math.round((hour - hh) * 60);
+  document.getElementById("hourLabel").textContent = `${hh}:${String(mm).padStart(2, "0")}`;
+  document.getElementById("sunInfo").textContent =
+    alt > 0 ? `altitude ${(alt / D2R).toFixed(0)}°, azimuth ${(az / D2R).toFixed(0)}°` : "sun below horizon";
+}
+doyEl.addEventListener("input", updateSun);
+hourEl.addEventListener("input", updateSun);
+updateSun();
+
+// north arrow beside the street, in house coordinates
+const compass = new THREE.Group();
+scene.add(compass);
+function drawCompass() {
+  compass.clear();
+  const [nx, ny] = bearingToHouse(0);
+  const origin = new THREE.Vector3(24, -3, -0.4);
+  const dir = new THREE.Vector3(nx, ny, 0);
+  compass.add(new THREE.ArrowHelper(dir, origin, 3, 0xd22, 0.8, 0.5));
+  const n = textSprite("N", 0, 0);
+  n.position.copy(origin.clone().addScaledVector(dir, 3.6)).setZ(0.3);
+  compass.add(n);
+}
+
+const VIEWS = {
+  street: [[33, -7, 4], [16, 2.5, 6]],
+  aerial: [[34, -16, 24], [10, 2.5, 5]],
+  rear:   [[-13, -10, 17], [7, 2.5, 6]],
+  roof:   [[10, -9, 28], [10, 2.5, 11]],
+};
+function setView(name) {
+  const [p, t] = VIEWS[name];
+  camera.position.set(...p);
+  controls.target.set(...t);
+  controls.update();
+}
+setView("aerial");
+
+const EQUIP_COLORS = {
+  obstruction: 0xe5484d, ac_outdoor_unit: 0x3e8ef7,
+  electrical_panel: 0x9b51e0, power_point: 0x9b51e0,
+  pv_array: 0x1f3a93, battery: 0x2fb36b, inverter: 0xff8a1f,
+};
+const LAYERS = ["Site", "Floor 1", "Floor 2", "Floor 3", "Roof", "Solar"];
+const layerVisible = Object.fromEntries(LAYERS.map(l => [l, true]));
+const meshes = [];
+const zoneGroup = new THREE.Group();
+const gridGroup = new THREE.Group();
+scene.add(zoneGroup, gridGroup);
+
+function refresh() {
+  const cut = document.getElementById("cutaway").checked;
+  const hl = document.getElementById("equipment").checked;
+  for (const m of meshes) {
+    const d = m.userData;
+    m.visible = layerVisible[d.layer] !== false && !(cut && d.side_B);
+    if (d.equipMat) m.material = hl ? d.equipMat : d.baseMat;
+  }
+  zoneGroup.visible = document.getElementById("zones").checked;
+  gridGroup.visible = document.getElementById("grid").checked;
+}
+
+const layersDiv = document.getElementById("layers");
+for (const l of LAYERS) {
+  const lab = document.createElement("label");
+  lab.innerHTML = `<input type="checkbox" checked> ${l}`;
+  lab.firstChild.addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
+  layersDiv.appendChild(lab);
+}
+for (const id of ["cutaway", "zones", "equipment", "grid"])
+  document.getElementById(id).addEventListener("change", refresh);
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+
+new GLTFLoader().load("house.glb", gltf => {
+  root.add(gltf.scene);
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    // custom properties live on the node; meshes may be its children
+    const ud = Object.keys(o.userData).length ? o.userData : o.parent.userData;
+    Object.assign(o.userData, ud);
+    o.castShadow = o.receiveShadow = true;
+    if (o.material.name === "glass") {
+      o.material.transparent = true;
+      o.material.opacity = 0.3;
+      o.castShadow = false;
+    }
+    o.userData.baseMat = o.material;
+    const c = EQUIP_COLORS[o.userData.kind];
+    if (c) o.userData.equipMat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 });
+    meshes.push(o);
+  });
+  refresh();
+});
+
+fetch("house_data.json").then(r => r.json()).then(data => {
+  if (data.coordinates.north_bearing_of_plus_x_deg != null) NORTH_BEARING_X = data.coordinates.north_bearing_of_plus_x_deg;
+  updateSun();
+  drawCompass();
+  for (const s of data.solar_candidate_surfaces) {
+    const { x, y } = s.usable_bbox;
+    const g = new THREE.PlaneGeometry(x[1] - x[0], y[1] - y[0]);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
+      color: 0xf5b301, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
+    m.position.set((x[0] + x[1]) / 2, (y[0] + y[1]) / 2, s.top_z + 0.03);
+    m.userData = { name: s.name, kind: "solar_candidate_surface", info: s };
+    zoneGroup.add(m);
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xc78a00 }));
+    edge.position.copy(m.position);
+    zoneGroup.add(edge);
+  }
+  const mat = new THREE.LineDashedMaterial({ color: 0x5566aa, dashSize: 0.3, gapSize: 0.2 });
+  for (const [label, x] of Object.entries(data.grid_axes_x)) {
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, -1.5, 0.02), new THREE.Vector3(x, 6.5, 0.02)]);
+    const line = new THREE.Line(g, mat);
+    line.computeLineDistances();
+    gridGroup.add(line);
+    gridGroup.add(textSprite(label, x, -2.1));
+  }
+  refresh();
+});
+
+function textSprite(text, x, y) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(32, 32, 28, 0, 7); ctx.fill();
+  ctx.strokeStyle = "#5566aa"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = "#223"; ctx.font = "bold 30px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text === "street" ? "S" : text, 32, 34);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+  s.position.set(x, y, 0.5);
+  s.scale.set(0.9, 0.9, 1);
+  return s;
+}
+
+const info = document.getElementById("info");
+const ray = new THREE.Raycaster();
+let downAt = null;
+renderer.domElement.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+  const p = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(p, camera);
+  const targets = [...meshes.filter(m => m.visible), ...(zoneGroup.visible ? zoneGroup.children.filter(c => c.isMesh) : [])];
+  const hit = ray.intersectObjects(targets, false)[0];
+  if (!hit) { info.textContent = "Click an object…"; return; }
+  const o = hit.object;
+  const b = new THREE.Box3().setFromObject(o);
+  const f = v => v.toFixed(2).padStart(6);
+  const pt = hit.point;
+  info.textContent =
+    `${o.userData.name || o.name}\n` +
+    (o.userData.kind ? `kind:  ${o.userData.kind}\n` : "") +
+    (o.userData.layer ? `layer: ${o.userData.layer}\n` : "") +
+    `x: ${f(b.min.x)} … ${f(b.max.x)} m\n` +
+    `y: ${f(b.min.y)} … ${f(b.max.y)} m\n` +
+    `z: ${f(b.min.z)} … ${f(b.max.z)} m\n` +
+    `clicked at (${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}, ${pt.z.toFixed(2)})` +
+    (o.userData.info ? `\n${o.userData.info.note}` : "");
+});
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

@@ -6,7 +6,6 @@ Y from grid A (0) to grid B (5), Z = 0 at finished floor level 1 (±0.000).
 """
 import math
 import os
-import random
 import sys
 
 import bpy
@@ -20,8 +19,6 @@ TOP = 12.2
 
 # grid axes along X
 X5, X4, X3, X2, X1, XF = 1.15, 5.4, 7.8, 10.35, 15.5, 20.0
-
-random.seed(7)
 
 # ---------------------------------------------------------------- scene setup
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -71,14 +68,13 @@ mat("terrace", (0.55, 0.55, 0.54), 0.8)
 mat("paver", (0.40, 0.38, 0.36), 0.9)
 mat("concrete", (0.58, 0.58, 0.57), 0.95)
 mat("grass", (0.18, 0.32, 0.10), 1.0)
-mat("plant", (0.10, 0.33, 0.08), 0.8)
 mat("asphalt", (0.10, 0.10, 0.11), 0.95)
 mat("fabric", (0.55, 0.52, 0.48), 0.9)
 mat("furniture", (0.70, 0.62, 0.50), 0.6)
 
 
 # ---------------------------------------------------------------- geometry helpers
-def box(name, x0, x1, y0, y1, z0, z1, material, collection, holes=(), tags=()):
+def box(name, x0, x1, y0, y1, z0, z1, material, collection, holes=(), tags=(), kind=None):
     """Axis-aligned box; holes are boxes subtracted from it."""
     x0, x1 = sorted((x0, x1))
     y0, y1 = sorted((y0, y1))
@@ -113,7 +109,19 @@ def box(name, x0, x1, y0, y1, z0, z1, material, collection, holes=(), tags=()):
     ob.data.materials.append(MATS[material])
     for t in tags:
         ob[t] = True
+    ob["layer"] = collection
+    if kind:
+        ob["kind"] = kind
     return ob
+
+
+def recenter(ob):
+    """Move the object origin to its bounding-box centre so it rotates in place."""
+    from mathutils import Matrix, Vector
+    vs = [v.co for v in ob.data.vertices]
+    c = Vector([(min(v[i] for v in vs) + max(v[i] for v in vs)) / 2 for i in range(3)])
+    ob.data.transform(Matrix.Translation(-c))
+    ob.location = c
 
 
 def win_x(name, xc, y0, y1, z0, z1, collection, panels=1, depth=0.06, tags=()):
@@ -153,22 +161,6 @@ def bars_y(name, x0, x1, y0, y1, z0, z1, spacing, bar, collection, material="met
         y = y0 + i * (y1 - y0) / n
         box(f"{name}_{i}", x0, x1, y - bar / 2, y + bar / 2, z0, z1, material, collection, tags=tags)
     box(f"{name}_top", x0, x1, y0, y1, z1, z1 + 0.04, material, collection, tags=tags)
-
-
-def plants(name, x0, x1, y0, y1, z, collection, n=10, size=0.25):
-    for i in range(n):
-        bpy.ops.mesh.primitive_ico_sphere_add(
-            subdivisions=2,
-            radius=size * random.uniform(0.6, 1.2),
-            location=(random.uniform(x0, x1), random.uniform(y0, y1), z + size * 0.6),
-        )
-        ob = bpy.context.active_object
-        ob.name = f"{name}_{i}"
-        ob.scale.z = random.uniform(0.9, 1.6)
-        for c in ob.users_collection:
-            c.objects.unlink(ob)
-        coll(collection).objects.link(ob)
-        ob.data.materials.append(MATS["plant"])
 
 
 def stair(name, z0, z1, collection):
@@ -234,7 +226,7 @@ box("yard_wall_B", 16.9, 19.85, 4.8, 5.0, -0.45, 3.5, "white", S, tags=B)
 GATE_MAIN = (0.45, 3.2)
 GATE_SIDE = (3.55, 4.6)
 GZ = (-0.35, 2.35)
-box("gate_frame", 19.85, XF, 0, 5, -0.45, 3.55, "white", S, holes=[
+box("gate_frame", 19.85, XF, 0, 5, -0.35, 3.55, "white", S, holes=[
     (19.8, 20.05, *GATE_MAIN, GZ[0], GZ[1]),
     (19.8, 20.05, *GATE_SIDE, GZ[0], GZ[1]),
 ])
@@ -254,14 +246,13 @@ box("pergola1_beam_front", 19.6, 19.75, 0.2, 4.8, 3.25, 3.45, "metal", P1)
 box("pergola1_beam_back", 16.9, 17.05, 0.2, 4.8, 3.25, 3.45, "metal", P1)
 for i in range(31):
     y = 0.3 + i * 0.145
-    box(f"pergola1_slat{i}", 17.05, 19.6, y - 0.02, y + 0.02, 3.3, 3.42, "metal", P1)
+    box(f"pergola1_slat{i}", 17.05, 19.6, y - 0.02, y + 0.02, 3.3, 3.42, "metal", P1, kind="pergola")
 
 box("yard_planter", 16.2, 19.6, 4.35, 4.8, -0.35, 0.05, "stone", S)
-plants("yard_plants", 16.4, 19.4, 4.45, 4.7, 0.05, S, n=12, size=0.3)
 
 # ================================================================= FLOOR 1
 F = "Floor 1"
-box("f1_slab", X5, 14.3, 0.0, 5.0, -0.45, L1, "floor", F)
+box("f1_slab", X5, 14.3, 0.2, 4.8, -0.45, L1, "floor", F)
 box("f1_wall_A", X5, 16.9, 0, 0.2, -0.45, L2, "white", F)
 box("f1_wall_B", X5, 16.9, 4.8, 5.0, -0.45, L2, "white", F, tags=B)
 box("f1_rear_wall", X5, 1.35, 0.2, 4.8, L1, L2 - SLAB, "white", F, holes=[
@@ -297,7 +288,7 @@ box("f1_tv_console", 11.0, 13.2, 0.2, 0.6, L1, L1 + 0.5, "furniture", F)
 
 # ================================================================= FLOOR 2
 F = "Floor 2"
-box("f2_slab", X5, 16.9, 0, 5, L2 - SLAB, L2, "floor", F,
+box("f2_slab", X5, 16.9, 0.2, 4.8, L2 - SLAB, L2, "floor", F,
     holes=slab_holes(L2 - SLAB, L2, [STAIR_HOLE, LIGHTWELL_HOLE]))
 box("f2_wall_A", X5, 16.9, 0, 0.2, L2, L3, "white", F)
 box("f2_wall_B", X5, 16.9, 4.8, 5.0, L2, L3, "white", F, tags=B)
@@ -360,29 +351,26 @@ box("f2_master_bed", 12.0, 14.0, 2.8, 4.6, L2, L2 + 0.45, "fabric", F)
 
 # ================================================================= FLOOR 3
 F = "Floor 3"
-box("f3_slab", X5, 16.9, 0, 5, L3 - SLAB, L3, "terrace", F,
+box("f3_slab", X5, 16.9, 0.2, 4.8, L3 - SLAB, L3, "terrace", F,
     holes=slab_holes(L3 - SLAB, L3, [STAIR_HOLE, LIGHTWELL_HOLE]))
-
-# rear cantilevers over the light well: canopy above floor 1, terrace ledge at floor 3
-box("rear_canopy_f1", 0.15, X5, 0.2, 4.8, 3.45, 3.6, "white", "Floor 1")
-box("rear_ledge_f3", 0.1, X5, 0.15, 4.85, L3 - SLAB, L3, "white", F)
 
 # rear terrace (sân thượng) with 920 parapets
 box("f3_rear_parapet", X5, 1.3, 0, 5, L3, L3 + 0.92, "white", F)
 box("f3_rear_parapet_A", 1.3, 5.9, 0, 0.15, L3, L3 + 0.92, "white", F)
-box("f3_rear_parapet_B", 1.3, 5.9, 4.85, 5.0, L3, L3 + 0.92, "white", F, tags=B)
+box("f3_rear_parapet_B", 1.3, 6.3, 4.85, 5.0, L3, L3 + 0.92, "white", F, tags=B)
 
-box("f3_wall_A", 5.9, 13.45, 0, 0.2, L3, LR, "white", F)
-box("f3_wall_B", 5.9, 13.45, 4.8, 5.0, L3, LR, "white", F, tags=B)
-box("f3_rear_wall", 5.9, 6.1, 0.2, 4.8, L3, LR - SLAB, "white", F, holes=[
-    (5.85, 6.15, 0.8, 1.71, L3 - 0.01, L3 + 2.7),
-    (5.85, 6.15, 2.6, 4.2, L3 + 0.9, L3 + 2.5),
+box("f3_wall_A", 6.5, 13.45, 0, 0.2, L3, LR - SLAB, "white", F)
+box("f3_wall_B", 6.5, 13.45, 4.8, 5.0, L3, LR - SLAB, "white", F, tags=B)
+# rear wall sits 400 behind the roof edge (x 5.9), so the roof overhangs the terrace
+box("f3_rear_wall", 6.3, 6.5, 0.5, 5.0, L3, 10.7, "white", F, holes=[
+    (6.25, 6.55, 0.5, 1.46, L3 - 0.01, L3 + 2.7),
+    (6.25, 6.55, 3.025, 3.825, L3 - 0.01, L3 + 2.2),
 ])
-win_x("f3_D4", 6.0, 0.8, 1.71, L3, L3 + 2.7, F)
-win_x("f3_rear_win", 6.0, 2.6, 4.2, L3 + 0.9, L3 + 2.5, F, panels=2)
+win_x("f3_D4", 6.4, 0.5, 1.46, L3, L3 + 2.7, F)
+box("f3_kho_door", 6.36, 6.4, 3.025, 3.825, L3, L3 + 2.2, "wood", F)
+box("f3_service_shaft", 5.9, 6.5, 0.0, 0.5, L3, 10.7, "white", F)
 
-# storage (kho)
-box("f3_kho_wall_rear", 6.3, 6.5, 2.1, 4.8, L3, LR - SLAB, "white", F)
+# storage (kho), door opens onto the rear terrace
 box("f3_kho_wall_y", 6.3, 7.65, 1.95, 2.1, L3, LR - SLAB, "white", F, holes=[
     (6.6, 7.4, 1.9, 2.15, L3 - 0.01, L3 + 2.2),
 ])
@@ -404,42 +392,138 @@ box("f3_front_wall_B", 13.45, 16.9, 4.8, 5.0, L3, TOP, "white", F, tags=B)
 box("f3_stone_fin_face", 16.9, 16.93, 0, 0.2, L2 - 0.4, TOP, "stone", F)
 box("f3_front_parapet", 16.7, 16.9, 0.2, 4.8, L3, 8.42, "white", F)
 box("f3_planter", 16.2, 16.7, 0.2, 4.8, L3, L3 + 0.5, "white", F)
-plants("f3_plants", 16.25, 16.65, 0.3, 4.7, L3 + 0.5, F, n=16, size=0.28)
-plants("f3_hanging", 16.95, 17.1, 0.2, 1.8, 6.6, F, n=6, size=0.22)
 
 box("f3_guard", 8.7, 10.35, 1.33, 1.35, L3, L3 + 0.95, "glass", F)
 
+# ================================================================= MEP equipment (3.ME)
+box("ac_outdoor_OD01_T1", 0.75, 1.05, 1.6, 2.4, -0.15, 0.4, "white", "Floor 1", kind="ac_outdoor_unit")
+box("ac_outdoor_OD03_T2", 2.0, 2.8, 0.2, 0.5, L3, L3 + 0.55, "white", "Floor 3", kind="ac_outdoor_unit")
+box("ac_outdoor_OD02_T2", 14.0, 14.8, 0.2, 0.5, L3, L3 + 0.55, "white", "Floor 3", kind="ac_outdoor_unit")
+box("main_switchboard_TD_T1", 13.55, 13.95, 0.2, 0.32, 1.25, 1.85, "metal", "Floor 1",
+    kind="electrical_panel")
+
 # ================================================================= ROOF
 F = "Roof"
-SKY2 = (8.7, 9.45, 2.5, 4.4)
-SKY1 = (7.8, 10.35, 0.2, 1.1)
-box("roof_slab", 5.9, 13.85, 0, 5, LR - SLAB, LR, "concrete", F,
-    holes=slab_holes(LR - SLAB, LR, [SKY1, SKY2]))
-box("roof_parapet_A", 5.9, 13.85, 0, 0.2, LR, TOP, "white", F)
-box("roof_parapet_B", 5.9, 13.85, 4.8, 5.0, LR, TOP, "white", F, tags=B)
-box("roof_parapet_rear", 5.9, 6.05, 0.2, 4.8, LR, TOP, "white", F)
-box("roof_parapet_front", 13.7, 13.85, 0.2, 4.8, LR, TOP, "white", F)
+SKY2 = (8.7, 9.45, 2.15, 3.9)
+SKY1 = (7.8, 10.35, 0.2, 0.95)
+box("roof_slab", 5.9, 13.85, 0.2, 4.8, LR - SLAB, LR, "concrete", F,
+    holes=slab_holes(LR - SLAB, LR, [SKY1, SKY2]), kind="roof_surface")
+box("roof_parapet_A", 5.9, 13.45, 0, 0.2, LR - SLAB, TOP, "white", F, kind="parapet")
+box("roof_parapet_B", 5.9, 13.45, 4.8, 5.0, LR - SLAB, TOP, "white", F, tags=B, kind="parapet")
+box("roof_parapet_rear", 5.9, 6.05, 0.2, 4.8, LR, TOP, "white", F, kind="parapet")
+box("roof_edge_beam", 5.9, 6.5, 0.0, 5.0, 10.7, LR - SLAB, "white", F)
+box("roof_parapet_front", 13.7, 13.85, 0.2, 4.8, LR, TOP, "white", F, kind="parapet")
 
 # skylight curbs (ô lấy sáng) with glass tops
-box("sky2_curb", 8.55, 9.6, 2.35, 4.55, LR, LR + 1.0, "white", F,
-    holes=[(SKY2[0], SKY2[1], SKY2[2], SKY2[3], LR - 0.1, LR + 1.1)])
-box("sky2_glass", 8.55, 9.6, 2.35, 4.55, LR + 1.0, LR + 1.02, "glass", F)
-box("sky1_curb", 7.65, 10.5, 0.2, 1.25, LR, LR + 0.9, "white", F,
-    holes=[(SKY1[0], SKY1[1], SKY1[2], SKY1[3], LR - 0.1, LR + 1.0)])
-box("sky1_glass", 7.65, 10.5, 0.2, 1.25, LR + 0.9, LR + 0.92, "glass", F)
+box("sky2_curb", 8.55, 9.6, 2.0, 4.05, LR, LR + 1.0, "white", F,
+    holes=[(SKY2[0], SKY2[1], SKY2[2], SKY2[3], LR - 0.1, LR + 1.1)], kind="obstruction")
+box("sky2_glass", 8.55, 9.6, 2.0, 4.05, LR + 1.0, LR + 1.02, "glass", F, kind="obstruction")
+box("sky1_curb", 7.65, 10.5, 0.2, 1.07, LR, LR + 0.9, "white", F,
+    holes=[(SKY1[0], SKY1[1], SKY1[2], SKY1[3], LR - 0.1, LR + 1.0)], kind="obstruction")
+box("sky1_glass", 7.65, 10.5, 0.2, 1.07, LR + 0.9, LR + 0.92, "glass", F, kind="obstruction")
 
-# water tank enclosure + solar heater stand
-box("water_tank", 6.6, 7.8, 2.7, 3.4, LR, 13.4, "white", F)
-box("solar_stand_1", 6.05, 7.65, 3.9, 4.05, LR, LR + 0.3, "concrete", F)
-box("solar_stand_2", 6.05, 7.65, 4.45, 4.6, LR, LR + 0.3, "concrete", F)
-box("roof_hatch", 6.05, 6.65, 0.35, 0.95, LR, LR + 0.3, "metal", F)
+# water tank on two support beams (bồn nước mái)
+box("water_tank_support_1", 6.6, 7.8, 3.2, 3.5, LR, LR + 0.3, "concrete", F, kind="obstruction")
+box("water_tank_support_2", 6.6, 7.8, 4.3, 4.6, LR, LR + 0.3, "concrete", F, kind="obstruction")
+box("water_tank", 6.6, 7.8, 3.3, 4.5, LR + 0.3, 13.4, "white", F, kind="obstruction")
+
+# existing solar water heater: tilted collector + horizontal storage cylinder
+collector = box("solar_water_heater_collector", 6.6, 7.75, 1.8, 2.95, LR + 0.3, LR + 0.36, "metal", F,
+                kind="obstruction")
+recenter(collector)
+collector.rotation_euler.y = math.radians(-25)
+box("solar_water_heater_tank", 7.75, 8.0, 1.8, 2.95, LR + 0.55, LR + 0.85, "white", F, kind="obstruction")
+
+box("roof_hatch", 6.6, 7.5, 0.2, 1.0, LR, LR + 0.3, "metal", F, kind="obstruction")
+box("vent_cap_wc2", 13.25, 13.35, 0.2, 0.3, LR, LR + 0.5, "metal", F, kind="obstruction")
+box("power_point_booster_pump", 6.33, 6.43, 1.49, 1.59, LR, LR + 0.4, "metal", F, kind="power_point")
+box("power_point_water_treatment", 10.15, 10.25, 4.35, 4.45, LR, LR + 0.4, "metal", F, kind="power_point")
 
 # steel pergola over the front terrace (mái che khung thép 02)
 box("pergola2_beam_front", 16.75, 16.9, 0.2, 4.8, LR - 0.15, LR + 0.05, "metal", F)
 box("pergola2_beam_back", 13.85, 14.0, 0.2, 4.8, LR - 0.15, LR + 0.05, "metal", F)
 for i in range(31):
     y = 0.3 + i * 0.145
-    box(f"pergola2_slat{i}", 14.0, 16.75, y - 0.02, y + 0.02, LR - 0.1, LR + 0.02, "metal", F)
+    box(f"pergola2_slat{i}", 14.0, 16.75, y - 0.02, y + 0.02, LR - 0.1, LR + 0.02, "metal", F, kind="pergola")
+
+# ================================================================= data for solar / battery planning
+def bbox(ob):
+    pts = [ob.matrix_world @ v.co for v in ob.data.vertices]
+    return {k: [round(min(p[i] for p in pts), 3), round(max(p[i] for p in pts), 3)]
+            for i, k in enumerate("xyz")}
+
+
+NORTH_BEARING_X = 15  # street front (+x) faces N15°E, per the owner
+
+
+def write_house_data():
+    import json
+    items = []
+    for ob in scene.objects:
+        if ob.type == "MESH" and ob.get("kind") and ob.get("kind") != "pergola":
+            items.append({"name": ob.name, "kind": ob["kind"], "layer": ob["layer"], "bbox": bbox(ob)})
+    data = {
+        "units": "metres",
+        "coordinates": {
+            "x": "length of lot, 0 = rear boundary, 20 = street boundary (front faces +x)",
+            "y": "width of lot, 0 = grid A side, 5 = grid B side",
+            "z": "height, 0 = finished floor level 1 (±0.000); street sidewalk is -0.45",
+            "gltf": "house.glb is Y-up: gltf (X, Y, Z) = house (x, z, -y)",
+            "north_bearing_of_plus_x_deg": NORTH_BEARING_X,
+            "facing_bearings_deg": {
+                "front_street_+x": NORTH_BEARING_X,
+                "rear_-x": (NORTH_BEARING_X + 180) % 360,
+                "side_A_-y": (NORTH_BEARING_X + 90) % 360,
+                "side_B_+y": (NORTH_BEARING_X + 270) % 360,
+            },
+            "note": "bearings clockwise from true north; the front faces NNE, the rear faces SSW",
+        },
+        "location": {"city": "Da Nang, Viet Nam", "lat_approx": 16.0, "lon_approx": 108.25},
+        "levels": {"floor_1": L1, "floor_2": L2, "floor_3": L3, "roof_slab_top": LR,
+                   "parapet_top": TOP, "front_yard": -0.35, "sidewalk": -0.45},
+        "grid_axes_x": {"5": X5, "4": X4, "3": X3, "2": X2, "1": X1, "street": XF},
+        "solar_candidate_surfaces": [
+            {"name": "main_roof", "type": "flat RC slab", "top_z": LR,
+             "usable_bbox": {"x": [6.05, 13.7], "y": [0.2, 4.8]},
+             "edges": "parapets 1.1 m high (top z 12.2) on all four sides",
+             "note": "best surface; tilt panels toward -x (SSW, azimuth ~195°). The rear parapet and water tank are on the sunny (south) side, so they shade the strip just north of them; subtract obstructions listed below"},
+            {"name": "front_terrace_pergola", "type": "steel slat pergola (mái che khung thép 02)",
+             "top_z": LR + 0.02, "usable_bbox": {"x": [13.85, 16.9], "y": [0.2, 4.8]},
+             "edges": "side walls rise to z 12.2 on y=0 (stone) and y=5; open to the street side",
+             "note": "on the north side of the roof mass: the roof parapet (z 12.2) is 1.1 m above it to the south; steel frame, structural capacity unverified"},
+            {"name": "front_yard_pergola", "type": "steel slat pergola (mái che khung thép 01)",
+             "top_z": 3.42, "usable_bbox": {"x": [16.9, 19.75], "y": [0.2, 4.8]},
+             "edges": "yard walls to z 3.5; the 3-storey house mass stands directly behind (x < 16.9)",
+             "note": "north of a 12 m building, in its shadow most of the year; poor candidate"},
+            {"name": "rear_terrace", "type": "tiled terrace floor (sân thượng)", "top_z": 7.48,
+             "usable_bbox": {"x": [1.3, 5.9], "y": [0.15, 4.85]},
+             "edges": "parapets 0.92 m; roof mass up to z 12.2 directly on the +x (north) side",
+             "note": "south-facing and open to the sun, except for the parapets and whatever stands on the neighbouring rear lot (unknown)"},
+        ],
+        "battery_candidate_locations": [
+            {"name": "porch", "bbox": {"x": [14.3, 15.5], "y": [0.2, 4.8], "z": [-0.05, 3.75]},
+             "note": "covered outdoor porch right outside the front door, ~0.5 m from the main switchboard"},
+            {"name": "living_room_wall_near_switchboard", "bbox": {"x": [12.5, 14.1], "y": [0.2, 0.6], "z": [0.0, 3.75]},
+             "note": "indoor, same wall as TD-T1"},
+            {"name": "floor3_storage_room", "bbox": {"x": [6.5, 7.65], "y": [2.1, 4.8], "z": [7.5, 10.95]},
+             "note": "kho; close to the roof for short PV DC runs, far from the switchboard"},
+            {"name": "rear_terrace", "bbox": {"x": [1.3, 5.9], "y": [0.15, 4.85], "z": [7.48, 8.4]},
+             "note": "outdoor, needs weather enclosure"},
+        ],
+        "electrical": {
+            "main_switchboard": "TD-T1 on the grid-A wall of the living room, ~0.4 m inside the front wall, mounted at H=1.5 m",
+            "grid_supply": "street cable enters from x=20 along the grid-A side of the front yard",
+            "earthing": "4 earth rods (D16, L=2.4 m, R<=4 ohm) in the front yard near x 16.4 / 19.4, y 0.8 / 4.2",
+            "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)",
+        },
+        "objects": items,
+        "sources": ["1.KT ... 14.12.23.pdf (architecture)", "3.ME ... 26.12.23.pdf (M&E)"],
+    }
+    with open(os.path.join(OUT_DIR, "house_data.json"), "w") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    with open(os.path.join(OUT_DIR, "web", "house_data.json"), "w") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+
 
 # ================================================================= lights, world, cameras
 world = bpy.data.worlds.new("World")
@@ -478,13 +562,18 @@ cams = {
     "street": camera("Cam_Street", (31.5, -5.5, 2.2), (17.0, 2.6, 6.2), lens=22),
     "aerial": camera("Cam_Aerial", (33.0, -15.0, 24.0), (10.0, 2.5, 4.5), lens=30),
     "rear": camera("Cam_Rear", (-12.0, -9.0, 16.0), (7.0, 2.5, 5.0), lens=30),
+    "rear_close": camera("Cam_RearClose", (-4.0, -5.0, 12.5), (6.0, 2.5, 9.5), lens=28),
     "cutaway": camera("Cam_Cutaway", (10.0, 24.0, 9.0), (9.5, 2.5, 4.5), lens=24),
     "plan": camera("Cam_Plan", (10.0, 2.5, 30.0), (10.0, 2.5, 0.0), ortho=21.0),
 }
 scene.camera = cams["street"]
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, "house.blend"))
-bpy.ops.export_scene.gltf(filepath=os.path.join(OUT_DIR, "house.glb"), export_format="GLB")
+os.makedirs(os.path.join(OUT_DIR, "web"), exist_ok=True)
+for path in (os.path.join(OUT_DIR, "house.glb"), os.path.join(OUT_DIR, "web", "house.glb")):
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_extras=True,
+                              export_cameras=False, export_lights=False)
+write_house_data()
 
 # ================================================================= renders
 if "--render" in ARGS:
@@ -522,12 +611,61 @@ if "--render" in ARGS:
     shoot("street", "01_street.png")
     shoot("aerial", "02_aerial.png")
     shoot("rear", "03_rear.png")
+    shoot("rear_close", "06_rear_roof_overhang.png")
 
     set_hidden(lambda ob: ob.get("side_B"))
     shoot("cutaway", "04_cutaway.png")
 
+    scene.render.resolution_y = 470
     for lvl, keep in (("f1", {"Site", "Floor 1"}), ("f2", {"Site", "Floor 1", "Floor 2"}),
                       ("f3", {"Site", "Floor 1", "Floor 2", "Floor 3"})):
         set_hidden(lambda ob: not ({c.name for c in ob.users_collection} & keep)
                    or (ob.name.startswith("pergola1") and lvl != "f1"))
         shoot("plan", f"05_plan_{lvl}.png")
+
+# ================================================================= hero renders (Cycles)
+if "--hero" in ARGS:
+    scene.render.engine = "CYCLES"
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = "METAL"
+        prefs.get_devices()
+        for d in prefs.devices:
+            d.use = True
+        scene.cycles.device = "GPU"
+    except Exception as e:
+        print("GPU unavailable, using CPU:", e)
+    scene.cycles.samples = 96
+    scene.cycles.use_denoising = True
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.render.resolution_x, scene.render.resolution_y = 2400, 1350
+    # early-summer morning sun (az ~70°, alt ~25°) lights the NNE-facing street front
+    az, alt = math.radians(70), math.radians(25)
+    t = -(az - math.radians(NORTH_BEARING_X))
+    from mathutils import Vector
+    to_house = -Vector((math.cos(alt) * math.cos(t), math.cos(alt) * math.sin(t), math.sin(alt)))
+    sun.rotation_euler = to_house.to_track_quat("-Z", "Y").to_euler()
+    sun_data.energy = 4.5
+    sun_data.angle = math.radians(1.5)
+    bg.inputs["Strength"].default_value = 0.7
+    scene.render.film_transparent = True  # the web page supplies the sky
+    for ob in scene.objects:
+        if ob.type == "MESH":
+            ob.hide_render = False
+    hero_cams = {
+        "hero_street": (camera("Cam_HeroStreet", (30.0, -8.0, 2.4), (16.5, 2.4, 6.3), lens=26), False),
+        "hero_aerial": (camera("Cam_HeroAerial", (31.0, -17.0, 22.0), (10.0, 2.5, 5.0), lens=32), False),
+        "hero_rear": (cams["rear"], False),
+        "hero_overhang": (cams["rear_close"], False),
+        "hero_cutaway": (cams["cutaway"], True),
+    }
+    rdir = os.path.join(OUT_DIR, "renders")
+    os.makedirs(rdir, exist_ok=True)
+    for key, (cam, cut) in hero_cams.items():
+        for ob in scene.objects:
+            if ob.type == "MESH":
+                ob.hide_render = bool(cut and ob.get("side_B"))
+        scene.camera = cam
+        scene.render.filepath = os.path.join(rdir, f"{key}.png")
+        bpy.ops.render.render(write_still=True)

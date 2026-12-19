@@ -1,0 +1,613 @@
+{
+  "units": "metres",
+  "coordinates": {
+    "x": "length of lot, 0 = rear boundary, 20 = street boundary (front faces +x)",
+    "y": "width of lot, 0 = grid A side, 5 = grid B side",
+    "z": "height, 0 = finished floor level 1 (±0.000); street sidewalk is -0.45",
+    "gltf": "house.glb is Y-up: gltf (X, Y, Z) = house (x, z, -y)",
+    "north_bearing_of_plus_x_deg": 15,
+    "facing_bearings_deg": {
+      "front_street_+x": 15,
+      "rear_-x": 195,
+      "side_A_-y": 105,
+      "side_B_+y": 285
+    },
+    "note": "bearings clockwise from true north; the front faces NNE, the rear faces SSW"
+  },
+  "location": {
+    "city": "Da Nang, Viet Nam",
+    "lat_approx": 16.0,
+    "lon_approx": 108.25
+  },
+  "levels": {
+    "floor_1": 0.0,
+    "floor_2": 3.9,
+    "floor_3": 7.5,
+    "roof_slab_top": 11.1,
+    "parapet_top": 12.2,
+    "front_yard": -0.35,
+    "sidewalk": -0.45
+  },
+  "grid_axes_x": {
+    "5": 1.15,
+    "4": 5.4,
+    "3": 7.8,
+    "2": 10.35,
+    "1": 15.5,
+    "street": 20.0
+  },
+  "solar_candidate_surfaces": [
+    {
+      "name": "main_roof",
+      "type": "flat RC slab",
+      "top_z": 11.1,
+      "usable_bbox": {
+        "x": [
+          6.05,
+          13.7
+        ],
+        "y": [
+          0.2,
+          4.8
+        ]
+      },
+      "edges": "parapets 1.1 m high (top z 12.2) on all four sides",
+      "note": "best surface; tilt panels toward -x (SSW, azimuth ~195°). The rear parapet and water tank are on the sunny (south) side, so they shade the strip just north of them; subtract obstructions listed below"
+    },
+    {
+      "name": "front_terrace_pergola",
+      "type": "steel slat pergola (mái che khung thép 02)",
+      "top_z": 11.12,
+      "usable_bbox": {
+        "x": [
+          13.85,
+          16.9
+        ],
+        "y": [
+          0.2,
+          4.8
+        ]
+      },
+      "edges": "side walls rise to z 12.2 on y=0 (stone) and y=5; open to the street side",
+      "note": "on the north side of the roof mass: the roof parapet (z 12.2) is 1.1 m above it to the south; steel frame, structural capacity unverified"
+    },
+    {
+      "name": "front_yard_pergola",
+      "type": "steel slat pergola (mái che khung thép 01)",
+      "top_z": 3.42,
+      "usable_bbox": {
+        "x": [
+          16.9,
+          19.75
+        ],
+        "y": [
+          0.2,
+          4.8
+        ]
+      },
+      "edges": "yard walls to z 3.5; the 3-storey house mass stands directly behind (x < 16.9)",
+      "note": "north of a 12 m building, in its shadow most of the year; poor candidate"
+    },
+    {
+      "name": "rear_terrace",
+      "type": "tiled terrace floor (sân thượng)",
+      "top_z": 7.48,
+      "usable_bbox": {
+        "x": [
+          1.3,
+          5.9
+        ],
+        "y": [
+          0.15,
+          4.85
+        ]
+      },
+      "edges": "parapets 0.92 m; roof mass up to z 12.2 directly on the +x (north) side",
+      "note": "south-facing and open to the sun, except for the parapets and whatever stands on the neighbouring rear lot (unknown)"
+    }
+  ],
+  "battery_candidate_locations": [
+    {
+      "name": "porch",
+      "bbox": {
+        "x": [
+          14.3,
+          15.5
+        ],
+        "y": [
+          0.2,
+          4.8
+        ],
+        "z": [
+          -0.05,
+          3.75
+        ]
+      },
+      "note": "covered outdoor porch right outside the front door, ~0.5 m from the main switchboard"
+    },
+    {
+      "name": "living_room_wall_near_switchboard",
+      "bbox": {
+        "x": [
+          12.5,
+          14.1
+        ],
+        "y": [
+          0.2,
+          0.6
+        ],
+        "z": [
+          0.0,
+          3.75
+        ]
+      },
+      "note": "indoor, same wall as TD-T1"
+    },
+    {
+      "name": "floor3_storage_room",
+      "bbox": {
+        "x": [
+          6.5,
+          7.65
+        ],
+        "y": [
+          2.1,
+          4.8
+        ],
+        "z": [
+          7.5,
+          10.95
+        ]
+      },
+      "note": "kho; close to the roof for short PV DC runs, far from the switchboard"
+    },
+    {
+      "name": "rear_terrace",
+      "bbox": {
+        "x": [
+          1.3,
+          5.9
+        ],
+        "y": [
+          0.15,
+          4.85
+        ],
+        "z": [
+          7.48,
+          8.4
+        ]
+      },
+      "note": "outdoor, needs weather enclosure"
+    }
+  ],
+  "electrical": {
+    "main_switchboard": "TD-T1 on the grid-A wall of the living room, ~0.4 m inside the front wall, mounted at H=1.5 m",
+    "grid_supply": "street cable enters from x=20 along the grid-A side of the front yard",
+    "earthing": "4 earth rods (D16, L=2.4 m, R<=4 ohm) in the front yard near x 16.4 / 19.4, y 0.8 / 4.2",
+    "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)"
+  },
+  "objects": [
+    {
+      "name": "ac_outdoor_OD01_T1",
+      "kind": "ac_outdoor_unit",
+      "layer": "Floor 1",
+      "bbox": {
+        "x": [
+          0.75,
+          1.05
+        ],
+        "y": [
+          1.6,
+          2.4
+        ],
+        "z": [
+          -0.15,
+          0.4
+        ]
+      }
+    },
+    {
+      "name": "main_switchboard_TD_T1",
+      "kind": "electrical_panel",
+      "layer": "Floor 1",
+      "bbox": {
+        "x": [
+          13.55,
+          13.95
+        ],
+        "y": [
+          0.2,
+          0.32
+        ],
+        "z": [
+          1.25,
+          1.85
+        ]
+      }
+    },
+    {
+      "name": "ac_outdoor_OD03_T2",
+      "kind": "ac_outdoor_unit",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          2.0,
+          2.8
+        ],
+        "y": [
+          0.2,
+          0.5
+        ],
+        "z": [
+          7.5,
+          8.05
+        ]
+      }
+    },
+    {
+      "name": "ac_outdoor_OD02_T2",
+      "kind": "ac_outdoor_unit",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          14.0,
+          14.8
+        ],
+        "y": [
+          0.2,
+          0.5
+        ],
+        "z": [
+          7.5,
+          8.05
+        ]
+      }
+    },
+    {
+      "name": "roof_slab",
+      "kind": "roof_surface",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          5.9,
+          13.85
+        ],
+        "y": [
+          0.2,
+          4.8
+        ],
+        "z": [
+          10.95,
+          11.1
+        ]
+      }
+    },
+    {
+      "name": "roof_parapet_A",
+      "kind": "parapet",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          5.9,
+          13.45
+        ],
+        "y": [
+          0.0,
+          0.2
+        ],
+        "z": [
+          10.95,
+          12.2
+        ]
+      }
+    },
+    {
+      "name": "roof_parapet_B",
+      "kind": "parapet",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          5.9,
+          13.45
+        ],
+        "y": [
+          4.8,
+          5.0
+        ],
+        "z": [
+          10.95,
+          12.2
+        ]
+      }
+    },
+    {
+      "name": "roof_parapet_rear",
+      "kind": "parapet",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          5.9,
+          6.05
+        ],
+        "y": [
+          0.2,
+          4.8
+        ],
+        "z": [
+          11.1,
+          12.2
+        ]
+      }
+    },
+    {
+      "name": "roof_parapet_front",
+      "kind": "parapet",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          13.7,
+          13.85
+        ],
+        "y": [
+          0.2,
+          4.8
+        ],
+        "z": [
+          11.1,
+          12.2
+        ]
+      }
+    },
+    {
+      "name": "sky2_curb",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          8.55,
+          9.6
+        ],
+        "y": [
+          2.0,
+          4.05
+        ],
+        "z": [
+          11.1,
+          12.1
+        ]
+      }
+    },
+    {
+      "name": "sky2_glass",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          8.55,
+          9.6
+        ],
+        "y": [
+          2.0,
+          4.05
+        ],
+        "z": [
+          12.1,
+          12.12
+        ]
+      }
+    },
+    {
+      "name": "sky1_curb",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          7.65,
+          10.5
+        ],
+        "y": [
+          0.2,
+          1.07
+        ],
+        "z": [
+          11.1,
+          12.0
+        ]
+      }
+    },
+    {
+      "name": "sky1_glass",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          7.65,
+          10.5
+        ],
+        "y": [
+          0.2,
+          1.07
+        ],
+        "z": [
+          12.0,
+          12.02
+        ]
+      }
+    },
+    {
+      "name": "water_tank_support_1",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.6,
+          7.8
+        ],
+        "y": [
+          3.2,
+          3.5
+        ],
+        "z": [
+          11.1,
+          11.4
+        ]
+      }
+    },
+    {
+      "name": "water_tank_support_2",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.6,
+          7.8
+        ],
+        "y": [
+          4.3,
+          4.6
+        ],
+        "z": [
+          11.1,
+          11.4
+        ]
+      }
+    },
+    {
+      "name": "water_tank",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.6,
+          7.8
+        ],
+        "y": [
+          3.3,
+          4.5
+        ],
+        "z": [
+          11.4,
+          13.4
+        ]
+      }
+    },
+    {
+      "name": "solar_water_heater_collector",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.641,
+          7.709
+        ],
+        "y": [
+          1.8,
+          2.95
+        ],
+        "z": [
+          11.16,
+          11.7
+        ]
+      }
+    },
+    {
+      "name": "solar_water_heater_tank",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          7.75,
+          8.0
+        ],
+        "y": [
+          1.8,
+          2.95
+        ],
+        "z": [
+          11.65,
+          11.95
+        ]
+      }
+    },
+    {
+      "name": "roof_hatch",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.6,
+          7.5
+        ],
+        "y": [
+          0.2,
+          1.0
+        ],
+        "z": [
+          11.1,
+          11.4
+        ]
+      }
+    },
+    {
+      "name": "vent_cap_wc2",
+      "kind": "obstruction",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          13.25,
+          13.35
+        ],
+        "y": [
+          0.2,
+          0.3
+        ],
+        "z": [
+          11.1,
+          11.6
+        ]
+      }
+    },
+    {
+      "name": "power_point_booster_pump",
+      "kind": "power_point",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.33,
+          6.43
+        ],
+        "y": [
+          1.49,
+          1.59
+        ],
+        "z": [
+          11.1,
+          11.5
+        ]
+      }
+    },
+    {
+      "name": "power_point_water_treatment",
+      "kind": "power_point",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          10.15,
+          10.25
+        ],
+        "y": [
+          4.35,
+          4.45
+        ],
+        "z": [
+          11.1,
+          11.5
+        ]
+      }
+    }
+  ],
+  "sources": [
+    "1.KT ... 14.12.23.pdf (architecture)",
+    "3.ME ... 26.12.23.pdf (M&E)"
+  ]
+}

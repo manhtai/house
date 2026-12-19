@@ -1,0 +1,146 @@
+# House 3D model — agent guide
+
+A 3D model of a 3-storey row house in Đà Nẵng, Viet Nam, built from the designer's construction drawings.
+Its next use is **planning the solar PV panels and battery pack**: where the panels go, where the
+battery and inverter go, and how the cables run between them.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `build_house.py` | **Source of truth.** Blender script that builds everything below. Edit this, never the outputs. |
+| `house.blend` | Blender scene. Collections: `Site`, `Floor 1`, `Floor 2`, `Floor 3`, `Roof`. Cameras for each preview. |
+| `house.glb` | glTF export (Y-up), with custom properties kept as node `extras`. |
+| `house_data.json` | Machine-readable facts: levels, grid axes, candidate surfaces, battery locations, electrical points, bounding boxes of every tagged object. **Read this first.** |
+| `web/` | Browser viewer (`index.html`, plus copies of `house.glb` and `house_data.json`). |
+| `renders/` | PNG previews (street, aerial, rear, roof overhang, cutaway, floor plans). |
+
+The drawings are in `~/Library/Mobile Documents/com~apple~CloudDocs/House/`:
+- `1.KT … 14.12.23.pdf`: architecture (plans, elevation, section, door schedule).
+- `3.ME … 26.12.23.pdf`: M&E (power, lighting, HVAC, plumbing).
+- `2.KC …` is the structural set. It has not been used yet; check it before putting load on a slab or pergola.
+
+None of the PDFs have a usable text layer. Render pages to PNG (PyMuPDF via `uv run --with pymupdf`) and read them as images.
+
+## Rebuild and view
+
+```fish
+# rebuild model + glb + json (add --render to also refresh renders/, ~15 s)
+/Applications/Blender.app/Contents/MacOS/Blender --background --python build_house.py -- --render
+
+# view in a browser at http://localhost:8765
+python3 -m http.server 8765 -d web
+```
+
+The viewer loads three.js from jsDelivr, so it needs internet access. Clicking an object shows its
+extents in house coordinates. Layer toggles, a cutaway and solar overlays are in the panel on the left.
+The date and time sliders place the sun with a NOAA approximation for the site and cast real-time
+shadows, so you can check panel shading. A red arrow beside the street marks north.
+
+## Coordinate system (metres)
+
+- **x**: along the lot. `0` = rear boundary, `20` = street boundary. The house faces the street at **+x**.
+- **y**: across the lot. `0` = grid line A side, `5` = grid line B side. Looking from the street, A is on the **left**.
+- **z**: up. `0` = finished floor level 1 (±0.000). The sidewalk is `-0.45`.
+- In `house.glb` (Y-up): glTF `(X, Y, Z)` = house `(x, z, -y)`. The web viewer rotates the model back to house coordinates.
+- Grid axes along x: `5`=1.15, `4`=5.40, `3`=7.80, `2`=10.35, `1`=15.50.
+
+**Orientation (given by the owner): the street front (+x) faces N15°E**, i.e. bearing 15°.
+Bearings, clockwise from true north:
+
+| Side | Direction | Bearing |
+|---|---|---|
+| Front / street | +x | 15° (NNE) |
+| Rear | −x | 195° (SSW) |
+| Grid-A side | −y | 105° (ESE) |
+| Grid-B side | +y | 285° (WNW) |
+
+To convert a compass bearing `b` to a house-plane direction, use `θ = −(b − 15°)` (counter-clockwise from +x),
+then `(cos θ, sin θ)`. True south is therefore ≈ (−0.97, −0.26): mostly toward the rear, slightly toward the A side.
+The location is Đà Nẵng (≈16.0° N, 108.25° E, UTC+7). Because the latitude is low, the noon sun is
+north of the house from about early May to early August.
+The value is stored in `house_data.json → coordinates.north_bearing_of_plus_x_deg`. It is set by
+`NORTH_BEARING_X` in `build_house.py`, and the web viewer reads it from the JSON.
+
+## Key levels
+
+| | z |
+|---|---|
+| Floor 1 / Floor 2 / Floor 3 | 0.00 / 3.90 / 7.50 |
+| Rear and front terrace floors (floor 3) | 7.48 |
+| Main roof slab top | 11.10 |
+| Roof parapets and front-terrace side walls, top | 12.20 |
+| Water tank top (highest object) | 13.40 |
+
+## Massing in one paragraph
+
+The lot is 20 m × 5 m. From the street: a gated front yard (x 15.5–19.85) under a steel pergola at
+z ≈ 3.4, then the porch and front door (x 14.1–15.5). The house body runs back to x 1.15, and behind
+it is a 1 m light well with a 2.35 m fence. Floor 2 cantilevers to x 16.9 over the yard, with a
+balcony inside a white box frame. Floor 3 is set back at both ends: a rear terrace (x 1.3–5.9), an
+enclosed core (storage room, stair, altar room; x 6.3–13.45) and a front terrace (x 13.45–16.9)
+under a steel pergola at z 11.1. The main roof slab covers x 5.9–13.85. It overhangs the rear
+terrace by 0.4 m: the floor-3 back wall is at x 6.3–6.5, and a full-height service shaft fills
+the A-side corner (x 5.9–6.5, y 0–0.5).
+The side walls at y=0 and y=5 are boundary walls: neighbours are built right up to them. Their heights are unknown, so they are not modelled.
+
+## Solar-relevant facts (details and bounding boxes in `house_data.json`)
+
+**Candidate PV surfaces** (`solar_candidate_surfaces`):
+1. `main_roof` (best surface): flat concrete slab at z 11.10, clear area x 6.05–13.7 × y 0.2–4.8, with 1.1 m parapets all round.
+   Already occupied (all `kind: "obstruction"`):
+   - water tank on two supports, x 6.6–7.8, y 3.2–4.6, up to z 13.4
+   - existing solar water heater, x 6.6–8.0, y 1.8–2.95
+   - skylight 2 over the stair, x 8.55–9.6, y 2.0–4.05, 1.0 m curb
+   - skylight 1, x 7.65–10.5, y 0.2–1.07, 0.9 m curb
+   - roof hatch, x 6.6–7.5, y 0.2–1.0
+   - vent cap, x ≈ 13.3, y ≈ 0.25
+
+   The largest clear block is roughly x 10.5–13.7 × y 0.2–4.8 (≈ 15 m²), plus strips around the skylights.
+   Tilt panels toward −x (azimuth ≈ 195°, SSW). The rear parapet, water tank and solar water heater
+   are on the sunny (south) side of the roof, so they shade the area just north (+x) of them.
+2. `front_terrace_pergola`: steel slat pergola at z ≈ 11.1, x 13.85–16.9 × y 0.2–4.8, open towards the street. The walls on both sides rise to 12.2.
+   It sits on the north side of the roof: the 1.1 m roof parapet to its south shades it, mostly in winter.
+3. `front_yard_pergola`: steel pergola at z ≈ 3.4. It is low and north of the 12 m house, so it is in shadow most of the year. Poor candidate.
+4. `rear_terrace`: floor at z 7.48 with 0.92 m parapets. It faces south and is open to the sun. Its own house is to the north, so only the parapets and the unknown rear neighbour shade it.
+
+Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacity is unverified.
+
+**Electrical** (from 3.ME, sheet "Mặt bằng cấp nguồn tầng 1"):
+- Main switchboard **TĐ-T1** (`main_switchboard_TD_T1`): on the grid-A wall of the living room, about 0.4 m inside the front wall, x ≈ 13.75, mounted at H = 1.5 m.
+- Grid supply: comes in from the street (x = 20) along the A side of the front yard.
+- Earthing: 4 rods in the front yard, near x 16.4 / 19.4, y 0.8 / 4.2.
+- Roof: two spare power points (`power_point_*`), for a booster pump and for water treatment.
+- AC outdoor units (`ac_outdoor_unit`), 9000 BTU each:
+  - in the rear light well, x ≈ 0.9
+  - on the rear terrace, x 2.0–2.8, y 0.2–0.5
+  - on the front terrace, x 14.0–14.8, y 0.2–0.5
+
+**Battery candidates** (`battery_candidate_locations`): covered porch next to TĐ-T1 (shortest AC run), the living-room wall near TĐ-T1, the floor-3 storage room (shortest DC run to the roof), and the rear terrace. These are options, not decisions.
+
+**Vertical cable routes**: the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5. The ME drawings also show uPVC risers through the WC 02 corner (front, A side) and the WC 03 corner (rear, A side).
+
+## Adding solar / battery objects
+
+Add them in `build_house.py`, in a new section after the MEP equipment section. Use the existing `box()` helper:
+
+```python
+box("pv_main_roof_row1", 10.6, 13.6, 0.3, 2.3, LR + 0.3, LR + 0.35, "metal", "Solar", kind="pv_array")
+box("battery_1", 14.4, 14.6, 0.25, 0.85, -0.05, 1.05, "white", "Solar", kind="battery")
+```
+
+- Put them in collection `"Solar"`. The viewer already has a Solar layer toggle.
+- Use `kind` values `pv_array`, `battery` and `inverter`. The viewer colours these, and `house_data.json → objects` lists them automatically, with any kind except `pergola`.
+- To tilt a panel, call `recenter(ob)` first, then set `ob.rotation_euler`. The solar water heater collector is an example.
+- After editing, rebuild with `--render`. Check `renders/` and the web viewer, including the cutaway and roof views, for clashes with the parapets, tank, skylights and pergola edges.
+
+## Known simplifications
+
+- **Stairs**: drawn as an idealised U-stair. The real floor-1 stair has winder steps.
+- **Doors**: interior doors are openings only, with no door leaves.
+- **Not modelled**: furniture beyond a few boxes, beams and columns, plumbing fixtures.
+- **Not modelled**: the rear steel canopy over the light well ("mái che khung thép 03" on the ME floor-2 sheet).
+- **Dimensions**: taken from 1:100 sheets, so small items may be off by about 0.1–0.2 m. AC outdoor unit mounting heights are assumed.
+- **Neighbours and trees**: none modelled. Shading from adjacent buildings is unknown.
+  The A side (ESE) neighbour matters most for morning sun, and the B side (WNW) neighbour for afternoon sun.
+  Ask the user for their heights, or treat both sides as potentially shaded.
