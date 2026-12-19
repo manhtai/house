@@ -75,6 +75,11 @@ mat("pv", (0.03, 0.06, 0.16), 0.15, 0.3)
 mat("aluminium", (0.75, 0.76, 0.78), 0.35, 0.8)
 mat("steel", (0.12, 0.12, 0.13), 0.5, 0.6)
 mat("sheet", (0.55, 0.57, 0.6), 0.5, 0.4)
+mat("cable_service", (0.12, 0.12, 0.13), 0.6)
+mat("cable_ac", (0.80, 0.12, 0.10), 0.5)
+mat("cable_dc", (0.98, 0.55, 0.05), 0.5)
+mat("cable_battery", (0.50, 0.22, 0.75), 0.5)
+mat("cable_earth", (0.25, 0.62, 0.22), 0.5)
 mat("polycarbonate", (0.82, 0.88, 0.94), 0.1, 0.0, 0.6, 0.35)
 mat("battery", (0.62, 0.68, 0.74), 0.4)
 mat("inverter", (0.16, 0.17, 0.19), 0.4)
@@ -216,8 +221,8 @@ B = ("side_B",)
 # ================================================================= SITE
 S = "Site"
 box("ground", -10, 40, -15, 20, -0.6, -0.46, "grass", S)
-box("sidewalk", XF, 23.0, -15, 20, -0.6, -0.45, "paver", S)
-box("road", 23.0, 40, -15, 20, -0.6, -0.55, "asphalt", S)
+box("sidewalk", XF, 24.5, -15, 20, -0.6, -0.45, "paver", S)
+box("road", 24.5, 40, -15, 20, -0.6, -0.55, "asphalt", S)
 box("lightwell_floor", 0.15, X5, 0.2, 4.8, -0.46, -0.15, "paver", S)
 box("porch_floor", 14.3, X1, 0.2, 4.8, -0.46, -0.05, "floor", S)
 box("yard_floor", X1, 19.85, 0.2, 4.8, -0.46, -0.35, "paver", S)
@@ -528,6 +533,98 @@ def build_sample_pv():
 
 N_PV_MODULES = build_sample_pv()
 
+# ================================================================= EVN pole, meter and cable routes
+# Owner (Dec 2026): the EVN pole stands on the sidewalk in line with wall A, 3.5 m out from the gate,
+# with the meter ~6 m above the ground. Routes are concept paths for sizing and quoting, not a design.
+POLE = dict(x=23.5, y=0.0, meter_z=-0.45 + 6.0)
+bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=0.17, radius2=0.10, depth=10.5,
+                                location=(POLE["x"], POLE["y"], -0.45 + 10.5 / 2))
+pole = bpy.context.active_object
+pole.name = "evn_pole"
+for c in pole.users_collection:
+    c.objects.unlink(pole)
+coll("Site").objects.link(pole)
+pole.data.materials.append(MATS["concrete"])
+pole["layer"], pole["kind"] = "Site", "utility_pole"
+box("evn_meter_box", POLE["x"] - 0.38, POLE["x"] - 0.14, -0.15, 0.15, POLE["meter_z"] - 0.25, POLE["meter_z"] + 0.25,
+    "sheet", "Site", kind="evn_meter")
+for i, (x, y) in enumerate(((16.4, 0.8), (19.4, 0.8), (19.4, 4.2), (16.4, 4.2))):
+    box(f"earth_rod_{i + 1}", x - 0.015, x + 0.015, y - 0.015, y + 0.015, -2.85, -0.35, "aluminium", "Site", kind="earthing")
+box("backup_loads_panel", 12.90, 13.40, 0.20, 0.32, 1.25, 1.85, "sheet", "Floor 1", kind="electrical_panel")
+box("bypass_changeover_switch", 12.98, 13.32, 0.20, 0.30, 1.95, 2.25, "metal", "Floor 1", kind="electrical_panel")
+
+CABLES = []
+
+
+def cable(name, pts, radius, material, carries, spec, note, slack=0.10):
+    """Tube along a polyline, plus a record of its length for house_data.json."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for i, p in enumerate(pts):
+        sp.points[i].co = (*p, 1.0)
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 2
+    cu.use_fill_caps = True
+    tmp = bpy.data.objects.new(name + "_curve", cu)
+    scene.collection.objects.link(tmp)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(cu)
+    ob = bpy.data.objects.new(name, me)
+    coll("Cables").objects.link(ob)
+    me.materials.clear()
+    me.materials.append(MATS[material])
+    ob["layer"], ob["kind"] = "Cables", "cable"
+    length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+    CABLES.append({"name": name, "carries": carries, "spec": spec, "note": note,
+                   "length_m": round(length, 1), "length_with_slack_m": round(length * (1 + slack), 1),
+                   "points": [[round(v, 3) for v in p] for p in pts]})
+    return ob
+
+
+inv_x0, inv_x1 = BAT["inverter_x"]
+inv_zb = BAT["inverter_z"][0]
+iso_top = BAT["inverter_z"][1] + 0.38
+TD = (13.75, 0.10)
+cable("cable_service_meter_to_TD_T1",
+      [(POLE["x"] - 0.26, 0.0, POLE["meter_z"] - 0.25), (POLE["x"] - 0.2, 0.0, -1.05), (20.0, 0.6, -1.05),
+       (19.6, 0.6, -0.75), (14.4, 0.6, -0.75), (TD[0], TD[1], -0.75), (TD[0], TD[1], 1.25)],
+      0.025, "cable_service", "EVN supply after the meter (owner's side)",
+      "existing per ME: 1-phase service, typically 2 x 16 mm2 Cu/XLPE in a buried conduit (size per EVN / as built)",
+      "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
+      "up inside wall A into TD-T1; overhead vs buried TBC on site")
+cable("cable_ac_TD_T1_to_inverter",
+      [(TD[0], TD[1], 1.85), (TD[0], TD[1], 3.55), (13.85, 4.90, 3.55), (13.85, 4.90, 8.95), (13.85, 4.76, 8.95),
+       (15.25, 4.76, 8.95), (15.25, 4.70, 8.40), (inv_x0, 4.70, 8.40)],
+      0.025, "cable_ac",
+      "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> backup panel / bypass) + PE + RS485 smart-meter link",
+      "one conduit ~D50: 2 x (2 x 10 mm2 Cu) for a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; "
+      "16 mm2 PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
+      "across the living-room ceiling, up inside wall B (clear of the A-side water risers and the B-wall downpipe "
+      "at x 13.6), along the B wall above the battery into the inverter's side")
+cable("cable_pv_dc_array_to_isolator",
+      [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
+       (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.95, 4.72, 12.30), (13.95, 4.74, 10.90),
+       ((inv_x0 + inv_x1) / 2, 4.74, 10.90), ((inv_x0 + inv_x1) / 2, 4.74, iso_top)],
+      0.018, "cable_dc", "PV string DC (+/-), 1 string of 8 modules, ~340 V / ~14 A",
+      "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed gland where it passes the polycarbonate edge",
+      "from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B "
+      "parapet (clear of the water-tank stand), over the front parapet, down the B wall to the DC isolator")
+cable("cable_battery_to_inverter",
+      [(14.95, 4.55, 8.55), (14.95, 4.55, 8.65), (15.26, 4.62, 8.65), (15.26, 4.62, 8.20), (inv_x0, 4.62, 8.20)],
+      0.02, "cable_battery", "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
+      "2 x 35-50 mm2 as supplied by the battery maker; keep it this short",
+      "battery and inverter stand side by side; low voltage / high current, so this run must stay ~1-2 m")
+cable("cable_earth_TD_T1_to_rods",
+      [(TD[0], TD[1], 1.25), (TD[0], TD[1], -0.65), (16.4, 0.8, -0.65), (19.4, 0.8, -0.65), (19.4, 4.2, -0.65),
+       (16.4, 4.2, -0.65), (16.4, 0.8, -0.65)],
+      0.01, "cable_earth", "main earth: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
+      "16 mm2 Cu (size per electrician); ME: 4 rods D16, L = 2.4 m, R <= 4 ohm",
+      "down inside wall A, buried under the porch to the rod ring in the front yard")
+
 # ================================================================= ROOF
 F = "Roof"
 SKY2 = (8.7, 9.45, 2.15, 3.9)
@@ -587,7 +684,7 @@ def write_house_data():
     import json
     items = []
     for ob in scene.objects:
-        if ob.type == "MESH" and ob.get("kind") and ob.get("kind") != "pergola":
+        if ob.type == "MESH" and ob.get("kind") and ob.get("kind") not in ("pergola", "cable"):
             items.append({"name": ob.name, "kind": ob["kind"], "layer": ob["layer"], "bbox": bbox(ob)})
     data = {
         "units": "metres",
@@ -672,7 +769,13 @@ def write_house_data():
             "grid_supply": "street cable enters from x=20 along the grid-A side of the front yard",
             "earthing": "4 earth rods (D16, L=2.4 m, R<=4 ohm) in the front yard near x 16.4 / 19.4, y 0.8 / 4.2",
             "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)",
+            "evn_pole": (f"on the sidewalk in line with wall A, 3.5 m out from the gate (x {POLE['x']}, y {POLE['y']}); "
+                         f"EVN meter on the pole ~6 m above the ground (z {POLE['meter_z']:.2f}) (owner, Dec 2026)"),
+            "proposed_topology": ("pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> "
+                                  "backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads "
+                                  "(hob, water heaters) stay on the grid side; zero export until EVN approves"),
         },
+        "cable_routes": CABLES,
         "objects": items,
         "sources": ["1.KT ... 14.12.23.pdf (architecture)", "3.ME ... 26.12.23.pdf (M&E)"],
     }

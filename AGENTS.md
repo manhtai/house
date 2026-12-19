@@ -143,6 +143,28 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 
 **Vertical cable routes**: the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5. The ME drawings also show uPVC risers through the WC 02 corner (front, A side) and the WC 03 corner (rear, A side).
 
+## Grid connection and cable routes
+
+**EVN pole and meter (owner, Dec 2026).** The pole stands on the sidewalk in line with wall A, 3.5 m out from the gate (x 23.5, y 0). The EVN meter is on the pole, about 6 m above the ground (z 5.55). In the model the sidewalk is 4.5 m wide to fit it; the real width is assumed.
+
+**Proposed topology** (`house_data.json → electrical.proposed_topology`):
+- **Grid in:** pole → EVN meter → TĐ-T1 main breaker → inverter GRID port.
+- **Backup out:** the inverter's LOAD/BACKUP port feeds a backup-loads panel next to TĐ-T1, through a manual bypass / changeover switch. Both are modelled at x 12.9–13.4 on the A wall.
+- **Heavy loads** (the hob and the water heaters) stay on the grid side.
+- **Zero export** until EVN approves.
+
+**Cable routes** (collection `"Cables"`, `kind: "cable"`; `house_data.json → cable_routes` lists the polyline points, length, slack length, spec and route note for each):
+
+| Route | Length | What it carries |
+|---|---|---|
+| `cable_service_meter_to_TD_T1` | 18.2 m | The EVN supply after the meter (existing, per ME). It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. Whether the real service is overhead or buried is TBC on site. |
+| `cable_ac_TD_T1_to_inverter` | 14.0 m | One conduit (~D50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It crosses the living-room ceiling, runs up inside wall B (clear of the A-side water risers and the B-wall downpipe), and runs along the B wall above the battery. |
+| `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
+| `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
+| `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
+
+The routes are concept paths for sizing and quoting. Cable sizes, breakers and loop impedance are for a licensed electrician to confirm. The viewer's "Cables" view turns on the cutaway, and clicking a cable shows its length and spec.
+
 ## Sample PV layout (rear terrace)
 
 The model includes a sample layout ported from the owner's **`../rooftop` v3 design** (Option D, `rooftop/scripts/build_pergola.py`). That project is the detailed design record for this terrace. Its README lists the owner's decisions and open items, so read it before proposing changes.

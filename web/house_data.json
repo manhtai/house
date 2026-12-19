@@ -250,9 +250,367 @@
     "main_switchboard": "TD-T1 on the grid-A wall of the living room, ~0.4 m inside the front wall, mounted at H=1.5 m",
     "grid_supply": "street cable enters from x=20 along the grid-A side of the front yard",
     "earthing": "4 earth rods (D16, L=2.4 m, R<=4 ohm) in the front yard near x 16.4 / 19.4, y 0.8 / 4.2",
-    "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)"
+    "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)",
+    "evn_pole": "on the sidewalk in line with wall A, 3.5 m out from the gate (x 23.5, y 0.0); EVN meter on the pole ~6 m above the ground (z 5.55) (owner, Dec 2026)",
+    "proposed_topology": "pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads (hob, water heaters) stay on the grid side; zero export until EVN approves"
   },
+  "cable_routes": [
+    {
+      "name": "cable_service_meter_to_TD_T1",
+      "carries": "EVN supply after the meter (owner's side)",
+      "spec": "existing per ME: 1-phase service, typically 2 x 16 mm2 Cu/XLPE in a buried conduit (size per EVN / as built)",
+      "note": "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), up inside wall A into TD-T1; overhead vs buried TBC on site",
+      "length_m": 18.2,
+      "length_with_slack_m": 20.0,
+      "points": [
+        [
+          23.24,
+          0.0,
+          5.3
+        ],
+        [
+          23.3,
+          0.0,
+          -1.05
+        ],
+        [
+          20.0,
+          0.6,
+          -1.05
+        ],
+        [
+          19.6,
+          0.6,
+          -0.75
+        ],
+        [
+          14.4,
+          0.6,
+          -0.75
+        ],
+        [
+          13.75,
+          0.1,
+          -0.75
+        ],
+        [
+          13.75,
+          0.1,
+          1.25
+        ]
+      ]
+    },
+    {
+      "name": "cable_ac_TD_T1_to_inverter",
+      "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> backup panel / bypass) + PE + RS485 smart-meter link",
+      "spec": "one conduit ~D50: 2 x (2 x 10 mm2 Cu) for a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; 16 mm2 PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
+      "note": "across the living-room ceiling, up inside wall B (clear of the A-side water risers and the B-wall downpipe at x 13.6), along the B wall above the battery into the inverter's side",
+      "length_m": 14.0,
+      "length_with_slack_m": 15.4,
+      "points": [
+        [
+          13.75,
+          0.1,
+          1.85
+        ],
+        [
+          13.75,
+          0.1,
+          3.55
+        ],
+        [
+          13.85,
+          4.9,
+          3.55
+        ],
+        [
+          13.85,
+          4.9,
+          8.95
+        ],
+        [
+          13.85,
+          4.76,
+          8.95
+        ],
+        [
+          15.25,
+          4.76,
+          8.95
+        ],
+        [
+          15.25,
+          4.7,
+          8.4
+        ],
+        [
+          15.3,
+          4.7,
+          8.4
+        ]
+      ]
+    },
+    {
+      "name": "cable_pv_dc_array_to_isolator",
+      "carries": "PV string DC (+/-), 1 string of 8 modules, ~340 V / ~14 A",
+      "spec": "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed gland where it passes the polycarbonate edge",
+      "note": "from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, down the B wall to the DC isolator",
+      "length_m": 17.0,
+      "length_with_slack_m": 18.7,
+      "points": [
+        [
+          5.5,
+          4.62,
+          10.85
+        ],
+        [
+          5.8,
+          4.72,
+          10.85
+        ],
+        [
+          5.8,
+          4.72,
+          12.3
+        ],
+        [
+          6.2,
+          4.72,
+          12.3
+        ],
+        [
+          6.2,
+          4.65,
+          11.15
+        ],
+        [
+          13.55,
+          4.65,
+          11.15
+        ],
+        [
+          13.55,
+          4.65,
+          12.3
+        ],
+        [
+          13.95,
+          4.72,
+          12.3
+        ],
+        [
+          13.95,
+          4.74,
+          10.9
+        ],
+        [
+          15.54,
+          4.74,
+          10.9
+        ],
+        [
+          15.54,
+          4.74,
+          9.13
+        ]
+      ]
+    },
+    {
+      "name": "cable_battery_to_inverter",
+      "carries": "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
+      "spec": "2 x 35-50 mm2 as supplied by the battery maker; keep it this short",
+      "note": "battery and inverter stand side by side; low voltage / high current, so this run must stay ~1-2 m",
+      "length_m": 0.9,
+      "length_with_slack_m": 1.0,
+      "points": [
+        [
+          14.95,
+          4.55,
+          8.55
+        ],
+        [
+          14.95,
+          4.55,
+          8.65
+        ],
+        [
+          15.26,
+          4.62,
+          8.65
+        ],
+        [
+          15.26,
+          4.62,
+          8.2
+        ],
+        [
+          15.3,
+          4.62,
+          8.2
+        ]
+      ]
+    },
+    {
+      "name": "cable_earth_TD_T1_to_rods",
+      "carries": "main earth: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
+      "spec": "16 mm2 Cu (size per electrician); ME: 4 rods D16, L = 2.4 m, R <= 4 ohm",
+      "note": "down inside wall A, buried under the porch to the rod ring in the front yard",
+      "length_m": 17.4,
+      "length_with_slack_m": 19.2,
+      "points": [
+        [
+          13.75,
+          0.1,
+          1.25
+        ],
+        [
+          13.75,
+          0.1,
+          -0.65
+        ],
+        [
+          16.4,
+          0.8,
+          -0.65
+        ],
+        [
+          19.4,
+          0.8,
+          -0.65
+        ],
+        [
+          19.4,
+          4.2,
+          -0.65
+        ],
+        [
+          16.4,
+          4.2,
+          -0.65
+        ],
+        [
+          16.4,
+          0.8,
+          -0.65
+        ]
+      ]
+    }
+  ],
   "objects": [
+    {
+      "name": "evn_pole",
+      "kind": "utility_pole",
+      "layer": "Site",
+      "bbox": {
+        "x": [
+          23.33,
+          23.67
+        ],
+        "y": [
+          -0.17,
+          0.17
+        ],
+        "z": [
+          -0.45,
+          10.05
+        ]
+      }
+    },
+    {
+      "name": "evn_meter_box",
+      "kind": "evn_meter",
+      "layer": "Site",
+      "bbox": {
+        "x": [
+          23.12,
+          23.36
+        ],
+        "y": [
+          -0.15,
+          0.15
+        ],
+        "z": [
+          5.3,
+          5.8
+        ]
+      }
+    },
+    {
+      "name": "earth_rod_1",
+      "kind": "earthing",
+      "layer": "Site",
+      "bbox": {
+        "x": [
+          16.385,
+          16.415
+        ],
+        "y": [
+          0.785,
+          0.815
+        ],
+        "z": [
+          -2.85,
+          -0.35
+        ]
+      }
+    },
+    {
+      "name": "earth_rod_2",
+      "kind": "earthing",
+      "layer": "Site",
+      "bbox": {
+        "x": [
+          19.385,
+          19.415
+        ],
+        "y": [
+          0.785,
+          0.815
+        ],
+        "z": [
+          -2.85,
+          -0.35
+        ]
+      }
+    },
+    {
+      "name": "earth_rod_3",
+      "kind": "earthing",
+      "layer": "Site",
+      "bbox": {
+        "x": [
+          19.385,
+          19.415
+        ],
+        "y": [
+          4.185,
+          4.215
+        ],
+        "z": [
+          -2.85,
+          -0.35
+        ]
+      }
+    },
+    {
+      "name": "earth_rod_4",
+      "kind": "earthing",
+      "layer": "Site",
+      "bbox": {
+        "x": [
+          16.385,
+          16.415
+        ],
+        "y": [
+          4.185,
+          4.215
+        ],
+        "z": [
+          -2.85,
+          -0.35
+        ]
+      }
+    },
     {
       "name": "ac_outdoor_OD01_T1",
       "kind": "ac_outdoor_unit",
@@ -288,6 +646,44 @@
         "z": [
           1.25,
           1.85
+        ]
+      }
+    },
+    {
+      "name": "backup_loads_panel",
+      "kind": "electrical_panel",
+      "layer": "Floor 1",
+      "bbox": {
+        "x": [
+          12.9,
+          13.4
+        ],
+        "y": [
+          0.2,
+          0.32
+        ],
+        "z": [
+          1.25,
+          1.85
+        ]
+      }
+    },
+    {
+      "name": "bypass_changeover_switch",
+      "kind": "electrical_panel",
+      "layer": "Floor 1",
+      "bbox": {
+        "x": [
+          12.98,
+          13.32
+        ],
+        "y": [
+          0.2,
+          0.3
+        ],
+        "z": [
+          1.95,
+          2.25
         ]
       }
     },
