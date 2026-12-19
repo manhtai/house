@@ -1,0 +1,533 @@
+"""Build a 3D model of the house from drawing set 1.KT (SBS, 14.12.23).
+
+Run: Blender --background --python build_house.py -- [--render]
+Coordinates in metres: X runs from the rear boundary (0) to the street (20),
+Y from grid A (0) to grid B (5), Z = 0 at finished floor level 1 (±0.000).
+"""
+import math
+import os
+import random
+import sys
+
+import bpy
+
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+
+L1, L2, L3, LR = 0.0, 3.9, 7.5, 11.1
+SLAB = 0.15
+TOP = 12.2
+
+# grid axes along X
+X5, X4, X3, X2, X1, XF = 1.15, 5.4, 7.8, 10.35, 15.5, 20.0
+
+random.seed(7)
+
+# ---------------------------------------------------------------- scene setup
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.unit_settings.system = "METRIC"
+
+COLLS = {}
+
+
+def coll(name):
+    if name not in COLLS:
+        c = bpy.data.collections.new(name)
+        scene.collection.children.link(c)
+        COLLS[name] = c
+    return COLLS[name]
+
+
+# ---------------------------------------------------------------- materials
+MATS = {}
+
+
+def mat(name, color, rough=0.7, metal=0.0, transmission=0.0, alpha=1.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = metal
+    if transmission:
+        bsdf.inputs["Transmission Weight"].default_value = transmission
+        bsdf.inputs["IOR"].default_value = 1.45
+    if alpha < 1.0:
+        bsdf.inputs["Alpha"].default_value = alpha
+    m.diffuse_color = (*color, alpha)
+    MATS[name] = m
+    return m
+
+
+mat("white", (0.90, 0.90, 0.88), 0.85)
+mat("seal_grey", (0.62, 0.63, 0.63), 0.85)
+mat("stone", (0.22, 0.22, 0.23), 0.9)
+mat("wood", (0.42, 0.24, 0.11), 0.55)
+mat("metal", (0.06, 0.06, 0.07), 0.4, 0.7)
+mat("glass", (0.75, 0.85, 0.9), 0.03, 0.0, 1.0, 0.25)
+mat("floor", (0.82, 0.80, 0.76), 0.35)
+mat("terrace", (0.55, 0.55, 0.54), 0.8)
+mat("paver", (0.40, 0.38, 0.36), 0.9)
+mat("concrete", (0.58, 0.58, 0.57), 0.95)
+mat("grass", (0.18, 0.32, 0.10), 1.0)
+mat("plant", (0.10, 0.33, 0.08), 0.8)
+mat("asphalt", (0.10, 0.10, 0.11), 0.95)
+mat("fabric", (0.55, 0.52, 0.48), 0.9)
+mat("furniture", (0.70, 0.62, 0.50), 0.6)
+
+
+# ---------------------------------------------------------------- geometry helpers
+def box(name, x0, x1, y0, y1, z0, z1, material, collection, holes=(), tags=()):
+    """Axis-aligned box; holes are boxes subtracted from it."""
+    x0, x1 = sorted((x0, x1))
+    y0, y1 = sorted((y0, y1))
+    z0, z1 = sorted((z0, z1))
+    verts = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    coll(collection).objects.link(ob)
+    if holes:
+        cutters = []
+        for i, h in enumerate(holes):
+            c = box(f"{name}_cut{i}", *h, material, collection)
+            c.hide_render = True
+            mod = ob.modifiers.new(f"cut{i}", "BOOLEAN")
+            mod.operation = "DIFFERENCE"
+            mod.solver = "EXACT"
+            mod.object = c
+            cutters.append(c)
+        dg = bpy.context.evaluated_depsgraph_get()
+        new_me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+        ob.modifiers.clear()
+        ob.data = new_me
+        bpy.data.meshes.remove(me)
+        for c in cutters:
+            cm = c.data
+            bpy.data.objects.remove(c)
+            bpy.data.meshes.remove(cm)
+    ob.data.materials.clear()
+    ob.data.materials.append(MATS[material])
+    for t in tags:
+        ob[t] = True
+    return ob
+
+
+def win_x(name, xc, y0, y1, z0, z1, collection, panels=1, depth=0.06, tags=()):
+    """Window/door frame with glass in a wall whose normal is X."""
+    f = 0.05
+    xa, xb = xc - depth / 2, xc + depth / 2
+    box(f"{name}_fb", xa, xb, y0, y1, z0, z0 + f, "metal", collection, tags=tags)
+    box(f"{name}_ft", xa, xb, y0, y1, z1 - f, z1, "metal", collection, tags=tags)
+    box(f"{name}_fl", xa, xb, y0, y0 + f, z0, z1, "metal", collection, tags=tags)
+    box(f"{name}_fr", xa, xb, y1 - f, y1, z0, z1, "metal", collection, tags=tags)
+    w = (y1 - y0) / panels
+    for i in range(1, panels):
+        y = y0 + i * w
+        box(f"{name}_m{i}", xa, xb, y - f / 2, y + f / 2, z0, z1, "metal", collection, tags=tags)
+    box(f"{name}_g", xc - 0.005, xc + 0.005, y0 + f, y1 - f, z0 + f, z1 - f, "glass", collection, tags=tags)
+
+
+def win_y(name, yc, x0, x1, z0, z1, collection, panels=1, depth=0.06, tags=()):
+    """Window/door frame with glass in a wall whose normal is Y."""
+    f = 0.05
+    ya, yb = yc - depth / 2, yc + depth / 2
+    box(f"{name}_fb", x0, x1, ya, yb, z0, z0 + f, "metal", collection, tags=tags)
+    box(f"{name}_ft", x0, x1, ya, yb, z1 - f, z1, "metal", collection, tags=tags)
+    box(f"{name}_fl", x0, x0 + f, ya, yb, z0, z1, "metal", collection, tags=tags)
+    box(f"{name}_fr", x1 - f, x1, ya, yb, z0, z1, "metal", collection, tags=tags)
+    w = (x1 - x0) / panels
+    for i in range(1, panels):
+        x = x0 + i * w
+        box(f"{name}_m{i}", x - f / 2, x + f / 2, ya, yb, z0, z1, "metal", collection, tags=tags)
+    box(f"{name}_g", x0 + f, x1 - f, yc - 0.005, yc + 0.005, z0 + f, z1 - f, "glass", collection, tags=tags)
+
+
+def bars_y(name, x0, x1, y0, y1, z0, z1, spacing, bar, collection, material="metal", tags=()):
+    """Vertical bars spread along Y, plus top and bottom rails."""
+    n = max(1, int((y1 - y0) / spacing))
+    for i in range(n + 1):
+        y = y0 + i * (y1 - y0) / n
+        box(f"{name}_{i}", x0, x1, y - bar / 2, y + bar / 2, z0, z1, material, collection, tags=tags)
+    box(f"{name}_top", x0, x1, y0, y1, z1, z1 + 0.04, material, collection, tags=tags)
+
+
+def plants(name, x0, x1, y0, y1, z, collection, n=10, size=0.25):
+    for i in range(n):
+        bpy.ops.mesh.primitive_ico_sphere_add(
+            subdivisions=2,
+            radius=size * random.uniform(0.6, 1.2),
+            location=(random.uniform(x0, x1), random.uniform(y0, y1), z + size * 0.6),
+        )
+        ob = bpy.context.active_object
+        ob.name = f"{name}_{i}"
+        ob.scale.z = random.uniform(0.9, 1.6)
+        for c in ob.users_collection:
+            c.objects.unlink(ob)
+        coll(collection).objects.link(ob)
+        ob.data.materials.append(MATS["plant"])
+
+
+def stair(name, z0, z1, collection):
+    """U-shaped stair in the core between grids 3 and 2: flight A rises along +Y
+    at x 9.45-10.35, landing at the B side, flight B returns along -Y at x 7.8-8.7."""
+    n = 22
+    r = (z1 - z0) / n
+    t = 0.25
+    ys = 1.35
+    th = 0.12
+    for i in range(1, 11):
+        top = z0 + i * r
+        box(f"{name}_a{i}", 9.45, 10.35, ys + (i - 1) * t, ys + i * t, top - r - th, top, "floor", collection)
+    zl = z0 + 11 * r
+    box(f"{name}_landing", 7.8, 10.35, ys + 10 * t, 4.8, zl - 0.15, zl, "floor", collection)
+    for j in range(1, 11):
+        top = z0 + (11 + j) * r
+        ya = ys + 10 * t - j * t
+        box(f"{name}_b{j}", 7.8, 8.7, ya, ya + t, top - r - th, top, "floor", collection)
+    # balusters + handrail on the well side of each flight
+    for i in range(0, 11):
+        top = z0 + i * r
+        y = ys + i * t
+        box(f"{name}_ra{i}", 9.43, 9.47, y, y + 0.02, top, top + 0.9, "metal", collection)
+        topb = z0 + (11 + i) * r
+        yb = ys + 10 * t - i * t
+        box(f"{name}_rb{i}", 8.68, 8.72, yb - 0.02, yb, topb, topb + 0.9, "metal", collection)
+    for i in range(10):
+        top = z0 + (i + 1) * r
+        box(f"{name}_ha{i}", 9.42, 9.48, ys + i * t, ys + (i + 1) * t, top + 0.88, top + 0.92, "wood", collection)
+        topb = z0 + (12 + i) * r
+        yb = ys + 10 * t - (i + 1) * t
+        box(f"{name}_hb{i}", 8.67, 8.73, yb, yb + t, topb + 0.88, topb + 0.92, "wood", collection)
+
+
+STAIR_HOLE = (7.8, 10.35, 1.35, 4.8)
+LIGHTWELL_HOLE = (7.95, 10.2, 0.2, 0.7)
+
+
+def slab_holes(z0, z1, holes):
+    return [(a, b, c, d, z0 - 0.01, z1 + 0.01) for a, b, c, d in holes]
+
+
+B = ("side_B",)
+
+# ================================================================= SITE
+S = "Site"
+box("ground", -10, 40, -15, 20, -0.6, -0.46, "grass", S)
+box("sidewalk", XF, 23.0, -15, 20, -0.6, -0.45, "paver", S)
+box("road", 23.0, 40, -15, 20, -0.6, -0.55, "asphalt", S)
+box("lightwell_floor", 0.15, X5, 0.2, 4.8, -0.46, -0.15, "paver", S)
+box("porch_floor", 14.3, X1, 0.2, 4.8, -0.46, -0.05, "floor", S)
+box("yard_floor", X1, 19.85, 0.2, 4.8, -0.46, -0.35, "paver", S)
+box("gate_threshold", 19.85, XF, 0.0, 5.0, -0.46, -0.35, "paver", S)
+
+box("rear_fence", 0, 0.15, 0, 5, -0.45, 2.35, "white", S)
+box("lightwell_wall_A", 0.15, X5, 0, 0.2, -0.45, 2.35, "white", S)
+box("lightwell_wall_B", 0.15, X5, 4.8, 5.0, -0.45, 2.35, "white", S, tags=B)
+box("yard_wall_A", 16.9, 19.85, 0, 0.2, -0.45, 3.5, "white", S)
+box("yard_wall_B", 16.9, 19.85, 4.8, 5.0, -0.45, 3.5, "white", S, tags=B)
+
+# street frame + gates (cổng DC): main gate 2750, pedestrian gate on the B side
+GATE_MAIN = (0.45, 3.2)
+GATE_SIDE = (3.55, 4.6)
+GZ = (-0.35, 2.35)
+box("gate_frame", 19.85, XF, 0, 5, -0.45, 3.55, "white", S, holes=[
+    (19.8, 20.05, *GATE_MAIN, GZ[0], GZ[1]),
+    (19.8, 20.05, *GATE_SIDE, GZ[0], GZ[1]),
+])
+for gname, (ga, gb) in (("gate_main", GATE_MAIN), ("gate_side", GATE_SIDE)):
+    box(f"{gname}_frame_b", 19.9, 19.96, ga, gb, GZ[0] + 0.05, GZ[0] + 0.1, "metal", S)
+    box(f"{gname}_frame_t", 19.9, 19.96, ga, gb, GZ[1] - 0.05, GZ[1], "metal", S)
+    box(f"{gname}_panel_lo", 19.92, 19.94, ga, gb, GZ[0] + 0.1, 0.6, "metal", S)
+    n = int((gb - ga) / 0.22)
+    for i in range(n + 1):
+        y = ga + i * (gb - ga) / n
+        h = 2.3 - (0.5 if i % 3 == 1 else 0.0)
+        box(f"{gname}_slat{i}", 19.89, 19.97, y - 0.04, y + 0.04, 0.6, h, "metal", S)
+
+# steel pergola over the front yard (mái che khung thép 01)
+P1 = "Site"
+box("pergola1_beam_front", 19.6, 19.75, 0.2, 4.8, 3.25, 3.45, "metal", P1)
+box("pergola1_beam_back", 16.9, 17.05, 0.2, 4.8, 3.25, 3.45, "metal", P1)
+for i in range(31):
+    y = 0.3 + i * 0.145
+    box(f"pergola1_slat{i}", 17.05, 19.6, y - 0.02, y + 0.02, 3.3, 3.42, "metal", P1)
+
+box("yard_planter", 16.2, 19.6, 4.35, 4.8, -0.35, 0.05, "stone", S)
+plants("yard_plants", 16.4, 19.4, 4.45, 4.7, 0.05, S, n=12, size=0.3)
+
+# ================================================================= FLOOR 1
+F = "Floor 1"
+box("f1_slab", X5, 14.3, 0.0, 5.0, -0.45, L1, "floor", F)
+box("f1_wall_A", X5, 16.9, 0, 0.2, -0.45, L2, "white", F)
+box("f1_wall_B", X5, 16.9, 4.8, 5.0, -0.45, L2, "white", F, tags=B)
+box("f1_rear_wall", X5, 1.35, 0.2, 4.8, L1, L2 - SLAB, "white", F, holes=[
+    (1.1, 1.4, 2.6, 3.8, 0.9, 2.4),
+    (1.1, 1.4, 0.6, 1.2, 1.6, 2.2),
+])
+win_x("f1_rear_win_bed", 1.25, 2.6, 3.8, 0.9, 2.4, F, panels=2)
+win_x("f1_rear_win_wc", 1.25, 0.6, 1.2, 1.6, 2.2, F)
+
+# front wall with D1 (3600 x 2700 folding door)
+box("f1_front_wall", 14.1, 14.3, 0.2, 4.8, L1, L2 - SLAB, "seal_grey", F, holes=[
+    (14.05, 14.35, 0.7, 4.3, L1 - 0.01, 2.7),
+])
+win_x("f1_D1", 14.2, 0.7, 4.3, L1, 2.7, F, panels=4)
+
+# bedroom 01 (parents) + WC 01
+box("f1_bed_wall_x", 5.35, 5.5, 1.85, 4.8, L1, L2 - SLAB, "white", F)
+box("f1_bed_wall_y", 1.35, 5.5, 1.7, 1.85, L1, L2 - SLAB, "white", F, holes=[
+    (4.39, 5.3, 1.65, 1.9, L1 - 0.01, 2.2),
+])
+box("f1_wc_wall", 3.8, 3.9, 0.2, 1.7, L1, L2 - SLAB, "white", F, holes=[
+    (3.75, 3.95, 0.7, 1.49, L1 - 0.01, 2.2),
+])
+stair("f1_stair", L1, L2, F)
+
+# furniture (indicative)
+box("f1_bed", 2.0, 4.1, 2.6, 4.2, L1, L1 + 0.45, "fabric", F)
+box("f1_kitchen_counter", 5.6, 7.6, 0.2, 0.8, L1, L1 + 0.85, "furniture", F)
+box("f1_kitchen_upper", 5.6, 7.6, 0.2, 0.55, 1.5, 2.3, "furniture", F)
+box("f1_dining_table", 5.9, 7.5, 2.5, 3.4, 0.72, 0.76, "furniture", F)
+box("f1_sofa", 11.0, 13.2, 4.0, 4.8, L1, L1 + 0.8, "fabric", F, tags=B)
+box("f1_tv_console", 11.0, 13.2, 0.2, 0.6, L1, L1 + 0.5, "furniture", F)
+
+# ================================================================= FLOOR 2
+F = "Floor 2"
+box("f2_slab", X5, 16.9, 0, 5, L2 - SLAB, L2, "floor", F,
+    holes=slab_holes(L2 - SLAB, L2, [STAIR_HOLE, LIGHTWELL_HOLE]))
+box("f2_wall_A", X5, 16.9, 0, 0.2, L2, L3, "white", F)
+box("f2_wall_B", X5, 16.9, 4.8, 5.0, L2, L3, "white", F, tags=B)
+box("f2_rear_wall", X5, 1.35, 0.2, 4.8, L2, L3 - SLAB, "white", F, holes=[
+    (1.1, 1.4, 2.25, 3.85, L2 + 0.9, L2 + 2.6),
+    (1.1, 1.4, 0.6, 1.2, L2 + 1.6, L2 + 2.2),
+])
+win_x("f2_rear_win_bed", 1.25, 2.25, 3.85, L2 + 0.9, L2 + 2.6, F, panels=2)
+win_x("f2_rear_win_wc", 1.25, 0.6, 1.2, L2 + 1.6, L2 + 2.2, F)
+
+# bedroom 03 (child), WC 03, laundry
+box("f2_bed3_wall_x", 5.3, 5.4, 0.2, 4.8, L2, L3 - SLAB, "white", F, holes=[
+    (5.25, 5.45, 1.95, 2.86, L2 - 0.01, L2 + 2.2),
+    (5.25, 5.45, 0.7, 1.5, L2 - 0.01, L2 + 2.2),
+])
+box("f2_bed3_wall_y", 1.35, 5.3, 1.7, 1.85, L2, L3 - SLAB, "white", F)
+box("f2_wc3_wall", 3.75, 3.85, 0.2, 1.7, L2, L3 - SLAB, "white", F, holes=[
+    (3.7, 3.9, 0.8, 1.55, L2 - 0.01, L2 + 2.2),
+])
+
+# master bedroom 02, WC 02, balcony
+box("f2_master_wall_x", 10.35, 10.5, 2.0, 4.8, L2, L3 - SLAB, "white", F)
+box("f2_master_wall_y", 10.35, 16.8, 1.85, 2.0, L2, L3 - SLAB, "white", F, holes=[
+    (11.0, 11.91, 1.8, 2.05, L2 - 0.01, L2 + 2.2),
+])
+box("f2_wc2_wall", 13.6, 13.7, 0.2, 1.85, L2, L3 - SLAB, "white", F, holes=[
+    (13.55, 13.75, 0.6, 1.35, L2 - 0.01, L2 + 2.2),
+])
+box("f2_master_front", 15.3, 15.5, 2.0, 4.8, L2, L3 - SLAB, "white", F, holes=[
+    (15.25, 15.55, 2.4, 4.4, L2 - 0.01, L2 + 2.7),
+])
+win_x("f2_D2", 15.4, 2.4, 4.4, L2, L2 + 2.7, F, panels=2)
+
+# WC 02 front wall with window S1 and timber lap-siding over the A-side bay
+box("f2_wc2_front", 16.8, 16.9, 0.2, 2.0, L2, L3 - SLAB, "white", F, holes=[
+    (16.75, 16.95, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
+])
+win_x("f2_S1", 16.88, 0.5, 1.4, L2 + 0.9, L2 + 2.6, F)
+box("f2_wood_cladding", 16.9, 16.94, 0.0, 1.9, L2 - 0.4, L3, "wood", F, holes=[
+    (16.85, 17.0, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
+])
+for i in range(int((L3 - L2 + 0.4) / 0.12)):
+    z = L2 - 0.4 + i * 0.12
+    if not (L2 + 0.85 < z < L2 + 2.65):
+        box(f"f2_wood_lap{i}", 16.94, 16.96, 0.0, 1.9, z, z + 0.02, "wood", F)
+
+# white box frame around the balcony
+box("f2_box_jamb_A", 16.9, 17.15, 1.9, 2.1, L2 - 0.4, 8.42, "white", F)
+box("f2_box_jamb_B", 16.9, 17.15, 4.8, 5.0, L2 - 0.4, 8.42, "white", F, tags=B)
+box("f2_box_bottom", 16.9, 17.15, 2.1, 4.8, L2 - 0.4, L2, "white", F)
+box("f2_box_top", 16.9, 17.15, 2.1, 4.8, 6.9, 8.42, "white", F)
+box("f2_box_beam", 15.5, 16.9, 2.0, 4.8, 6.9, L3 - SLAB, "white", F)
+box("f2_box_soffit", 15.5, 16.9, 2.0, 4.8, 6.86, 6.9, "wood", F)
+bars_y("f2_balcony_rail", 16.84, 16.88, 2.1, 4.8, L2, L2 + 1.0, 0.12, 0.03, F)
+
+stair("f2_stair", L2, L3, F)
+box("f2_guard", 8.7, 9.45, 1.33, 1.35, L2, L2 + 0.95, "glass", F)
+box("f2_bed3", 2.0, 4.1, 2.6, 4.2, L2, L2 + 0.45, "fabric", F)
+box("f2_master_bed", 12.0, 14.0, 2.8, 4.6, L2, L2 + 0.45, "fabric", F)
+
+# ================================================================= FLOOR 3
+F = "Floor 3"
+box("f3_slab", X5, 16.9, 0, 5, L3 - SLAB, L3, "terrace", F,
+    holes=slab_holes(L3 - SLAB, L3, [STAIR_HOLE, LIGHTWELL_HOLE]))
+
+# rear cantilevers over the light well: canopy above floor 1, terrace ledge at floor 3
+box("rear_canopy_f1", 0.15, X5, 0.2, 4.8, 3.45, 3.6, "white", "Floor 1")
+box("rear_ledge_f3", 0.1, X5, 0.15, 4.85, L3 - SLAB, L3, "white", F)
+
+# rear terrace (sân thượng) with 920 parapets
+box("f3_rear_parapet", X5, 1.3, 0, 5, L3, L3 + 0.92, "white", F)
+box("f3_rear_parapet_A", 1.3, 5.9, 0, 0.15, L3, L3 + 0.92, "white", F)
+box("f3_rear_parapet_B", 1.3, 5.9, 4.85, 5.0, L3, L3 + 0.92, "white", F, tags=B)
+
+box("f3_wall_A", 5.9, 13.45, 0, 0.2, L3, LR, "white", F)
+box("f3_wall_B", 5.9, 13.45, 4.8, 5.0, L3, LR, "white", F, tags=B)
+box("f3_rear_wall", 5.9, 6.1, 0.2, 4.8, L3, LR - SLAB, "white", F, holes=[
+    (5.85, 6.15, 0.8, 1.71, L3 - 0.01, L3 + 2.7),
+    (5.85, 6.15, 2.6, 4.2, L3 + 0.9, L3 + 2.5),
+])
+win_x("f3_D4", 6.0, 0.8, 1.71, L3, L3 + 2.7, F)
+win_x("f3_rear_win", 6.0, 2.6, 4.2, L3 + 0.9, L3 + 2.5, F, panels=2)
+
+# storage (kho)
+box("f3_kho_wall_rear", 6.3, 6.5, 2.1, 4.8, L3, LR - SLAB, "white", F)
+box("f3_kho_wall_y", 6.3, 7.65, 1.95, 2.1, L3, LR - SLAB, "white", F, holes=[
+    (6.6, 7.4, 1.9, 2.15, L3 - 0.01, L3 + 2.2),
+])
+box("f3_kho_wall_stair", 7.65, 7.8, 1.95, 4.8, L3, LR - SLAB, "white", F)
+
+# altar room (phòng thờ)
+box("f3_altar_wall_x", 10.35, 10.55, 2.1, 4.8, L3, LR - SLAB, "white", F)
+box("f3_altar_front", 13.25, 13.45, 0.2, 4.8, L3, LR - SLAB, "white", F, holes=[
+    (13.2, 13.5, 0.5, 1.4, L3 + 0.9, L3 + 2.7),
+    (13.2, 13.5, 2.35, 4.35, L3 - 0.01, L3 + 2.7),
+])
+win_x("f3_S2", 13.35, 0.5, 1.4, L3 + 0.9, L3 + 2.7, F)
+win_x("f3_D2", 13.35, 2.35, 4.35, L3, L3 + 2.7, F, panels=2)
+box("f3_altar", 10.6, 11.1, 2.9, 4.5, L3, L3 + 1.2, "wood", F)
+
+# front terrace: tall side walls (stone on A side), parapet + planter
+box("f3_front_wall_A", 13.45, 16.9, 0, 0.2, L3, TOP, "stone", F)
+box("f3_front_wall_B", 13.45, 16.9, 4.8, 5.0, L3, TOP, "white", F, tags=B)
+box("f3_stone_fin_face", 16.9, 16.93, 0, 0.2, L2 - 0.4, TOP, "stone", F)
+box("f3_front_parapet", 16.7, 16.9, 0.2, 4.8, L3, 8.42, "white", F)
+box("f3_planter", 16.2, 16.7, 0.2, 4.8, L3, L3 + 0.5, "white", F)
+plants("f3_plants", 16.25, 16.65, 0.3, 4.7, L3 + 0.5, F, n=16, size=0.28)
+plants("f3_hanging", 16.95, 17.1, 0.2, 1.8, 6.6, F, n=6, size=0.22)
+
+box("f3_guard", 8.7, 10.35, 1.33, 1.35, L3, L3 + 0.95, "glass", F)
+
+# ================================================================= ROOF
+F = "Roof"
+SKY2 = (8.7, 9.45, 2.5, 4.4)
+SKY1 = (7.8, 10.35, 0.2, 1.1)
+box("roof_slab", 5.9, 13.85, 0, 5, LR - SLAB, LR, "concrete", F,
+    holes=slab_holes(LR - SLAB, LR, [SKY1, SKY2]))
+box("roof_parapet_A", 5.9, 13.85, 0, 0.2, LR, TOP, "white", F)
+box("roof_parapet_B", 5.9, 13.85, 4.8, 5.0, LR, TOP, "white", F, tags=B)
+box("roof_parapet_rear", 5.9, 6.05, 0.2, 4.8, LR, TOP, "white", F)
+box("roof_parapet_front", 13.7, 13.85, 0.2, 4.8, LR, TOP, "white", F)
+
+# skylight curbs (ô lấy sáng) with glass tops
+box("sky2_curb", 8.55, 9.6, 2.35, 4.55, LR, LR + 1.0, "white", F,
+    holes=[(SKY2[0], SKY2[1], SKY2[2], SKY2[3], LR - 0.1, LR + 1.1)])
+box("sky2_glass", 8.55, 9.6, 2.35, 4.55, LR + 1.0, LR + 1.02, "glass", F)
+box("sky1_curb", 7.65, 10.5, 0.2, 1.25, LR, LR + 0.9, "white", F,
+    holes=[(SKY1[0], SKY1[1], SKY1[2], SKY1[3], LR - 0.1, LR + 1.0)])
+box("sky1_glass", 7.65, 10.5, 0.2, 1.25, LR + 0.9, LR + 0.92, "glass", F)
+
+# water tank enclosure + solar heater stand
+box("water_tank", 6.6, 7.8, 2.7, 3.4, LR, 13.4, "white", F)
+box("solar_stand_1", 6.05, 7.65, 3.9, 4.05, LR, LR + 0.3, "concrete", F)
+box("solar_stand_2", 6.05, 7.65, 4.45, 4.6, LR, LR + 0.3, "concrete", F)
+box("roof_hatch", 6.05, 6.65, 0.35, 0.95, LR, LR + 0.3, "metal", F)
+
+# steel pergola over the front terrace (mái che khung thép 02)
+box("pergola2_beam_front", 16.75, 16.9, 0.2, 4.8, LR - 0.15, LR + 0.05, "metal", F)
+box("pergola2_beam_back", 13.85, 14.0, 0.2, 4.8, LR - 0.15, LR + 0.05, "metal", F)
+for i in range(31):
+    y = 0.3 + i * 0.145
+    box(f"pergola2_slat{i}", 14.0, 16.75, y - 0.02, y + 0.02, LR - 0.1, LR + 0.02, "metal", F)
+
+# ================================================================= lights, world, cameras
+world = bpy.data.worlds.new("World")
+scene.world = world
+world.use_nodes = True
+bg = world.node_tree.nodes.get("Background")
+bg.inputs["Color"].default_value = (0.62, 0.74, 0.92, 1.0)
+bg.inputs["Strength"].default_value = 0.55
+
+sun_data = bpy.data.lights.new("Sun", "SUN")
+sun_data.energy = 5.0
+sun_data.angle = math.radians(2)
+sun = bpy.data.objects.new("Sun", sun_data)
+from mathutils import Vector
+sun.rotation_euler = Vector((-1.0, 0.7, -1.3)).to_track_quat("-Z", "Y").to_euler()
+coll("Site").objects.link(sun)
+
+
+def camera(name, loc, target, lens=24, ortho=None):
+    cd = bpy.data.cameras.new(name)
+    cd.lens = lens
+    cd.clip_end = 500
+    if ortho:
+        cd.type = "ORTHO"
+        cd.ortho_scale = ortho
+    cam = bpy.data.objects.new(name, cd)
+    cam.location = loc
+    d = [t - l for t, l in zip(target, loc)]
+    from mathutils import Vector
+    cam.rotation_euler = Vector(d).to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(cam)
+    return cam
+
+
+cams = {
+    "street": camera("Cam_Street", (31.5, -5.5, 2.2), (17.0, 2.6, 6.2), lens=22),
+    "aerial": camera("Cam_Aerial", (33.0, -15.0, 24.0), (10.0, 2.5, 4.5), lens=30),
+    "rear": camera("Cam_Rear", (-12.0, -9.0, 16.0), (7.0, 2.5, 5.0), lens=30),
+    "cutaway": camera("Cam_Cutaway", (10.0, 24.0, 9.0), (9.5, 2.5, 4.5), lens=24),
+    "plan": camera("Cam_Plan", (10.0, 2.5, 30.0), (10.0, 2.5, 0.0), ortho=21.0),
+}
+scene.camera = cams["street"]
+
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, "house.blend"))
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT_DIR, "house.glb"), export_format="GLB")
+
+# ================================================================= renders
+if "--render" in ARGS:
+    for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+        try:
+            scene.render.engine = eng
+            break
+        except TypeError:
+            continue
+    scene.view_settings.view_transform = "AgX"
+    try:
+        scene.view_settings.look = "AgX - Medium High Contrast"
+    except TypeError:
+        pass
+    scene.render.resolution_x = 1600
+    scene.render.resolution_y = 1000
+    try:
+        scene.eevee.taa_render_samples = 32
+    except AttributeError:
+        pass
+    rdir = os.path.join(OUT_DIR, "renders")
+    os.makedirs(rdir, exist_ok=True)
+
+    def set_hidden(pred):
+        for ob in scene.objects:
+            if ob.type == "MESH":
+                ob.hide_render = bool(pred(ob))
+
+    def shoot(key, fname):
+        scene.camera = cams[key]
+        scene.render.filepath = os.path.join(rdir, fname)
+        bpy.ops.render.render(write_still=True)
+
+    set_hidden(lambda ob: False)
+    shoot("street", "01_street.png")
+    shoot("aerial", "02_aerial.png")
+    shoot("rear", "03_rear.png")
+
+    set_hidden(lambda ob: ob.get("side_B"))
+    shoot("cutaway", "04_cutaway.png")
+
+    for lvl, keep in (("f1", {"Site", "Floor 1"}), ("f2", {"Site", "Floor 1", "Floor 2"}),
+                      ("f3", {"Site", "Floor 1", "Floor 2", "Floor 3"})):
+        set_hidden(lambda ob: not ({c.name for c in ob.users_collection} & keep)
+                   or (ob.name.startswith("pergola1") and lvl != "f1"))
+        shoot("plan", f"05_plan_{lvl}.png")
