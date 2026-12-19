@@ -75,6 +75,7 @@ mat("pv", (0.03, 0.06, 0.16), 0.15, 0.3)
 mat("aluminium", (0.75, 0.76, 0.78), 0.35, 0.8)
 mat("steel", (0.12, 0.12, 0.13), 0.5, 0.6)
 mat("sheet", (0.55, 0.57, 0.6), 0.5, 0.4)
+mat("polycarbonate", (0.82, 0.88, 0.94), 0.1, 0.0, 0.6, 0.35)
 mat("battery", (0.62, 0.68, 0.74), 0.4)
 mat("inverter", (0.16, 0.17, 0.19), 0.4)
 
@@ -253,6 +254,7 @@ box("pergola1_beam_back", 16.9, 17.05, 0.2, 4.8, 3.25, 3.45, "metal", P1)
 for i in range(31):
     y = 0.3 + i * 0.145
     box(f"pergola1_slat{i}", 17.05, 19.6, y - 0.02, y + 0.02, 3.3, 3.42, "metal", P1, kind="pergola")
+box("pergola1_polycarbonate_10mm", 16.9, 19.75, 0.2, 4.8, 3.45, 3.46, "polycarbonate", P1, kind="pergola")
 
 box("yard_planter", 16.2, 19.6, 4.35, 4.8, -0.35, 0.05, "stone", S)
 
@@ -521,11 +523,6 @@ def build_sample_pv():
     box("hybrid_inverter", *b["inverter_x"], *b["inverter_y"], *b["inverter_z"], "inverter", B, kind="inverter")
     box("ac_dc_isolators", b["inverter_x"][0] + 0.05, b["inverter_x"][1] - 0.05, b["inverter_y"][1] - 0.12, b["inverter_y"][1],
         b["inverter_z"][1] + 0.08, b["inverter_z"][1] + 0.38, "sheet", B, kind="pv_structure")
-    # the pergola slats let rain through and the street side is open to the NE monsoon
-    hood_z = b["inverter_z"][1] + 0.5
-    box("battery_rain_hood", b["x"][0] - 0.1, b["inverter_x"][1] + 0.1, 4.15, 4.8, hood_z, hood_z + 0.03, "sheet", B, kind="pv_structure")
-    for i, x in enumerate((b["x"][0] - 0.05, b["inverter_x"][1] + 0.05)):
-        box(f"battery_rain_hood_bracket_{i + 1}", x - 0.02, x + 0.02, 4.15, 4.8, hood_z - 0.08, hood_z, "steel", B, kind="pv_structure")
     return n
 
 
@@ -574,6 +571,7 @@ box("pergola2_beam_back", 13.85, 14.0, 0.2, 4.8, LR - 0.15, LR + 0.05, "metal", 
 for i in range(31):
     y = 0.3 + i * 0.145
     box(f"pergola2_slat{i}", 14.0, 16.75, y - 0.02, y + 0.02, LR - 0.1, LR + 0.02, "metal", F, kind="pergola")
+box("pergola2_polycarbonate_10mm", 13.85, 16.9, 0.2, 4.8, LR + 0.05, LR + 0.06, "polycarbonate", F, kind="pergola")
 
 # ================================================================= data for solar / battery planning
 def bbox(ob):
@@ -617,12 +615,12 @@ def write_house_data():
              "outer_bbox": {"x": [5.9, 13.85], "y": [0.0, 5.0]},
              "edges": "parapets 1.1 m high (top z 12.2) on all four sides",
              "note": "best surface; tilt panels toward -x (SSW, azimuth ~195°). The rear parapet and water tank are on the sunny (south) side, so they shade the strip just north of them; subtract obstructions listed below"},
-            {"name": "front_terrace_pergola", "type": "steel slat pergola (mái che khung thép 02)",
+            {"name": "front_terrace_pergola", "type": "steel frame with a 10 mm polycarbonate roof sheet (mái che khung thép 02, KT-41)",
              "top_z": LR + 0.02, "usable_bbox": {"x": [13.85, 16.9], "y": [0.2, 4.8]},
              "outer_bbox": {"x": [13.85, 16.9], "y": [0.0, 5.0]},
              "edges": "side walls rise to z 12.2 on y=0 (stone) and y=5; open to the street side",
-             "note": "on the north side of the roof mass: the roof parapet (z 12.2) is 1.1 m above it to the south; steel frame, structural capacity unverified"},
-            {"name": "front_yard_pergola", "type": "steel slat pergola (mái che khung thép 01)",
+             "note": "on the north side of the roof mass: the roof parapet (z 12.2) is 1.1 m above it to the south; panels would replace or sit on the polycarbonate; light steel frame (50x100x1.2 box), structural capacity unverified"},
+            {"name": "front_yard_pergola", "type": "steel frame with a 10 mm polycarbonate roof sheet (mái che khung thép 01, KT-40)",
              "top_z": 3.42, "usable_bbox": {"x": [16.9, 19.75], "y": [0.2, 4.8]},
              "edges": "yard walls to z 3.5; the 3-storey house mass stands directly behind (x < 16.9)",
              "note": "north of a 12 m building, in its shadow most of the year; poor candidate"},
@@ -649,9 +647,12 @@ def write_house_data():
                             "altar-room door swing, the B-wall rainwater downpipes and the floor drain; behind grid 1"),
             "battery_fixing": ("battery is floor-standing on a skid (no wall anchors); the inverter's anchors avoid the concealed "
                                "rainwater downpipe at x ~15.03 in the B wall: locate pipes with the ME drawing and a detector before drilling"),
-            "battery_watch": ("NE-monsoon rain through the open front and the pergola slats: IP65 unit + rain hood; "
-                              "summer midday sun through the slats; carried up three floors (modular pack); "
-                              "~140 kg point load on the floor-3 slab near wall A: engineer to confirm"),
+            "battery_enclosure": ("sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side "
+                                  "is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is "
+                                  "salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra "
+                                  "cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable"),
+            "battery_watch": ("carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: "
+                              "engineer to confirm; keep the 0.1 m skid so terrace water never reaches it"),
             "dc_route": "PV strings run ~20 m from the rear-terrace pergola over the roof to the front terrace",
             "status": "concept only; steel sizes are trial sizes and not checked for this scheme",
         },

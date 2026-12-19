@@ -273,9 +273,9 @@ new GLTFLoader().load("web/house.glb", gltf => {
     const ud = Object.keys(o.userData).length ? o.userData : o.parent.userData;
     Object.assign(o.userData, ud);
     o.castShadow = o.receiveShadow = true;
-    if (o.material.name === "glass") {
+    if (o.material.name === "glass" || o.material.name === "polycarbonate") {
       o.material.transparent = true;
-      o.material.opacity = 0.3;
+      o.material.opacity = o.material.name === "glass" ? 0.3 : 0.35;
       o.castShadow = false;
     }
     o.userData.baseMat = o.material;
@@ -369,7 +369,7 @@ function buildRoofMetrics(data) {
     { key: "main_roof", title: "Main roof · concrete slab", short: "Main roof", color: "#b45309",
       sub: s => `Level ${lvl(s.top_z)} · 1.10 m parapets all round`,
       fixtures: "tank, heater, skylights, hatch", widthAt: "rear" },
-    { key: "front_terrace_pergola", title: "Front terrace pergola · steel slats", short: "Pergola roof", color: "#2563eb",
+    { key: "front_terrace_pergola", title: "Front terrace pergola · polycarbonate roof", short: "Pergola roof", color: "#2563eb",
       sub: s => `Level ${lvl(s.top_z)} · between the two side walls`, widthAt: "front" },
   ];
   const rows = [], lines = ["Roof & terrace dimensions (5 × 20 m townhouse, Đà Nẵng)"];

@@ -102,7 +102,7 @@ The side walls at y=0 and y=5 are boundary walls: neighbours are built right up 
    The largest clear block is roughly x 10.5–13.7 × y 0.2–4.8 (≈ 15 m²), plus strips around the skylights.
    Tilt panels toward −x (azimuth ≈ 195°, SSW). The rear parapet, water tank and solar water heater
    are on the sunny (south) side of the roof, so they shade the area just north (+x) of them.
-2. `front_terrace_pergola`: steel slat pergola at z ≈ 11.1, x 13.85–16.9 × y 0.2–4.8, open towards the street. The walls on both sides rise to 12.2.
+2. `front_terrace_pergola`: a steel frame roofed with a 10 mm polycarbonate sheet (KT-41) at z ≈ 11.1, x 13.85–16.9 × y 0.2–4.8, open towards the street. The walls on both sides rise to 12.2. The front-yard canopy (KT-40) has the same polycarbonate roof.
    It sits on the north side of the roof: the 1.1 m roof parapet to its south shades it, mostly in winter.
 3. `front_yard_pergola`: steel pergola at z ≈ 3.4. It is low and north of the 12 m house, so it is in shadow most of the year. Poor candidate.
 4. `rear_terrace`: floor at z 7.48 with 0.92 m parapets. It faces south and is open to the sun. Its own house is to the north, so only the parapets and the unknown rear neighbour shade it.
@@ -121,7 +121,6 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - **What's there:**
   - a 16 kWh LFP floor-standing pack on a 0.1 m skid, about 0.65 × 0.45 × 0.95 m and about 140 kg (modular, model TBC)
   - a hybrid inverter on the B wall beside it, with AC/DC isolators above
-  - a rain hood over all three
 - **Why there:**
   - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.2 on both sides, and the B wall blocks the WNW afternoon sun.
   - The AC run to TĐ-T1 is about 10 m.
@@ -130,7 +129,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - **Why not the A-side corner of the same terrace:** the ME sheets put the terrace water tap there (vòi nước, H=600, x ≈ 14.85), along with the cold, hot and roof-tank water risers, two drain stacks, and a drain line along the wall. That is no place for an inverter.
 - **Clearances:** the set stays clear of the altar-room door swing, the floor drain at x ≈ 16.04, and the concealed rainwater downpipe at x ≈ 15.03 in the B wall. The battery stands free and needs no wall anchors. The inverter's anchors avoid the downpipe.
 - **Watch out for:**
-  - NE-monsoon rain comes in through the open front and the pergola slats, so the unit needs to be IP65 and keep its rain hood.
+  - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable.
   - The pack is carried up three floors.
   - The 140 kg point load on the slab needs an engineer to confirm.
 - **DC run:** about 20 m from the rear-terrace PV pergola, over the roof.
@@ -158,7 +157,7 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
 How it's built and shown:
 - **Code:** `build_sample_pv()` in `build_house.py`. The parameters are in the `PV` dict, in the rooftop project's millimetre frame. `rt(X, Y, Z)` converts rooftop coordinates to house metres: x = 1.15 + X/1000, y = Y/1000, z = 7.48 + Z/1000.
 - **Sloped parts:** they use `sloped_box()`, where u runs up the slope and w is normal to it.
-- **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, inverter, isolators and rain hood.
+- **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, its skid, the inverter and the isolators.
 - **Viewer toggles:** both have their own checkboxes under "Sample solar layout".
 - **Data:** a summary is in `house_data.json → sample_pv_layout`.
 - **Steel sizes:** trial sizes copied from rooftop's v2 screening check, **not checked** for this scheme. It is a concept, not a design.
