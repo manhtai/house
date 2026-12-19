@@ -252,11 +252,16 @@
     "earthing": "4 earth rods (D16, L=2.4 m, R<=4 ohm) in the front yard near x 16.4 / 19.4, y 0.8 / 4.2",
     "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)",
     "evn_pole": "on the sidewalk in line with wall A, 3.5 m out from the gate (x 23.5, y 0.0); EVN meter on the pole ~6 m above the ground (z 5.55) (owner, Dec 2026)",
-    "proposed_topology": "pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads (hob, water heaters) stay on the grid side; zero export until EVN approves"
+    "proposed_topology": "pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads (hob, water heaters) stay on the grid side; zero export until EVN approves",
+    "grid_connection_options": {
+      "A": "via TD-T1 (default): keep the existing buried service to TD-T1, feed the inverter from TD-T1 and back. Main isolation stays at ground level, no change at the EVN meter; meter -> loads path ~46 m when the whole house runs through the inverter",
+      "B": "direct from the meter: new overhead cable from the pole meter to a main isolator on the front terrace, inverter GRID port, then LOAD + BYPASS down the riser to TD-T1 with an interlocked changeover. Meter -> loads path ~29 m; but needs EVN approval to re-route the service, an aerial span over the garage, and puts the main isolator on floor 3 (emergency shut-off: the MCB in the EVN meter box)"
+    }
   },
   "cable_routes": [
     {
       "name": "cable_service_meter_to_TD_T1",
+      "option": "A",
       "carries": "EVN supply after the meter (owner's side)",
       "spec": "existing per ME: 1-phase service, typically 2 x 16 mm2 Cu/XLPE in a buried conduit (size per EVN / as built)",
       "note": "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), up inside wall A into TD-T1; overhead vs buried TBC on site",
@@ -302,6 +307,7 @@
     },
     {
       "name": "cable_ac_TD_T1_to_inverter",
+      "option": "A",
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> backup panel / bypass) + PE + RS485 smart-meter link",
       "spec": "one conduit ~D50: 2 x (2 x 10 mm2 Cu) for a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; 16 mm2 PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
       "note": "across the living-room ceiling, up inside wall B (clear of the A-side water risers and the B-wall downpipe at x 13.6), along the B wall above the battery into the inverter's side",
@@ -351,7 +357,120 @@
       ]
     },
     {
+      "name": "cable_grid_meter_to_inverter_direct",
+      "option": "B",
+      "carries": "EVN supply after the meter, straight to a terrace main isolator, then the inverter GRID port",
+      "spec": "aerial Cu/XLPE 2 x 16 mm2 (or ABC duplex) on a catenary, ~6.5 m span at ~8.6 m over the garage, anchored on the front-terrace stone wall with a drip loop; main isolator + SPD on the terrace B wall",
+      "note": "up the pole from the meter, overhead over the front yard to the stone wall, over the front parapet above the planter, along the B wall to the main isolator and into the inverter's right side; needs EVN approval to re-route the service (customer side after their meter)",
+      "length_m": 15.5,
+      "length_with_slack_m": 17.0,
+      "points": [
+        [
+          23.24,
+          0.0,
+          5.8
+        ],
+        [
+          23.3,
+          0.0,
+          8.6
+        ],
+        [
+          16.95,
+          0.3,
+          8.75
+        ],
+        [
+          16.95,
+          0.3,
+          8.55
+        ],
+        [
+          16.68,
+          0.3,
+          8.55
+        ],
+        [
+          16.68,
+          4.7,
+          8.55
+        ],
+        [
+          16.03,
+          4.7,
+          8.55
+        ],
+        [
+          16.03,
+          4.7,
+          8.75
+        ],
+        [
+          15.78,
+          4.7,
+          8.75
+        ],
+        [
+          15.78,
+          4.7,
+          8.4
+        ]
+      ]
+    },
+    {
+      "name": "cable_ac_inverter_to_TD_T1_load_and_bypass",
+      "option": "B",
+      "carries": "LOAD/BACKUP out (inverter -> TD-T1) + BYPASS feed (terrace main isolator -> TD-T1) + PE + RS485",
+      "spec": "one conduit ~D50: 2 x (2 x 16 mm2 Cu); TD-T1 gets a mechanically interlocked changeover (inverter output / bypass) so the two sources can never be paralleled",
+      "note": "same riser as option A, reversed: the house is fed from the terrace; the existing buried service becomes a spare",
+      "length_m": 14.0,
+      "length_with_slack_m": 15.4,
+      "points": [
+        [
+          13.75,
+          0.1,
+          1.85
+        ],
+        [
+          13.75,
+          0.1,
+          3.55
+        ],
+        [
+          13.85,
+          4.9,
+          3.55
+        ],
+        [
+          13.85,
+          4.9,
+          8.95
+        ],
+        [
+          13.85,
+          4.76,
+          8.95
+        ],
+        [
+          15.25,
+          4.76,
+          8.95
+        ],
+        [
+          15.25,
+          4.7,
+          8.4
+        ],
+        [
+          15.3,
+          4.7,
+          8.4
+        ]
+      ]
+    },
+    {
       "name": "cable_pv_dc_array_to_isolator",
+      "option": "both",
       "carries": "PV string DC (+/-), 1 string of 8 modules, ~340 V / ~14 A",
       "spec": "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed gland where it passes the polycarbonate edge",
       "note": "from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, down the B wall to the DC isolator",
@@ -417,6 +536,7 @@
     },
     {
       "name": "cable_battery_to_inverter",
+      "option": "both",
       "carries": "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
       "spec": "2 x 35-50 mm2 as supplied by the battery maker; keep it this short",
       "note": "battery and inverter stand side by side; low voltage / high current, so this run must stay ~1-2 m",
@@ -452,6 +572,7 @@
     },
     {
       "name": "cable_earth_TD_T1_to_rods",
+      "option": "both",
       "carries": "main earth: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
       "spec": "16 mm2 Cu (size per electrician); ME: 4 rods D16, L = 2.4 m, R <= 4 ohm",
       "note": "down inside wall A, buried under the porch to the rod ring in the front yard",
@@ -2052,6 +2173,25 @@
         "z": [
           8.83,
           9.13
+        ]
+      }
+    },
+    {
+      "name": "grid_main_isolator_option_B",
+      "kind": "electrical_panel",
+      "layer": "Cables",
+      "bbox": {
+        "x": [
+          15.88,
+          16.18
+        ],
+        "y": [
+          4.66,
+          4.8
+        ],
+        "z": [
+          8.55,
+          8.95
         ]
       }
     },

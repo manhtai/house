@@ -153,13 +153,29 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - **Heavy loads** (the hob and the water heaters) stay on the grid side.
 - **Zero export** until EVN approves.
 
+**Two grid-connection options** (`electrical.grid_connection_options`; each cable carries `option`: `A`, `B` or `both`, and the viewer has an A/B switch):
+
+- **A, via TĐ-T1 (default):**
+  - **Route:** the existing buried service feeds TĐ-T1. A feeder runs up to the inverter, and the load comes back down the same riser.
+  - **Pros:** no change at the EVN meter, and the main isolation stays at ground level.
+  - **Cons:** with whole-house wiring, the power path from the meter to the loads is about 46 m.
+- **B, direct from the meter:**
+  - **Route:** a new overhead cable runs from the pole meter, about 6.5 m at ~8.6 m height over the garage, to the stone wall. A main isolator on the terrace B wall feeds the inverter. The load and a bypass feed run down the riser to TĐ-T1, where an interlocked changeover selects between them. The buried service becomes a spare.
+  - **Pros:** the path from the meter to the loads is about 29 m.
+  - **Cons:**
+    - EVN must approve re-routing the service.
+    - It adds an aerial span over the garage.
+    - The main isolator is on floor 3, so emergency shut-off is at the MCB in the EVN meter box.
+
 **Cable routes** (collection `"Cables"`, `kind: "cable"`; `house_data.json → cable_routes` lists the polyline points, length, slack length, spec and route note for each):
 
 | Route | Length | What it carries |
 |---|---|---|
-| `cable_service_meter_to_TD_T1` | 18.2 m | The EVN supply after the meter (existing, per ME). It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. Whether the real service is overhead or buried is TBC on site. |
-| `cable_ac_TD_T1_to_inverter` | 14.0 m | One conduit (~D50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It crosses the living-room ceiling, runs up inside wall B (clear of the A-side water risers and the B-wall downpipe), and runs along the B wall above the battery. |
+| `cable_service_meter_to_TD_T1` (A) | 18.2 m | The EVN supply after the meter (existing, per ME). It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. Whether the real service is overhead or buried is TBC on site. |
+| `cable_ac_TD_T1_to_inverter` (A) | 14.0 m | One conduit (~D50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It crosses the living-room ceiling, runs up inside wall B (clear of the A-side water risers and the B-wall downpipe), and runs along the B wall above the battery. |
 | `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
+| `cable_grid_meter_to_inverter_direct` (B only) | 15.5 m | The EVN supply straight from the meter. It runs up the pole, overhead to the stone wall, over the front parapet, along the B wall to the terrace main isolator, and into the inverter. |
+| `cable_ac_inverter_to_TD_T1_load_and_bypass` (B only) | 14.0 m | The load out plus the bypass feed down to TĐ-T1's interlocked changeover. It uses the same riser as option A's feeder. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
 

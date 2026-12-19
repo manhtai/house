@@ -556,7 +556,7 @@ box("bypass_changeover_switch", 12.98, 13.32, 0.20, 0.30, 1.95, 2.25, "metal", "
 CABLES = []
 
 
-def cable(name, pts, radius, material, carries, spec, note, slack=0.10):
+def cable(name, pts, radius, material, carries, spec, note, slack=0.10, option=None):
     """Tube along a polyline, plus a record of its length for house_data.json."""
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions = "3D"
@@ -578,8 +578,10 @@ def cable(name, pts, radius, material, carries, spec, note, slack=0.10):
     me.materials.clear()
     me.materials.append(MATS[material])
     ob["layer"], ob["kind"] = "Cables", "cable"
+    if option:
+        ob["option"] = option
     length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
-    CABLES.append({"name": name, "carries": carries, "spec": spec, "note": note,
+    CABLES.append({"name": name, "option": option or "both", "carries": carries, "spec": spec, "note": note,
                    "length_m": round(length, 1), "length_with_slack_m": round(length * (1 + slack), 1),
                    "points": [[round(v, 3) for v in p] for p in pts]})
     return ob
@@ -595,7 +597,7 @@ cable("cable_service_meter_to_TD_T1",
       0.025, "cable_service", "EVN supply after the meter (owner's side)",
       "existing per ME: 1-phase service, typically 2 x 16 mm2 Cu/XLPE in a buried conduit (size per EVN / as built)",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
-      "up inside wall A into TD-T1; overhead vs buried TBC on site")
+      "up inside wall A into TD-T1; overhead vs buried TBC on site", option="A")
 cable("cable_ac_TD_T1_to_inverter",
       [(TD[0], TD[1], 1.85), (TD[0], TD[1], 3.55), (13.85, 4.90, 3.55), (13.85, 4.90, 8.95), (13.85, 4.76, 8.95),
        (15.25, 4.76, 8.95), (15.25, 4.70, 8.40), (inv_x0, 4.70, 8.40)],
@@ -604,7 +606,29 @@ cable("cable_ac_TD_T1_to_inverter",
       "one conduit ~D50: 2 x (2 x 10 mm2 Cu) for a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; "
       "16 mm2 PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
       "across the living-room ceiling, up inside wall B (clear of the A-side water risers and the B-wall downpipe "
-      "at x 13.6), along the B wall above the battery into the inverter's side")
+      "at x 13.6), along the B wall above the battery into the inverter's side", option="A")
+ISO_B = dict(x=(15.88, 16.18), y=(4.66, 4.80), z=(8.55, 8.95))
+box("grid_main_isolator_option_B", *ISO_B["x"], *ISO_B["y"], *ISO_B["z"], "metal", "Cables", kind="electrical_panel")
+bpy.data.objects["grid_main_isolator_option_B"]["option"] = "B"
+cable("cable_grid_meter_to_inverter_direct",
+      [(POLE["x"] - 0.26, 0.0, POLE["meter_z"] + 0.25), (POLE["x"] - 0.2, 0.0, 8.6), (16.95, 0.30, 8.75),
+       (16.95, 0.30, 8.55), (16.68, 0.30, 8.55), (16.68, 4.70, 8.55), (16.03, 4.70, 8.55), (16.03, 4.70, 8.75),
+       (inv_x1, 4.70, 8.75), (inv_x1, 4.70, 8.40)],
+      0.022, "cable_service", "EVN supply after the meter, straight to a terrace main isolator, then the inverter GRID port",
+      "aerial Cu/XLPE 2 x 16 mm2 (or ABC duplex) on a catenary, ~6.5 m span at ~8.6 m over the garage, anchored on the "
+      "front-terrace stone wall with a drip loop; main isolator + SPD on the terrace B wall",
+      "up the pole from the meter, overhead over the front yard to the stone wall, over the front parapet above the "
+      "planter, along the B wall to the main isolator and into the inverter's right side; needs EVN approval to "
+      "re-route the service (customer side after their meter)", option="B")
+cable("cable_ac_inverter_to_TD_T1_load_and_bypass",
+      [(TD[0], TD[1], 1.85), (TD[0], TD[1], 3.55), (13.85, 4.90, 3.55), (13.85, 4.90, 8.95), (13.85, 4.76, 8.95),
+       (15.25, 4.76, 8.95), (15.25, 4.70, 8.40), (inv_x0, 4.70, 8.40)],
+      0.025, "cable_ac",
+      "LOAD/BACKUP out (inverter -> TD-T1) + BYPASS feed (terrace main isolator -> TD-T1) + PE + RS485",
+      "one conduit ~D50: 2 x (2 x 16 mm2 Cu); TD-T1 gets a mechanically interlocked changeover (inverter output / "
+      "bypass) so the two sources can never be paralleled",
+      "same riser as option A, reversed: the house is fed from the terrace; the existing buried service becomes a spare",
+      option="B")
 cable("cable_pv_dc_array_to_isolator",
       [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
        (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.95, 4.72, 12.30), (13.95, 4.74, 10.90),
@@ -774,6 +798,15 @@ def write_house_data():
             "proposed_topology": ("pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> "
                                   "backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads "
                                   "(hob, water heaters) stay on the grid side; zero export until EVN approves"),
+            "grid_connection_options": {
+                "A": ("via TD-T1 (default): keep the existing buried service to TD-T1, feed the inverter from TD-T1 and back. "
+                      "Main isolation stays at ground level, no change at the EVN meter; meter -> loads path ~46 m when "
+                      "the whole house runs through the inverter"),
+                "B": ("direct from the meter: new overhead cable from the pole meter to a main isolator on the front terrace, "
+                      "inverter GRID port, then LOAD + BYPASS down the riser to TD-T1 with an interlocked changeover. "
+                      "Meter -> loads path ~29 m; but needs EVN approval to re-route the service, an aerial span over the "
+                      "garage, and puts the main isolator on floor 3 (emergency shut-off: the MCB in the EVN meter box)"),
+            },
         },
         "cable_routes": CABLES,
         "objects": items,

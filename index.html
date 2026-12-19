@@ -65,6 +65,10 @@
   <label><input type="checkbox" id="layer-Solar" checked> PV pergola · 8 × 600 Wp = 4.8 kWp</label>
   <label><input type="checkbox" id="layer-Battery" checked> Battery 16 kWh + inverter (front terrace)</label>
   <label><input type="checkbox" id="layer-Cables" checked> Cable routes (click one for length)</label>
+  <div style="margin:2px 0 0 18px;font-size:12px">Grid connection:
+    <label style="display:inline"><input type="radio" name="gridopt" value="A" checked> A via TĐ-T1</label>
+    <label style="display:inline"><input type="radio" name="gridopt" value="B"> B direct from meter</label>
+  </div>
   <h2>Overlays</h2>
   <label><input type="checkbox" id="cutaway"> Cutaway (hide grid-B side)</label>
   <label><input type="checkbox" id="zones" checked> Solar candidate surfaces</label>
@@ -207,7 +211,7 @@ function drawCompass() {
 }
 
 const VIEWS = {
-  street: [[33, -7, 4], [16, 2.5, 6]],
+  street: [[32, 9.5, 3.5], [16, 2.2, 6.2]],
   aerial: [[34, -16, 24], [10, 2.5, 5]],
   rear:   [[-13, -10, 17], [7, 2.5, 6]],
   roof:   [[10, -9, 28], [10, 2.5, 11]],
@@ -241,12 +245,14 @@ const dimGroup = new THREE.Group();
 const cablePick = new THREE.Group();
 scene.add(zoneGroup, gridGroup, dimGroup, cablePick);
 
+let GRID_OPTION = "A";
+const optionOk = o => !o || o === "both" || o === GRID_OPTION;
 function refresh() {
   const cut = document.getElementById("cutaway").checked;
   const hl = document.getElementById("equipment").checked;
   for (const m of meshes) {
     const d = m.userData;
-    m.visible = layerVisible[d.layer] !== false && !(cut && d.side_B);
+    m.visible = layerVisible[d.layer] !== false && !(cut && d.side_B) && optionOk(d.option);
     if (d.equipMat) m.material = hl ? d.equipMat : d.baseMat;
   }
   zoneGroup.visible = document.getElementById("zones").checked;
@@ -263,6 +269,10 @@ for (const l of LAYERS) {
   lab.firstChild.addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
   layersDiv.appendChild(lab);
 }
+document.querySelectorAll('input[name="gridopt"]').forEach(r => r.addEventListener("change", e => {
+  GRID_OPTION = e.target.value;
+  refresh();
+}));
 for (const l of ["Solar", "Battery", "Cables"])
   document.getElementById(`layer-${l}`).addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
 for (const id of ["cutaway", "zones", "equipment", "grid"])
@@ -315,7 +325,7 @@ fetch("web/house_data.json", { cache: "no-cache" }).then(r => r.json()).then(dat
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, len, 6), pickMat);
       m.position.copy(a).add(b).multiplyScalar(0.5);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-      m.userData = { name: c.name };
+      m.userData = { name: c.name, option: c.option };
       cablePick.add(m);
     }
   }
@@ -480,13 +490,13 @@ renderer.domElement.addEventListener("pointerup", e => {
   const p = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(p, camera);
   const targets = [...meshes.filter(m => m.visible), ...(zoneGroup.visible ? zoneGroup.children.filter(c => c.isMesh) : []),
-                   ...(layerVisible.Cables ? cablePick.children : [])];
+                   ...(layerVisible.Cables ? cablePick.children.filter(c => optionOk(c.userData.option)) : [])];
   const hit = ray.intersectObjects(targets, false)[0];
   if (!hit) { info.textContent = "Click an object…"; return; }
   const o = hit.object;
   const cr = CABLES[o.userData.name || o.name];
   if (cr) {
-    info.textContent = `${cr.name}\nlength: ${cr.length_m} m (${cr.length_with_slack_m} m with 10% slack)\n` +
+    info.textContent = `${cr.name}${cr.option !== "both" ? ` (option ${cr.option})` : ""}\nlength: ${cr.length_m} m (${cr.length_with_slack_m} m with 10% slack)\n` +
       `carries: ${cr.carries}\n\nspec: ${cr.spec}\n\nroute: ${cr.note}`;
     return;
   }
