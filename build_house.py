@@ -302,8 +302,12 @@ box("f1_tv_console", 11.0, 13.2, 0.2, 0.6, L1, L1 + 0.5, "furniture", F)
 
 # ================================================================= FLOOR 2
 F = "Floor 2"
+# KT-02: the WC 02 window wall sits back at x 16.19-16.39; the bay in front of it, between the stone fin
+# (wall A) and the white box, is open from the porch up to the floor-3 slab
+WC2_FRONT = (16.19, 16.39)
+RECESS_HOLE = (WC2_FRONT[1], 16.95, 0.2, 1.9)
 box("f2_slab", X5, 16.9, 0.2, 4.8, L2 - SLAB, L2, "floor", F,
-    holes=slab_holes(L2 - SLAB, L2, [STAIR_HOLE, LIGHTWELL_HOLE]))
+    holes=slab_holes(L2 - SLAB, L2, [STAIR_HOLE, LIGHTWELL_HOLE, RECESS_HOLE]))
 box("f2_wall_A", X5, 16.9, 0, 0.2, L2, L3, "white", F)
 box("f2_wall_B", X5, 16.9, 4.8, 5.0, L2, L3, "white", F, tags=B)
 box("f2_rear_wall", X5, 1.35, 0.2, 4.8, L2, L3 - SLAB, "white", F, holes=[
@@ -337,17 +341,19 @@ box("f2_master_front", 15.3, 15.5, 2.0, 4.8, L2, L3 - SLAB, "white", F, holes=[
 win_x("f2_D2", 15.4, 2.4, 4.4, L2, L2 + 2.7, F, panels=2)
 
 # WC 02 front wall with window S1 and timber lap-siding over the A-side bay
-box("f2_wc2_front", 16.8, 16.9, 0.2, 2.0, L2, L3 - SLAB, "white", F, holes=[
-    (16.75, 16.95, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
+box("f2_wc2_front", *WC2_FRONT, 0.2, 2.0, L2, L3 - SLAB, "white", F, holes=[
+    (WC2_FRONT[0] - 0.05, WC2_FRONT[1] + 0.05, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
 ])
-win_x("f2_S1", 16.88, 0.5, 1.4, L2 + 0.9, L2 + 2.6, F)
-box("f2_wood_cladding", 16.9, 16.94, 0.0, 1.9, L2 - 0.4, L3, "wood", F, holes=[
-    (16.85, 17.0, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
+win_x("f2_S1", WC2_FRONT[1] - 0.02, 0.5, 1.4, L2 + 0.9, L2 + 2.6, F)
+box("f2_recess_edge", WC2_FRONT[0], WC2_FRONT[1], 0.2, 1.9, L2 - 0.4, L2, "white", F)
+box("f2_wood_cladding", WC2_FRONT[1], WC2_FRONT[1] + 0.04, 0.2, 1.9, L2 - 0.4, L3 - SLAB, "wood", F, holes=[
+    (WC2_FRONT[1] - 0.05, WC2_FRONT[1] + 0.1, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
 ])
+box("f2_fin_inner_stone", WC2_FRONT[1], 16.9, 0.2, 0.23, L2 - 0.4, L3 - SLAB, "stone", F)
 for i in range(int((L3 - L2 + 0.4) / 0.12)):
     z = L2 - 0.4 + i * 0.12
     if not (L2 + 0.85 < z < L2 + 2.65):
-        box(f"f2_wood_lap{i}", 16.94, 16.96, 0.0, 1.9, z, z + 0.02, "wood", F)
+        box(f"f2_wood_lap{i}", WC2_FRONT[1] + 0.04, WC2_FRONT[1] + 0.06, 0.23, 1.9, z, z + 0.02, "wood", F)
 
 # white box frame around the balcony
 box("f2_box_jamb_A", 16.9, 17.15, 1.9, 2.1, L2 - 0.4, 8.42, "white", F)
@@ -626,17 +632,17 @@ cable("cable_service_meter_to_TD_T1",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
 cable("cable_ac_TD_T1_to_inverter",
-      [(inv_x1, 4.70, 8.50), (16.60, 4.70, 8.50), (16.60, 0.30, 8.50), (16.60, 0.30, 8.55), (16.99, 0.30, 8.55),
-       (16.99, 0.30, 3.60), (17.10, 0.25, 3.60), (17.10, 0.25, 2.90), (16.88, 0.25, 2.90), (15.50, 0.25, 2.90), (15.50, 0.48, 2.90),
+      [(inv_x1, 4.70, 8.50), (16.60, 4.70, 8.50), (16.60, 0.30, 8.50), (16.60, 0.30, 8.55), (16.97, 0.30, 8.55),
+       (16.97, 0.30, 7.25), (16.48, 0.26, 7.25), (16.48, 0.26, 2.90), (15.50, 0.25, 2.90), (15.50, 0.48, 2.90),
        (13.75, 0.48, 2.90), (13.75, 0.30, 2.90), (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
       "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
       "PE, shielded RS485 pair",
       "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall "
-      "and the inside of the front parapet above the planter to the A corner, over the parapet, down the timber "
-      "cladding over the stone fin on standoff saddles, past the yard-pergola back beam and through a sealed gland "
-      "in the polycarbonate, down the yard face of the boundary wall A to z 2.9, along wall A in front of the "
+      "and the inside of the front parapet above the planter to the A corner, over the parapet and down its "
+      "street face to the floor-3 slab, under the slab into the recess in front of the WC 02 window wall, down the "
+      "inside corner between the stone fin (wall A) and the window wall to the porch, along wall A in front of the "
       "porch shaft, one core through the front-wall pier (clear of door D1) and down into TD-T1")
 cable("cable_pv_dc_array_to_isolator",
       [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
@@ -813,8 +819,8 @@ def write_house_data():
                                 "feeds the essentials panel next to TD-T1 through the bypass / changeover switch"),
             "retrofit": {
                 "context": "house finished (Dec 2026): bill savings first, essentials kept on in outages, visible conduit OK",
-                "route": "facade: inverter -> front parapet -> down the timber cladding (standoff saddles) -> sealed gland "
-                         "through the yard-pergola polycarbonate -> yard face of wall A -> porch -> core through the "
+                "route": "facade: inverter -> front parapet -> under the floor-3 slab into the WC 02 recess -> down the "
+                         "corner between the stone fin and the window wall -> porch along wall A -> core through the "
                          "front-wall pier -> TD-T1",
                 "essential_circuits": ["P3 living-room sockets", "P4 fridge", "P9 living + kitchen lighting",
                                        "P11 low-voltage (wifi, cameras)", "P2 floor-3 feeder (altar room, terrace)"],
@@ -823,11 +829,10 @@ def write_house_data():
                 "backup_estimate": "essentials ~0.5-1 kW average -> 16 kWh lasts ~15-25 h with no sun",
                 "breaking_costs_vnd_million": {
                     "core through the front-wall pier + patch": [0.2, 0.4],
-                    "sealed gland through the yard-pergola polycarbonate": [0.2, 0.5],
-                    "facade conduit installed, standoff saddles on the cladding, paint touch-up": [2.0, 3.0],
+                    "facade conduit installed (mostly hidden in the recess corner), clips, paint touch-up": [1.5, 2.5],
                     "TD-T1 / essentials panel rework (electrician)": [1.0, 1.5],
                 },
-                "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3.5-5.5 M VND",
+                "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3-4.5 M VND",
                 "rejected": {
                     "front service-shaft chain": "~7-12 M VND + risk: opens both shafts, WC 02 tiles and ceiling, "
                                                  "and cores the terrace slab under its waterproofing",

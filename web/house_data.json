@@ -256,7 +256,7 @@
     "grid_connection": "keep the existing buried service to TD-T1; the inverter feeder runs surface-mounted down the front facade (~16 m) into TD-T1; a smart meter (CT) on TD-T1's incoming main lets the inverter offset whole-house use (zero export until EVN approves); the LOAD port feeds the essentials panel next to TD-T1 through the bypass / changeover switch",
     "retrofit": {
       "context": "house finished (Dec 2026): bill savings first, essentials kept on in outages, visible conduit OK",
-      "route": "facade: inverter -> front parapet -> down the timber cladding (standoff saddles) -> sealed gland through the yard-pergola polycarbonate -> yard face of wall A -> porch -> core through the front-wall pier -> TD-T1",
+      "route": "facade: inverter -> front parapet -> under the floor-3 slab into the WC 02 recess -> down the corner between the stone fin and the window wall -> porch along wall A -> core through the front-wall pier -> TD-T1",
       "essential_circuits": [
         "P3 living-room sockets",
         "P4 fridge",
@@ -277,20 +277,16 @@
           0.2,
           0.4
         ],
-        "sealed gland through the yard-pergola polycarbonate": [
-          0.2,
-          0.5
-        ],
-        "facade conduit installed, standoff saddles on the cladding, paint touch-up": [
-          2.0,
-          3.0
+        "facade conduit installed (mostly hidden in the recess corner), clips, paint touch-up": [
+          1.5,
+          2.5
         ],
         "TD-T1 / essentials panel rework (electrician)": [
           1.0,
           1.5
         ]
       },
-      "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3.5-5.5 M VND",
+      "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3-4.5 M VND",
       "rejected": {
         "front service-shaft chain": "~7-12 M VND + risk: opens both shafts, WC 02 tiles and ceiling, and cores the terrace slab under its waterproofing",
         "grid-tie at TD-T3": "~2-3 M VND, but outage backup cannot reach the floor-1 fridge",
@@ -349,9 +345,9 @@
       "name": "cable_ac_TD_T1_to_inverter",
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
       "spec": "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, PE, shielded RS485 pair",
-      "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall and the inside of the front parapet above the planter to the A corner, over the parapet, down the timber cladding over the stone fin on standoff saddles, past the yard-pergola back beam and through a sealed gland in the polycarbonate, down the yard face of the boundary wall A to z 2.9, along wall A in front of the porch shaft, one core through the front-wall pier (clear of door D1) and down into TD-T1",
-      "length_m": 16.2,
-      "length_with_slack_m": 17.9,
+      "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall and the inside of the front parapet above the planter to the A corner, over the parapet and down its street face to the floor-3 slab, under the slab into the recess in front of the WC 02 window wall, down the inside corner between the stone fin (wall A) and the window wall to the porch, along wall A in front of the porch shaft, one core through the front-wall pier (clear of door D1) and down into TD-T1",
+      "length_m": 16.0,
+      "length_with_slack_m": 17.6,
       "points": [
         [
           15.78,
@@ -374,28 +370,23 @@
           8.55
         ],
         [
-          16.99,
+          16.97,
           0.3,
           8.55
         ],
         [
-          16.99,
+          16.97,
           0.3,
-          3.6
+          7.25
         ],
         [
-          17.1,
-          0.25,
-          3.6
+          16.48,
+          0.26,
+          7.25
         ],
         [
-          17.1,
-          0.25,
-          2.9
-        ],
-        [
-          16.88,
-          0.25,
+          16.48,
+          0.26,
           2.9
         ],
         [
