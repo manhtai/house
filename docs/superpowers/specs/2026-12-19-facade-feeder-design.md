@@ -8,7 +8,7 @@ The house is finished. The owner wants the solar + battery system mainly to **cu
 
 | | Breaking / making good (VND, ±50%) | Verdict |
 |---|---|---|
-| **1. Facade route + essentials panel at TĐ-T1** | ~3–5 M: one hole through the front-wall pier, TĐ-T1 rework | **Chosen** |
+| **1. Facade route + essentials panel at TĐ-T1** | ~3.5–5.5 M: one hole through the front-wall pier, a sealed gland through the yard-pergola polycarbonate, TĐ-T1 rework | **Chosen** |
 | 2. Shaft route (the model as of 9e9e110) | ~7–12 M, plus risk: opens both shafts and the WC 02 tiles and ceiling, and cores the terrace slab | Dropped: hiding the cable is no longer worth it |
 | 3. Grid-tie at TĐ-T3 | ~2–3 M | Dropped: backup can't reach the fridge on floor 1 |
 
@@ -23,7 +23,7 @@ The run uses one heavy-duty PVC conduit (D40–50), UV-stable and painted to mat
 
 Path:
 1. From the inverter, along the B wall to the front parapet. It runs above the planter, along the inside face of the front parapet, to the A corner.
-2. Over the parapet at the stone fin, then down the outer face of the fin and the end of wall A to the porch, below the yard pergola (z ≈ 2.9).
+2. Over the parapet, then down the timber cladding over the stone fin, on standoff saddles. Past the yard-pergola back beam and through a sealed gland in the polycarbonate, then down the yard face of the boundary wall A to z ≈ 2.9.
 3. Along wall A on the porch side, passing in front of the porch shaft (y ≈ 0.45).
 4. Through the solid pier of the front wall (y 0.2–0.7, clear of door D1), with one core hole.
 5. Down into TĐ-T1.
@@ -53,7 +53,8 @@ Use the existing `backup_loads_panel` + `bypass_changeover_switch` at x 12.9–1
 | Item | Cost |
 |---|---|
 | Core through the front-wall pier, plus patch | 0.2–0.4 M |
-| Facade conduit installed, with clips and paint touch-up | 2–3 M |
+| Sealed gland through the yard-pergola polycarbonate | 0.2–0.5 M |
+| Facade conduit installed, with standoff saddles on the cladding and paint touch-up | 2–3 M |
 | TĐ-T1 / backup-panel rework (electrician) | 1–1.5 M |
 
 Equipment and cable are extra.

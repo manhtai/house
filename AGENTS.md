@@ -172,7 +172,8 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 - **Supply:** the existing buried service still feeds TĐ-T1. A smart meter (CT) on TĐ-T1's incoming main lets the inverter offset whole-house use. Zero export until EVN approves.
 - **Inverter feeder (16.2 m, surface-mounted on the facade):**
   - From the inverter, along the B wall and the inside of the front parapet above the planter, to the A corner.
-  - Over the parapet at the stone fin, then down the fin's outer face and the end of wall A to the porch, below the yard pergola (z ≈ 2.9).
+  - Over the parapet, then down the timber cladding over the stone fin, on standoff saddles.
+  - Past the yard-pergola back beam and through a sealed gland in the polycarbonate, then down the yard face of the boundary wall A to z ≈ 2.9.
   - Along wall A in front of the porch shaft.
   - One core hole through the front-wall pier (y 0.2–0.7, clear of door D1), then down into TĐ-T1.
   - Conduit: one heavy-duty PVC D40–50, UV-stable and painted.
@@ -185,9 +186,10 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
   | Item | M VND |
   |---|---|
   | Core through the front-wall pier, plus patch | 0.2–0.4 |
-  | Facade conduit installed, clips, paint touch-up | 2–3 |
+  | Sealed gland through the yard-pergola polycarbonate | 0.2–0.5 |
+  | Facade conduit installed, standoff saddles on the cladding, paint touch-up | 2–3 |
   | TĐ-T1 / essentials panel rework (electrician) | 1–1.5 |
-  | **Total** | **≈3–5** |
+  | **Total** | **≈3.5–5.5** |
 
 - **Rejected (don't propose again without new information):**
   - **The front service-shaft chain:** ≈7–12 M plus risk. It opens both shafts, the WC 02 tiles and ceiling, and cores the terrace slab under its waterproofing.

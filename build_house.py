@@ -626,16 +626,17 @@ cable("cable_service_meter_to_TD_T1",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
 cable("cable_ac_TD_T1_to_inverter",
-      [(inv_x1, 4.70, 8.50), (16.60, 4.70, 8.50), (16.60, 0.30, 8.50), (16.60, 0.30, 8.55), (16.97, 0.30, 8.55),
-       (16.97, 0.12, 8.55), (16.97, 0.12, 2.90), (16.88, 0.25, 2.90), (15.50, 0.25, 2.90), (15.50, 0.48, 2.90),
+      [(inv_x1, 4.70, 8.50), (16.60, 4.70, 8.50), (16.60, 0.30, 8.50), (16.60, 0.30, 8.55), (16.99, 0.30, 8.55),
+       (16.99, 0.30, 3.60), (17.10, 0.25, 3.60), (17.10, 0.25, 2.90), (16.88, 0.25, 2.90), (15.50, 0.25, 2.90), (15.50, 0.48, 2.90),
        (13.75, 0.48, 2.90), (13.75, 0.30, 2.90), (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
       "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
       "PE, shielded RS485 pair",
       "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall "
-      "and the inside of the front parapet above the planter to the A corner, over the parapet at the stone fin, down "
-      "the fin's outer face and the end of wall A to the porch below the yard pergola, along wall A in front of the "
+      "and the inside of the front parapet above the planter to the A corner, over the parapet, down the timber "
+      "cladding over the stone fin on standoff saddles, past the yard-pergola back beam and through a sealed gland "
+      "in the polycarbonate, down the yard face of the boundary wall A to z 2.9, along wall A in front of the "
       "porch shaft, one core through the front-wall pier (clear of door D1) and down into TD-T1")
 cable("cable_pv_dc_array_to_isolator",
       [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
@@ -812,8 +813,9 @@ def write_house_data():
                                 "feeds the essentials panel next to TD-T1 through the bypass / changeover switch"),
             "retrofit": {
                 "context": "house finished (Dec 2026): bill savings first, essentials kept on in outages, visible conduit OK",
-                "route": "facade: inverter -> front parapet -> down the stone fin -> porch along wall A -> core through "
-                         "the front-wall pier -> TD-T1",
+                "route": "facade: inverter -> front parapet -> down the timber cladding (standoff saddles) -> sealed gland "
+                         "through the yard-pergola polycarbonate -> yard face of wall A -> porch -> core through the "
+                         "front-wall pier -> TD-T1",
                 "essential_circuits": ["P3 living-room sockets", "P4 fridge", "P9 living + kitchen lighting",
                                        "P11 low-voltage (wifi, cameras)", "P2 floor-3 feeder (altar room, terrace)"],
                 "grid_only_circuits": ["P1 floor 2 (bedroom ACs, water heater)", "P5 oven", "P6 hob",
@@ -821,10 +823,11 @@ def write_house_data():
                 "backup_estimate": "essentials ~0.5-1 kW average -> 16 kWh lasts ~15-25 h with no sun",
                 "breaking_costs_vnd_million": {
                     "core through the front-wall pier + patch": [0.2, 0.4],
-                    "facade conduit installed, clips, paint touch-up": [2.0, 3.0],
+                    "sealed gland through the yard-pergola polycarbonate": [0.2, 0.5],
+                    "facade conduit installed, standoff saddles on the cladding, paint touch-up": [2.0, 3.0],
                     "TD-T1 / essentials panel rework (electrician)": [1.0, 1.5],
                 },
-                "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3-5 M VND",
+                "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3.5-5.5 M VND",
                 "rejected": {
                     "front service-shaft chain": "~7-12 M VND + risk: opens both shafts, WC 02 tiles and ceiling, "
                                                  "and cores the terrace slab under its waterproofing",
