@@ -485,10 +485,12 @@ def write_house_data():
         "solar_candidate_surfaces": [
             {"name": "main_roof", "type": "flat RC slab", "top_z": LR,
              "usable_bbox": {"x": [6.05, 13.7], "y": [0.2, 4.8]},
+             "outer_bbox": {"x": [5.9, 13.85], "y": [0.0, 5.0]},
              "edges": "parapets 1.1 m high (top z 12.2) on all four sides",
              "note": "best surface; tilt panels toward -x (SSW, azimuth ~195°). The rear parapet and water tank are on the sunny (south) side, so they shade the strip just north of them; subtract obstructions listed below"},
             {"name": "front_terrace_pergola", "type": "steel slat pergola (mái che khung thép 02)",
              "top_z": LR + 0.02, "usable_bbox": {"x": [13.85, 16.9], "y": [0.2, 4.8]},
+             "outer_bbox": {"x": [13.85, 16.9], "y": [0.0, 5.0]},
              "edges": "side walls rise to z 12.2 on y=0 (stone) and y=5; open to the street side",
              "note": "on the north side of the roof mass: the roof parapet (z 12.2) is 1.1 m above it to the south; steel frame, structural capacity unverified"},
             {"name": "front_yard_pergola", "type": "steel slat pergola (mái che khung thép 01)",

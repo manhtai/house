@@ -3,311 +3,461 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Townhouse 5 × 20 — a house rebuilt in 3D</title>
-<meta name="description" content="A three-storey Đà Nẵng townhouse modelled in Blender from its 52-sheet construction drawings, with an interactive 3D viewer and real sun shadows.">
-<meta property="og:title" content="Townhouse 5 × 20 — a house rebuilt in 3D">
-<meta property="og:description" content="Modelled in Blender from its construction drawings. Explore it in the browser.">
-<meta property="og:image" content="assets/hero-aerial.webp">
+<title>House 3D model — 5 × 20 m townhouse, Đà Nẵng</title>
+<meta name="description" content="Interactive 3D model of a 5 × 20 m three-storey townhouse in Đà Nẵng, built in Blender from its construction drawings. Rooftop dimensions, sun shadows and solar planning data.">
+<meta property="og:title" content="5 × 20 m townhouse — interactive 3D model">
+<meta property="og:description" content="Orbit the house, cut it open, move the sun, and read the rooftop dimensions.">
+<meta property="og:image" content="https://manhtai.github.io/house/assets/hero-aerial.webp">
 <style>
-  :root {
-    --paper: #f5f2ec; --ink: #1c1d1f; --muted: #6b6a66; --line: #dcd6cb;
-    --wood: #b5793f; --steel: #23262b; --sun: #f0a81a; --sky-top: #5d8fd6; --sky-low: #dfe9f3;
-    --max: 1180px;
+  :root { color-scheme: light; font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe6ee; }
+  #view { position: fixed; inset: 0; }
+  .panel {
+    position: fixed; background: rgba(255,255,255,.92); border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12); padding: 10px 12px;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
+  #controls { top: 12px; left: 12px; width: 210px; }
+  #controls h1 { font-size: 14px; margin: 0 0 8px; }
+  #controls h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #667; margin: 10px 0 4px; }
+  #controls label { display: block; cursor: pointer; padding: 1px 0; }
+  #controls button { margin: 2px 2px 0 0; padding: 3px 8px; border: 1px solid #bbc; border-radius: 4px; background: #fff; cursor: pointer; }
+  #controls button:hover { background: #eef; }
+  #info { bottom: 12px; left: 12px; min-width: 260px; max-width: 360px; white-space: pre; font: 12px/1.45 ui-monospace, Menlo, monospace; }
+  #legend { top: 12px; right: 12px; font-size: 12px; }
+  #metrics { bottom: 12px; right: 12px; width: 330px; display: none; }
+  #metrics.on { display: block; }
+  #metrics h3 { font-size: 13px; margin: 0 0 2px; }
+  #metrics .sub { color: #667; font-size: 11px; margin-bottom: 4px; }
+  #metrics table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+  #metrics td { padding: 2px 0; border-bottom: 1px solid #eef0f3; }
+  #metrics td.v { text-align: right; font-weight: 600; white-space: nowrap; }
+  #metrics .total { font-size: 14px; display: flex; justify-content: space-between; padding: 6px 0 4px; border-top: 2px solid #223; }
+  #metrics .note { color: #667; font-size: 11px; margin-top: 4px; }
+  #metrics button { padding: 3px 10px; border: 1px solid #bbc; border-radius: 4px; background: #fff; cursor: pointer; }
+  #menu { display: none; top: 12px; left: 12px; padding: 8px 12px; font-weight: 600; cursor: pointer; border: 0; font-size: 14px; }
+  @media (max-width: 700px) {
+    #menu { display: block; }
+    #controls { display: none; top: 56px; max-height: calc(100vh - 70px); overflow: auto; }
+    #controls.open { display: block; }
+    #legend { display: none; }
+    #info { right: 12px; min-width: 0; max-width: none; font-size: 11px; }
+    #metrics { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 46vh; overflow: auto; font-size: 12px; }
+    #metrics.on ~ #info { display: none; }
   }
-  a { color: inherit; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--wood); font-weight: 600; }
-  h1, h2, h3 { font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 500; letter-spacing: -.01em; }
-  h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin: 8px 0 18px; }
-  h3 { font-size: 22px; margin: 0 0 6px; }
-  p.lead { font-size: 19px; color: #3b3a37; max-width: 680px; }
-  section { padding: 96px 0; border-top: 1px solid var(--line); }
-
-  /* nav */
-  nav {
-    position: fixed; top: 0; inset-inline: 0; z-index: 10;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 24px; color: #fff; transition: background .25s, color .25s, box-shadow .25s;
-  }
-  nav.solid { background: rgba(245,242,236,.94); color: var(--ink); box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(8px); }
-  nav .brand { font-weight: 700; letter-spacing: .02em; text-decoration: none; }
-  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 14px; }
-  nav ul a { text-decoration: none; opacity: .85; }
-  nav ul a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-
-  /* hero */
-  .hero {
-    position: relative; min-height: 100vh; overflow: hidden; color: #fff;
-    background: linear-gradient(180deg, #4a7cc9 0%, #7fa6dc 55%, #c9dbef 85%, var(--sky-low) 100%);
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center;
-  }
-  .hero-text { padding: 120px 24px 80px max(24px, calc((100vw - var(--max)) / 2 + 24px)); z-index: 2; }
-  .hero h1 { font-size: clamp(40px, 5.4vw, 74px); line-height: 1.02; margin: 14px 0 20px; text-shadow: 0 2px 24px rgba(20,40,80,.25); }
-  .hero p { font-size: 19px; max-width: 470px; color: #fff; text-shadow: 0 1px 12px rgba(20,40,80,.35); }
-  .hero .eyebrow { color: #fff3c9; }
-  .hero-img { align-self: end; margin-right: -4vw; }
-  .hero-img img { width: 100%; filter: drop-shadow(0 30px 40px rgba(25,40,70,.25)); }
-  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
-    font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s, box-shadow .15s;
-  }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.15); }
-  .btn.primary { background: var(--sun); color: var(--steel); }
-  .btn.ghost { border: 1.5px solid rgba(255,255,255,.9); color: #fff; background: rgba(30,55,100,.28); backdrop-filter: blur(4px); }
-  .btn.dark { background: var(--steel); color: #fff; }
-
-  /* stats */
-  .stats { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--steel); color: #fff; }
-  .stats div { padding: 26px 20px; border-right: 1px solid rgba(255,255,255,.1); }
-  .stats b { display: block; font: 500 30px/1.1 ui-serif, Georgia, serif; }
-  .stats span { font-size: 13px; color: #b9bcc2; }
-
-  /* viewer */
-  .viewer {
-    margin-top: 32px; height: min(78vh, 760px); border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(30,30,30,.12); background: #dfe6ee;
-  }
-  .viewer iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .hint { color: var(--muted); font-size: 14px; margin-top: 12px; }
-
-  /* floors */
-  .floors { display: grid; gap: 34px; margin-top: 40px; }
-  .floor { display: grid; grid-template-columns: 1fr 2.2fr; gap: 32px; align-items: center; }
-  .floor .num { font: 500 64px/1 ui-serif, Georgia, serif; color: var(--wood); }
-  .floor ul { margin: 10px 0 0; padding-left: 18px; color: #3b3a37; }
-  .floor img { border-radius: 10px; border: 1px solid var(--line); }
-  .plan-key { font-size: 13px; color: var(--muted); margin-top: 6px; }
-
-  /* gallery */
-  .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 36px; }
-  .gallery figure { margin: 0; }
-  .gallery .frame { overflow: hidden; border-radius: 10px; background: #e8e3da; }
-  .gallery .sky .frame { background: linear-gradient(180deg, #4a7cc9, #c9dbef 75%); }
-  .gallery img { width: 100%; object-fit: cover; transition: transform .5s; }
-  .gallery figure:hover img { transform: scale(1.03); }
-  .g-wide img, .g-tall img { height: 460px; }
-  .g-half img { height: 360px; }
-  .gallery figcaption { font-size: 13px; color: var(--muted); padding: 8px 2px 0; }
-  .g-wide { grid-column: span 4; } .g-tall { grid-column: span 2; } .g-half { grid-column: span 3; }
-
-  /* solar */
-  .solar { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .solar ul { padding-left: 0; list-style: none; }
-  .solar li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .solar li b { display: block; }
-  .compass { width: 100%; max-width: 460px; margin: auto; }
-
-  /* pipeline */
-  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; counter-reset: s; }
-  .step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; position: relative; }
-  .step::before { counter-increment: s; content: "0" counter(s); font: 500 14px ui-monospace, Menlo, monospace; color: var(--wood); }
-  .step h3 { margin-top: 8px; font-size: 19px; }
-  .step p { font-size: 15px; color: #4a4945; margin: 0; }
-  .files { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .files a {
-    font: 14px ui-monospace, Menlo, monospace; text-decoration: none; padding: 8px 14px;
-    border: 1px solid var(--line); border-radius: 8px; background: #fff;
-  }
-  .files a:hover { border-color: var(--wood); }
-
-  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-
-  @media (max-width: 900px) {
-    .g-wide img, .g-tall img, .g-half img { height: 280px; }
-    .hero { grid-template-columns: 1fr; }
-    .hero-text { padding-top: 110px; padding-bottom: 0; }
-    .hero-img { margin: 0; }
-    .stats { grid-template-columns: repeat(3, 1fr); }
-    .floor, .solar { grid-template-columns: 1fr; }
-    .gallery { grid-template-columns: 1fr 1fr; }
-    .g-wide, .g-tall, .g-half { grid-column: span 2; }
-    .pipeline { grid-template-columns: 1fr 1fr; }
-    nav ul { display: none; }
-  }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 </style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
+<div id="view"></div>
 
-<nav id="nav">
-  <a class="brand" href="#top">5 × 20</a>
-  <ul>
-    <li><a href="#model">3D model</a></li>
-    <li><a href="#floors">Floors</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#sun">Sun &amp; solar</a></li>
-    <li><a href="#making">How it's made</a></li>
-  </ul>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-text">
-    <div class="eyebrow">Đà Nẵng · Viet Nam</div>
-    <h1>A 5 × 20 metre townhouse, rebuilt in 3D.</h1>
-    <p>Three storeys, two roof terraces and a timber-clad front, modelled in Blender from 52 sheets of construction drawings. You can orbit it and walk the floors in your browser.</p>
-    <div class="btns">
-      <a class="btn primary" href="#model">Explore the model ↓</a>
-      <a class="btn ghost" href="web/index.html">Open full screen</a>
-    </div>
-  </div>
-  <div class="hero-img"><img src="assets/hero-street.webp" alt="Street view of the townhouse: white facade, timber cladding, balcony and a steel pergola on the roof terrace" width="1800" height="1013"></div>
-</header>
-
-<div class="stats">
-  <div><b>100 m²</b><span>lot, 5 m × 20 m</span></div>
-  <div><b>3 + roof</b><span>floors, two terraces</span></div>
-  <div><b>12.2 m</b><span>to the parapet</span></div>
-  <div><b>3</b><span>bedrooms</span></div>
-  <div><b>3</b><span>bathrooms</span></div>
-  <div><b>N15°E</b><span>street front faces</span></div>
+<button id="menu" class="panel">☰ Controls</button>
+<div id="controls" class="panel">
+  <h1>House 3D model</h1>
+  <h2>Layers</h2>
+  <div id="layers"></div>
+  <h2>Overlays</h2>
+  <label><input type="checkbox" id="cutaway"> Cutaway (hide grid-B side)</label>
+  <label><input type="checkbox" id="zones" checked> Solar candidate surfaces</label>
+  <label><input type="checkbox" id="equipment" checked> Highlight equipment</label>
+  <label><input type="checkbox" id="grid"> Grid axes 1–5</label>
+  <label><b><input type="checkbox" id="dims"> Rooftop dimensions</b></label>
+  <h2>Sun (Đà Nẵng, UTC+7)</h2>
+  <label>Date <input type="range" id="doy" min="1" max="365" style="width:120px"> <span id="doyLabel"></span></label>
+  <label>Time <input type="range" id="hour" min="5" max="19" step="0.25" style="width:120px"> <span id="hourLabel"></span></label>
+  <div id="sunInfo" style="color:#667;font-size:12px"></div>
+  <h2>Views</h2>
+  <button data-view="street">Street</button><button data-view="aerial">Aerial</button>
+  <button data-view="rear">Rear</button><button data-view="roof">Roof</button>
 </div>
 
-<section id="model">
-  <div class="wrap">
-    <div class="eyebrow">Interactive</div>
-    <h2>Take it apart in the browser</h2>
-    <p class="lead">Turn floors on and off, cut the side wall away to look inside, and move the sun through any day of the year. Click a wall, a skylight or the water tank to see its exact dimensions.</p>
-    <div class="viewer"><iframe src="web/index.html" title="Interactive 3D model of the house" loading="lazy" allowfullscreen></iframe></div>
-    <p class="hint">Drag to orbit · scroll to zoom · right-drag to pan. Works best on a desktop browser.</p>
-  </div>
-</section>
+<div id="legend" class="panel">
+  <div><span class="sw" style="background:#f5b301"></span>solar candidate surface</div>
+  <div><span class="sw" style="background:#e5484d"></span>roof obstruction</div>
+  <div><span class="sw" style="background:#3e8ef7"></span>AC outdoor unit</div>
+  <div><span class="sw" style="background:#9b51e0"></span>electrical panel / power point</div>
+  <div><span class="sw" style="background:#1f3a93"></span>PV array</div>
+  <div><span class="sw" style="background:#2fb36b"></span>battery</div>
+  <div><span class="sw" style="background:#ff8a1f"></span>inverter</div>
+  <div style="margin-top:6px;color:#667">+x → street (faces N15°E) · red arrow = north<br>click an object for its extents</div>
+</div>
 
-<section id="floors">
-  <div class="wrap">
-    <div class="eyebrow">Floor by floor</div>
-    <h2>A deep, narrow plan that lets light in</h2>
-    <p class="lead">The lot is four times deeper than it is wide. The stair core sits in the middle under a skylight, the rooms open to the front and the back, and a light well at the rear lets air through the whole house.</p>
-    <div class="floors">
-      <div class="floor">
-        <div>
-          <div class="num">01</div>
-          <h3>Ground floor</h3>
-          <ul>
-            <li>Gated front yard under a steel pergola</li>
-            <li>Living room behind a 3.6 m folding glass door</li>
-            <li>Kitchen and dining around the stair</li>
-            <li>Parents' bedroom and bathroom at the back</li>
-          </ul>
-        </div>
-        <div><img src="assets/plan-f1.jpg" alt="Top-down plan of the ground floor" loading="lazy"><div class="plan-key">Street on the right · stair core in the centre</div></div>
-      </div>
-      <div class="floor">
-        <div>
-          <div class="num">02</div>
-          <h3>First floor</h3>
-          <ul>
-            <li>Master bedroom with a balcony in a white box frame</li>
-            <li>Child's bedroom at the back</li>
-            <li>Two bathrooms and a laundry</li>
-            <li>Family hall at the top of the stair</li>
-          </ul>
-        </div>
-        <div><img src="assets/plan-f2.jpg" alt="Top-down plan of the first floor" loading="lazy"><div class="plan-key">Cantilevers 1.4 m over the front yard</div></div>
-      </div>
-      <div class="floor">
-        <div>
-          <div class="num">03</div>
-          <h3>Second floor &amp; roof</h3>
-          <ul>
-            <li>Altar room and storage in a compact core</li>
-            <li>Front terrace under a slatted steel pergola</li>
-            <li>Rear sun terrace, overhung by the roof</li>
-            <li>Roof with the water tank, a solar water heater and two skylights</li>
-          </ul>
-        </div>
-        <div><img src="assets/plan-f3.jpg" alt="Top-down plan of the second floor with both terraces" loading="lazy"><div class="plan-key">Terraces at both ends, enclosed rooms in the middle</div></div>
-      </div>
-    </div>
-  </div>
-</section>
+<div id="metrics" class="panel">
+  <div id="metricsBody"></div>
+  <button id="copyMetrics">Copy for quote</button> <span id="copied" style="color:#2fb36b"></span>
+</div>
 
-<section id="gallery">
-  <div class="wrap">
-    <div class="eyebrow">Gallery</div>
-    <h2>Every side of it</h2>
-    <div class="gallery">
-      <figure class="g-wide sky"><div class="frame"><img src="assets/hero-aerial.webp" alt="Aerial view from the street side" loading="lazy"></div><figcaption>From above the street: two pergolas, the white balcony frame and the stone-clad side wall.</figcaption></figure>
-      <figure class="g-tall sky"><div class="frame"><img src="assets/roof-overhang.webp" alt="Roof overhanging the rear terrace" loading="lazy"></div><figcaption>The roof slab overhangs the rear terrace by 40 cm.</figcaption></figure>
-      <figure class="g-half sky"><div class="frame"><img src="assets/cutaway.webp" alt="Cutaway showing all floors and the stair" loading="lazy"></div><figcaption>Cutaway: the U-shaped stair runs from the ground floor to the second floor.</figcaption></figure>
-      <figure class="g-half sky"><div class="frame"><img src="assets/rear.webp" alt="Rear view of the house" loading="lazy"></div><figcaption>The back of the house steps down to the rear terrace and the light well.</figcaption></figure>
-    </div>
-  </div>
-</section>
+<div id="info" class="panel">Click an object…</div>
 
-<section id="sun">
-  <div class="wrap solar">
-    <div>
-      <div class="eyebrow">Sun &amp; solar</div>
-      <h2>Ready for solar panels</h2>
-      <p class="lead">The street front faces north-north-east, so the back of the house and the main roof face the sun for most of the year. The model records every obstacle on the roof, so a panel layout can be checked against the real shadows.</p>
-      <ul>
-        <li><b>About 15 m² of clear roof</b>on the flat slab at +11.1 m, behind 1.1 m parapets</li>
-        <li><b>Panels tilt toward the back (SSW, about 195°)</b>At 16° N the midday sun is high all year, and north of the house in midsummer.</li>
-        <li><b>Mapped obstacles</b>Water tank, solar water heater, two skylights, a roof hatch, AC units and the main switchboard</li>
-      </ul>
-      <div class="btns"><a class="btn dark" href="house_data.json">house_data.json</a><a class="btn dark" href="AGENTS.md">AGENTS.md</a></div>
-    </div>
-    <svg class="compass" viewBox="0 0 400 400" role="img" aria-label="Site orientation: the house's street front faces 15 degrees east of north">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#efe9df"/></linearGradient></defs>
-      <circle cx="200" cy="200" r="180" fill="url(#g)" stroke="#dcd6cb"/>
-      <circle cx="200" cy="200" r="140" fill="none" stroke="#e7e1d6" stroke-dasharray="3 6"/>
-      <g font-family="ui-sans-serif, system-ui" font-size="15" font-weight="700" fill="#6b6a66" text-anchor="middle">
-        <text x="200" y="40" fill="#c0392b">N</text><text x="372" y="205">E</text><text x="200" y="376">S</text><text x="28" y="205">W</text>
-      </g>
-      <path d="M200 52 l9 26 h-18z" fill="#c0392b"/>
-      <!-- sun arc (south) -->
-      <path d="M80 230 A125 125 0 0 0 320 230" fill="none" stroke="#f0a81a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-      <circle cx="200" cy="318" r="13" fill="#f0a81a"/>
-      <!-- house: 20 x 5 scaled, long axis rotated 15° east of north; street end at the top -->
-      <g transform="rotate(15 200 200)">
-        <rect x="185" y="100" width="30" height="200" rx="2" fill="#1c1d1f"/>
-        <rect x="185" y="100" width="30" height="45" fill="#b5793f"/>
-        <rect x="185" y="161" width="30" height="80" fill="#f0a81a" opacity=".9"/>
-        <text x="200" y="92" text-anchor="middle" font-size="12" font-family="ui-sans-serif, system-ui" fill="#1c1d1f">street</text>
-      </g>
-      <text x="200" y="395" text-anchor="middle" font-size="12" font-family="ui-sans-serif, system-ui" fill="#6b6a66">amber = main roof · brown = front yard</text>
-    </svg>
-  </div>
-</section>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-<section id="making">
-  <div class="wrap">
-    <div class="eyebrow">How it's made</div>
-    <h2>From PDF drawings to a model you can query</h2>
-    <p class="lead">There was no CAD file, only scanned construction drawings. Every dimension was read off the sheets and written into a single Python script that rebuilds the whole house in Blender.</p>
-    <div class="pipeline">
-      <div class="step"><h3>Read the drawings</h3><p>Plans, the elevation, the section and the M&amp;E sheets, rendered at high resolution and measured against the grid axes.</p></div>
-      <div class="step"><h3>Script the house</h3><p>One Blender Python file: walls, slabs, openings, stairs, pergolas and equipment, each tagged by floor and type.</p></div>
-      <div class="step"><h3>Export</h3><p>A glTF model for the web, plus a JSON file of levels, surfaces and obstacles that other tools can read.</p></div>
-      <div class="step"><h3>View</h3><p>three.js with live shadows from a solar-position model for the site's latitude and orientation.</p></div>
-    </div>
-    <div class="files">
-      <a href="build_house.py">build_house.py</a>
-      <a href="house.glb">house.glb</a>
-      <a href="house_data.json">house_data.json</a>
-      <a href="AGENTS.md">AGENTS.md</a>
-      <a href="web/index.html">web/index.html</a>
-    </div>
-  </div>
-</section>
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+view.appendChild(renderer.domElement);
 
-<footer>
-  <div class="wrap">Modelled with Blender and three.js. Dimensions follow the construction drawings to within about 10–20 cm.</div>
-</footer>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe6ee);
 
-<script>
-  const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("solid", scrollY > innerHeight * 0.6);
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+// Work in house coordinates: x to street, y across the lot, z up.
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 500);
+camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, renderer.domElement);
+function fitFov() {
+  const aspect = innerWidth / innerHeight;
+  camera.fov = aspect < 1 ? Math.min(75, 40 / aspect * 0.85) : 40;
+  camera.aspect = aspect;
+  camera.updateProjectionMatrix();
+}
+fitFov();
+document.getElementById("menu").addEventListener("click", () =>
+  document.getElementById("controls").classList.toggle("open"));
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xf4f7ff, 0x8a8f80, 1.3));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.target.position.set(10, 2.5, 4);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 150 });
+sun.shadow.bias = -0.0003;
+sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+
+// glTF is Y-up; rotating +90° about X restores the house's Z-up coordinates.
+const root = new THREE.Group();
+root.rotation.x = Math.PI / 2;
+scene.add(root);
+
+// ---- sun position (NOAA approximation) for the site
+const LAT = 16.0, LON = 108.25, TZ = 7;
+let NORTH_BEARING_X = 15;  // overwritten from house_data.json
+const D2R = Math.PI / 180;
+function solarPosition(doy, hour) {
+  const g = 2 * Math.PI / 365 * (doy - 1 + (hour - 12) / 24);
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g)
+    + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g)
+    - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const tst = hour * 60 + eqt + 4 * LON - 60 * TZ;
+  const ha = (tst / 4 - 180) * D2R, lat = LAT * D2R;
+  const alt = Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha));
+  const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(decl) * Math.cos(lat)) + Math.PI;
+  return { alt, az };  // az: radians clockwise from north
+}
+function bearingToHouse(azRad) {
+  const t = -(azRad - NORTH_BEARING_X * D2R);  // house xy angle, counter-clockwise from +x
+  return [Math.cos(t), Math.sin(t)];
+}
+const doyEl = document.getElementById("doy"), hourEl = document.getElementById("hour");
+const now = new Date();
+doyEl.value = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+hourEl.value = 10;
+function updateSun() {
+  const doy = +doyEl.value, hour = +hourEl.value;
+  const { alt, az } = solarPosition(doy, hour);
+  const [dx, dy] = bearingToHouse(az);
+  const c = Math.cos(Math.max(alt, 0.02));
+  sun.position.set(10 + dx * c * 60, 2.5 + dy * c * 60, 4 + Math.sin(Math.max(alt, 0.02)) * 60);
+  sun.intensity = alt > 0 ? 2.4 : 0;
+  const d = new Date(2026, 0, doy);
+  document.getElementById("doyLabel").textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const hh = Math.floor(hour), mm = Math.round((hour - hh) * 60);
+  document.getElementById("hourLabel").textContent = `${hh}:${String(mm).padStart(2, "0")}`;
+  document.getElementById("sunInfo").textContent =
+    alt > 0 ? `altitude ${(alt / D2R).toFixed(0)}°, azimuth ${(az / D2R).toFixed(0)}°` : "sun below horizon";
+}
+doyEl.addEventListener("input", updateSun);
+hourEl.addEventListener("input", updateSun);
+updateSun();
+
+// north arrow beside the street, in house coordinates
+const compass = new THREE.Group();
+scene.add(compass);
+function drawCompass() {
+  compass.clear();
+  const [nx, ny] = bearingToHouse(0);
+  const origin = new THREE.Vector3(24, -3, -0.4);
+  const dir = new THREE.Vector3(nx, ny, 0);
+  compass.add(new THREE.ArrowHelper(dir, origin, 3, 0xd22, 0.8, 0.5));
+  const n = textSprite("N", 0, 0);
+  n.position.copy(origin.clone().addScaledVector(dir, 3.6)).setZ(0.3);
+  compass.add(n);
+}
+
+const VIEWS = {
+  street: [[33, -7, 4], [16, 2.5, 6]],
+  aerial: [[34, -16, 24], [10, 2.5, 5]],
+  rear:   [[-13, -10, 17], [7, 2.5, 6]],
+  roof:   [[10, -9, 28], [10, 2.5, 11]],
+  dims:   [[12.4, -5.5, 31], [12.4, 2.0, 11.1]],
+};
+function setView(name) {
+  const [p, t] = VIEWS[name];
+  camera.position.set(...p);
+  controls.target.set(...t);
+  controls.update();
+}
+setView("aerial");
+if (new URLSearchParams(location.search).has("dims")) {
+  document.getElementById("dims").checked = true;
+  setView("dims");
+}
+
+const EQUIP_COLORS = {
+  obstruction: 0xe5484d, ac_outdoor_unit: 0x3e8ef7,
+  electrical_panel: 0x9b51e0, power_point: 0x9b51e0,
+  pv_array: 0x1f3a93, battery: 0x2fb36b, inverter: 0xff8a1f,
+};
+const LAYERS = ["Site", "Floor 1", "Floor 2", "Floor 3", "Roof", "Solar"];
+const layerVisible = Object.fromEntries(LAYERS.map(l => [l, true]));
+const meshes = [];
+const zoneGroup = new THREE.Group();
+const gridGroup = new THREE.Group();
+const dimGroup = new THREE.Group();
+scene.add(zoneGroup, gridGroup, dimGroup);
+
+function refresh() {
+  const cut = document.getElementById("cutaway").checked;
+  const hl = document.getElementById("equipment").checked;
+  for (const m of meshes) {
+    const d = m.userData;
+    m.visible = layerVisible[d.layer] !== false && !(cut && d.side_B);
+    if (d.equipMat) m.material = hl ? d.equipMat : d.baseMat;
+  }
+  zoneGroup.visible = document.getElementById("zones").checked;
+  gridGroup.visible = document.getElementById("grid").checked;
+  const dims = document.getElementById("dims").checked;
+  dimGroup.visible = dims;
+  document.getElementById("metrics").classList.toggle("on", dims);
+}
+
+const layersDiv = document.getElementById("layers");
+for (const l of LAYERS) {
+  const lab = document.createElement("label");
+  lab.innerHTML = `<input type="checkbox" checked> ${l}`;
+  lab.firstChild.addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
+  layersDiv.appendChild(lab);
+}
+for (const id of ["cutaway", "zones", "equipment", "grid"])
+  document.getElementById(id).addEventListener("change", refresh);
+document.getElementById("dims").addEventListener("change", e => {
+  if (e.target.checked) setView("dims");
+  refresh();
+});
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+
+new GLTFLoader().load("web/house.glb", gltf => {
+  root.add(gltf.scene);
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    // custom properties live on the node; meshes may be its children
+    const ud = Object.keys(o.userData).length ? o.userData : o.parent.userData;
+    Object.assign(o.userData, ud);
+    o.castShadow = o.receiveShadow = true;
+    if (o.material.name === "glass") {
+      o.material.transparent = true;
+      o.material.opacity = 0.3;
+      o.castShadow = false;
+    }
+    o.userData.baseMat = o.material;
+    const c = EQUIP_COLORS[o.userData.kind];
+    if (c) o.userData.equipMat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 });
+    meshes.push(o);
+  });
+  refresh();
+});
+
+fetch("web/house_data.json").then(r => r.json()).then(data => {
+  if (data.coordinates.north_bearing_of_plus_x_deg != null) NORTH_BEARING_X = data.coordinates.north_bearing_of_plus_x_deg;
+  updateSun();
+  drawCompass();
+  for (const s of data.solar_candidate_surfaces) {
+    const { x, y } = s.usable_bbox;
+    const g = new THREE.PlaneGeometry(x[1] - x[0], y[1] - y[0]);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
+      color: 0xf5b301, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
+    m.position.set((x[0] + x[1]) / 2, (y[0] + y[1]) / 2, s.top_z + 0.03);
+    m.userData = { name: s.name, kind: "solar_candidate_surface", info: s };
+    zoneGroup.add(m);
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xc78a00 }));
+    edge.position.copy(m.position);
+    zoneGroup.add(edge);
+  }
+  const mat = new THREE.LineDashedMaterial({ color: 0x5566aa, dashSize: 0.3, gapSize: 0.2 });
+  for (const [label, x] of Object.entries(data.grid_axes_x)) {
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, -1.5, 0.02), new THREE.Vector3(x, 6.5, 0.02)]);
+    const line = new THREE.Line(g, mat);
+    line.computeLineDistances();
+    gridGroup.add(line);
+    gridGroup.add(textSprite(label, x, -2.1));
+  }
+  buildRoofMetrics(data);
+  refresh();
+});
+
+// ---- rooftop dimensions and areas for quoting
+const fmt = v => v.toFixed(2);
+function labelSprite(text, { size = 0.36, bg = "#fff", fg = "#1c1d1f", border = "#c78a00" } = {}) {
+  const pad = 14, fs = 44;
+  const c = document.createElement("canvas");
+  const ctx = c.getContext("2d");
+  ctx.font = `600 ${fs}px system-ui, -apple-system, sans-serif`;
+  const w = Math.ceil(ctx.measureText(text).width) + pad * 2, h = fs + pad * 1.4;
+  c.width = w; c.height = h;
+  ctx.font = `600 ${fs}px system-ui, -apple-system, sans-serif`;
+  ctx.fillStyle = bg; ctx.strokeStyle = border; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.roundRect(2, 2, w - 4, h - 4, 12); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textBaseline = "middle"; ctx.fillText(text, pad, h / 2 + 2);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+  s.scale.set(size * w / h, size, 1);
+  s.renderOrder = 20;
+  return s;
+}
+function dimLine(a, b, label, color = 0xc78a00, labelOpts = {}) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+  const dir = B.clone().sub(A).normalize();
+  const tick = new THREE.Vector3(0, 0, 1).cross(dir).normalize().multiplyScalar(0.18);
+  const pts = [A, B,
+    A.clone().add(tick), A.clone().sub(tick), B.clone().add(tick), B.clone().sub(tick)];
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  const line = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, depthTest: false }));
+  line.renderOrder = 19;
+  dimGroup.add(line);
+  const s = labelSprite(label, labelOpts);
+  s.position.copy(A.clone().add(B).multiplyScalar(0.5)).add(new THREE.Vector3(0, 0, 0.35));
+  dimGroup.add(s);
+}
+function freeArea(region, obstacles) {
+  // rasterise at 5 cm to subtract the union of obstruction footprints
+  const step = 0.05, [x0, x1] = region.x, [y0, y1] = region.y;
+  let free = 0;
+  for (let x = x0 + step / 2; x < x1; x += step)
+    for (let y = y0 + step / 2; y < y1; y += step)
+      if (!obstacles.some(o => x >= o.x[0] && x <= o.x[1] && y >= o.y[0] && y <= o.y[1])) free++;
+  return free * step * step;
+}
+let metricsText = "";
+function buildRoofMetrics(data) {
+  const byName = Object.fromEntries(data.solar_candidate_surfaces.map(s => [s.name, s]));
+  const roof = byName.main_roof, perg = byName.front_terrace_pergola;
+  const Z = data.levels.parapet_top + 0.12;
+  const rc = roof.usable_bbox, ro = roof.outer_bbox, pc = perg.usable_bbox;
+  const L = r => r.x[1] - r.x[0], W = r => r.y[1] - r.y[0];
+
+  // main roof: clear (inside parapets) and overall
+  dimLine([rc.x[0], -0.55, Z], [rc.x[1], -0.55, Z], `${fmt(L(rc))} m clear`);
+  dimLine([ro.x[0], -1.45, Z], [ro.x[1], -1.45, Z], `${fmt(L(ro))} m overall`, 0x6b7280, { border: "#9aa0a8" });
+  dimLine([rc.x[0] - 0.55, rc.y[0], Z], [rc.x[0] - 0.55, rc.y[1], Z], `${fmt(W(rc))} m clear`);
+  // pergola roof
+  dimLine([pc.x[0], -0.55, Z], [pc.x[1], -0.55, Z], `${fmt(L(pc))} m`, 0x2563eb, { border: "#2563eb" });
+  dimLine([pc.x[1] + 0.55, pc.y[0], Z], [pc.x[1] + 0.55, pc.y[1], Z], `${fmt(W(pc))} m`, 0x2563eb, { border: "#2563eb" });
+
+  const obstacles = data.objects
+    .filter(o => o.layer === "Roof" && o.kind === "obstruction" && o.bbox.z[1] > data.levels.roof_slab_top + 0.01)
+    .map(o => o.bbox);
+  const roofClear = L(rc) * W(rc), roofOverall = L(ro) * W(ro), roofFree = freeArea(rc, obstacles);
+  const pergArea = L(pc) * W(pc);
+
+  const roofLabel = labelSprite(`Main roof ${roofClear.toFixed(1)} m²`, { size: 0.55, bg: "#1c1d1f", fg: "#fff", border: "#1c1d1f" });
+  roofLabel.position.set((rc.x[0] + rc.x[1]) / 2, rc.y[0] + 1.2, Z + 0.6);
+  const pergLabel = labelSprite(`Pergola roof ${pergArea.toFixed(1)} m²`, { size: 0.55, bg: "#2563eb", fg: "#fff", border: "#2563eb" });
+  pergLabel.position.set((pc.x[0] + pc.x[1]) / 2, pc.y[0] + 1.2, Z + 0.6);
+  dimGroup.add(roofLabel, pergLabel);
+
+  const lvl = v => `+${v.toFixed(2)} m`;
+  const row = (k, v) => `<tr><td>${k}</td><td class="v">${v}</td></tr>`;
+  document.getElementById("metricsBody").innerHTML = `
+    <h3>Main roof · concrete slab</h3>
+    <div class="sub">Level ${lvl(data.levels.roof_slab_top)} · parapets 1.10 m high all round</div>
+    <table>
+      ${row("Overall (outer wall faces)", `${fmt(L(ro))} × ${fmt(W(ro))} m = ${roofOverall.toFixed(1)} m²`)}
+      ${row("Clear inside parapets", `${fmt(L(rc))} × ${fmt(W(rc))} m = ${roofClear.toFixed(1)} m²`)}
+      ${row("Free of tank, heater, skylights, hatch", `≈ ${roofFree.toFixed(1)} m²`)}
+    </table>
+    <h3 style="color:#2563eb">Front terrace pergola · steel slats</h3>
+    <div class="sub">Level ${lvl(data.levels.roof_slab_top)} · between the two side walls</div>
+    <table>
+      ${row("Span", `${fmt(L(pc))} × ${fmt(W(pc))} m = ${pergArea.toFixed(1)} m²`)}
+    </table>
+    <div class="total"><span>Both rooftops, clear</span><b>${(roofClear + pergArea).toFixed(1)} m²</b></div>
+    <div class="note">Length runs rear → street, width runs side to side. From the construction drawings, ±0.1–0.2 m. Measure on site before ordering.</div>`;
+  metricsText = [
+    "Rooftop dimensions (5 × 20 m townhouse, Đà Nẵng)",
+    `Main roof (concrete slab, ${lvl(data.levels.roof_slab_top)}, 1.10 m parapets):`,
+    `  overall ${fmt(L(ro))} × ${fmt(W(ro))} m = ${roofOverall.toFixed(1)} m²`,
+    `  clear inside parapets ${fmt(L(rc))} × ${fmt(W(rc))} m = ${roofClear.toFixed(1)} m²`,
+    `  free of fixtures ≈ ${roofFree.toFixed(1)} m²`,
+    `Front terrace pergola (steel, ${lvl(data.levels.roof_slab_top)}): ${fmt(L(pc))} × ${fmt(W(pc))} m = ${pergArea.toFixed(1)} m²`,
+    `Both rooftops, clear: ${(roofClear + pergArea).toFixed(1)} m²`,
+    "Dimensions from construction drawings, ±0.1–0.2 m.",
+  ].join("\n");
+}
+document.getElementById("copyMetrics").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(metricsText);
+  const c = document.getElementById("copied");
+  c.textContent = "copied";
+  setTimeout(() => { c.textContent = ""; }, 1500);
+});
+
+function textSprite(text, x, y) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(32, 32, 28, 0, 7); ctx.fill();
+  ctx.strokeStyle = "#5566aa"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = "#223"; ctx.font = "bold 30px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text === "street" ? "S" : text, 32, 34);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+  s.position.set(x, y, 0.5);
+  s.scale.set(0.9, 0.9, 1);
+  return s;
+}
+
+const info = document.getElementById("info");
+const ray = new THREE.Raycaster();
+let downAt = null;
+renderer.domElement.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+  const p = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(p, camera);
+  const targets = [...meshes.filter(m => m.visible), ...(zoneGroup.visible ? zoneGroup.children.filter(c => c.isMesh) : [])];
+  const hit = ray.intersectObjects(targets, false)[0];
+  if (!hit) { info.textContent = "Click an object…"; return; }
+  const o = hit.object;
+  const b = new THREE.Box3().setFromObject(o);
+  const f = v => v.toFixed(2).padStart(6);
+  const pt = hit.point;
+  info.textContent =
+    `${o.userData.name || o.name}\n` +
+    (o.userData.kind ? `kind:  ${o.userData.kind}\n` : "") +
+    (o.userData.layer ? `layer: ${o.userData.layer}\n` : "") +
+    `x: ${f(b.min.x)} … ${f(b.max.x)} m\n` +
+    `y: ${f(b.min.y)} … ${f(b.max.y)} m\n` +
+    `z: ${f(b.min.z)} … ${f(b.max.z)} m\n` +
+    `clicked at (${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}, ${pt.z.toFixed(2)})` +
+    (o.userData.info ? `\n${o.userData.info.note}` : "");
+});
+
+addEventListener("resize", () => {
+  fitFov();
+  renderer.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 </script>
 </body>
 </html>

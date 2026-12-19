@@ -12,7 +12,8 @@ battery and inverter go, and how the cables run between them.
 | `house.blend` | Blender scene. Collections: `Site`, `Floor 1`, `Floor 2`, `Floor 3`, `Roof`. Cameras for each preview. |
 | `house.glb` | glTF export (Y-up), with custom properties kept as node `extras`. |
 | `house_data.json` | Machine-readable facts: levels, grid axes, candidate surfaces, battery locations, electrical points, bounding boxes of every tagged object. **Read this first.** |
-| `web/` | Browser viewer (`index.html`, plus copies of `house.glb` and `house_data.json`). |
+| `index.html` | Browser viewer (three.js), published at https://manhtai.github.io/house/. Loads `web/house.glb` and `web/house_data.json`. Open it with `?dims` to start in the rooftop-dimensions view. |
+| `web/` | Copies of `house.glb` and `house_data.json` that the viewer loads, plus a redirect from the old viewer URL. |
 | `renders/` | PNG previews (street, aerial, rear, roof overhang, cutaway, floor plans). |
 
 The drawings are in `~/Library/Mobile Documents/com~apple~CloudDocs/House/`:
@@ -29,13 +30,15 @@ None of the PDFs have a usable text layer. Render pages to PNG (PyMuPDF via `uv 
 /Applications/Blender.app/Contents/MacOS/Blender --background --python build_house.py -- --render
 
 # view in a browser at http://localhost:8765
-python3 -m http.server 8765 -d web
+python3 -m http.server 8765
 ```
 
 The viewer loads three.js from jsDelivr, so it needs internet access. Clicking an object shows its
 extents in house coordinates. Layer toggles, a cutaway and solar overlays are in the panel on the left.
 The date and time sliders place the sun with a NOAA approximation for the site and cast real-time
 shadows, so you can check panel shading. A red arrow beside the street marks north.
+The **Rooftop dimensions** toggle draws lengths and widths on the main roof and the front pergola roof.
+Its panel gives overall, clear and fixture-free areas, and a button copies them as text for a quote.
 
 ## Coordinate system (metres)
 
