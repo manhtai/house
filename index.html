@@ -279,7 +279,7 @@ new GLTFLoader().load("web/house.glb", gltf => {
   refresh();
 });
 
-fetch("web/house_data.json").then(r => r.json()).then(data => {
+fetch("web/house_data.json", { cache: "no-cache" }).then(r => r.json()).then(data => {
   if (data.coordinates.north_bearing_of_plus_x_deg != null) NORTH_BEARING_X = data.coordinates.north_bearing_of_plus_x_deg;
   updateSun();
   drawCompass();
