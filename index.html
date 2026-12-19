@@ -63,7 +63,7 @@
   <div id="layers"></div>
   <h2>Sample solar layout</h2>
   <label><input type="checkbox" id="layer-Solar" checked> PV pergola · 8 × 600 Wp = 4.8 kWp</label>
-  <label><input type="checkbox" id="layer-Battery" checked> Battery + inverter cabinet</label>
+  <label><input type="checkbox" id="layer-Battery" checked> Battery 16 kWh + inverter (front yard)</label>
   <h2>Overlays</h2>
   <label><input type="checkbox" id="cutaway"> Cutaway (hide grid-B side)</label>
   <label><input type="checkbox" id="zones" checked> Solar candidate surfaces</label>
@@ -76,7 +76,7 @@
   <div id="sunInfo" style="color:#667;font-size:12px"></div>
   <h2>Views</h2>
   <button data-view="street">Street</button><button data-view="aerial">Aerial</button>
-  <button data-view="rear">Rear</button><button data-view="roof">Roof</button>
+  <button data-view="rear">Rear</button><button data-view="roof">Roof</button><button data-view="battery">Battery</button>
 </div>
 
 <div id="legend" class="panel">
@@ -204,6 +204,7 @@ const VIEWS = {
   aerial: [[34, -16, 24], [10, 2.5, 5]],
   rear:   [[-13, -10, 17], [7, 2.5, 6]],
   roof:   [[10, -9, 28], [10, 2.5, 11]],
+  battery: [[19.4, 3.9, 2.4], [15.9, 0.45, 0.9]],
   dims:   [[10.6, -10.5, 35], [10.6, 2.2, 9.5]],
 };
 function setView(name) {

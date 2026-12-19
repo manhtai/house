@@ -147,8 +147,27 @@
     "pitch_deg": 10.0,
     "faces_bearing_deg": 195,
     "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
-    "battery_cabinet": "outdoor LFP battery + hybrid inverter, 1.8 x 0.6 x 1.4 m, along the grid-B parapet, x 4.2-6.0",
+    "battery": "16 kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, model TBC) on a plinth + wall-mounted hybrid inverter, in the front yard's grid-A corner under the floor-2 cantilever (x 15.65-16.9, y 0.2-0.7), ~2 m from TD-T1 through the front wall",
+    "battery_why": "north-facing and shaded, rain-covered by the floor-2 slab, short AC run to TD-T1 and the grid entry, ground level for install and service, out of the door-to-gate path; needs a raised plinth (flooding) and a guard rail (vehicles)",
+    "dc_route": "PV strings run ~30 m from the terrace to the front grid-A corner (the route ../rooftop v3 planned for its feeders)",
     "status": "concept only; steel sizes are trial sizes and not checked for this scheme"
+  },
+  "battery_location": {
+    "name": "front_yard_grid_A_corner",
+    "bbox": {
+      "x": [
+        15.6,
+        16.9
+      ],
+      "y": [
+        0.2,
+        0.7
+      ],
+      "z": [
+        -0.35,
+        1.9
+      ]
+    }
   },
   "battery_candidate_locations": [
     {
@@ -266,44 +285,6 @@
         "z": [
           1.25,
           1.85
-        ]
-      }
-    },
-    {
-      "name": "ac_outdoor_OD03_T2",
-      "kind": "ac_outdoor_unit",
-      "layer": "Floor 3",
-      "bbox": {
-        "x": [
-          2.0,
-          2.8
-        ],
-        "y": [
-          0.2,
-          0.5
-        ],
-        "z": [
-          7.5,
-          8.05
-        ]
-      }
-    },
-    {
-      "name": "ac_outdoor_OD02_T2",
-      "kind": "ac_outdoor_unit",
-      "layer": "Floor 3",
-      "bbox": {
-        "x": [
-          14.0,
-          14.8
-        ],
-        "y": [
-          0.2,
-          0.5
-        ],
-        "z": [
-          7.5,
-          8.05
         ]
       }
     },
@@ -1391,78 +1372,154 @@
       }
     },
     {
-      "name": "battery_cabinet_skid",
+      "name": "battery_plinth",
       "kind": "pv_structure",
       "layer": "Battery",
       "bbox": {
         "x": [
-          4.22,
-          5.98
+          15.6,
+          16.35
         ],
         "y": [
-          4.11,
-          4.67
+          0.2,
+          0.72
         ],
         "z": [
-          7.48,
-          7.6
+          -0.35,
+          0.15
         ]
       }
     },
     {
-      "name": "battery_cabinet_LFP",
+      "name": "battery_LFP_16kWh",
       "kind": "battery",
       "layer": "Battery",
       "bbox": {
         "x": [
-          4.2,
-          5.25
+          15.65,
+          16.3
         ],
         "y": [
-          4.09,
-          4.69
+          0.22,
+          0.67
         ],
         "z": [
-          7.6,
-          9.0
+          0.15,
+          1.1
         ]
       }
     },
     {
-      "name": "hybrid_inverter_section",
+      "name": "hybrid_inverter",
       "kind": "inverter",
       "layer": "Battery",
       "bbox": {
         "x": [
-          5.25,
-          6.0
+          16.4,
+          16.88
         ],
         "y": [
-          4.09,
-          4.69
+          0.2,
+          0.43
         ],
         "z": [
-          7.6,
-          9.0
+          0.8,
+          1.5
         ]
       }
     },
     {
-      "name": "battery_cabinet_rain_hood",
+      "name": "ac_dc_isolators",
       "kind": "pv_structure",
       "layer": "Battery",
       "bbox": {
         "x": [
-          4.16,
-          6.04
+          16.45,
+          16.83
         ],
         "y": [
-          4.01,
-          4.73
+          0.2,
+          0.32
         ],
         "z": [
-          9.0,
-          9.04
+          1.6,
+          1.9
+        ]
+      }
+    },
+    {
+      "name": "battery_guard_rail",
+      "kind": "pv_structure",
+      "layer": "Battery",
+      "bbox": {
+        "x": [
+          15.55,
+          16.92
+        ],
+        "y": [
+          0.88,
+          0.94
+        ],
+        "z": [
+          0.25,
+          0.31
+        ]
+      }
+    },
+    {
+      "name": "battery_guard_post_1",
+      "kind": "pv_structure",
+      "layer": "Battery",
+      "bbox": {
+        "x": [
+          15.55,
+          15.61
+        ],
+        "y": [
+          0.88,
+          0.94
+        ],
+        "z": [
+          -0.35,
+          0.31
+        ]
+      }
+    },
+    {
+      "name": "battery_guard_post_2",
+      "kind": "pv_structure",
+      "layer": "Battery",
+      "bbox": {
+        "x": [
+          16.21,
+          16.27
+        ],
+        "y": [
+          0.88,
+          0.94
+        ],
+        "z": [
+          -0.35,
+          0.31
+        ]
+      }
+    },
+    {
+      "name": "battery_guard_post_3",
+      "kind": "pv_structure",
+      "layer": "Battery",
+      "bbox": {
+        "x": [
+          16.86,
+          16.92
+        ],
+        "y": [
+          0.88,
+          0.94
+        ],
+        "z": [
+          -0.35,
+          0.31
         ]
       }
     },
