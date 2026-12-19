@@ -345,34 +345,44 @@
       "name": "cable_ac_TD_T1_to_inverter",
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
       "spec": "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, PE, shielded RS485 pair",
-      "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall and the inside of the front parapet, over the white box's side wall, down the open void in the corner between the flat timber-clad window wall and the white box side, under the porch soffit to the front wall, one core through the pier above door D1, and down inside to TD-T1",
-      "length_m": 14.7,
-      "length_with_slack_m": 16.2,
+      "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner between the flat timber-clad window wall and the white box side, under the porch soffit to the front wall, one core through the pier above door D1, and down inside to TD-T1",
+      "length_m": 15.3,
+      "length_with_slack_m": 16.8,
       "points": [
         [
           15.78,
-          4.7,
-          8.5
+          4.72,
+          8.1
         ],
         [
-          16.6,
-          4.7,
-          8.5
+          15.8,
+          4.77,
+          8.1
         ],
         [
-          16.6,
-          1.95,
-          8.5
+          16.67,
+          4.77,
+          8.1
+        ],
+        [
+          16.67,
+          2.03,
+          8.1
         ],
         [
           16.49,
-          1.95,
-          8.5
+          2.03,
+          8.1
+        ],
+        [
+          16.49,
+          2.03,
+          8.445
         ],
         [
           16.49,
           1.87,
-          8.5
+          8.445
         ],
         [
           16.49,

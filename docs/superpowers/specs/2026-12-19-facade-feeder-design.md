@@ -22,8 +22,8 @@ The run uses one heavy-duty PVC conduit (D40–50), UV-stable and painted to mat
 - the shielded RS485 smart-meter pair
 
 Path:
-1. From the inverter, along the B wall to the front parapet. It runs above the planter, along the inside face of the front parapet, to the A corner.
-2. Over the white box's side wall, then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street; the owner picked this corner.
+1. From the inverter's lower right side, along the face of wall B just above the planter (z ≈ 8.1), then along the corner between the planter top and the inside of the front parapet, hidden by the plants.
+2. Up the terrace face of the white box's reinforced-concrete side wall and over its 0.1 m top (no coring), then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street; the owner picked this corner.
 3. Under the porch soffit (z ≈ 3.45) to the front wall.
 4. Through the solid pier of the front wall above door D1 (y 0.2–0.7), with one core hole.
 5. Down into TĐ-T1.

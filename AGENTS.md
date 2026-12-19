@@ -170,9 +170,10 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 
 **Grid connection** (`electrical.grid_connection` and `electrical.retrofit`; owner, Dec 2026). The house is finished. Bill savings come first, essentials stay on during outages, and visible conduit is OK.
 - **Supply:** the existing buried service still feeds TĐ-T1. A smart meter (CT) on TĐ-T1's incoming main lets the inverter offset whole-house use. Zero export until EVN approves.
-- **Inverter feeder (14.7 m, surface-mounted on the facade):**
-  - From the inverter, along the B wall and the inside of the front parapet above the planter, to the A corner.
-  - Over the white box's side wall, then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street.
+- **Inverter feeder (15.3 m, surface-mounted on the facade):**
+  - From the inverter's lower right side, along the face of wall B just above the planter (z ≈ 8.1).
+  - Along the corner between the planter top and the inside of the front parapet, hidden by the plants.
+  - Up the terrace face of the white box's reinforced-concrete side wall and over its 0.1 m top (no coring), then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street.
   - Under the porch soffit (z ≈ 3.45) to the front wall, along it to the pier.
   - One core hole through the front-wall pier above door D1 (y 0.2–0.7), then down inside to TĐ-T1.
   - Conduit: one heavy-duty PVC D40–50, UV-stable and painted.
@@ -200,7 +201,7 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 | Route | Length | What it carries |
 |---|---|---|
 | `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
-| `cable_ac_TD_T1_to_inverter` | 14.7 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
+| `cable_ac_TD_T1_to_inverter` | 15.3 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
 | `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |

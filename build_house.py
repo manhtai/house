@@ -412,7 +412,7 @@ box("f3_front_wall_A", 13.45, 16.9, 0, 0.2, L3, TOP, "stone", F)
 box("f3_front_wall_B", 13.45, 16.9, 4.8, 5.0, L3, TOP, "white", F, tags=B)
 box("f3_stone_fin_face", 16.9, 16.93, 0, 0.2, L2 - 0.4, TOP, "stone", F)
 box("f3_front_parapet", 16.7, 16.9, 2.0, 4.8, L3, 8.42, "white", F)
-box("f3_front_parapet_A", *WC2_FRONT, 0.2, RECESS_Y[1], L3, 8.42, "white", F)
+box("f3_front_parapet_A", *WC2_FRONT, 0.2, 2.0, L3, 8.42, "white", F)
 box("f3_planter", 16.2, 16.7, 2.0, 4.8, L3, L3 + 0.5, "white", F)
 
 box("f3_guard", 8.7, 10.35, 1.33, 1.35, L3, L3 + 0.95, "glass", F)
@@ -635,15 +635,16 @@ cable("cable_service_meter_to_TD_T1",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
 cable("cable_ac_TD_T1_to_inverter",
-      [(inv_x1, 4.70, 8.50), (16.60, 4.70, 8.50), (16.60, 1.95, 8.50), (16.49, 1.95, 8.50), (16.49, 1.87, 8.50),
-       (16.49, 1.87, 3.45), (14.35, 1.87, 3.45), (14.35, 0.48, 3.45), (13.75, 0.48, 3.45), (13.75, 0.30, 3.45),
+      [(inv_x1, 4.72, 8.10), (15.80, 4.77, 8.10), (16.67, 4.77, 8.10), (16.67, 2.03, 8.10), (16.49, 2.03, 8.10),
+       (16.49, 2.03, 8.445), (16.49, 1.87, 8.445), (16.49, 1.87, 3.45), (14.35, 1.87, 3.45), (14.35, 0.48, 3.45), (13.75, 0.48, 3.45), (13.75, 0.30, 3.45),
        (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
       "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
       "PE, shielded RS485 pair",
       "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall "
-      "and the inside of the front parapet, over the white box's side wall, down the open void in the corner "
+      "face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white "
+      "box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner "
       "between the flat timber-clad window wall and the white box side, under the porch soffit to the front "
       "wall, one core through the pier above door D1, and down inside to TD-T1")
 cable("cable_pv_dc_array_to_isolator",
