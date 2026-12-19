@@ -154,7 +154,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 | `f3_front_service_shaft` | 3 | 13.45–13.85 | 0.2–0.5 | front-terrace water risers (cold, hot, roof tank) and a drain stack |
 
 The shafts don't stack in one line: the front chain steps from x 13.45 (floor 3) to 15.0 (floor 2) to 14.3 (floor 1), with pipes crossing in the ceilings.
-The ME has no electrical shaft: house power rises in wall conduits through the TĐ-T2 / TĐ-T3 stack at the stair core. The inverter feeder is the one exception, using the front chain (see "Grid connection").
+The ME has no electrical shaft: house power rises in wall conduits through the TĐ-T2 / TĐ-T3 stack at the stair core. The inverter feeder doesn't use them either; it runs on the facade.
 
 **Vertical routes:** the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5.
 
@@ -168,29 +168,39 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 - **Heavy loads** (the hob and the water heaters) stay on the grid side.
 - **Zero export** until EVN approves.
 
-**Grid connection** (`electrical.grid_connection`):
-- **Supply side:** the existing buried service feeds TĐ-T1.
-- **Inverter feeder (TĐ-T1 → inverter and back, 20 m):** it runs up the **front service-shaft chain**:
-  - Through wall A and the solid pier of the front wall (y 0.2–0.7, clear of door D1), then into the porch shaft.
-  - Up into the WC 02 shaft. The two shafts overlap at x 15.0–15.4, so the run is straight.
-  - Across the WC 02 ceiling to the floor-3 front shaft, beside the drain stack's slab sleeve.
-  - Up that shaft on the side away from the water risers, out of its side at the top onto the terrace, then above the altar-room door head to the B corner.
-- **Why the shafts:** the house is built, and pulling a conduit up existing shafts beats chasing slabs and walls. It is also 3 m shorter than the ME path.
-- **Rules for sharing a plumbing shaft:**
-  - The cable gets its own heavy-duty PVC or steel conduit, never loose in the shaft.
-  - Fix it to the shaft wall opposite the water pipes, and keep it clear of pipe joints and drain cleanouts.
-  - Fire-stop and seal the slab crossings, especially the crossing under the terrace's waterproofing.
-- **Before committing to it:** open the shafts and check the real free space. The hollows here are estimates from 1:100 plans, and the ones on floors 1–2 are only about 0.1 m deep.
-- **Fallback if the shafts are full (23 m):** the ME sub-board feeder path (sheet E 11). It runs up wall A, through the floor-2 slab to the TĐ-T2 / TĐ-T3 stack at the stair core (x ≈ 10.6, y ≈ 1.9), then along the floor-3 floor to the altar-room front wall. If the slabs are already poured, use surface trunking.
-- **Loads:** with about 58 m from the meter to the loads (18 + 2 × 20), wiring essential loads only through the inverter suits this best.
-- **Rejected (owner, Dec 2026):** a direct span from the pole meter to the front terrace. Don't propose it again.
+**Grid connection** (`electrical.grid_connection` and `electrical.retrofit`; owner, Dec 2026). The house is finished. Bill savings come first, essentials stay on during outages, and visible conduit is OK.
+- **Supply:** the existing buried service still feeds TĐ-T1. A smart meter (CT) on TĐ-T1's incoming main lets the inverter offset whole-house use. Zero export until EVN approves.
+- **Inverter feeder (16.2 m, surface-mounted on the facade):**
+  - From the inverter, along the B wall and the inside of the front parapet above the planter, to the A corner.
+  - Over the parapet at the stone fin, then down the fin's outer face and the end of wall A to the porch, below the yard pergola (z ≈ 2.9).
+  - Along wall A in front of the porch shaft.
+  - One core hole through the front-wall pier (y 0.2–0.7, clear of door D1), then down into TĐ-T1.
+  - Conduit: one heavy-duty PVC D40–50, UV-stable and painted.
+- **Essentials panel:** `backup_loads_panel` + `bypass_changeover_switch` beside TĐ-T1, fed from the inverter's LOAD port. Circuit numbers follow ME sheet E 11.
+  - **On backup:** P3 living-room sockets, P4 fridge, P9 living and kitchen lighting, P11 wifi and cameras, P2 floor-3 feeder.
+  - **Grid only:** P1 floor 2 (bedroom ACs, water heater), P5 oven, P6 hob, P7/P8 bedroom 1 and its AC, P10 pump (the roof tank gravity-feeds during outages).
+  - **Backup time:** about 0.5–1 kW average, so ≈15–25 h on the 16 kWh pack with no sun.
+- **Breaking and making good** (rough Đà Nẵng labour + materials, ±50%; equipment and cable extra):
+
+  | Item | M VND |
+  |---|---|
+  | Core through the front-wall pier, plus patch | 0.2–0.4 |
+  | Facade conduit installed, clips, paint touch-up | 2–3 |
+  | TĐ-T1 / essentials panel rework (electrician) | 1–1.5 |
+  | **Total** | **≈3–5** |
+
+- **Rejected (don't propose again without new information):**
+  - **The front service-shaft chain:** ≈7–12 M plus risk. It opens both shafts, the WC 02 tiles and ceiling, and cores the terrace slab under its waterproofing.
+  - **Grid-tie at TĐ-T3:** ≈2–3 M, but outage backup can't reach the fridge on floor 1.
+  - **A direct span from the pole meter:** the owner rejected it.
+  - **The ME stair-core feeder path:** it needs chasing through finished rooms.
 
 **Cable routes** (collection `"Cables"`, `kind: "cable"`; `house_data.json → cable_routes` lists the polyline points, length, slack length, spec and route note for each):
 
 | Route | Length | What it carries |
 |---|---|---|
 | `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
-| `cable_ac_TD_T1_to_inverter` | 20.1 m | One conduit (~D40–50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It runs up the front service-shaft chain (see "Grid connection" above). |
+| `cable_ac_TD_T1_to_inverter` | 16.2 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
 | `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
