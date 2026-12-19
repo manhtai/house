@@ -254,7 +254,7 @@
     "evn_pole": "on the sidewalk in line with wall A, 3.5 m out from the gate (x 23.5, y 0.0); EVN meter on the pole ~6 m above the ground (z 5.55) (owner, Dec 2026)",
     "proposed_topology": "pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads (hob, water heaters) stay on the grid side; zero export until EVN approves",
     "grid_connection_options": {
-      "A": "via TD-T1 (default): keep the existing buried service to TD-T1, feed the inverter from TD-T1 and back. Main isolation stays at ground level, no change at the EVN meter; meter -> loads path ~46 m when the whole house runs through the inverter",
+      "A": "via TD-T1 (default): keep the existing buried service to TD-T1, feed the inverter from TD-T1 and back along the ME's TD-T2 / TD-T3 feeder path (23 m each way). Main isolation stays at ground level, no change at the EVN meter; meter -> loads path ~64 m when the whole house runs through the inverter (~3% drop at 40 A with 16 mm2 feeders), so essential loads only is the better fit",
       "B": "direct from the meter (owner, Dec 2026): from the owner's cabinet after the meter, a span straight to the front-terrace stone wall into an isolator + interlocked changeover enclosure and the inverter GRID port; the changeover output (inverter LOAD or bypass) goes back on a second span to the pole cabinet and down the existing buried service to TD-T1. No cable work inside the house; the whole house is on the inverter's LOAD port (grid pass-through rating must cover the main breaker); meter -> loads path ~43 m; emergency shut-off: TD-T1 main for the house, terrace isolator for the inverter"
     }
   },
@@ -263,8 +263,8 @@
       "name": "cable_service_meter_to_TD_T1",
       "option": "both",
       "carries": "existing service from the pole to TD-T1: in A the EVN supply after the meter; in B the house feed coming back from the terrace changeover",
-      "spec": "existing per ME: 1-phase service, typically 2 x 16 mm2 Cu/XLPE in a buried conduit (size per EVN / as built)",
-      "note": "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), up inside wall A into TD-T1; overhead vs buried TBC on site",
+      "spec": "per ME sheet E 11: CVV-1C 2 x 10 mm2 in HDPE DN32 to TD-T1's MCB-2P 50 A main",
+      "note": "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), up inside wall A into TD-T1",
       "length_m": 18.2,
       "length_with_slack_m": 20.0,
       "points": [
@@ -309,40 +309,60 @@
       "name": "cable_ac_TD_T1_to_inverter",
       "option": "A",
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> backup panel / bypass) + PE + RS485 smart-meter link",
-      "spec": "one conduit ~D50: 2 x (2 x 10 mm2 Cu) for a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; 16 mm2 PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
-      "note": "across the living-room ceiling, up inside wall B (clear of the A-side water risers and the B-wall downpipe at x 13.6), along the B wall above the battery into the inverter's side",
-      "length_m": 14.0,
-      "length_with_slack_m": 15.4,
+      "spec": "one conduit ~D50: 2 x (2 x 10 mm2 Cu) for a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
+      "note": "follows the ME feeders P1/P2 (TD-T1 -> TD-T2 / TD-T3, sheet E 11): up wall A, in the floor-2 slab to the riser at the front face of the stair core (grid 2), up past TD-T2 and TD-T3, in the floor-3 screed along TD-T3's terrace circuit to the altar-room front wall, up inside it between window S2 and door D2, out above the door head, along the terrace wall to the B corner and down to the inverter; if the slabs are already poured, run the same path in surface trunking / the false ceiling",
+      "length_m": 23.0,
+      "length_with_slack_m": 25.3,
       "points": [
         [
           13.75,
-          0.1,
+          0.26,
           1.85
         ],
         [
           13.75,
-          0.1,
-          3.55
+          0.26,
+          3.82
         ],
         [
-          13.85,
-          4.9,
-          3.55
+          13.75,
+          1.92,
+          3.82
         ],
         [
-          13.85,
-          4.9,
-          8.95
+          10.6,
+          1.92,
+          3.82
         ],
         [
-          13.85,
+          10.6,
+          1.92,
+          7.45
+        ],
+        [
+          13.35,
+          1.92,
+          7.45
+        ],
+        [
+          13.35,
+          1.92,
+          10.45
+        ],
+        [
+          13.48,
+          1.92,
+          10.45
+        ],
+        [
+          13.48,
           4.76,
-          8.95
+          10.45
         ],
         [
           15.25,
           4.76,
-          8.95
+          10.45
         ],
         [
           15.25,
@@ -406,7 +426,7 @@
       "name": "cable_return_inverter_to_pole_cabinet",
       "option": "B",
       "carries": "HOUSE feed back: changeover output (inverter LOAD or bypass) to the owner's cabinet on the pole, where it joins the existing buried service to TD-T1",
-      "spec": "aerial Cu/XLPE 2 x 16 mm2 alongside the grid-in cable on the same catenary; the terrace enclosure holds a mechanically interlocked changeover (inverter LOAD / bypass) so the two sources can never be paralleled; in the pole cabinet the buried service is moved from the meter output to this cable on a proper terminal block",
+      "spec": "aerial Cu/XLPE 2 x 10 mm2 (to match the 2 x 10 mm2 buried service) alongside the grid-in cable on the same catenary; the terrace enclosure holds a mechanically interlocked changeover (inverter LOAD / bypass) so the two sources can never be paralleled; in the pole cabinet the buried service is moved from the meter output to this cable on a proper terminal block",
       "note": "along the front parapet back to the stone wall, then the same span back to the pole cabinet; from there the existing buried service (option A's cable) carries it to TD-T1, which stays unchanged",
       "length_m": 12.3,
       "length_with_slack_m": 13.5,
@@ -780,6 +800,44 @@
         "z": [
           1.95,
           2.25
+        ]
+      }
+    },
+    {
+      "name": "sub_board_TD_T2",
+      "kind": "electrical_panel",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          10.4,
+          10.8
+        ],
+        "y": [
+          1.73,
+          1.85
+        ],
+        "z": [
+          5.1,
+          5.7
+        ]
+      }
+    },
+    {
+      "name": "sub_board_TD_T3",
+      "kind": "electrical_panel",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          10.35,
+          10.75
+        ],
+        "y": [
+          1.98,
+          2.1
+        ],
+        "z": [
+          8.6,
+          9.2
         ]
       }
     },

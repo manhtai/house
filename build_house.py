@@ -412,6 +412,9 @@ box("f3_guard", 8.7, 10.35, 1.33, 1.35, L3, L3 + 0.95, "glass", F)
 box("ac_outdoor_OD01_T1", 0.75, 1.05, 1.6, 2.4, -0.15, 0.4, "white", "Floor 1", kind="ac_outdoor_unit")
 box("main_switchboard_TD_T1", 13.55, 13.95, 0.2, 0.32, 1.25, 1.85, "metal", "Floor 1",
     kind="electrical_panel")
+# ME sheet E 02/03: the floor boards stack at the front face of the stair core, fed from TD-T1 (E 11)
+box("sub_board_TD_T2", 10.40, 10.80, 1.73, 1.85, L2 + 1.2, L2 + 1.8, "metal", "Floor 2", kind="electrical_panel")
+box("sub_board_TD_T3", 10.35, 10.75, 1.98, 2.10, L3 + 1.1, L3 + 1.7, "metal", "Floor 3", kind="electrical_panel")
 
 # ================================================================= plumbing on the front terrace (3.ME CTN-03 / CTN-07)
 # Concealed runs are modelled inside the walls/slab so agents can see where not to drill.
@@ -596,18 +599,24 @@ cable("cable_service_meter_to_TD_T1",
        (19.6, 0.6, -0.75), (14.4, 0.6, -0.75), (TD[0], TD[1], -0.75), (TD[0], TD[1], 1.25)],
       0.025, "cable_service", "existing service from the pole to TD-T1: in A the EVN supply after the meter; "
       "in B the house feed coming back from the terrace changeover",
-      "existing per ME: 1-phase service, typically 2 x 16 mm2 Cu/XLPE in a buried conduit (size per EVN / as built)",
+      "per ME sheet E 11: CVV-1C 2 x 10 mm2 in HDPE DN32 to TD-T1's MCB-2P 50 A main",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
-      "up inside wall A into TD-T1; overhead vs buried TBC on site", option="both")
+      "up inside wall A into TD-T1", option="both")
+RISER = (10.60, 1.92)
 cable("cable_ac_TD_T1_to_inverter",
-      [(TD[0], TD[1], 1.85), (TD[0], TD[1], 3.55), (13.85, 4.90, 3.55), (13.85, 4.90, 8.95), (13.85, 4.76, 8.95),
-       (15.25, 4.76, 8.95), (15.25, 4.70, 8.40), (inv_x0, 4.70, 8.40)],
+      [(TD[0], 0.26, 1.85), (TD[0], 0.26, L2 - 0.08), (TD[0], RISER[1], L2 - 0.08), (RISER[0], RISER[1], L2 - 0.08),
+       (RISER[0], RISER[1], L3 - 0.05), (13.35, RISER[1], L3 - 0.05), (13.35, RISER[1], 10.45),
+       (13.48, RISER[1], 10.45), (13.48, 4.76, 10.45), (15.25, 4.76, 10.45), (15.25, 4.70, 8.40),
+       (inv_x0, 4.70, 8.40)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> backup panel / bypass) + PE + RS485 smart-meter link",
       "one conduit ~D50: 2 x (2 x 10 mm2 Cu) for a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; "
-      "16 mm2 PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
-      "across the living-room ceiling, up inside wall B (clear of the A-side water risers and the B-wall downpipe "
-      "at x 13.6), along the B wall above the battery into the inverter's side", option="A")
+      "PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
+      "follows the ME feeders P1/P2 (TD-T1 -> TD-T2 / TD-T3, sheet E 11): up wall A, in the floor-2 slab to the riser "
+      "at the front face of the stair core (grid 2), up past TD-T2 and TD-T3, in the floor-3 screed along TD-T3's "
+      "terrace circuit to the altar-room front wall, up inside it between window S2 and door D2, out above the door "
+      "head, along the terrace wall to the B corner and down to the inverter; if the slabs are already poured, run "
+      "the same path in surface trunking / the false ceiling", option="A")
 ISO_B = dict(x=(15.86, 16.30), y=(4.64, 4.80), z=(8.45, 9.05))
 box("grid_isolator_changeover_option_B", *ISO_B["x"], *ISO_B["y"], *ISO_B["z"], "metal", "Cables",
     kind="electrical_panel")
@@ -629,7 +638,7 @@ cable("cable_return_inverter_to_pole_cabinet",
        (16.99, 0.12, 8.85), (METER_SIDE_X, 0.05, POLE["meter_z"] - 0.15)],
       0.022, "cable_ac", "HOUSE feed back: changeover output (inverter LOAD or bypass) to the owner's cabinet on the pole, "
       "where it joins the existing buried service to TD-T1",
-      "aerial Cu/XLPE 2 x 16 mm2 alongside the grid-in cable on the same catenary; the terrace enclosure holds a "
+      "aerial Cu/XLPE 2 x 10 mm2 (to match the 2 x 10 mm2 buried service) alongside the grid-in cable on the same catenary; the terrace enclosure holds a "
       "mechanically interlocked changeover (inverter LOAD / bypass) so the two sources can never be paralleled; "
       "in the pole cabinet the buried service is moved from the meter output to this cable on a proper terminal block",
       "along the front parapet back to the stone wall, then the same span back to the pole cabinet; from there "
@@ -804,9 +813,10 @@ def write_house_data():
                                   "backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads "
                                   "(hob, water heaters) stay on the grid side; zero export until EVN approves"),
             "grid_connection_options": {
-                "A": ("via TD-T1 (default): keep the existing buried service to TD-T1, feed the inverter from TD-T1 and back. "
-                      "Main isolation stays at ground level, no change at the EVN meter; meter -> loads path ~46 m when "
-                      "the whole house runs through the inverter"),
+                "A": ("via TD-T1 (default): keep the existing buried service to TD-T1, feed the inverter from TD-T1 and back "
+                      "along the ME's TD-T2 / TD-T3 feeder path (23 m each way). Main isolation stays at ground level, no "
+                      "change at the EVN meter; meter -> loads path ~64 m when the whole house runs through the inverter "
+                      "(~3% drop at 40 A with 16 mm2 feeders), so essential loads only is the better fit"),
                 "B": ("direct from the meter (owner, Dec 2026): from the owner's cabinet after the meter, a span straight to "
                       "the front-terrace stone wall into an isolator + interlocked changeover enclosure and the inverter GRID "
                       "port; the changeover output (inverter LOAD or bypass) goes back on a second span to the pole cabinet "

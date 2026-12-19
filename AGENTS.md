@@ -110,7 +110,8 @@ The side walls at y=0 and y=5 are boundary walls: neighbours are built right up 
 Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacity is unverified.
 
 **Electrical** (from 3.ME, sheet "Mặt bằng cấp nguồn tầng 1"):
-- Main switchboard **TĐ-T1** (`main_switchboard_TD_T1`): on the grid-A wall of the living room, about 0.4 m inside the front wall, x ≈ 13.75, mounted at H = 1.5 m.
+- Main switchboard **TĐ-T1** (`main_switchboard_TD_T1`): on the grid-A wall of the living room, about 0.4 m inside the front wall, x ≈ 13.75, mounted at H = 1.5 m. Its main is an MCB-2P 50 A (sheet E 11).
+- Sub-boards **TĐ-T2** (floor 2, H 1.5) and **TĐ-T3** (floor 3, H 1.4) (`sub_board_TD_T2/T3`): stacked at the front face of the stair core (grid 2, x ≈ 10.6, y ≈ 1.9). Each is fed from TĐ-T1 on a 32 A MCB with CV 2 × 6 mm². This stack is the ME's electrical riser.
 - Grid supply: comes in from the street (x = 20) along the A side of the front yard.
 - Earthing: 4 rods in the front yard, near x 16.4 / 19.4, y 0.8 / 4.2.
 - Roof: two spare power points (`power_point_*`), for a booster pump and for water treatment.
@@ -156,9 +157,16 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 **Two grid-connection options** (`electrical.grid_connection_options`; each cable carries `option`: `A`, `B` or `both`, and the viewer has an A/B switch):
 
 - **A, via TĐ-T1 (default):**
-  - **Route:** the existing buried service feeds TĐ-T1. A feeder runs up to the inverter, and the load comes back down the same riser.
-  - **Pros:** no change at the EVN meter, and the main isolation stays at ground level.
-  - **Cons:** with whole-house wiring, the power path from the meter to the loads is about 46 m.
+  - **Route:** the existing buried service feeds TĐ-T1. The inverter feeder follows the ME's own sub-board feeders (sheet E 11: TĐC → TĐ-T2 / TĐ-T3, CV 2 × 6 mm² in PVC D32 / D25):
+    - up wall A, then in the floor-2 slab to the riser at the front face of the stair core (grid 2, x ≈ 10.6, y ≈ 1.9)
+    - up past `sub_board_TD_T2` (floor 2, H 1.5) and `sub_board_TD_T3` (floor 3, H 1.4)
+    - in the floor-3 screed along TĐ-T3's terrace circuit to the altar-room front wall
+    - up inside that wall between window S2 and door D2, out above the door head, then along the terrace to the B corner
+  - **If the slabs are already poured:** run the same path in surface trunking or the false ceiling.
+  - **Pros:** no change at the EVN meter, the main isolation stays at ground level, and the route stays in the ME's electrical chase.
+  - **Cons:** the feeder is 23 m each way, so whole-house wiring gives a meter-to-loads path of about 64 m (≈3% drop at 40 A with 16 mm²). Essential-loads wiring suits it better.
+  - **Don't use** the front A-corner shaft on floor 3 (x ≈ 13.5–13.9, y 0.2–0.5): per CTN-03/07 it is the plumbing shaft.
+
 - **B, direct from the meter (owner's plan, Dec 2026):**
   - **Route:**
     - **Grid in:** the owner's own cabinet after the EVN meter feeds a span straight from the meter box (not up the pole), about 6.8 m, rising to an anchor on the front-terrace stone wall (wall A).
@@ -178,10 +186,10 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 
 | Route | Length | What it carries |
 |---|---|---|
-| `cable_service_meter_to_TD_T1` (both) | 18.2 m | The existing service from the pole cabinet to TĐ-T1 (per ME). In A it carries the EVN supply after the meter; in B, the house feed coming back from the terrace changeover. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. Whether the real service is overhead or buried is TBC on site. |
-| `cable_ac_TD_T1_to_inverter` (A) | 14.0 m | One conduit (~D50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It crosses the living-room ceiling, runs up inside wall B (clear of the A-side water risers and the B-wall downpipe), and runs along the B wall above the battery. |
+| `cable_service_meter_to_TD_T1` (both) | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. In A it carries the EVN supply after the meter; in B, the house feed coming back from the terrace changeover. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
+| `cable_ac_TD_T1_to_inverter` (A) | 23.0 m | One conduit (~D50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It follows the ME's TĐ-T2 / TĐ-T3 feeder path through the stair-core riser and the altar-room front wall (see option A above).
 | `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
-| `cable_grid_meter_to_inverter_direct` (B only) | 12.6 m | Grid in: aerial 2 × 16 mm² Cu/XLPE from the meter cabinet to the stone wall, then over the front parapet and along the B wall to the isolator/changeover and the inverter. |
+| `cable_grid_meter_to_inverter_direct` (B only) | 12.6 m | Grid in: aerial 2 × 10 mm² Cu/XLPE from the meter cabinet to the stone wall, then over the front parapet and along the B wall to the isolator/changeover and the inverter. |
 | `cable_return_inverter_to_pole_cabinet` (B only) | 12.3 m | The house feed: changeover output back on the same catenary to the pole cabinet, where it joins the existing buried service. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
