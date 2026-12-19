@@ -61,6 +61,9 @@
   <h1>House 3D model</h1>
   <h2>Layers</h2>
   <div id="layers"></div>
+  <h2>Sample solar layout</h2>
+  <label><input type="checkbox" id="layer-Solar" checked> PV pergola · 8 × 600 Wp = 4.8 kWp</label>
+  <label><input type="checkbox" id="layer-Battery" checked> Battery + inverter cabinet</label>
   <h2>Overlays</h2>
   <label><input type="checkbox" id="cutaway"> Cutaway (hide grid-B side)</label>
   <label><input type="checkbox" id="zones" checked> Solar candidate surfaces</label>
@@ -220,8 +223,8 @@ const EQUIP_COLORS = {
   electrical_panel: 0x9b51e0, power_point: 0x9b51e0,
   pv_array: 0x1f3a93, battery: 0x2fb36b, inverter: 0xff8a1f,
 };
-const LAYERS = ["Site", "Floor 1", "Floor 2", "Floor 3", "Roof", "Solar"];
-const layerVisible = Object.fromEntries(LAYERS.map(l => [l, true]));
+const LAYERS = ["Site", "Floor 1", "Floor 2", "Floor 3", "Roof"];
+const layerVisible = Object.fromEntries([...LAYERS, "Solar", "Battery"].map(l => [l, true]));
 const meshes = [];
 const zoneGroup = new THREE.Group();
 const gridGroup = new THREE.Group();
@@ -250,6 +253,8 @@ for (const l of LAYERS) {
   lab.firstChild.addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
   layersDiv.appendChild(lab);
 }
+for (const l of ["Solar", "Battery"])
+  document.getElementById(`layer-${l}`).addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
 for (const id of ["cutaway", "zones", "equipment", "grid"])
   document.getElementById(id).addEventListener("change", refresh);
 document.getElementById("dims").addEventListener("change", e => {

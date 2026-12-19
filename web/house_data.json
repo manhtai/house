@@ -137,6 +137,19 @@
       "note": "south-facing and open to the sun, except for the parapets and whatever stands on the neighbouring rear lot (unknown)"
     }
   ],
+  "sample_pv_layout": {
+    "source": "../rooftop v3 (Option D), scripts/build_pergola.py",
+    "modules": 8,
+    "module_wp": 600,
+    "kwp": 4.8,
+    "module_size_mm": "2278 x 1134 x 35 (type TBC)",
+    "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
+    "pitch_deg": 10.0,
+    "faces_bearing_deg": 195,
+    "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
+    "battery_cabinet": "outdoor LFP battery + hybrid inverter, 1.8 x 0.6 x 1.4 m, along the grid-B parapet, x 4.2-6.0",
+    "status": "concept only; steel sizes are trial sizes and not checked for this scheme"
+  },
   "battery_candidate_locations": [
     {
       "name": "porch",
@@ -291,6 +304,1165 @@
         "z": [
           7.5,
           8.05
+        ]
+      }
+    },
+    {
+      "name": "pv_column_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.265,
+          1.385
+        ],
+        "y": [
+          0.64,
+          0.76
+        ],
+        "z": [
+          7.48,
+          9.79
+        ]
+      }
+    },
+    {
+      "name": "pv_column_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.265,
+          1.385
+        ],
+        "y": [
+          2.44,
+          2.56
+        ],
+        "z": [
+          7.48,
+          9.79
+        ]
+      }
+    },
+    {
+      "name": "pv_column_3",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.265,
+          1.385
+        ],
+        "y": [
+          4.24,
+          4.36
+        ],
+        "z": [
+          7.48,
+          9.79
+        ]
+      }
+    },
+    {
+      "name": "pv_column_4",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.99,
+          4.11
+        ],
+        "y": [
+          0.115,
+          0.235
+        ],
+        "z": [
+          7.48,
+          10.271
+        ]
+      }
+    },
+    {
+      "name": "pv_column_5",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.99,
+          4.11
+        ],
+        "y": [
+          4.765,
+          4.885
+        ],
+        "z": [
+          7.48,
+          10.271
+        ]
+      }
+    },
+    {
+      "name": "pv_beam_rear",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.275,
+          1.375
+        ],
+        "y": [
+          0.6,
+          4.4
+        ],
+        "z": [
+          9.79,
+          9.89
+        ]
+      }
+    },
+    {
+      "name": "pv_beam_mid",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          4.0,
+          4.1
+        ],
+        "y": [
+          0.04,
+          4.96
+        ],
+        "z": [
+          10.271,
+          10.371
+        ]
+      }
+    },
+    {
+      "name": "pv_ledger_on_wall",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          6.2,
+          6.3
+        ],
+        "y": [
+          0.6,
+          4.9
+        ],
+        "z": [
+          10.74,
+          10.84
+        ]
+      }
+    },
+    {
+      "name": "pv_rafter_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.0,
+          6.216
+        ],
+        "y": [
+          0.655,
+          0.745
+        ],
+        "z": [
+          9.834,
+          10.84
+        ]
+      }
+    },
+    {
+      "name": "pv_rafter_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.0,
+          6.216
+        ],
+        "y": [
+          2.455,
+          2.545
+        ],
+        "z": [
+          9.834,
+          10.84
+        ]
+      }
+    },
+    {
+      "name": "pv_rafter_3",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.0,
+          6.216
+        ],
+        "y": [
+          4.255,
+          4.345
+        ],
+        "z": [
+          9.834,
+          10.84
+        ]
+      }
+    },
+    {
+      "name": "pv_purlin_1_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.483,
+          1.553
+        ],
+        "y": [
+          0.1,
+          4.9
+        ],
+        "z": [
+          10.01,
+          10.08
+        ]
+      }
+    },
+    {
+      "name": "pv_purlin_1_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          2.739,
+          2.809
+        ],
+        "y": [
+          0.1,
+          4.9
+        ],
+        "z": [
+          10.232,
+          10.301
+        ]
+      }
+    },
+    {
+      "name": "pv_purlin_2_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.746,
+          3.816
+        ],
+        "y": [
+          0.1,
+          4.9
+        ],
+        "z": [
+          10.409,
+          10.479
+        ]
+      }
+    },
+    {
+      "name": "pv_purlin_2_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.003,
+          5.072
+        ],
+        "y": [
+          0.1,
+          4.9
+        ],
+        "z": [
+          10.631,
+          10.7
+        ]
+      }
+    },
+    {
+      "name": "pv_module_01",
+      "kind": "pv_array",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.041,
+          3.231
+        ],
+        "y": [
+          0.232,
+          1.306
+        ],
+        "z": [
+          10.002,
+          10.419
+        ]
+      }
+    },
+    {
+      "name": "pv_module_01_frame0",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          3.261
+        ],
+        "y": [
+          0.202,
+          0.232
+        ],
+        "z": [
+          9.997,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_01_frame1",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          3.261
+        ],
+        "y": [
+          1.306,
+          1.336
+        ],
+        "z": [
+          9.997,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_01_frame2",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          1.047
+        ],
+        "y": [
+          0.202,
+          1.336
+        ],
+        "z": [
+          9.997,
+          10.037
+        ]
+      }
+    },
+    {
+      "name": "pv_module_01_frame3",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.225,
+          3.261
+        ],
+        "y": [
+          0.202,
+          1.336
+        ],
+        "z": [
+          10.388,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_02",
+      "kind": "pv_array",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.041,
+          3.231
+        ],
+        "y": [
+          1.386,
+          2.46
+        ],
+        "z": [
+          10.002,
+          10.419
+        ]
+      }
+    },
+    {
+      "name": "pv_module_02_frame0",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          3.261
+        ],
+        "y": [
+          1.356,
+          1.386
+        ],
+        "z": [
+          9.997,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_02_frame1",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          3.261
+        ],
+        "y": [
+          2.46,
+          2.49
+        ],
+        "z": [
+          9.997,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_02_frame2",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          1.047
+        ],
+        "y": [
+          1.356,
+          2.49
+        ],
+        "z": [
+          9.997,
+          10.037
+        ]
+      }
+    },
+    {
+      "name": "pv_module_02_frame3",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.225,
+          3.261
+        ],
+        "y": [
+          1.356,
+          2.49
+        ],
+        "z": [
+          10.388,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_03",
+      "kind": "pv_array",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.041,
+          3.231
+        ],
+        "y": [
+          2.54,
+          3.614
+        ],
+        "z": [
+          10.002,
+          10.419
+        ]
+      }
+    },
+    {
+      "name": "pv_module_03_frame0",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          3.261
+        ],
+        "y": [
+          2.51,
+          2.54
+        ],
+        "z": [
+          9.997,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_03_frame1",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          3.261
+        ],
+        "y": [
+          3.614,
+          3.644
+        ],
+        "z": [
+          9.997,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_03_frame2",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          1.047
+        ],
+        "y": [
+          2.51,
+          3.644
+        ],
+        "z": [
+          9.997,
+          10.037
+        ]
+      }
+    },
+    {
+      "name": "pv_module_03_frame3",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.225,
+          3.261
+        ],
+        "y": [
+          2.51,
+          3.644
+        ],
+        "z": [
+          10.388,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_04",
+      "kind": "pv_array",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.041,
+          3.231
+        ],
+        "y": [
+          3.694,
+          4.768
+        ],
+        "z": [
+          10.002,
+          10.419
+        ]
+      }
+    },
+    {
+      "name": "pv_module_04_frame0",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          3.261
+        ],
+        "y": [
+          3.664,
+          3.694
+        ],
+        "z": [
+          9.997,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_04_frame1",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          3.261
+        ],
+        "y": [
+          4.768,
+          4.798
+        ],
+        "z": [
+          9.997,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_04_frame2",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          1.047
+        ],
+        "y": [
+          3.664,
+          4.798
+        ],
+        "z": [
+          9.997,
+          10.037
+        ]
+      }
+    },
+    {
+      "name": "pv_module_04_frame3",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.225,
+          3.261
+        ],
+        "y": [
+          3.664,
+          4.798
+        ],
+        "z": [
+          10.388,
+          10.427
+        ]
+      }
+    },
+    {
+      "name": "pv_module_05",
+      "kind": "pv_array",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.304,
+          5.494
+        ],
+        "y": [
+          0.232,
+          1.306
+        ],
+        "z": [
+          10.401,
+          10.818
+        ]
+      }
+    },
+    {
+      "name": "pv_module_05_frame0",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          5.524
+        ],
+        "y": [
+          0.202,
+          0.232
+        ],
+        "z": [
+          10.396,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_05_frame1",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          5.524
+        ],
+        "y": [
+          1.306,
+          1.336
+        ],
+        "z": [
+          10.396,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_05_frame2",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          3.31
+        ],
+        "y": [
+          0.202,
+          1.336
+        ],
+        "z": [
+          10.396,
+          10.436
+        ]
+      }
+    },
+    {
+      "name": "pv_module_05_frame3",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.488,
+          5.524
+        ],
+        "y": [
+          0.202,
+          1.336
+        ],
+        "z": [
+          10.787,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_06",
+      "kind": "pv_array",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.304,
+          5.494
+        ],
+        "y": [
+          1.386,
+          2.46
+        ],
+        "z": [
+          10.401,
+          10.818
+        ]
+      }
+    },
+    {
+      "name": "pv_module_06_frame0",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          5.524
+        ],
+        "y": [
+          1.356,
+          1.386
+        ],
+        "z": [
+          10.396,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_06_frame1",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          5.524
+        ],
+        "y": [
+          2.46,
+          2.49
+        ],
+        "z": [
+          10.396,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_06_frame2",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          3.31
+        ],
+        "y": [
+          1.356,
+          2.49
+        ],
+        "z": [
+          10.396,
+          10.436
+        ]
+      }
+    },
+    {
+      "name": "pv_module_06_frame3",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.488,
+          5.524
+        ],
+        "y": [
+          1.356,
+          2.49
+        ],
+        "z": [
+          10.787,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_07",
+      "kind": "pv_array",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.304,
+          5.494
+        ],
+        "y": [
+          2.54,
+          3.614
+        ],
+        "z": [
+          10.401,
+          10.818
+        ]
+      }
+    },
+    {
+      "name": "pv_module_07_frame0",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          5.524
+        ],
+        "y": [
+          2.51,
+          2.54
+        ],
+        "z": [
+          10.396,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_07_frame1",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          5.524
+        ],
+        "y": [
+          3.614,
+          3.644
+        ],
+        "z": [
+          10.396,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_07_frame2",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          3.31
+        ],
+        "y": [
+          2.51,
+          3.644
+        ],
+        "z": [
+          10.396,
+          10.436
+        ]
+      }
+    },
+    {
+      "name": "pv_module_07_frame3",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.488,
+          5.524
+        ],
+        "y": [
+          2.51,
+          3.644
+        ],
+        "z": [
+          10.787,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_08",
+      "kind": "pv_array",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.304,
+          5.494
+        ],
+        "y": [
+          3.694,
+          4.768
+        ],
+        "z": [
+          10.401,
+          10.818
+        ]
+      }
+    },
+    {
+      "name": "pv_module_08_frame0",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          5.524
+        ],
+        "y": [
+          3.664,
+          3.694
+        ],
+        "z": [
+          10.396,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_08_frame1",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          5.524
+        ],
+        "y": [
+          4.768,
+          4.798
+        ],
+        "z": [
+          10.396,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_module_08_frame2",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.274,
+          3.31
+        ],
+        "y": [
+          3.664,
+          4.798
+        ],
+        "z": [
+          10.396,
+          10.436
+        ]
+      }
+    },
+    {
+      "name": "pv_module_08_frame3",
+      "kind": "pv_frame",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.488,
+          5.524
+        ],
+        "y": [
+          3.664,
+          4.798
+        ],
+        "z": [
+          10.787,
+          10.826
+        ]
+      }
+    },
+    {
+      "name": "pv_strip_cover",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.53,
+          6.19
+        ],
+        "y": [
+          0.55,
+          4.798
+        ],
+        "z": [
+          10.784,
+          10.929
+        ]
+      }
+    },
+    {
+      "name": "pv_strip_cover_shaft_corner",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.53,
+          5.84
+        ],
+        "y": [
+          0.202,
+          0.55
+        ],
+        "z": [
+          10.784,
+          10.867
+        ]
+      }
+    },
+    {
+      "name": "battery_cabinet_skid",
+      "kind": "pv_structure",
+      "layer": "Battery",
+      "bbox": {
+        "x": [
+          4.22,
+          5.98
+        ],
+        "y": [
+          4.11,
+          4.67
+        ],
+        "z": [
+          7.48,
+          7.6
+        ]
+      }
+    },
+    {
+      "name": "battery_cabinet_LFP",
+      "kind": "battery",
+      "layer": "Battery",
+      "bbox": {
+        "x": [
+          4.2,
+          5.25
+        ],
+        "y": [
+          4.09,
+          4.69
+        ],
+        "z": [
+          7.6,
+          9.0
+        ]
+      }
+    },
+    {
+      "name": "hybrid_inverter_section",
+      "kind": "inverter",
+      "layer": "Battery",
+      "bbox": {
+        "x": [
+          5.25,
+          6.0
+        ],
+        "y": [
+          4.09,
+          4.69
+        ],
+        "z": [
+          7.6,
+          9.0
+        ]
+      }
+    },
+    {
+      "name": "battery_cabinet_rain_hood",
+      "kind": "pv_structure",
+      "layer": "Battery",
+      "bbox": {
+        "x": [
+          4.16,
+          6.04
+        ],
+        "y": [
+          4.01,
+          4.73
+        ],
+        "z": [
+          9.0,
+          9.04
         ]
       }
     },

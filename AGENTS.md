@@ -123,19 +123,45 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 
 **Vertical cable routes**: the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5. The ME drawings also show uPVC risers through the WC 02 corner (front, A side) and the WC 03 corner (rear, A side).
 
+## Sample PV layout (rear terrace)
+
+The model includes a sample layout ported from the owner's **`../rooftop` v3 design** (Option D, `rooftop/scripts/build_pergola.py`). That project is the detailed design record for this terrace. Its README lists the owner's decisions and open items, so read it before proposing changes.
+- **Panels:** 8 × 600 Wp modules (2278 × 1134 mm, type TBC) = **4.8 kWp**, 2 rows × 4 in portrait.
+- **Pergola:** a steel pergola over the rear terrace, pitched 10° so the modules fall to the rear and face 195° (SSW).
+  - **Low edge:** 150 mm over the light well (x 1.0).
+  - **High edge:** a ledger on the floor-3 back wall (x 6.2–6.3, top z 10.84), just under the roof slab overhang.
+  - **Supports:** three rear columns, a mid beam on two posts against the parapets, three rafters and purlins.
+- **Strip cover:** a plain metal sheet covers the access strip between the modules and the wall, cut around the service shaft.
+- **Battery and inverter:** an outdoor LFP battery + hybrid inverter cabinet (1.8 × 0.6 × 1.4 m) along the grid-B parapet, x 4.2–6.0.
+
+How it's built and shown:
+- **Code:** `build_sample_pv()` in `build_house.py`. The parameters are in the `PV` dict, in the rooftop project's millimetre frame. `rt(X, Y, Z)` converts rooftop coordinates to house metres: x = 1.15 + X/1000, y = Y/1000, z = 7.48 + Z/1000.
+- **Sloped parts:** they use `sloped_box()`, where u runs up the slope and w is normal to it.
+- **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the cabinet.
+- **Viewer toggles:** both have their own checkboxes under "Sample solar layout".
+- **Data:** a summary is in `house_data.json → sample_pv_layout`.
+- **Steel sizes:** trial sizes copied from rooftop's v2 screening check, **not checked** for this scheme. It is a concept, not a design.
+
+Two things I left out of the port: rooftop's louvred sun screen on side B, and its gutters, downpipes and cable routes.
+
+The roof edge follows rooftop's (owner-confirmed) geometry. The roof slab overhangs the floor-3 back wall by 0.4 m (x 5.9–6.3), and the deep roof beam (z 10.70) sits only over the wall (x 6.3–6.5). The pergola ledger fixes below it.
+
 ## Adding solar / battery objects
 
-Add them in `build_house.py`, in a new section after the MEP equipment section. Use the existing `box()` helper:
+Add them in `build_house.py` near `build_sample_pv()`. Use `box()` (or `rbox()` / `sloped_box()` for rooftop-frame and sloped parts):
 
 ```python
-box("pv_main_roof_row1", 10.6, 13.6, 0.3, 2.3, LR + 0.3, LR + 0.35, "metal", "Solar", kind="pv_array")
-box("battery_1", 14.4, 14.6, 0.25, 0.85, -0.05, 1.05, "white", "Solar", kind="battery")
+box("pv_main_roof_row1", 10.6, 13.6, 0.3, 2.3, LR + 0.3, LR + 0.35, "pv", "Solar", kind="pv_array")
+box("battery_1", 14.4, 14.6, 0.25, 0.85, -0.05, 1.05, "battery", "Battery", kind="battery")
 ```
 
-- Put them in collection `"Solar"`. The viewer already has a Solar layer toggle.
-- Use `kind` values `pv_array`, `battery` and `inverter`. The viewer colours these, and `house_data.json → objects` lists them automatically, with any kind except `pergola`.
-- To tilt a panel, call `recenter(ob)` first, then set `ob.rotation_euler`. The solar water heater collector is an example.
-- After editing, rebuild with `--render`. Check `renders/` and the web viewer, including the cutaway and roof views, for clashes with the parapets, tank, skylights and pergola edges.
+- **Collections:** put panels and their structure in `"Solar"`, and batteries and inverters in `"Battery"`. The viewer has a toggle for each.
+- **`kind` values:**
+  - `pv_array` (modules), `pv_frame`, `pv_structure`, `battery` and `inverter`.
+  - With "Highlight equipment" on, the viewer colours `pv_array`, `battery` and `inverter`.
+  - `house_data.json → objects` lists every kind except `pergola`.
+- **Tilting a single panel:** either use `sloped_box()`, or call `recenter(ob)` and then set `ob.rotation_euler`. The solar water heater collector is an example of the second.
+- **After editing:** rebuild with `--render`. Check `renders/` and the web viewer, including the cutaway and roof views, for clashes with the parapets, tank, skylights and pergola edges.
 
 ## Known simplifications
 

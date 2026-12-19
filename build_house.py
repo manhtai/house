@@ -71,6 +71,12 @@ mat("grass", (0.18, 0.32, 0.10), 1.0)
 mat("asphalt", (0.10, 0.10, 0.11), 0.95)
 mat("fabric", (0.55, 0.52, 0.48), 0.9)
 mat("furniture", (0.70, 0.62, 0.50), 0.6)
+mat("pv", (0.03, 0.06, 0.16), 0.15, 0.3)
+mat("aluminium", (0.75, 0.76, 0.78), 0.35, 0.8)
+mat("steel", (0.12, 0.12, 0.13), 0.5, 0.6)
+mat("sheet", (0.55, 0.57, 0.6), 0.5, 0.4)
+mat("battery", (0.88, 0.89, 0.9), 0.4)
+mat("inverter", (0.28, 0.3, 0.33), 0.4)
 
 
 # ---------------------------------------------------------------- geometry helpers
@@ -368,7 +374,7 @@ box("f3_rear_wall", 6.3, 6.5, 0.5, 5.0, L3, 10.7, "white", F, holes=[
 ])
 win_x("f3_D4", 6.4, 0.5, 1.46, L3, L3 + 2.7, F)
 box("f3_kho_door", 6.36, 6.4, 3.025, 3.825, L3, L3 + 2.2, "wood", F)
-box("f3_service_shaft", 5.9, 6.5, 0.0, 0.5, L3, 10.7, "white", F)
+box("f3_service_shaft", 5.9, 6.5, 0.0, 0.5, L3, LR - SLAB, "white", F)
 
 # storage (kho), door opens onto the rear terrace
 box("f3_kho_wall_y", 6.3, 7.65, 1.95, 2.1, L3, LR - SLAB, "white", F, holes=[
@@ -402,6 +408,104 @@ box("ac_outdoor_OD02_T2", 14.0, 14.8, 0.2, 0.5, L3, L3 + 0.55, "white", "Floor 3
 box("main_switchboard_TD_T1", 13.55, 13.95, 0.2, 0.32, 1.25, 1.85, "metal", "Floor 1",
     kind="electrical_panel")
 
+# ================================================================= SAMPLE PV PERGOLA + BATTERY (from ../rooftop v3)
+# Ported from rooftop/scripts/build_pergola.py (Option D). That project works in mm with its
+# origin at grid 5 / grid A and Z = 0 on the terrace slab (+7.48), so x = 1.15 + X, z = 7.48 + Z.
+PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, ledger_y=(600, 4900),
+          rear_beam_x=175, mid_x=2900, rafter_y=(700, 2500, 4300),
+          pv_long=2278, pv_short=1134, pv_t=35, pv_wp=600, rows=2, cols=4, gap=20, margin=30,
+          column=120, main_beam=100, rafter=90, purlin=60, shaft_x0=4750, shaft_y1=500,
+          cab=dict(x0=3050, x1=4850, y0=4090, y1=4690, h=1400, skid=120, split=4100))
+
+
+def rt(X, Y, Z):
+    return (X5 + X / 1000, Y / 1000, 7.48 + Z / 1000)
+
+
+def rbox(name, X0, X1, Y0, Y1, Z0, Z1, material, collection, kind):
+    a, b = rt(X0, Y0, Z0), rt(X1, Y1, Z1)
+    return box(name, a[0], b[0], a[1], b[1], a[2], b[2], material, collection, kind=kind)
+
+
+def sloped_box(name, u0, u1, y0, y1, w0, w1, material, collection, kind):
+    """Box in the pergola plane: u along the slope (up toward the street), w normal to it."""
+    p = math.radians(PV["pitch"])
+    R = PV["rear_x"]
+    zR = pv_zr(R)
+    verts = []
+    for u in (u0, u1):
+        for y in (y0, y1):
+            for w in (w0, w1):
+                verts.append(rt(R + u * math.cos(p) - w * math.sin(p), y, zR + u * math.sin(p) + w * math.cos(p)))
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    coll(collection).objects.link(ob)
+    me.materials.append(MATS[material])
+    ob["layer"] = collection
+    ob["kind"] = kind
+    return ob
+
+
+def pv_zr(X):
+    """Top of the rafters at rooftop X (flush with the ledger top at its front face)."""
+    x_lf = PV["wall_x"] - PV["ledger_d"]
+    return PV["ledger_top"] - (x_lf - X) * math.tan(math.radians(PV["pitch"]))
+
+
+def build_sample_pv():
+    C, D = "Solar", PV
+    p = math.radians(D["pitch"])
+    x_lf = D["wall_x"] - D["ledger_d"]
+    Lr = (x_lf - D["rear_x"]) / math.cos(p)
+    rd, mb, cs, pd = D["rafter"], D["main_beam"], D["column"], D["purlin"]
+    for i, (X, Y) in enumerate([(D["rear_beam_x"], 700), (D["rear_beam_x"], 2500), (D["rear_beam_x"], 4300),
+                                (D["mid_x"], 175), (D["mid_x"], 4825)]):
+        rbox(f"pv_column_{i + 1}", X - cs / 2, X + cs / 2, Y - cs / 2, Y + cs / 2, 0, pv_zr(X) - rd - mb, "steel", C, "pv_structure")
+    for n, X, y0, y1 in (("pv_beam_rear", D["rear_beam_x"], 600, 4400), ("pv_beam_mid", D["mid_x"], 40, 4960)):
+        rbox(n, X - mb / 2, X + mb / 2, y0, y1, pv_zr(X) - rd - mb, pv_zr(X) - rd, "steel", C, "pv_structure")
+    rbox("pv_ledger_on_wall", x_lf, D["wall_x"], *D["ledger_y"], D["ledger_top"] - D["ledger_d"], D["ledger_top"],
+         "steel", C, "pv_structure")
+    for i, Y in enumerate(D["rafter_y"]):
+        sloped_box(f"pv_rafter_{i + 1}", 0, Lr, Y - rd / 2, Y + rd / 2, -rd, 0, "steel", C, "pv_structure")
+    arr_u = D["rows"] * D["pv_long"] + (D["rows"] - 1) * D["gap"]
+    arr_y = D["cols"] * D["pv_short"] + (D["cols"] - 1) * D["gap"]
+    y_pv0 = (5000 - arr_y) / 2
+    u_pv1 = D["margin"] + arr_u
+    for r in range(D["rows"]):
+        u0 = D["margin"] + r * (D["pv_long"] + D["gap"])
+        for k, f in enumerate((0.22, 0.78)):
+            u = u0 + f * D["pv_long"]
+            sloped_box(f"pv_purlin_{r + 1}_{k + 1}", u - pd / 2, u + pd / 2, 100, 4900, 0, pd, "steel", C, "pv_structure")
+    w0, w1 = pd + 10, pd + 10 + D["pv_t"]
+    n = 0
+    for r in range(D["rows"]):
+        for c in range(D["cols"]):
+            n += 1
+            u0 = D["margin"] + r * (D["pv_long"] + D["gap"])
+            y0 = y_pv0 + c * (D["pv_short"] + D["gap"])
+            u1, y1 = u0 + D["pv_long"], y0 + D["pv_short"]
+            sloped_box(f"pv_module_{n:02d}", u0 + 30, u1 - 30, y0 + 30, y1 - 30, w0, w1 - 3, "pv", C, "pv_array")
+            for side, (a0, a1, b0, b1) in enumerate(((u0, u1, y0, y0 + 30), (u0, u1, y1 - 30, y1),
+                                                     (u0, u0 + 30, y0, y1), (u1 - 30, u1, y0, y1))):
+                sloped_box(f"pv_module_{n:02d}_frame{side}", a0, a1, b0, b1, w0, w1, "aluminium", C, "pv_frame")
+    notch_y, notch_u = D["shaft_y1"] + 50, (D["shaft_x0"] - 50 - D["rear_x"]) / math.cos(p)
+    sloped_box("pv_strip_cover", u_pv1 + 10, Lr, notch_y, y_pv0 + arr_y, pd, pd + 30, "sheet", C, "pv_structure")
+    sloped_box("pv_strip_cover_shaft_corner", u_pv1 + 10, notch_u, y_pv0, notch_y, pd, pd + 30, "sheet", C, "pv_structure")
+
+    cb, B = D["cab"], "Battery"
+    rbox("battery_cabinet_skid", cb["x0"] + 20, cb["x1"] - 20, cb["y0"] + 20, cb["y1"] - 20, 0, cb["skid"], "aluminium", B, "pv_structure")
+    top = cb["skid"] + cb["h"]
+    rbox("battery_cabinet_LFP", cb["x0"], cb["split"], cb["y0"], cb["y1"], cb["skid"], top, "battery", B, "battery")
+    rbox("hybrid_inverter_section", cb["split"], cb["x1"], cb["y0"], cb["y1"], cb["skid"], top, "inverter", B, "inverter")
+    rbox("battery_cabinet_rain_hood", cb["x0"] - 40, cb["x1"] + 40, cb["y0"] - 80, cb["y1"] + 40, top, top + 40, "inverter", B, "pv_structure")
+    return n
+
+
+N_PV_MODULES = build_sample_pv()
+
 # ================================================================= ROOF
 F = "Roof"
 SKY2 = (8.7, 9.45, 2.15, 3.9)
@@ -411,7 +515,7 @@ box("roof_slab", 5.9, 13.85, 0.2, 4.8, LR - SLAB, LR, "concrete", F,
 box("roof_parapet_A", 5.9, 13.45, 0, 0.2, LR - SLAB, TOP, "white", F, kind="parapet")
 box("roof_parapet_B", 5.9, 13.45, 4.8, 5.0, LR - SLAB, TOP, "white", F, tags=B, kind="parapet")
 box("roof_parapet_rear", 5.9, 6.05, 0.2, 4.8, LR, TOP, "white", F, kind="parapet")
-box("roof_edge_beam", 5.9, 6.5, 0.0, 5.0, 10.7, LR - SLAB, "white", F)
+box("roof_edge_beam", 6.3, 6.5, 0.5, 5.0, 10.7, LR - SLAB, "white", F)
 box("roof_parapet_front", 13.7, 13.85, 0.2, 4.8, LR, TOP, "white", F, kind="parapet")
 
 # skylight curbs (ô lấy sáng) with glass tops
@@ -504,6 +608,16 @@ def write_house_data():
              "edges": "parapets 0.92 m; roof mass up to z 12.2 directly on the +x (north) side",
              "note": "south-facing and open to the sun, except for the parapets and whatever stands on the neighbouring rear lot (unknown)"},
         ],
+        "sample_pv_layout": {
+            "source": "../rooftop v3 (Option D), scripts/build_pergola.py",
+            "modules": N_PV_MODULES, "module_wp": PV["pv_wp"], "kwp": N_PV_MODULES * PV["pv_wp"] / 1000,
+            "module_size_mm": f"{PV['pv_long']} x {PV['pv_short']} x {PV['pv_t']} (type TBC)",
+            "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
+            "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
+            "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
+            "battery_cabinet": "outdoor LFP battery + hybrid inverter, 1.8 x 0.6 x 1.4 m, along the grid-B parapet, x 4.2-6.0",
+            "status": "concept only; steel sizes are trial sizes and not checked for this scheme",
+        },
         "battery_candidate_locations": [
             {"name": "porch", "bbox": {"x": [14.3, 15.5], "y": [0.2, 4.8], "z": [-0.05, 3.75]},
              "note": "covered outdoor porch right outside the front door, ~0.5 m from the main switchboard"},
