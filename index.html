@@ -63,6 +63,7 @@
   <div id="layers"></div>
   <h2>Sample solar layout</h2>
   <label><input type="checkbox" id="layer-Solar" checked> PV pergola · 8 × 600 Wp = 4.8 kWp</label>
+  <label><input type="checkbox" id="layer-SolarFront"> Front PV (later) · 4 × 600 Wp = 2.4 kWp</label>
   <label><input type="checkbox" id="layer-Battery" checked> Battery 16 kWh + inverter (front terrace)</label>
   <label><input type="checkbox" id="layer-Cables" checked> Cable routes (click one for length)</label>
   <h2>Overlays</h2>
@@ -235,6 +236,7 @@ const EQUIP_COLORS = {
 };
 const LAYERS = ["Site", "Floor 1", "Floor 2", "Floor 3", "Roof"];
 const layerVisible = Object.fromEntries([...LAYERS, "Solar", "Battery", "Cables"].map(l => [l, true]));
+layerVisible["Solar Front"] = false;
 const meshes = [];
 const zoneGroup = new THREE.Group();
 const gridGroup = new THREE.Group();
@@ -266,6 +268,7 @@ for (const l of LAYERS) {
 }
 for (const l of ["Solar", "Battery", "Cables"])
   document.getElementById(`layer-${l}`).addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
+document.getElementById("layer-SolarFront").addEventListener("change", e => { layerVisible["Solar Front"] = e.target.checked; refresh(); });
 for (const id of ["cutaway", "zones", "equipment", "grid"])
   document.getElementById(id).addEventListener("change", refresh);
 document.getElementById("dims").addEventListener("change", e => {
@@ -316,7 +319,7 @@ fetch("web/house_data.json", { cache: "no-cache" }).then(r => r.json()).then(dat
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, len, 6), pickMat);
       m.position.copy(a).add(b).multiplyScalar(0.5);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-      m.userData = { name: c.name };
+      m.userData = { name: c.name, layer: c.layer || "Cables" };
       cablePick.add(m);
     }
   }
@@ -481,7 +484,7 @@ renderer.domElement.addEventListener("pointerup", e => {
   const p = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(p, camera);
   const targets = [...meshes.filter(m => m.visible), ...(zoneGroup.visible ? zoneGroup.children.filter(c => c.isMesh) : []),
-                   ...(layerVisible.Cables ? cablePick.children : [])];
+                   ...(layerVisible.Cables ? cablePick.children.filter(c => layerVisible[c.userData.layer] !== false) : [])];
   const hit = ray.intersectObjects(targets, false)[0];
   if (!hit) { info.textContent = "Click an object…"; return; }
   const o = hit.object;

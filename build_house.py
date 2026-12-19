@@ -594,7 +594,7 @@ box("bypass_changeover_switch", 12.98, 13.32, 0.20, 0.30, 1.95, 2.25, "metal", "
 CABLES = []
 
 
-def cable(name, pts, radius, material, carries, spec, note, slack=0.10):
+def cable(name, pts, radius, material, carries, spec, note, slack=0.10, layer="Cables"):
     """Tube along a polyline, plus a record of its length for house_data.json."""
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions = "3D"
@@ -612,12 +612,12 @@ def cable(name, pts, radius, material, carries, spec, note, slack=0.10):
     bpy.data.objects.remove(tmp)
     bpy.data.curves.remove(cu)
     ob = bpy.data.objects.new(name, me)
-    coll("Cables").objects.link(ob)
+    coll(layer).objects.link(ob)
     me.materials.clear()
     me.materials.append(MATS[material])
-    ob["layer"], ob["kind"] = "Cables", "cable"
+    ob["layer"], ob["kind"] = layer, "cable"
     length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
-    CABLES.append({"name": name, "carries": carries, "spec": spec, "note": note,
+    CABLES.append({"name": name, "layer": layer, "carries": carries, "spec": spec, "note": note,
                    "length_m": round(length, 1), "length_with_slack_m": round(length * (1 + slack), 1),
                    "points": [[round(v, 3) for v in p] for p in pts]})
     return ob
@@ -649,7 +649,7 @@ cable("cable_ac_TD_T1_to_inverter",
       "wall, one core through the pier above door D1, and down inside to TD-T1")
 cable("cable_pv_dc_array_to_isolator",
       [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
-       (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.95, 4.72, 12.30), (13.95, 4.74, 10.90),
+       (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.88, 4.72, 12.30), (13.88, 4.74, 10.90),
        ((inv_x0 + inv_x1) / 2, 4.74, 10.90), ((inv_x0 + inv_x1) / 2, 4.74, iso_top)],
       0.018, "cable_dc", "PV string DC (+/-), 1 string of 8 modules, ~340 V / ~14 A",
       "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed gland where it passes the polycarbonate edge",
@@ -666,6 +666,71 @@ cable("cable_earth_TD_T1_to_rods",
       0.01, "cable_earth", "main earth: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
       "16 mm2 Cu (size per electrician); ME: 4 rods D16, L = 2.4 m, R <= 4 ohm",
       "down inside wall A, buried under the porch to the rod ring in the front yard")
+
+# ================================================================= FRONT PV (future option, own layer)
+# A separate steel frame bearing on the tops of the two front-terrace side walls (z 12.2), clear of the
+# KT-41 polycarbonate pergola below; 4 x 600 Wp portrait, pitched 10 deg down toward the rear (south).
+FPV = dict(n=4, wp=600, long=2.278, short=1.134, gap=0.02, t=0.035, pitch=10.0,
+           x_rear=13.95, x_front=16.30, z_rear=12.30, rafter=0.08, rail=0.04, rafter_y=(0.35, 2.50, 4.65))
+FRONT_PV = "Solar Front"
+
+
+def tilted_box(name, u0, u1, y0, y1, w0, w1, material, kind):
+    """Box in the front-PV plane: u up the slope toward the street from (x_rear, z_rear), w normal to it."""
+    p = math.radians(FPV["pitch"])
+    verts = []
+    for u in (u0, u1):
+        for y in (y0, y1):
+            for w in (w0, w1):
+                verts.append((FPV["x_rear"] + u * math.cos(p) - w * math.sin(p), y,
+                              FPV["z_rear"] + u * math.sin(p) + w * math.cos(p)))
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    coll(FRONT_PV).objects.link(ob)
+    me.materials.append(MATS[material])
+    ob["layer"], ob["kind"] = FRONT_PV, kind
+    return ob
+
+
+def build_front_pv():
+    p = math.radians(FPV["pitch"])
+    run = (FPV["x_front"] - FPV["x_rear"]) / math.cos(p)
+    z_front = FPV["z_rear"] + (FPV["x_front"] - 0.05 - FPV["x_rear"]) * math.tan(p)
+    box("fpv_rear_beam", FPV["x_rear"], FPV["x_rear"] + 0.10, 0.02, 4.98, TOP, FPV["z_rear"], "metal", FRONT_PV,
+        kind="pv_structure")
+    box("fpv_front_beam", FPV["x_front"] - 0.10, FPV["x_front"], 0.02, 4.98, z_front - 0.10, z_front, "metal",
+        FRONT_PV, kind="pv_structure")
+    for i, y in enumerate((0.10, 4.90)):
+        box(f"fpv_post_{i + 1}", FPV["x_front"] - 0.09, FPV["x_front"] - 0.01, y - 0.04, y + 0.04, TOP, z_front - 0.10,
+            "metal", FRONT_PV, kind="pv_structure")
+    for i, y in enumerate(FPV["rafter_y"]):
+        tilted_box(f"fpv_rafter_{i + 1}", 0.0, run, y - 0.03, y + 0.03, 0.0, FPV["rafter"], "metal", "pv_structure")
+    w_rail = FPV["rafter"] + FPV["rail"]
+    for i, u in enumerate((0.45, 1.85)):
+        tilted_box(f"fpv_rail_{i + 1}", u, u + 0.04, 0.10, 4.90, FPV["rafter"], w_rail, "aluminium", "pv_structure")
+    width = FPV["n"] * FPV["short"] + (FPV["n"] - 1) * FPV["gap"]
+    y0 = 2.5 - width / 2
+    for i in range(FPV["n"]):
+        ya = y0 + i * (FPV["short"] + FPV["gap"])
+        tilted_box(f"fpv_module_{i + 1}", 0.04, 0.04 + FPV["long"], ya, ya + FPV["short"], w_rail,
+                   w_rail + FPV["t"], "pv", "pv_array")
+        tilted_box(f"fpv_module_{i + 1}_frame", 0.04, 0.04 + FPV["long"], ya, ya + FPV["short"], w_rail - 0.005,
+                   w_rail, "metal", "pv_frame")
+    return y0, width
+
+
+FPV_Y0, FPV_WIDTH = build_front_pv()
+cable("cable_pv_dc_front_array_to_isolator",
+      [(FPV["x_rear"] + 0.10, 4.70, FPV["z_rear"] + 0.04), (14.10, 4.77, FPV["z_rear"] + 0.04), (14.10, 4.77, 10.80),
+       (15.45, 4.77, 10.80), (15.45, 4.77, iso_top)],
+      0.018, "cable_dc", "PV string 2 DC (+/-): 4 front modules into the inverter's second MPPT",
+      "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; needs an inverter with 2 MPPTs whose minimum "
+      "operating voltage is below ~150 V (4 x 600 Wp in hot weather)",
+      "from the rear edge of the front array over the B wall top, down its inside face beside the existing PV "
+      "string, along to the DC isolator above the inverter", layer=FRONT_PV)
 
 # ================================================================= ROOF
 F = "Roof"
@@ -770,6 +835,23 @@ def write_house_data():
              "edges": "parapets 0.92 m; roof mass up to z 12.2 directly on the +x (north) side",
              "note": "south-facing and open to the sun, except for the parapets and whatever stands on the neighbouring rear lot (unknown)"},
         ],
+        "front_pv_option": {
+            "status": "future option (owner, Dec 2026); collection / viewer layer 'Solar Front', off by default",
+            "modules": f"{FPV['n']} x {FPV['wp']} Wp portrait ({FPV['long'] * 1000:.0f} x {FPV['short'] * 1000:.0f} mm) = "
+                       f"{FPV['n'] * FPV['wp'] / 1000:.1f} kWp, pitched {FPV['pitch']:.0f} deg down to the rear (195 deg SSW)",
+            "array_extent": {"x": [FPV["x_rear"], FPV["x_front"]], "y": [round(FPV_Y0, 3), round(FPV_Y0 + FPV_WIDTH, 3)],
+                             "z_low_edge": round(FPV["z_rear"] + FPV["rafter"] + FPV["rail"], 2)},
+            "structure": "own steel frame bearing on the tops of both front-terrace side walls (z 12.2): rear beam on "
+                         "the wall tops, front beam on two short posts, 3 rafters, 2 rails; it does not load the "
+                         "KT-41 polycarbonate pergola below. Trial sizes only; wall-top fixing and typhoon uplift "
+                         "need an engineer",
+            "why_raised": "above the side walls and the main-roof parapet (all z 12.2), so they no longer shade it",
+            "yield_estimate": "~9-9.5 kWh/day average, ~3,300-3,500 kWh/yr; with the rear array (7.2 kWp total) "
+                              "~29-33 kWh/day in the sunny months and ~17-21 in the rainy season",
+            "electrical": "own string into the inverter's 2nd MPPT; DC run ~3 m down the B wall "
+                          "(cable_pv_dc_front_array_to_isolator)",
+            "load": "~160 kg modules + frame, ~12 kg/m2 over the terrace",
+        },
         "sample_pv_layout": {
             "source": "../rooftop v3 (Option D), scripts/build_pergola.py",
             "modules": N_PV_MODULES, "module_wp": PV["pv_wp"], "kwp": N_PV_MODULES * PV["pv_wp"] / 1000,

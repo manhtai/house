@@ -223,13 +223,28 @@ How it's built and shown:
 - **Code:** `build_sample_pv()` in `build_house.py`. The parameters are in the `PV` dict, in the rooftop project's millimetre frame. `rt(X, Y, Z)` converts rooftop coordinates to house metres: x = 1.15 + X/1000, y = Y/1000, z = 7.48 + Z/1000.
 - **Sloped parts:** they use `sloped_box()`, where u runs up the slope and w is normal to it.
 - **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, its skid, the inverter and the isolators.
-- **Viewer toggles:** both have their own checkboxes under "Sample solar layout".
+- **Viewer toggles:** both have their own checkboxes under "Sample solar layout", as does the future front array ("Front PV (later)").
 - **Data:** a summary is in `house_data.json → sample_pv_layout`.
 - **Steel sizes:** trial sizes copied from rooftop's v2 screening check, **not checked** for this scheme. It is a concept, not a design.
 
 Two things I left out of the port: rooftop's louvred sun screen on side B, and its gutters, downpipes and cable routes.
 
 The roof edge follows rooftop's (owner-confirmed) geometry. The roof slab overhangs the floor-3 back wall by 0.4 m (x 5.9–6.3), and the deep roof beam (z 10.70) sits only over the wall (x 6.3–6.5). The pergola ledger fixes below it.
+
+## Front PV option (future, layer "Solar Front")
+
+The owner plans to add panels over the front terrace later (Dec 2026). It is modelled in `build_front_pv()` from the `FPV` dict, in the collection and viewer layer **"Solar Front"**, which is off by default. A summary is in `house_data.json → front_pv_option`.
+- **Panels:** 4 × 600 Wp in portrait = **2.4 kWp**, at y 0.20–4.80, pitched 10° down toward the rear (195°, SSW). The low edge is at z ≈ 12.42 and the high edge at x 16.3. Five don't fit: the clear width is 4.6–5.0 m.
+- **Frame:** a separate steel frame, not the KT-41 polycarbonate pergola below. It is made of:
+  - a rear beam lying on the tops of both side walls (z 12.2) at x 13.95
+  - a front beam on two short posts on the wall tops at x 16.2
+  - 3 rafters and 2 rails
+
+  The sizes are trial values. The wall-top fixings and typhoon uplift need an engineer.
+- **Why raised:** above the side walls and the main-roof parapet, which are all at z 12.2, nothing shades it. At pergola level it would lose about 20–25%.
+- **Yield:** about 9–9.5 kWh/day on average, or 3,300–3,500 kWh/yr. With the rear array (7.2 kWp in total) that is ≈29–33 kWh/day in the sunny months and 17–21 in the rainy season, enough to fill the 16 kWh pack most of the year.
+- **Electrical:** a separate string into the inverter's second MPPT. `cable_pv_dc_front_array_to_isolator` (4.6 m) runs down the B wall beside the existing string. Choose an inverter with 2 MPPTs whose minimum operating voltage is below ≈150 V.
+- **Clearance:** the rear array's DC cable now drops at x 13.88, just behind the new rear beam.
 
 ## Adding solar / battery objects
 

@@ -137,6 +137,26 @@
       "note": "south-facing and open to the sun, except for the parapets and whatever stands on the neighbouring rear lot (unknown)"
     }
   ],
+  "front_pv_option": {
+    "status": "future option (owner, Dec 2026); collection / viewer layer 'Solar Front', off by default",
+    "modules": "4 x 600 Wp portrait (2278 x 1134 mm) = 2.4 kWp, pitched 10 deg down to the rear (195 deg SSW)",
+    "array_extent": {
+      "x": [
+        13.95,
+        16.3
+      ],
+      "y": [
+        0.202,
+        4.798
+      ],
+      "z_low_edge": 12.42
+    },
+    "structure": "own steel frame bearing on the tops of both front-terrace side walls (z 12.2): rear beam on the wall tops, front beam on two short posts, 3 rafters, 2 rails; it does not load the KT-41 polycarbonate pergola below. Trial sizes only; wall-top fixing and typhoon uplift need an engineer",
+    "why_raised": "above the side walls and the main-roof parapet (all z 12.2), so they no longer shade it",
+    "yield_estimate": "~9-9.5 kWh/day average, ~3,300-3,500 kWh/yr; with the rear array (7.2 kWp total) ~29-33 kWh/day in the sunny months and ~17-21 in the rainy season",
+    "electrical": "own string into the inverter's 2nd MPPT; DC run ~3 m down the B wall (cable_pv_dc_front_array_to_isolator)",
+    "load": "~160 kg modules + frame, ~12 kg/m2 over the terrace"
+  },
   "sample_pv_layout": {
     "source": "../rooftop v3 (Option D), scripts/build_pergola.py",
     "modules": 8,
@@ -298,6 +318,7 @@
   "cable_routes": [
     {
       "name": "cable_service_meter_to_TD_T1",
+      "layer": "Cables",
       "carries": "EVN supply after the meter (owner's side)",
       "spec": "per ME sheet E 11: CVV-1C 2 x 10 mm2 in HDPE DN32 to TD-T1's MCB-2P 50 A main",
       "note": "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), up inside wall A into TD-T1",
@@ -343,6 +364,7 @@
     },
     {
       "name": "cable_ac_TD_T1_to_inverter",
+      "layer": "Cables",
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
       "spec": "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, PE, shielded RS485 pair",
       "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner between the flat timber-clad window wall and the white box side, under the porch soffit to the front wall, one core through the pier above door D1, and down inside to TD-T1",
@@ -418,6 +440,7 @@
     },
     {
       "name": "cable_pv_dc_array_to_isolator",
+      "layer": "Cables",
       "carries": "PV string DC (+/-), 1 string of 8 modules, ~340 V / ~14 A",
       "spec": "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed gland where it passes the polycarbonate edge",
       "note": "from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, down the B wall to the DC isolator",
@@ -460,12 +483,12 @@
           12.3
         ],
         [
-          13.95,
+          13.88,
           4.72,
           12.3
         ],
         [
-          13.95,
+          13.88,
           4.74,
           10.9
         ],
@@ -483,6 +506,7 @@
     },
     {
       "name": "cable_battery_to_inverter",
+      "layer": "Cables",
       "carries": "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
       "spec": "2 x 35-50 mm2 as supplied by the battery maker; keep it this short",
       "note": "battery and inverter stand side by side; low voltage / high current, so this run must stay ~1-2 m",
@@ -518,6 +542,7 @@
     },
     {
       "name": "cable_earth_TD_T1_to_rods",
+      "layer": "Cables",
       "carries": "main earth: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
       "spec": "16 mm2 Cu (size per electrician); ME: 4 rods D16, L = 2.4 m, R <= 4 ohm",
       "note": "down inside wall A, buried under the porch to the rod ring in the front yard",
@@ -558,6 +583,42 @@
           16.4,
           0.8,
           -0.65
+        ]
+      ]
+    },
+    {
+      "name": "cable_pv_dc_front_array_to_isolator",
+      "layer": "Solar Front",
+      "carries": "PV string 2 DC (+/-): 4 front modules into the inverter's second MPPT",
+      "spec": "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; needs an inverter with 2 MPPTs whose minimum operating voltage is below ~150 V (4 x 600 Wp in hot weather)",
+      "note": "from the rear edge of the front array over the B wall top, down its inside face beside the existing PV string, along to the DC isolator above the inverter",
+      "length_m": 4.6,
+      "length_with_slack_m": 5.1,
+      "points": [
+        [
+          14.05,
+          4.7,
+          12.34
+        ],
+        [
+          14.1,
+          4.77,
+          12.34
+        ],
+        [
+          14.1,
+          4.77,
+          10.8
+        ],
+        [
+          15.45,
+          4.77,
+          10.8
+        ],
+        [
+          15.45,
+          4.77,
+          9.13
         ]
       ]
     }
@@ -2404,6 +2465,329 @@
         "z": [
           8.83,
           9.13
+        ]
+      }
+    },
+    {
+      "name": "fpv_rear_beam",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.95,
+          14.05
+        ],
+        "y": [
+          0.02,
+          4.98
+        ],
+        "z": [
+          12.2,
+          12.3
+        ]
+      }
+    },
+    {
+      "name": "fpv_front_beam",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          16.2,
+          16.3
+        ],
+        "y": [
+          0.02,
+          4.98
+        ],
+        "z": [
+          12.606,
+          12.706
+        ]
+      }
+    },
+    {
+      "name": "fpv_post_1",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          16.21,
+          16.29
+        ],
+        "y": [
+          0.06,
+          0.14
+        ],
+        "z": [
+          12.2,
+          12.606
+        ]
+      }
+    },
+    {
+      "name": "fpv_post_2",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          16.21,
+          16.29
+        ],
+        "y": [
+          4.86,
+          4.94
+        ],
+        "z": [
+          12.2,
+          12.606
+        ]
+      }
+    },
+    {
+      "name": "fpv_rafter_1",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.936,
+          16.3
+        ],
+        "y": [
+          0.32,
+          0.38
+        ],
+        "z": [
+          12.3,
+          12.793
+        ]
+      }
+    },
+    {
+      "name": "fpv_rafter_2",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.936,
+          16.3
+        ],
+        "y": [
+          2.47,
+          2.53
+        ],
+        "z": [
+          12.3,
+          12.793
+        ]
+      }
+    },
+    {
+      "name": "fpv_rafter_3",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.936,
+          16.3
+        ],
+        "y": [
+          4.62,
+          4.68
+        ],
+        "z": [
+          12.3,
+          12.793
+        ]
+      }
+    },
+    {
+      "name": "fpv_rail_1",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          14.372,
+          14.419
+        ],
+        "y": [
+          0.1,
+          4.9
+        ],
+        "z": [
+          12.457,
+          12.503
+        ]
+      }
+    },
+    {
+      "name": "fpv_rail_2",
+      "kind": "pv_structure",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          15.751,
+          15.797
+        ],
+        "y": [
+          0.1,
+          4.9
+        ],
+        "z": [
+          12.7,
+          12.746
+        ]
+      }
+    },
+    {
+      "name": "fpv_module_1",
+      "kind": "pv_array",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.962,
+          16.212
+        ],
+        "y": [
+          0.202,
+          1.336
+        ],
+        "z": [
+          12.425,
+          12.855
+        ]
+      }
+    },
+    {
+      "name": "fpv_module_1_frame",
+      "kind": "pv_frame",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.969,
+          16.213
+        ],
+        "y": [
+          0.202,
+          1.336
+        ],
+        "z": [
+          12.42,
+          12.821
+        ]
+      }
+    },
+    {
+      "name": "fpv_module_2",
+      "kind": "pv_array",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.962,
+          16.212
+        ],
+        "y": [
+          1.356,
+          2.49
+        ],
+        "z": [
+          12.425,
+          12.855
+        ]
+      }
+    },
+    {
+      "name": "fpv_module_2_frame",
+      "kind": "pv_frame",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.969,
+          16.213
+        ],
+        "y": [
+          1.356,
+          2.49
+        ],
+        "z": [
+          12.42,
+          12.821
+        ]
+      }
+    },
+    {
+      "name": "fpv_module_3",
+      "kind": "pv_array",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.962,
+          16.212
+        ],
+        "y": [
+          2.51,
+          3.644
+        ],
+        "z": [
+          12.425,
+          12.855
+        ]
+      }
+    },
+    {
+      "name": "fpv_module_3_frame",
+      "kind": "pv_frame",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.969,
+          16.213
+        ],
+        "y": [
+          2.51,
+          3.644
+        ],
+        "z": [
+          12.42,
+          12.821
+        ]
+      }
+    },
+    {
+      "name": "fpv_module_4",
+      "kind": "pv_array",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.962,
+          16.212
+        ],
+        "y": [
+          3.664,
+          4.798
+        ],
+        "z": [
+          12.425,
+          12.855
+        ]
+      }
+    },
+    {
+      "name": "fpv_module_4_frame",
+      "kind": "pv_frame",
+      "layer": "Solar Front",
+      "bbox": {
+        "x": [
+          13.969,
+          16.213
+        ],
+        "y": [
+          3.664,
+          4.798
+        ],
+        "z": [
+          12.42,
+          12.821
         ]
       }
     },
