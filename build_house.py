@@ -303,9 +303,9 @@ box("f1_tv_console", 11.0, 13.2, 0.2, 0.6, L1, L1 + 0.5, "furniture", F)
 # ================================================================= FLOOR 2
 F = "Floor 2"
 # KT-02/03: on the A side the front is one flat wall at x 16.2-16.4 (WC 02 window wall, then the floor-3
-# parapet), with an open void in front of it up to the sky, between the stone fin (wall A) and a return wall
+# parapet), with an open void in front of it up to the sky, between the stone fin (wall A) and the white box side
 WC2_FRONT = (16.2, 16.4)
-RECESS_Y = (0.2, 1.7)
+RECESS_Y = (0.2, 1.9)
 RECESS_HOLE = (WC2_FRONT[1], 16.95, *RECESS_Y)
 box("f2_slab", X5, 16.9, 0.2, 4.8, L2 - SLAB, L2, "floor", F,
     holes=slab_holes(L2 - SLAB, L2, [STAIR_HOLE, LIGHTWELL_HOLE, RECESS_HOLE]))

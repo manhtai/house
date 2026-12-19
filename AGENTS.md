@@ -80,7 +80,7 @@ The value is stored in `house_data.json → coordinates.north_bearing_of_plus_x_
 The lot is 20 m × 5 m. From the street: a gated front yard (x 15.5–19.85) under a steel pergola at
 z ≈ 3.4, then the porch and front door (x 14.1–15.5). The house body runs back to x 1.15, and behind
 it is a 1 m light well with a 2.35 m fence. Floor 2 cantilevers to x 16.9 over the yard, with a
-balcony inside a white box frame. On the A side, the front is one flat timber-clad wall at x 16.2–16.4: the WC 02 window wall, continuing up as the floor-3 parapet. In front of it, between the stone fin (wall A) and a return wall at y 1.7–1.85, a void (y 0.2–1.7) is open from the porch to the sky. Floor 3 is set back at both ends: a rear terrace (x 1.3–5.9), an
+balcony inside a white box frame. On the A side, the front is one flat timber-clad wall at x 16.2–16.4: the WC 02 window wall, continuing up as the floor-3 parapet. In front of it, between the stone fin (wall A) and the side of the white box (y 1.9), a void (y 0.2–1.9) is open from the porch to the sky. Floor 3 is set back at both ends: a rear terrace (x 1.3–5.9), an
 enclosed core (storage room, stair, altar room; x 6.3–13.45) and a front terrace (x 13.45–16.9)
 under a steel pergola at z 11.1. The main roof slab covers x 5.9–13.85. It overhangs the rear
 terrace by 0.4 m: the floor-3 back wall is at x 6.3–6.5, and a full-height service shaft fills
