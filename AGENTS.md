@@ -154,7 +154,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 | `f3_front_service_shaft` | 3 | 13.45–13.85 | 0.2–0.5 | front-terrace water risers (cold, hot, roof tank) and a drain stack |
 
 The shafts don't stack in one line: the front chain steps from x 13.45 (floor 3) to 15.0 (floor 2) to 14.3 (floor 1), with pipes crossing in the ceilings.
-There is **no electrical shaft**. Power rises in wall conduits through the TĐ-T2 / TĐ-T3 stack at the stair core.
+The ME has no electrical shaft: house power rises in wall conduits through the TĐ-T2 / TĐ-T3 stack at the stair core. The inverter feeder is the one exception, using the front chain (see "Grid connection").
 
 **Vertical routes:** the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5.
 
@@ -169,14 +169,20 @@ There is **no electrical shaft**. Power rises in wall conduits through the TĐ-T
 - **Zero export** until EVN approves.
 
 **Grid connection** (`electrical.grid_connection`):
-- **Route:** the existing buried service feeds TĐ-T1. The inverter feeder follows the ME's own sub-board feeders (sheet E 11: TĐC → TĐ-T2 / TĐ-T3, CV 2 × 6 mm² in PVC D32 / D25):
-  - up wall A, then in the floor-2 slab to the riser at the front face of the stair core (grid 2, x ≈ 10.6, y ≈ 1.9)
-  - up past `sub_board_TD_T2` (floor 2, H 1.5) and `sub_board_TD_T3` (floor 3, H 1.4)
-  - in the floor-3 screed along TĐ-T3's terrace circuit to the altar-room front wall
-  - up inside that wall between window S2 and door D2, out above the door head, then along the terrace to the B corner
-- **If the slabs are already poured:** run the same path in surface trunking or the false ceiling.
-- **Length:** the feeder is 23 m each way, so whole-house wiring would give a meter-to-loads path of about 64 m (≈3% drop at 40 A with 16 mm²). Essential-loads wiring suits it better.
-- **Don't route power through the service shafts:** they are plumbing shafts (see "Service shafts" below).
+- **Supply side:** the existing buried service feeds TĐ-T1.
+- **Inverter feeder (TĐ-T1 → inverter and back, 20 m):** it runs up the **front service-shaft chain**:
+  - Through wall A and the solid pier of the front wall (y 0.2–0.7, clear of door D1), then into the porch shaft.
+  - Up into the WC 02 shaft. The two shafts overlap at x 15.0–15.4, so the run is straight.
+  - Across the WC 02 ceiling to the floor-3 front shaft, beside the drain stack's slab sleeve.
+  - Up that shaft on the side away from the water risers, out of its side at the top onto the terrace, then above the altar-room door head to the B corner.
+- **Why the shafts:** the house is built, and pulling a conduit up existing shafts beats chasing slabs and walls. It is also 3 m shorter than the ME path.
+- **Rules for sharing a plumbing shaft:**
+  - The cable gets its own heavy-duty PVC or steel conduit, never loose in the shaft.
+  - Fix it to the shaft wall opposite the water pipes, and keep it clear of pipe joints and drain cleanouts.
+  - Fire-stop and seal the slab crossings, especially the crossing under the terrace's waterproofing.
+- **Before committing to it:** open the shafts and check the real free space. The hollows here are estimates from 1:100 plans, and the ones on floors 1–2 are only about 0.1 m deep.
+- **Fallback if the shafts are full (23 m):** the ME sub-board feeder path (sheet E 11). It runs up wall A, through the floor-2 slab to the TĐ-T2 / TĐ-T3 stack at the stair core (x ≈ 10.6, y ≈ 1.9), then along the floor-3 floor to the altar-room front wall. If the slabs are already poured, use surface trunking.
+- **Loads:** with about 58 m from the meter to the loads (18 + 2 × 20), wiring essential loads only through the inverter suits this best.
 - **Rejected (owner, Dec 2026):** a direct span from the pole meter to the front terrace. Don't propose it again.
 
 **Cable routes** (collection `"Cables"`, `kind: "cable"`; `house_data.json → cable_routes` lists the polyline points, length, slack length, spec and route note for each):
@@ -184,7 +190,7 @@ There is **no electrical shaft**. Power rises in wall conduits through the TĐ-T
 | Route | Length | What it carries |
 |---|---|---|
 | `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
-| `cable_ac_TD_T1_to_inverter` | 23.0 m | One conduit (~D50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It follows the ME's TĐ-T2 / TĐ-T3 feeder path through the stair-core riser and the altar-room front wall (see "Grid connection" above).
+| `cable_ac_TD_T1_to_inverter` | 20.1 m | One conduit (~D40–50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It runs up the front service-shaft chain (see "Grid connection" above). |
 | `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |

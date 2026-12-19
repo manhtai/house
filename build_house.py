@@ -445,10 +445,10 @@ shaft("f3_front_service_shaft", 13.45, 13.85, 0.2, 0.5, L3, LR - SLAB, "Floor 3"
 # ================================================================= plumbing on the front terrace (3.ME CTN-03 / CTN-07)
 # Concealed runs are modelled inside the walls/slab so agents can see where not to drill.
 P = "Floor 3"
-box("water_risers_CN25_NN20_CM32", 13.60, 13.74, 0.22, 0.38, L3 - SLAB, LR - SLAB, "steel", P, kind="plumbing")
+box("water_risers_CN25_NN20_CM32", 13.47, 13.74, 0.22, 0.31, L3 - SLAB, LR - SLAB, "steel", P, kind="plumbing")
 box("water_tap_terrace", 14.80, 14.90, 0.20, 0.30, L3 + 0.55, L3 + 0.65, "aluminium", P, kind="plumbing")
 box("tap_supply_in_wall", 13.74, 14.85, 0.08, 0.12, L3 + 0.58, L3 + 0.62, "steel", P, kind="plumbing")
-box("drain_stack_TH42_TNM90_corner", 13.47, 13.58, 0.22, 0.38, L2, LR - SLAB, "steel", P, kind="plumbing")
+box("drain_stack_TH42_TNM90_corner", 13.47, 13.66, 0.02, 0.18, L2, LR - SLAB, "steel", P, kind="plumbing")
 box("drain_stack_TH42_TNM90_col_1A", 15.16, 15.32, 0.02, 0.18, L2, L3, "steel", P, kind="plumbing")
 box("drain_line_A_under_floor", 13.50, 15.24, 0.30, 0.38, L3 - 0.12, L3 - 0.05, "steel", P, kind="plumbing")
 box("rain_downpipe_TNM60_B1", 13.55, 13.63, 4.82, 4.92, L2, LR - SLAB, "steel", P, kind="plumbing")
@@ -625,21 +625,19 @@ cable("cable_service_meter_to_TD_T1",
       "per ME sheet E 11: CVV-1C 2 x 10 mm2 in HDPE DN32 to TD-T1's MCB-2P 50 A main",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
-RISER = (10.60, 1.92)
 cable("cable_ac_TD_T1_to_inverter",
-      [(TD[0], 0.26, 1.85), (TD[0], 0.26, L2 - 0.08), (TD[0], RISER[1], L2 - 0.08), (RISER[0], RISER[1], L2 - 0.08),
-       (RISER[0], RISER[1], L3 - 0.05), (13.35, RISER[1], L3 - 0.05), (13.35, RISER[1], 10.45),
-       (13.48, RISER[1], 10.45), (13.48, 4.76, 10.45), (15.25, 4.76, 10.45), (15.25, 4.70, 8.40),
-       (inv_x0, 4.70, 8.40)],
+      [(TD[0], 0.26, 1.85), (TD[0], 0.26, 2.60), (14.45, 0.26, 2.60), (15.20, 0.25, 2.60), (15.20, 0.25, L3 - SLAB - 0.10),
+       (13.62, 0.25, L3 - SLAB - 0.10), (13.62, 0.36, L3 - SLAB - 0.10), (13.62, 0.36, 10.45), (13.62, 0.56, 10.45),
+       (13.50, 0.56, 10.45), (13.50, 4.76, 10.45), (15.25, 4.76, 10.45), (15.25, 4.70, 8.40), (inv_x0, 4.70, 8.40)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> backup panel / bypass) + PE + RS485 smart-meter link",
-      "one conduit ~D50: 2 x (2 x 10 mm2 Cu) for a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; "
-      "PE; shielded RS485 pair to the smart meter at TD-T1's incoming main",
-      "follows the ME feeders P1/P2 (TD-T1 -> TD-T2 / TD-T3, sheet E 11): up wall A, in the floor-2 slab to the riser "
-      "at the front face of the stair core (grid 2), up past TD-T2 and TD-T3, in the floor-3 screed along TD-T3's "
-      "terrace circuit to the altar-room front wall, up inside it between window S2 and door D2, out above the door "
-      "head, along the terrace wall to the B corner and down to the inverter; if the slabs are already poured, run "
-      "the same path in surface trunking / the false ceiling")
+      "one conduit ~D40-50 (heavy-duty PVC or steel, its own conduit, never loose in the shaft): 2 x (2 x 10 mm2 Cu) for "
+      "a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; PE; shielded RS485 pair",
+      "through the front service-shaft chain: from TD-T1 through wall A and the front-wall pier into the porch shaft, "
+      "up into the WC 02 shaft (they overlap at x 15.0-15.4), across the WC 02 ceiling to the floor-3 front shaft "
+      "(beside the drain stack's slab sleeve), up the shaft on the side away from the water risers, out its side at "
+      "the top onto the terrace, above the altar-room door head to the B corner and down to the inverter. Fallback "
+      "if the shafts are full: the ME sub-board feeder path via the TD-T2 / TD-T3 stack at the stair core (~23 m)")
 cable("cable_pv_dc_array_to_isolator",
       [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
        (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.95, 4.72, 12.30), (13.95, 4.74, 10.90),
@@ -809,10 +807,10 @@ def write_house_data():
             "proposed_topology": ("pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> "
                                   "backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads "
                                   "(hob, water heaters) stay on the grid side; zero export until EVN approves"),
-            "grid_connection": ("keep the existing buried service to TD-T1; feed the inverter from TD-T1 and back along the "
-                                "ME's TD-T2 / TD-T3 feeder path (23 m each way); main isolation stays at ground level; "
-                                "meter -> loads path ~64 m if the whole house ran through the inverter (~3% drop at 40 A "
-                                "with 16 mm2 feeders), so essential loads only is the better fit. A direct meter -> "
+            "grid_connection": ("keep the existing buried service to TD-T1; feed the inverter from TD-T1 and back up the "
+                                "front service-shaft chain (porch -> WC 02 -> floor-3 front shaft, ~19 m) in its own conduit, "
+                                "on the side away from the water pipes; fallback: the ME sub-board feeder path via the "
+                                "TD-T2 / TD-T3 stack (~23 m). Essential loads only through the inverter. A direct meter -> "
                                 "inverter span was considered and dropped by the owner (Dec 2026)"),
         },
         "cable_routes": CABLES,
