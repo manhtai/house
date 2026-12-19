@@ -142,7 +142,21 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 
 **Plumbing on the front terrace** (`kind: "plumbing"`, from ME sheets CTN-03 and CTN-07): water risers, the tap, drain stacks, rainwater downpipes, drain lines and floor drains. Most of these are concealed, so they are modelled inside the walls and the slab. Check them before drilling anything on this terrace.
 
-**Vertical cable routes**: the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5. The ME drawings also show uPVC risers through the WC 02 corner (front, A side) and the WC 03 corner (rear, A side).
+**Service shafts** (`kind: "service_shaft"`, `house_data.json → service_shafts`; taken from the KT dimension plans, where they are drawn as small hollow boxes with a cross). Each is a brick box (0.1 m walls) around a hollow core, against wall A. All of them are plumbing shafts:
+
+| Object | Floor | x | y | Carries |
+|---|---|---|---|---|
+| `f1_wc1_service_shaft` | 1 | 1.35–1.92 | 0.2–0.4 | WC 01 drops |
+| `f2_wc3_service_shaft` | 2 | 1.35–1.92 | 0.2–0.4 | WC 03 drops (over WC 01) |
+| `f3_service_shaft` | 3 | 5.9–6.5 | 0–0.5 | rear-terrace corner under the roof overhang, full height to the roof slab |
+| `f1_porch_service_shaft` | 1 | 14.3–15.4 | 0.2–0.4 | drain stacks from WC 02 and the front terrace, down to the ground drain |
+| `f2_wc2_service_shaft` | 2 | 15.0–15.8 | 0.2–0.4 | WC 02 drops and the drain stack at column 1A |
+| `f3_front_service_shaft` | 3 | 13.45–13.85 | 0.2–0.5 | front-terrace water risers (cold, hot, roof tank) and a drain stack |
+
+The shafts don't stack in one line: the front chain steps from x 13.45 (floor 3) to 15.0 (floor 2) to 14.3 (floor 1), with pipes crossing in the ceilings.
+There is **no electrical shaft**. Power rises in wall conduits through the TĐ-T2 / TĐ-T3 stack at the stair core.
+
+**Vertical routes:** the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5.
 
 ## Grid connection and cable routes
 
@@ -154,43 +168,24 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - **Heavy loads** (the hob and the water heaters) stay on the grid side.
 - **Zero export** until EVN approves.
 
-**Two grid-connection options** (`electrical.grid_connection_options`; each cable carries `option`: `A`, `B` or `both`, and the viewer has an A/B switch):
-
-- **A, via TĐ-T1 (default):**
-  - **Route:** the existing buried service feeds TĐ-T1. The inverter feeder follows the ME's own sub-board feeders (sheet E 11: TĐC → TĐ-T2 / TĐ-T3, CV 2 × 6 mm² in PVC D32 / D25):
-    - up wall A, then in the floor-2 slab to the riser at the front face of the stair core (grid 2, x ≈ 10.6, y ≈ 1.9)
-    - up past `sub_board_TD_T2` (floor 2, H 1.5) and `sub_board_TD_T3` (floor 3, H 1.4)
-    - in the floor-3 screed along TĐ-T3's terrace circuit to the altar-room front wall
-    - up inside that wall between window S2 and door D2, out above the door head, then along the terrace to the B corner
-  - **If the slabs are already poured:** run the same path in surface trunking or the false ceiling.
-  - **Pros:** no change at the EVN meter, the main isolation stays at ground level, and the route stays in the ME's electrical chase.
-  - **Cons:** the feeder is 23 m each way, so whole-house wiring gives a meter-to-loads path of about 64 m (≈3% drop at 40 A with 16 mm²). Essential-loads wiring suits it better.
-  - **Don't use** the front A-corner shaft on floor 3 (x ≈ 13.5–13.9, y 0.2–0.5): per CTN-03/07 it is the plumbing shaft.
-
-- **B, direct from the meter (owner's plan, Dec 2026):**
-  - **Route:**
-    - **Grid in:** the owner's own cabinet after the EVN meter feeds a span straight from the meter box (not up the pole), about 6.8 m, rising to an anchor on the front-terrace stone wall (wall A).
-    - **On the terrace:** the cable runs over the front parapet and along the B wall into an isolator + SPD + interlocked changeover enclosure (`grid_isolator_changeover_option_B`), then into the inverter GRID port.
-    - **House feed back:** the changeover output (the inverter's LOAD, or the bypass) returns on a second span along the same catenary to the pole cabinet. There, on a terminal block, it takes the place of the meter output on the existing buried service, which carries it to TĐ-T1. TĐ-T1 itself stays unchanged.
-  - **Pros:**
-    - No EVN approval is needed, because the connection is on the owner's side of the meter.
-    - No new cable runs inside the house.
-    - The path from the meter to the loads is about 43 m (12.6 + 12.3 + 18.2).
-  - **Cons:**
-    - Two cables share the span over the garage.
-    - The whole house is on the inverter's LOAD port, so the inverter's grid pass-through rating must cover TĐ-T1's main breaker. No loads can stay on the grid side.
-    - The splice sits in the pole cabinet, 6 m up.
-    - Emergency shut-off: TĐ-T1's main breaker for the house, and the terrace isolator for the inverter.
+**Grid connection** (`electrical.grid_connection`):
+- **Route:** the existing buried service feeds TĐ-T1. The inverter feeder follows the ME's own sub-board feeders (sheet E 11: TĐC → TĐ-T2 / TĐ-T3, CV 2 × 6 mm² in PVC D32 / D25):
+  - up wall A, then in the floor-2 slab to the riser at the front face of the stair core (grid 2, x ≈ 10.6, y ≈ 1.9)
+  - up past `sub_board_TD_T2` (floor 2, H 1.5) and `sub_board_TD_T3` (floor 3, H 1.4)
+  - in the floor-3 screed along TĐ-T3's terrace circuit to the altar-room front wall
+  - up inside that wall between window S2 and door D2, out above the door head, then along the terrace to the B corner
+- **If the slabs are already poured:** run the same path in surface trunking or the false ceiling.
+- **Length:** the feeder is 23 m each way, so whole-house wiring would give a meter-to-loads path of about 64 m (≈3% drop at 40 A with 16 mm²). Essential-loads wiring suits it better.
+- **Don't route power through the service shafts:** they are plumbing shafts (see "Service shafts" below).
+- **Rejected (owner, Dec 2026):** a direct span from the pole meter to the front terrace. Don't propose it again.
 
 **Cable routes** (collection `"Cables"`, `kind: "cable"`; `house_data.json → cable_routes` lists the polyline points, length, slack length, spec and route note for each):
 
 | Route | Length | What it carries |
 |---|---|---|
-| `cable_service_meter_to_TD_T1` (both) | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. In A it carries the EVN supply after the meter; in B, the house feed coming back from the terrace changeover. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
-| `cable_ac_TD_T1_to_inverter` (A) | 23.0 m | One conduit (~D50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It follows the ME's TĐ-T2 / TĐ-T3 feeder path through the stair-core riser and the altar-room front wall (see option A above).
+| `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
+| `cable_ac_TD_T1_to_inverter` | 23.0 m | One conduit (~D50) carrying the grid-in and load-out cables (2 × 10 mm² for 32 A, or 2 × 16 mm² for 50 A), PE, and the RS485 smart-meter link. It follows the ME's TĐ-T2 / TĐ-T3 feeder path through the stair-core riser and the altar-room front wall (see "Grid connection" above).
 | `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
-| `cable_grid_meter_to_inverter_direct` (B only) | 12.6 m | Grid in: aerial 2 × 10 mm² Cu/XLPE from the meter cabinet to the stone wall, then over the front parapet and along the B wall to the isolator/changeover and the inverter. |
-| `cable_return_inverter_to_pole_cabinet` (B only) | 12.3 m | The house feed: changeover output back on the same catenary to the pole cabinet, where it joins the existing buried service. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
 

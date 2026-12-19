@@ -60,6 +60,7 @@ def mat(name, color, rough=0.7, metal=0.0, transmission=0.0, alpha=1.0):
 mat("white", (0.90, 0.90, 0.88), 0.85)
 mat("seal_grey", (0.62, 0.63, 0.63), 0.85)
 mat("stone", (0.22, 0.22, 0.23), 0.9)
+mat("shaft", (0.86, 0.62, 0.70), 0.85)
 mat("wood", (0.42, 0.24, 0.11), 0.55)
 mat("metal", (0.06, 0.06, 0.07), 0.4, 0.7)
 mat("glass", (0.75, 0.85, 0.9), 0.03, 0.0, 1.0, 0.25)
@@ -381,7 +382,6 @@ box("f3_rear_wall", 6.3, 6.5, 0.5, 5.0, L3, 10.7, "white", F, holes=[
 ])
 win_x("f3_D4", 6.4, 0.5, 1.46, L3, L3 + 2.7, F)
 box("f3_kho_door", 6.36, 6.4, 3.025, 3.825, L3, L3 + 2.2, "wood", F)
-box("f3_service_shaft", 5.9, 6.5, 0.0, 0.5, L3, LR - SLAB, "white", F)
 
 # storage (kho), door opens onto the rear terrace
 box("f3_kho_wall_y", 6.3, 7.65, 1.95, 2.1, L3, LR - SLAB, "white", F, holes=[
@@ -416,13 +416,39 @@ box("main_switchboard_TD_T1", 13.55, 13.95, 0.2, 0.32, 1.25, 1.85, "metal", "Flo
 box("sub_board_TD_T2", 10.40, 10.80, 1.73, 1.85, L2 + 1.2, L2 + 1.8, "metal", "Floor 2", kind="electrical_panel")
 box("sub_board_TD_T3", 10.35, 10.75, 1.98, 2.10, L3 + 1.1, L3 + 1.7, "metal", "Floor 3", kind="electrical_panel")
 
+# ================================================================= service shafts (hộp gen), KT dimension plans
+# Brick boxes with a hollow core; none of them is an electrical riser (the ME runs power in wall conduits
+# via the TD-T2 / TD-T3 stack at the stair core).
+SHAFTS = []
+
+
+def shaft(name, x0, x1, y0, y1, z0, z1, collection, hollow, carries):
+    box(name, x0, x1, y0, y1, z0, z1, "shaft", collection,
+        holes=[(hollow[0], hollow[1], hollow[2], hollow[3], z0 - 0.01, z1 + 0.01)], kind="service_shaft")
+    SHAFTS.append({"name": name, "bbox": [[x0, y0, z0], [x1, y1, z1]],
+                   "hollow_xy": [round(v, 3) for v in hollow], "carries": carries})
+
+
+shaft("f1_wc1_service_shaft", 1.35, 1.92, 0.2, 0.4, L1, L2 - SLAB, "Floor 1", (1.45, 1.82, 0.19, 0.3),
+      "WC 01 soil / waste drops (rear A corner)")
+shaft("f2_wc3_service_shaft", 1.35, 1.92, 0.2, 0.4, L2, L3 - SLAB, "Floor 2", (1.45, 1.82, 0.19, 0.3),
+      "WC 03 soil / waste drops, stacked over WC 01")
+shaft("f3_service_shaft", 5.9, 6.5, 0.0, 0.5, L3, LR - SLAB, "Floor 3", (6.0, 6.4, 0.2, 0.4),
+      "rear-terrace corner under the roof overhang (roof drainage); full height to the roof slab")
+shaft("f1_porch_service_shaft", 14.3, 15.4, 0.2, 0.4, L1, L2 - SLAB, "Floor 1", (14.4, 15.3, 0.19, 0.3),
+      "drain stacks from WC 02 and the front terrace down to the ground drain (porch, wall A)")
+shaft("f2_wc2_service_shaft", 15.0, 15.8, 0.2, 0.4, L2, L3 - SLAB, "Floor 2", (15.1, 15.7, 0.19, 0.3),
+      "WC 02 drops and the front-terrace drain stack at column 1A")
+shaft("f3_front_service_shaft", 13.45, 13.85, 0.2, 0.5, L3, LR - SLAB, "Floor 3", (13.45, 13.75, 0.19, 0.4),
+      "front-terrace water risers (cold, hot, roof tank) and drain stack, against the altar-room wall")
+
 # ================================================================= plumbing on the front terrace (3.ME CTN-03 / CTN-07)
 # Concealed runs are modelled inside the walls/slab so agents can see where not to drill.
 P = "Floor 3"
-box("water_risers_CN25_NN20_CM32", 13.47, 13.74, 0.05, 0.18, L3 - SLAB, LR - SLAB, "steel", P, kind="plumbing")
+box("water_risers_CN25_NN20_CM32", 13.60, 13.74, 0.22, 0.38, L3 - SLAB, LR - SLAB, "steel", P, kind="plumbing")
 box("water_tap_terrace", 14.80, 14.90, 0.20, 0.30, L3 + 0.55, L3 + 0.65, "aluminium", P, kind="plumbing")
-box("tap_supply_in_wall", 13.50, 14.85, 0.08, 0.12, L3 + 0.58, L3 + 0.62, "steel", P, kind="plumbing")
-box("drain_stack_TH42_TNM90_corner", 13.47, 13.66, 0.02, 0.18, L2, LR - SLAB, "steel", P, kind="plumbing")
+box("tap_supply_in_wall", 13.74, 14.85, 0.08, 0.12, L3 + 0.58, L3 + 0.62, "steel", P, kind="plumbing")
+box("drain_stack_TH42_TNM90_corner", 13.47, 13.58, 0.22, 0.38, L2, LR - SLAB, "steel", P, kind="plumbing")
 box("drain_stack_TH42_TNM90_col_1A", 15.16, 15.32, 0.02, 0.18, L2, L3, "steel", P, kind="plumbing")
 box("drain_line_A_under_floor", 13.50, 15.24, 0.30, 0.38, L3 - 0.12, L3 - 0.05, "steel", P, kind="plumbing")
 box("rain_downpipe_TNM60_B1", 13.55, 13.63, 4.82, 4.92, L2, LR - SLAB, "steel", P, kind="plumbing")
@@ -559,7 +585,7 @@ box("bypass_changeover_switch", 12.98, 13.32, 0.20, 0.30, 1.95, 2.25, "metal", "
 CABLES = []
 
 
-def cable(name, pts, radius, material, carries, spec, note, slack=0.10, option=None):
+def cable(name, pts, radius, material, carries, spec, note, slack=0.10):
     """Tube along a polyline, plus a record of its length for house_data.json."""
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions = "3D"
@@ -581,10 +607,8 @@ def cable(name, pts, radius, material, carries, spec, note, slack=0.10, option=N
     me.materials.clear()
     me.materials.append(MATS[material])
     ob["layer"], ob["kind"] = "Cables", "cable"
-    if option:
-        ob["option"] = option
     length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
-    CABLES.append({"name": name, "option": option or "both", "carries": carries, "spec": spec, "note": note,
+    CABLES.append({"name": name, "carries": carries, "spec": spec, "note": note,
                    "length_m": round(length, 1), "length_with_slack_m": round(length * (1 + slack), 1),
                    "points": [[round(v, 3) for v in p] for p in pts]})
     return ob
@@ -597,11 +621,10 @@ TD = (13.75, 0.10)
 cable("cable_service_meter_to_TD_T1",
       [(POLE["x"] - 0.26, 0.0, POLE["meter_z"] - 0.25), (POLE["x"] - 0.2, 0.0, -1.05), (20.0, 0.6, -1.05),
        (19.6, 0.6, -0.75), (14.4, 0.6, -0.75), (TD[0], TD[1], -0.75), (TD[0], TD[1], 1.25)],
-      0.025, "cable_service", "existing service from the pole to TD-T1: in A the EVN supply after the meter; "
-      "in B the house feed coming back from the terrace changeover",
+      0.025, "cable_service", "EVN supply after the meter (owner's side)",
       "per ME sheet E 11: CVV-1C 2 x 10 mm2 in HDPE DN32 to TD-T1's MCB-2P 50 A main",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
-      "up inside wall A into TD-T1", option="both")
+      "up inside wall A into TD-T1")
 RISER = (10.60, 1.92)
 cable("cable_ac_TD_T1_to_inverter",
       [(TD[0], 0.26, 1.85), (TD[0], 0.26, L2 - 0.08), (TD[0], RISER[1], L2 - 0.08), (RISER[0], RISER[1], L2 - 0.08),
@@ -616,33 +639,7 @@ cable("cable_ac_TD_T1_to_inverter",
       "at the front face of the stair core (grid 2), up past TD-T2 and TD-T3, in the floor-3 screed along TD-T3's "
       "terrace circuit to the altar-room front wall, up inside it between window S2 and door D2, out above the door "
       "head, along the terrace wall to the B corner and down to the inverter; if the slabs are already poured, run "
-      "the same path in surface trunking / the false ceiling", option="A")
-ISO_B = dict(x=(15.86, 16.30), y=(4.64, 4.80), z=(8.45, 9.05))
-box("grid_isolator_changeover_option_B", *ISO_B["x"], *ISO_B["y"], *ISO_B["z"], "metal", "Cables",
-    kind="electrical_panel")
-bpy.data.objects["grid_isolator_changeover_option_B"]["option"] = "B"
-for n in ("backup_loads_panel", "bypass_changeover_switch"):
-    bpy.data.objects[n]["option"] = "A"
-METER_SIDE_X = POLE["x"] - 0.38
-cable("cable_grid_meter_to_inverter_direct",
-      [(METER_SIDE_X, 0.05, POLE["meter_z"] + 0.15), (16.96, 0.12, 8.65), (16.96, 0.30, 8.65), (16.68, 0.30, 8.65),
-       (16.68, 4.70, 8.65), (ISO_B["x"][1], 4.70, 8.65), (inv_x1, 4.70, 8.65)],
-      0.022, "cable_service", "GRID in: from the owner's cabinet after the EVN meter straight to the terrace, "
-      "via the main isolator to the inverter GRID port",
-      "aerial Cu/XLPE 2 x 16 mm2 (or ABC duplex) on a catenary, ~6.8 m rising span from the meter box to an anchor "
-      "on the front-terrace stone wall, drip loop; isolator + SPD in the terrace enclosure",
-      "straight out of the meter cabinet (not up the pole), over the front yard to the end of the stone wall A, "
-      "over the front parapet above the planter, along the B wall into the isolator / changeover enclosure", option="B")
-cable("cable_return_inverter_to_pole_cabinet",
-      [(ISO_B["x"][1], 4.70, 8.85), (16.60, 4.70, 8.85), (16.60, 0.38, 8.85), (16.99, 0.38, 8.85),
-       (16.99, 0.12, 8.85), (METER_SIDE_X, 0.05, POLE["meter_z"] - 0.15)],
-      0.022, "cable_ac", "HOUSE feed back: changeover output (inverter LOAD or bypass) to the owner's cabinet on the pole, "
-      "where it joins the existing buried service to TD-T1",
-      "aerial Cu/XLPE 2 x 10 mm2 (to match the 2 x 10 mm2 buried service) alongside the grid-in cable on the same catenary; the terrace enclosure holds a "
-      "mechanically interlocked changeover (inverter LOAD / bypass) so the two sources can never be paralleled; "
-      "in the pole cabinet the buried service is moved from the meter output to this cable on a proper terminal block",
-      "along the front parapet back to the stone wall, then the same span back to the pole cabinet; from there "
-      "the existing buried service (option A's cable) carries it to TD-T1, which stays unchanged", option="B")
+      "the same path in surface trunking / the false ceiling")
 cable("cable_pv_dc_array_to_isolator",
       [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
        (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.95, 4.72, 12.30), (13.95, 4.74, 10.90),
@@ -812,20 +809,14 @@ def write_house_data():
             "proposed_topology": ("pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> "
                                   "backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads "
                                   "(hob, water heaters) stay on the grid side; zero export until EVN approves"),
-            "grid_connection_options": {
-                "A": ("via TD-T1 (default): keep the existing buried service to TD-T1, feed the inverter from TD-T1 and back "
-                      "along the ME's TD-T2 / TD-T3 feeder path (23 m each way). Main isolation stays at ground level, no "
-                      "change at the EVN meter; meter -> loads path ~64 m when the whole house runs through the inverter "
-                      "(~3% drop at 40 A with 16 mm2 feeders), so essential loads only is the better fit"),
-                "B": ("direct from the meter (owner, Dec 2026): from the owner's cabinet after the meter, a span straight to "
-                      "the front-terrace stone wall into an isolator + interlocked changeover enclosure and the inverter GRID "
-                      "port; the changeover output (inverter LOAD or bypass) goes back on a second span to the pole cabinet "
-                      "and down the existing buried service to TD-T1. No cable work inside the house; the whole house is "
-                      "on the inverter's LOAD port (grid pass-through rating must cover the main breaker); meter -> "
-                      "loads path ~43 m; emergency shut-off: TD-T1 main for the house, terrace isolator for the inverter"),
-            },
+            "grid_connection": ("keep the existing buried service to TD-T1; feed the inverter from TD-T1 and back along the "
+                                "ME's TD-T2 / TD-T3 feeder path (23 m each way); main isolation stays at ground level; "
+                                "meter -> loads path ~64 m if the whole house ran through the inverter (~3% drop at 40 A "
+                                "with 16 mm2 feeders), so essential loads only is the better fit. A direct meter -> "
+                                "inverter span was considered and dropped by the owner (Dec 2026)"),
         },
         "cable_routes": CABLES,
+        "service_shafts": SHAFTS,
         "objects": items,
         "sources": ["1.KT ... 14.12.23.pdf (architecture)", "3.ME ... 26.12.23.pdf (M&E)"],
     }

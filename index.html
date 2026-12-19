@@ -65,10 +65,6 @@
   <label><input type="checkbox" id="layer-Solar" checked> PV pergola · 8 × 600 Wp = 4.8 kWp</label>
   <label><input type="checkbox" id="layer-Battery" checked> Battery 16 kWh + inverter (front terrace)</label>
   <label><input type="checkbox" id="layer-Cables" checked> Cable routes (click one for length)</label>
-  <div style="margin:2px 0 0 18px;font-size:12px">Grid connection:
-    <label style="display:inline"><input type="radio" name="gridopt" value="A" checked> A via TĐ-T1</label>
-    <label style="display:inline"><input type="radio" name="gridopt" value="B"> B direct from meter</label>
-  </div>
   <h2>Overlays</h2>
   <label><input type="checkbox" id="cutaway"> Cutaway (hide grid-B side)</label>
   <label><input type="checkbox" id="zones" checked> Solar candidate surfaces</label>
@@ -93,6 +89,7 @@
   <div><span class="sw" style="background:#2fb36b"></span>battery</div>
   <div><span class="sw" style="background:#ff8a1f"></span>inverter</div>
   <div><span class="sw" style="background:#06b6d4"></span>water / drain pipe (mostly concealed)</div>
+  <div><span class="sw" style="background:#ec4899"></span>service shaft (hộp gen, per KT plans)</div>
   <div style="margin-top:4px"><span class="sw" style="background:#1f1f21"></span>cable: EVN service
     <span class="sw" style="background:#cc1f1a;margin-left:6px"></span>AC feeder</div>
   <div><span class="sw" style="background:#f98c0d"></span>PV DC
@@ -234,7 +231,7 @@ if (new URLSearchParams(location.search).has("dims")) {
 const EQUIP_COLORS = {
   obstruction: 0xe5484d, ac_outdoor_unit: 0x3e8ef7,
   electrical_panel: 0x9b51e0, power_point: 0x9b51e0,
-  pv_array: 0x1f3a93, battery: 0x2fb36b, inverter: 0xff8a1f, plumbing: 0x06b6d4, evn_meter: 0x9b51e0,
+  pv_array: 0x1f3a93, battery: 0x2fb36b, inverter: 0xff8a1f, plumbing: 0x06b6d4, evn_meter: 0x9b51e0, service_shaft: 0xec4899,
 };
 const LAYERS = ["Site", "Floor 1", "Floor 2", "Floor 3", "Roof"];
 const layerVisible = Object.fromEntries([...LAYERS, "Solar", "Battery", "Cables"].map(l => [l, true]));
@@ -245,14 +242,12 @@ const dimGroup = new THREE.Group();
 const cablePick = new THREE.Group();
 scene.add(zoneGroup, gridGroup, dimGroup, cablePick);
 
-let GRID_OPTION = "A";
-const optionOk = o => !o || o === "both" || o === GRID_OPTION;
 function refresh() {
   const cut = document.getElementById("cutaway").checked;
   const hl = document.getElementById("equipment").checked;
   for (const m of meshes) {
     const d = m.userData;
-    m.visible = layerVisible[d.layer] !== false && !(cut && d.side_B) && optionOk(d.option);
+    m.visible = layerVisible[d.layer] !== false && !(cut && d.side_B);
     if (d.equipMat) m.material = hl ? d.equipMat : d.baseMat;
   }
   zoneGroup.visible = document.getElementById("zones").checked;
@@ -269,10 +264,6 @@ for (const l of LAYERS) {
   lab.firstChild.addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
   layersDiv.appendChild(lab);
 }
-document.querySelectorAll('input[name="gridopt"]').forEach(r => r.addEventListener("change", e => {
-  GRID_OPTION = e.target.value;
-  refresh();
-}));
 for (const l of ["Solar", "Battery", "Cables"])
   document.getElementById(`layer-${l}`).addEventListener("change", e => { layerVisible[l] = e.target.checked; refresh(); });
 for (const id of ["cutaway", "zones", "equipment", "grid"])
@@ -325,7 +316,7 @@ fetch("web/house_data.json", { cache: "no-cache" }).then(r => r.json()).then(dat
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, len, 6), pickMat);
       m.position.copy(a).add(b).multiplyScalar(0.5);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-      m.userData = { name: c.name, option: c.option };
+      m.userData = { name: c.name };
       cablePick.add(m);
     }
   }
@@ -490,13 +481,13 @@ renderer.domElement.addEventListener("pointerup", e => {
   const p = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(p, camera);
   const targets = [...meshes.filter(m => m.visible), ...(zoneGroup.visible ? zoneGroup.children.filter(c => c.isMesh) : []),
-                   ...(layerVisible.Cables ? cablePick.children.filter(c => optionOk(c.userData.option)) : [])];
+                   ...(layerVisible.Cables ? cablePick.children : [])];
   const hit = ray.intersectObjects(targets, false)[0];
   if (!hit) { info.textContent = "Click an object…"; return; }
   const o = hit.object;
   const cr = CABLES[o.userData.name || o.name];
   if (cr) {
-    info.textContent = `${cr.name}${cr.option !== "both" ? ` (option ${cr.option})` : ""}\nlength: ${cr.length_m} m (${cr.length_with_slack_m} m with 10% slack)\n` +
+    info.textContent = `${cr.name}\nlength: ${cr.length_m} m (${cr.length_with_slack_m} m with 10% slack)\n` +
       `carries: ${cr.carries}\n\nspec: ${cr.spec}\n\nroute: ${cr.note}`;
     return;
   }
