@@ -626,18 +626,17 @@ cable("cable_service_meter_to_TD_T1",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
 cable("cable_ac_TD_T1_to_inverter",
-      [(TD[0], 0.26, 1.85), (TD[0], 0.26, 2.60), (14.45, 0.26, 2.60), (15.20, 0.25, 2.60), (15.20, 0.25, L3 - SLAB - 0.10),
-       (13.62, 0.25, L3 - SLAB - 0.10), (13.62, 0.36, L3 - SLAB - 0.10), (13.62, 0.36, 10.45), (13.62, 0.56, 10.45),
-       (13.50, 0.56, 10.45), (13.50, 4.76, 10.45), (15.25, 4.76, 10.45), (15.25, 4.70, 8.40), (inv_x0, 4.70, 8.40)],
+      [(inv_x1, 4.70, 8.50), (16.60, 4.70, 8.50), (16.60, 0.30, 8.50), (16.60, 0.30, 8.55), (16.97, 0.30, 8.55),
+       (16.97, 0.12, 8.55), (16.97, 0.12, 2.90), (16.88, 0.25, 2.90), (15.50, 0.25, 2.90), (15.50, 0.48, 2.90),
+       (13.75, 0.48, 2.90), (13.75, 0.30, 2.90), (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
-      "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> backup panel / bypass) + PE + RS485 smart-meter link",
-      "one conduit ~D40-50 (heavy-duty PVC or steel, its own conduit, never loose in the shaft): 2 x (2 x 10 mm2 Cu) for "
-      "a 32 A essential-loads panel, or 2 x (2 x 16 mm2) for 50 A whole house; PE; shielded RS485 pair",
-      "through the front service-shaft chain: from TD-T1 through wall A and the front-wall pier into the porch shaft, "
-      "up into the WC 02 shaft (they overlap at x 15.0-15.4), across the WC 02 ceiling to the floor-3 front shaft "
-      "(beside the drain stack's slab sleeve), up the shaft on the side away from the water risers, out its side at "
-      "the top onto the terrace, above the altar-room door head to the B corner and down to the inverter. Fallback "
-      "if the shafts are full: the ME sub-board feeder path via the TD-T2 / TD-T3 stack at the stair core (~23 m)")
+      "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
+      "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
+      "PE, shielded RS485 pair",
+      "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall "
+      "and the inside of the front parapet above the planter to the A corner, over the parapet at the stone fin, down "
+      "the fin's outer face and the end of wall A to the porch below the yard pergola, along wall A in front of the "
+      "porch shaft, one core through the front-wall pier (clear of door D1) and down into TD-T1")
 cable("cable_pv_dc_array_to_isolator",
       [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
        (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.95, 4.72, 12.30), (13.95, 4.74, 10.90),
@@ -807,11 +806,33 @@ def write_house_data():
             "proposed_topology": ("pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> "
                                   "backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads "
                                   "(hob, water heaters) stay on the grid side; zero export until EVN approves"),
-            "grid_connection": ("keep the existing buried service to TD-T1; feed the inverter from TD-T1 and back up the "
-                                "front service-shaft chain (porch -> WC 02 -> floor-3 front shaft, ~19 m) in its own conduit, "
-                                "on the side away from the water pipes; fallback: the ME sub-board feeder path via the "
-                                "TD-T2 / TD-T3 stack (~23 m). Essential loads only through the inverter. A direct meter -> "
-                                "inverter span was considered and dropped by the owner (Dec 2026)"),
+            "grid_connection": ("keep the existing buried service to TD-T1; the inverter feeder runs surface-mounted down "
+                                "the front facade (~16 m) into TD-T1; a smart meter (CT) on TD-T1's incoming main lets "
+                                "the inverter offset whole-house use (zero export until EVN approves); the LOAD port "
+                                "feeds the essentials panel next to TD-T1 through the bypass / changeover switch"),
+            "retrofit": {
+                "context": "house finished (Dec 2026): bill savings first, essentials kept on in outages, visible conduit OK",
+                "route": "facade: inverter -> front parapet -> down the stone fin -> porch along wall A -> core through "
+                         "the front-wall pier -> TD-T1",
+                "essential_circuits": ["P3 living-room sockets", "P4 fridge", "P9 living + kitchen lighting",
+                                       "P11 low-voltage (wifi, cameras)", "P2 floor-3 feeder (altar room, terrace)"],
+                "grid_only_circuits": ["P1 floor 2 (bedroom ACs, water heater)", "P5 oven", "P6 hob",
+                                       "P7 / P8 bedroom 1 + its AC", "P10 pump (roof tank gravity-feeds in outages)"],
+                "backup_estimate": "essentials ~0.5-1 kW average -> 16 kWh lasts ~15-25 h with no sun",
+                "breaking_costs_vnd_million": {
+                    "core through the front-wall pier + patch": [0.2, 0.4],
+                    "facade conduit installed, clips, paint touch-up": [2.0, 3.0],
+                    "TD-T1 / essentials panel rework (electrician)": [1.0, 1.5],
+                },
+                "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3-5 M VND",
+                "rejected": {
+                    "front service-shaft chain": "~7-12 M VND + risk: opens both shafts, WC 02 tiles and ceiling, "
+                                                 "and cores the terrace slab under its waterproofing",
+                    "grid-tie at TD-T3": "~2-3 M VND, but outage backup cannot reach the floor-1 fridge",
+                    "direct span from the pole meter": "rejected by the owner",
+                    "ME stair-core feeder path": "needs wall and slab chasing through finished rooms",
+                },
+            },
         },
         "cable_routes": CABLES,
         "service_shafts": SHAFTS,
