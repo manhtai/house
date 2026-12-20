@@ -169,8 +169,8 @@
     "faces_bearing_deg": 195,
     "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
     "battery": "16 kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid + wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner (x 14.45-15.9, y 4.15-4.8, floor +7.48)",
-    "battery_why": "the shadiest outdoor spot: north of the roof mass, side walls to 12.0 on both sides (the B wall blocks the WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the altar-room door swing, the B-wall rainwater downpipes and the floor drain; behind grid 1",
-    "battery_fixing": "battery is floor-standing on a skid (no wall anchors); the inverter's anchors avoid the concealed rainwater downpipe at x ~15.03 in the B wall: locate pipes with the ME drawing and a detector before drilling",
+    "battery_why": "the shadiest outdoor spot: north of the roof mass, side walls to 12.0 on both sides (the B wall blocks the WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the altar-room door swing and the floor and planter drains; behind grid 1",
+    "battery_fixing": "battery is floor-standing on a skid: no wall anchors, and no floor anchors along the B wall, where the terrace rain drains run just under the slab (x 13.6-16.4, y ~4.66) and drop at x ~15.03. The only B-wall pipe above the terrace is the roof downpipe at x ~13.6, clear of the inverter; still locate pipes with the ME drawing and a detector before drilling",
     "battery_enclosure": "sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable. Most single 16 kWh packs are indoor-rated: if no outdoor one is on offer, stand an indoor pack in a ventilated IP55 outdoor cabinet (light colour, louvred) in the same corner, or use stacked outdoor modules",
     "battery_watch": "carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: engineer to confirm; keep the 0.1 m skid so terrace water never reaches it",
     "dc_route": "the PV string runs ~19 m from the rear-terrace pergola over the roof to the front terrace",
@@ -813,6 +813,25 @@
   ],
   "objects": [
     {
+      "name": "rain_drain_TNM90_to_street",
+      "kind": "plumbing",
+      "layer": "Site",
+      "bbox": {
+        "x": [
+          14.986,
+          21.8
+        ],
+        "y": [
+          4.165,
+          4.881
+        ],
+        "z": [
+          -0.645,
+          -0.555
+        ]
+      }
+    },
+    {
       "name": "evn_pole",
       "kind": "utility_pole",
       "layer": "Site",
@@ -1003,6 +1022,25 @@
       }
     },
     {
+      "name": "rain_downpipe_TNM60_B2_f1",
+      "kind": "plumbing",
+      "layer": "Floor 1",
+      "bbox": {
+        "x": [
+          15.0,
+          15.06
+        ],
+        "y": [
+          4.84,
+          4.9
+        ],
+        "z": [
+          -0.6,
+          3.7
+        ]
+      }
+    },
+    {
       "name": "grid_only_box",
       "kind": "electrical_panel",
       "layer": "Floor 1",
@@ -1094,6 +1132,82 @@
         "z": [
           3.9,
           7.35
+        ]
+      }
+    },
+    {
+      "name": "rain_downpipe_TNM60_B2_f2",
+      "kind": "plumbing",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          15.0,
+          15.06
+        ],
+        "y": [
+          4.84,
+          4.9
+        ],
+        "z": [
+          3.7,
+          7.3
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_balcony_f2",
+      "kind": "plumbing",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          16.465,
+          16.615
+        ],
+        "y": [
+          4.585,
+          4.735
+        ],
+        "z": [
+          3.9,
+          3.905
+        ]
+      }
+    },
+    {
+      "name": "drain_line_balcony_f2",
+      "kind": "plumbing",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          15.004,
+          16.57
+        ],
+        "y": [
+          4.63,
+          4.884
+        ],
+        "z": [
+          3.671,
+          3.9
+        ]
+      }
+    },
+    {
+      "name": "overflow_D27_balcony_f2",
+      "kind": "plumbing",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          16.62,
+          16.95
+        ],
+        "y": [
+          4.646,
+          4.674
+        ],
+        "z": [
+          3.921,
+          3.948
         ]
       }
     },
@@ -1255,16 +1369,35 @@
       "layer": "Floor 3",
       "bbox": {
         "x": [
-          13.5,
-          15.24
+          13.535,
+          15.263
         ],
         "y": [
-          0.3,
-          0.38
+          0.16,
+          0.367
         ],
         "z": [
-          7.38,
-          7.45
+          7.27,
+          7.33
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_front_terrace_1_pipe",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          15.212,
+          16.07
+        ],
+        "y": [
+          0.178,
+          1.38
+        ],
+        "z": [
+          7.272,
+          7.5
         ]
       }
     },
@@ -1274,35 +1407,16 @@
       "layer": "Floor 3",
       "bbox": {
         "x": [
-          13.55,
-          13.63
+          13.56,
+          13.62
         ],
         "y": [
-          4.82,
-          4.92
+          4.84,
+          4.9
         ],
         "z": [
-          3.9,
-          10.95
-        ]
-      }
-    },
-    {
-      "name": "rain_downpipe_TNM60_B2",
-      "kind": "plumbing",
-      "layer": "Floor 3",
-      "bbox": {
-        "x": [
-          14.99,
-          15.07
-        ],
-        "y": [
-          4.82,
-          4.92
-        ],
-        "z": [
-          3.9,
-          10.95
+          7.3,
+          11.1
         ]
       }
     },
@@ -1312,16 +1426,16 @@
       "layer": "Floor 3",
       "bbox": {
         "x": [
-          13.6,
-          16.0
+          13.563,
+          15.057
         ],
         "y": [
-          4.62,
-          4.7
+          4.634,
+          4.884
         ],
         "z": [
-          7.38,
-          7.45
+          7.27,
+          7.33
         ]
       }
     },
@@ -1331,12 +1445,12 @@
       "layer": "Floor 3",
       "bbox": {
         "x": [
-          15.99,
-          16.09
+          15.965,
+          16.115
         ],
         "y": [
-          1.3,
-          1.4
+          1.275,
+          1.425
         ],
         "z": [
           7.5,
@@ -1350,16 +1464,54 @@
       "layer": "Floor 3",
       "bbox": {
         "x": [
-          15.99,
-          16.09
+          15.965,
+          16.115
         ],
         "y": [
-          4.59,
-          4.69
+          4.585,
+          4.735
         ],
         "z": [
           7.5,
           7.505
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_front_terrace_2_pipe",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          15.004,
+          16.07
+        ],
+        "y": [
+          4.63,
+          4.884
+        ],
+        "z": [
+          7.271,
+          7.5
+        ]
+      }
+    },
+    {
+      "name": "planter_drain_front_terrace",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          16.04,
+          16.48
+        ],
+        "y": [
+          4.62,
+          4.7
+        ],
+        "z": [
+          7.26,
+          8.005
         ]
       }
     },

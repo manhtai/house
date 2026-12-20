@@ -64,7 +64,7 @@ The reverse, unless the inverter manual says otherwise (it wins):
 - Pull a PV connector (the MC4 plugs) or a battery cable while current flows.
 - Hose down the inverter, the battery or the isolators. Clean them dry.
 - Put anything on top of the battery or in front of the inverter's air vents.
-- Let anyone drill into the B wall near the inverter without the ME drawing: a concealed rainwater downpipe runs at x ≈ 15.03.
+- Let anyone drill into the B wall or the floor near the inverter without the ME drawing: a rainwater downpipe runs inside the B wall at x ≈ 13.6, and a rain drain runs under the terrace floor along the B wall and drops at x ≈ 15.03.
 - Fight a battery fire with water from close up. Leave the terrace, close the door, call 114 and tell them it is a lithium battery. LFP is the safest lithium chemistry, but it can still burn.
 
 ## Questions for any electrician who works on it

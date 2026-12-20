@@ -502,20 +502,62 @@ shaft("f2_wc2_service_shaft", 15.0, 15.8, 0.2, 0.4, L2, L3 - SLAB, "Floor 2", (1
 shaft("f3_front_service_shaft", 13.45, 13.85, 0.2, 0.5, L3, LR - SLAB, "Floor 3", (13.45, 13.75, 0.19, 0.4),
       "front-terrace water risers (cold, hot, roof tank) and drain stack, against the altar-room wall")
 
+def tube(name, pts, radius, material, layer, kind):
+    """Round tube along a polyline."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for i, p in enumerate(pts):
+        sp.points[i].co = (*p, 1.0)
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 2
+    cu.use_fill_caps = True
+    tmp = bpy.data.objects.new(name + "_curve", cu)
+    scene.collection.objects.link(tmp)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(cu)
+    ob = bpy.data.objects.new(name, me)
+    coll(layer).objects.link(ob)
+    me.materials.clear()
+    me.materials.append(MATS[material])
+    ob["layer"], ob["kind"] = layer, kind
+    return ob
+
+
 # ================================================================= plumbing on the front terrace (3.ME CTN-03 / CTN-07)
-# Concealed runs are modelled inside the walls/slab so agents can see where not to drill.
+# Concealed runs are modelled inside the walls or in the ceiling below the slab, so agents can see where not to drill.
 P = "Floor 3"
 box("water_risers_CN25_NN20_CM32", 13.47, 13.74, 0.22, 0.31, L3 - SLAB, LR - SLAB, "steel", P, kind="plumbing")
 box("water_tap_terrace", 14.80, 14.90, 0.20, 0.30, L3 + 0.55, L3 + 0.65, "aluminium", P, kind="plumbing")
 box("tap_supply_in_wall", 13.74, 14.85, 0.08, 0.12, L3 + 0.58, L3 + 0.62, "steel", P, kind="plumbing")
 box("drain_stack_TH42_TNM90_corner", 13.47, 13.66, 0.02, 0.18, L2, LR - SLAB, "steel", P, kind="plumbing")
 box("drain_stack_TH42_TNM90_col_1A", 15.16, 15.32, 0.02, 0.18, L2, L3, "steel", P, kind="plumbing")
-box("drain_line_A_under_floor", 13.50, 15.24, 0.30, 0.38, L3 - 0.12, L3 - 0.05, "steel", P, kind="plumbing")
-box("rain_downpipe_TNM60_B1", 13.55, 13.63, 4.82, 4.92, L2, LR - SLAB, "steel", P, kind="plumbing")
-box("rain_downpipe_TNM60_B2", 14.99, 15.07, 4.82, 4.92, L2, LR - SLAB, "steel", P, kind="plumbing")
-box("drain_line_B_under_floor", 13.60, 16.00, 4.62, 4.70, L3 - 0.12, L3 - 0.05, "steel", P, kind="plumbing")
-for i, y in enumerate((1.35, 4.64)):
-    box(f"floor_drain_front_terrace_{i + 1}", 15.99, 16.09, y - 0.05, y + 0.05, L3, L3 + 0.005, "metal", P, kind="plumbing")
+# Drain lines leave each floor drain straight down through the slab and run in the ceiling below it.
+ZC3, ZC2 = L3 - SLAB - 0.05, L2 - SLAB - 0.05
+B1, B2, YD = (13.59, 4.87), (15.03, 4.87), 4.66
+tube("drain_line_A_under_floor", [(13.56, 0.18, ZC3), (13.66, 0.34, ZC3), (15.10, 0.34, ZC3), (15.24, 0.18, ZC3)],
+     0.03, "steel", P, "plumbing")
+tube("floor_drain_front_terrace_1_pipe", [(16.04, 1.35, L3), (16.04, 1.35, ZC3), (15.32, 1.35, ZC3), (15.24, 0.18, ZC3)],
+     0.03, "steel", P, "plumbing")
+# Rainwater, B side (CTN-05..08): the roof's only front outlet drops at B1 to the terrace slab, runs under
+# it to column 1B and drops at B2 with the terrace and planter drains, through the floor-2 balcony and
+# down to the yard, then under the ramp to the street. No pipe in the B wall above the terrace at B2.
+tube("rain_downpipe_TNM60_B1", [(*B1, LR), (*B1, ZC3)], 0.03, "steel", P, "plumbing")
+tube("drain_line_B_under_floor", [(*B1, ZC3), (13.70, YD, ZC3), (14.92, YD, ZC3), (*B2, ZC3)], 0.03, "steel", P, "plumbing")
+for i, y in enumerate((1.35, YD)):
+    box(f"floor_drain_front_terrace_{i + 1}", 15.965, 16.115, y - 0.075, y + 0.075, L3, L3 + 0.005, "metal", P, kind="plumbing")
+tube("floor_drain_front_terrace_2_pipe", [(16.04, YD, L3), (16.04, YD, ZC3), (15.14, YD, ZC3), (*B2, ZC3)],
+     0.03, "steel", P, "plumbing")
+tube("planter_drain_front_terrace", [(16.44, YD, L3 + 0.505), (16.44, YD, ZC3), (16.04, YD, ZC3)], 0.04, "metal", P, "plumbing")
+tube("rain_downpipe_TNM60_B2_f2", [(*B2, ZC3), (*B2, ZC2)], 0.03, "steel", "Floor 2", "plumbing")
+box("floor_drain_balcony_f2", 16.465, 16.615, YD - 0.075, YD + 0.075, L2, L2 + 0.005, "metal", "Floor 2", kind="plumbing")
+tube("drain_line_balcony_f2", [(16.54, YD, L2), (16.54, YD, ZC2), (15.14, YD, ZC2), (*B2, ZC2)], 0.03, "steel", "Floor 2", "plumbing")
+tube("overflow_D27_balcony_f2", [(16.62, YD, L2 + 0.035), (16.95, YD, L2 + 0.035)], 0.0135, "steel", "Floor 2", "plumbing")
+tube("rain_downpipe_TNM60_B2_f1", [(*B2, ZC2), (*B2, -0.6)], 0.03, "steel", "Floor 1", "plumbing")
+tube("rain_drain_TNM90_to_street", [(*B2, -0.6), (15.19, 4.21, -0.6), (21.8, 4.21, -0.6)], 0.045, "steel", "Site", "plumbing")
 
 # ================================================================= SAMPLE PV PERGOLA + BATTERY (from ../rooftop v3)
 # Ported from rooftop/scripts/build_pergola.py (Option D). That project works in mm with its
@@ -571,31 +613,6 @@ def pv_zr(X):
     """Top of the rafters at rooftop X (flush with the ledger top at its front face)."""
     x_lf = PV["wall_x"] - PV["ledger_d"]
     return PV["ledger_top"] - (x_lf - X) * math.tan(math.radians(PV["pitch"]))
-
-
-def tube(name, pts, radius, material, layer, kind):
-    """Round tube along a polyline."""
-    cu = bpy.data.curves.new(name, "CURVE")
-    cu.dimensions = "3D"
-    sp = cu.splines.new("POLY")
-    sp.points.add(len(pts) - 1)
-    for i, p in enumerate(pts):
-        sp.points[i].co = (*p, 1.0)
-    cu.bevel_depth = radius
-    cu.bevel_resolution = 2
-    cu.use_fill_caps = True
-    tmp = bpy.data.objects.new(name + "_curve", cu)
-    scene.collection.objects.link(tmp)
-    dg = bpy.context.evaluated_depsgraph_get()
-    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
-    bpy.data.objects.remove(tmp)
-    bpy.data.curves.remove(cu)
-    ob = bpy.data.objects.new(name, me)
-    coll(layer).objects.link(ob)
-    me.materials.clear()
-    me.materials.append(MATS[material])
-    ob["layer"], ob["kind"] = layer, kind
-    return ob
 
 
 def build_sample_pv():
@@ -984,9 +1001,11 @@ def write_house_data():
             "battery_why": ("the shadiest outdoor spot: north of the roof mass, side walls to 12.0 on both sides (the B wall blocks the "
                             "WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only "
                             "exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the "
-                            "altar-room door swing, the B-wall rainwater downpipes and the floor drain; behind grid 1"),
-            "battery_fixing": ("battery is floor-standing on a skid (no wall anchors); the inverter's anchors avoid the concealed "
-                               "rainwater downpipe at x ~15.03 in the B wall: locate pipes with the ME drawing and a detector before drilling"),
+                            "altar-room door swing and the floor and planter drains; behind grid 1"),
+            "battery_fixing": ("battery is floor-standing on a skid: no wall anchors, and no floor anchors along the B wall, where the "
+                               "terrace rain drains run just under the slab (x 13.6-16.4, y ~4.66) and drop at x ~15.03. The only "
+                               "B-wall pipe above the terrace is the roof downpipe at x ~13.6, clear of the inverter; still locate "
+                               "pipes with the ME drawing and a detector before drilling"),
             "battery_enclosure": ("sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side "
                                   "is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is "
                                   "salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra "

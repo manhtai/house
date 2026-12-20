@@ -64,7 +64,7 @@ Làm ngược lại, trừ khi sách hướng dẫn của biến tần nói khá
 - Rút jack nối tấm pin (jack MC4) hoặc dây pin khi đang có dòng.
 - Xịt nước rửa biến tần, pin hoặc cầu dao cách ly. Chỉ lau khô.
 - Đặt đồ lên nóc pin hoặc chắn trước khe thông gió của biến tần.
-- Để ai khoan vào tường B gần biến tần mà không xem bản vẽ ME: có một ống thoát nước mưa đi âm tường tại x ≈ 15.03.
+- Để ai khoan vào tường B hoặc sàn gần biến tần mà không xem bản vẽ ME: có một ống thoát nước mưa đi âm trong tường B tại x ≈ 13.6, và một ống thoát nước mưa đi dưới sàn sân thượng dọc tường B, xuống tầng dưới tại x ≈ 15.03.
 - Dùng nước dập đám cháy pin ở khoảng cách gần. Hãy rời sân thượng, đóng cửa, gọi 114 và báo đó là pin lithium. LFP là loại pin lithium an toàn nhất, nhưng vẫn có thể cháy.
 
 ## Những câu cần hỏi thợ điện khi làm trên hệ thống

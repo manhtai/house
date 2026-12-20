@@ -137,7 +137,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
   - It is outdoors, out of the garage, and away from the only exit route and the stair.
   - It is hidden from the street.
 - **Why not the A-side corner of the same terrace:** the ME sheets put the terrace water tap there (vòi nước, H=600, x ≈ 14.85), along with the cold, hot and roof-tank water risers, two drain stacks, and a drain line along the wall. That is no place for an inverter.
-- **Clearances:** the set stays clear of the altar-room door swing, the floor drain at x ≈ 16.04, and the concealed rainwater downpipe at x ≈ 15.03 in the B wall. The battery stands free and needs no wall anchors. The inverter's anchors avoid the downpipe.
+- **Clearances:** the set stays clear of the altar-room door swing and the floor drain at x ≈ 16.04. The battery stands free and needs no wall anchors. Don't anchor its skid into the floor along the B wall: the floor drain's pipe goes down through the slab, and the terrace rain drains run just under the slab there (y ≈ 4.66, x 13.6–16.4) and drop at x ≈ 15.03. The only pipe in the B wall above the terrace floor is the roof downpipe at x ≈ 13.6, clear of the inverter.
 - **Watch out for:**
   - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable. Most single 16 kWh packs are indoor-rated. If no outdoor one is on offer, stand an indoor pack in a ventilated IP55 outdoor cabinet in the same corner, or use stacked outdoor modules.
   - The pack is carried up three floors.
@@ -150,6 +150,13 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
   - The porch: it would sit on the way out of the only exit.
 
 **Plumbing on the front terrace** (`kind: "plumbing"`, from ME sheets CTN-03 and CTN-07): water risers, the tap, drain stacks, rainwater downpipes, drain lines and floor drains. Most of these are concealed, so they are modelled inside the walls and the slab. Check them before drilling anything on this terrace.
+
+**Rainwater, B side** (ME sheets CTN-05 to CTN-08):
+- The main roof has one front outlet, at its B corner. `rain_downpipe_TNM60_B1` (x ≈ 13.6) brings it down inside the B wall, to the terrace slab only.
+- Each floor drain drops straight through its slab, and the lines run in the ceiling just below it (z ≈ slab bottom − 0.05). Under the terrace, `drain_line_B_under_floor` carries the roof water toward +x to column 1B. The terrace floor drain (x ≈ 16.04, `floor_drain_front_terrace_2_pipe`) and the planter drain (`planter_drain_front_terrace`, x ≈ 16.44, which joins it) flow the other way into the same point. The A-side floor drain (y ≈ 1.35) runs to the drain stack at column 1A (`floor_drain_front_terrace_1_pipe`).
+- From there, `rain_downpipe_TNM60_B2_f2` / `_f1` (x ≈ 15.03) drop through floor 2, where the balcony floor drain (x ≈ 16.54, with a D27 overflow out the front) joins, and down to the yard.
+- `rain_drain_TNM90_to_street`: a buried D90 runs under the B side of the ramp to the street (x ≈ 21.8, "chảy tràn").
+- So above the terrace floor, the B wall holds a pipe only at x ≈ 13.6; there is none at 15.03 above the floor.
 
 **Service shafts** (`kind: "service_shaft"`, `house_data.json → service_shafts`; taken from the KT dimension plans, where they are drawn as small hollow boxes with a cross). Each is a brick box (0.1 m walls) around a hollow core, against wall A. All of them are plumbing shafts:
 
