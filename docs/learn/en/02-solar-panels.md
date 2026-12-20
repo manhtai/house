@@ -24,7 +24,7 @@ flowchart LR
   F["Front string<br/>4 panels ≈ 175 V"] --> ISO2["DC isolator 2"] --> MPPT2["Inverter MPPT 2"]
 ```
 
-Why series? Higher voltage means less current for the same power, so thinner cable and smaller losses over the 18.5 m run from the rear terrace to the inverter.
+Why series? Higher voltage means less current for the same power, so thinner cable and smaller losses over the 21.3 m run from the rear terrace to the inverter.
 
 ## The numbers on the panel label
 

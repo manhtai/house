@@ -40,9 +40,9 @@ Heat ages lithium cells faster: as a rule of thumb, every 10 °C above ~25 °C r
 
 In normal self-use, the inverter uses the battery each evening down to a floor you set: the **reserve SOC** (also called "backup SOC" or "discharge cut-off"). Whatever stays above that is spent on cutting the bill; whatever is below is kept for a power cut.
 
-- A reserve of **20–30 %** keeps about 3–5 kWh for the essentials when EVN fails at night, enough for the fridge, lights and wifi until the sun comes back.
+- A reserve of **20–30 %** keeps about 3–5 kWh for when EVN fails at night: enough for the fridge, lights, wifi and fans until the sun comes back, but only 2–4 hours with the three bedroom ACs running. In the hot months, or when cuts are likely, raise it to about 50 %.
 - Raise it to 80–100 % (or switch to backup mode) before a typhoon or an announced EVN cut.
-- With the battery full and no sun, the essentials at 0.5–1 kW average last roughly **15–30 hours** (14.4 kWh usable). [AGENTS.md](../../../AGENTS.md) gives 15–25 h; at a steady 0.5 kW it is closer to 29 h.
+- With the battery full and no sun (14.4 kWh usable), the house lasts about **9–13 hours with the three bedroom ACs running** (1.1–1.6 kW), so one night. On fans in place of the ACs (0.25–0.4 kW) it lasts about **1.5–2 days**. The AC figures are assumed for inverter-type units; check them on the app once the system runs.
 
 ## Charging from the grid in the morning, using it in the evening?
 
@@ -65,7 +65,7 @@ Technically yes: time-of-use mode lets you schedule grid charging. Whether it sa
 
 <details><summary>Answers</summary>
 
-1. The essentials run from that 25 % (about 3.5–4 kWh) plus the morning sun.
+1. The house runs from that 25 % (about 3.5–4 kWh) plus the morning sun.
 2. The BMS balances the cells mostly when full; without it, cells drift and usable capacity shrinks.
 3. Heat: keep it shaded and ventilated.
 4. No. The price is the same all day, so you only lose energy in the round trip.

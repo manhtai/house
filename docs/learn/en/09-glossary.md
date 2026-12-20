@@ -74,8 +74,8 @@ flowchart LR
 | Isolator | Cầu dao cách ly | Manual switch to cut a circuit for work | 00 |
 | DC isolator | Cầu dao cách ly DC | Cuts the panel circuit at the inverter | 00 |
 | Surge protective device (SPD) | Thiết bị chống sét lan truyền (SPD) | Absorbs lightning surges | 05 |
-| Bypass / changeover switch | Công tắc chuyển nguồn (bypass) | Feeds the essentials from grid or inverter | 05 |
-| Essentials panel | Tủ tải ưu tiên / tủ dự phòng | Circuits kept on in outages | 05 |
+| Bypass / changeover switch | Công tắc chuyển nguồn (bypass) | Feeds the house from the inverter or straight from the grid | 05 |
+| Backed-up circuits | Mạch có dự phòng | Circuits kept on in outages: here, all but the hob and oven | 05 |
 | Conduit | Ống luồn dây | Pipe protecting cables | 05 |
 | MC4 connector | Jack MC4 | Plug on solar cables | 07 |
 | Insulation resistance (Riso) | Điện trở cách điện | Leakage test of cables, ≥ 1 MΩ | 07 |

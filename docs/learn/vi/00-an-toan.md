@@ -12,12 +12,12 @@ flowchart LR
   PV --> INV["Biến tần hybrid"]
   BAT["Pin lưu trữ 16 kWh<br/>51.2 V DC"] <-->|"tới khoảng 120 A"| INV
   GRID["Lưới điện EVN"] --> INV
-  INV -->|"230 V AC, kể cả khi mất điện"| ESS["Tủ tải ưu tiên"]
+  INV -->|"230 V AC, kể cả khi mất điện"| ESS["TĐ-T1: cả nhà<br/>trừ bếp từ và lò nướng"]
 ```
 
 1. **Tấm pin luôn phát điện DC khi có ánh sáng chiếu vào.** Tấm pin không có công tắc tắt. Ngay cả trời âm u, 8 tấm pin phía sau mắc nối tiếp vẫn cho khoảng 300–340 V DC trên dây về biến tần. Tắt biến tần (inverter) hay cầu dao cách ly DC (DC isolator) chỉ ngắt dòng điện; đoạn dây từ tấm pin đến cầu dao cách ly vẫn có điện suốt ban ngày.
 2. **Pin lưu trữ lúc nào cũng có điện.** 51.2 V nghe thì thấp, nhưng khi bị chập, pin có thể đẩy ra hơn 100 A, đủ làm hàn dính cờ lê và gây cháy. Aptomat riêng của pin chỉ cách ly pin khỏi biến tần, còn các cọc đấu dây ngay trên khối pin thì luôn có điện.
-3. **Ngõ ra dự phòng (backup output) vẫn có điện khi cúp điện.** Đó chính là mục đích của nó. Khi EVN cắt điện, hoặc khi anh/chị tắt aptomat tổng của TĐ-T1, các mạch ưu tiên (essentials: ổ cắm phòng khách, tủ lạnh, đèn, wifi, tầng 3) **vẫn có điện**, lúc này lấy từ pin. Thợ điện làm trên các mạch này phải cách ly cả biến tần, không chỉ cắt nguồn EVN.
+3. **Ngõ ra dự phòng (backup output) vẫn có điện khi cúp điện.** Đó chính là mục đích của nó. Khi EVN cắt điện, hoặc khi anh/chị tắt aptomat tổng của TĐ-T1, mọi mạch điện trong nhà, trừ bếp từ và lò nướng, **vẫn có điện**, lúc này lấy từ pin. Thợ điện làm trên các mạch này phải cách ly cả biến tần, không chỉ cắt nguồn EVN.
 
 Điện DC cũng khó ngắt hơn AC: điện AC đi qua mức 0 V 100 lần mỗi giây nên hồ quang (arc) tự tắt; điện DC thì không, nên hồ quang DC có thể cháy mãi. Vì vậy cầu dao cách ly DC và cầu chì DC là loại thiết bị chuyên dụng, và không bao giờ được rút jack nối tấm pin (PV connector) khi đang có dòng.
 
@@ -31,7 +31,7 @@ flowchart LR
 | Bật/tắt biến tần | Trên biến tần (nút bấm, hoặc trong ứng dụng) | `hybrid_inverter` |
 | Aptomat / công tắc nguồn của pin | Trên khối pin, mặt trước | `battery_LFP_16kWh` |
 | Aptomat cấp cho cổng GRID của biến tần | Trong tủ điện tổng (main switchboard) TĐ-T1, phòng khách, tường A, cạnh cửa chính | `main_switchboard_TD_T1` |
-| Công tắc chuyển nguồn (bypass / changeover switch) cho tủ tải ưu tiên (essentials panel) | Ngay phía trên tủ tải ưu tiên, cạnh TĐ-T1 | `bypass_changeover_switch`, `backup_loads_panel` |
+| Công tắc chuyển nguồn (bypass / changeover switch) | Cạnh TĐ-T1, phía trên hộp nhỏ chỉ dùng lưới của bếp từ và lò nướng | `bypass_changeover_switch`, `grid_only_box` |
 | Aptomat tổng nguồn EVN | Aptomat tổng MCB-2P 50 A của TĐ-T1 (đồng hồ và aptomat của EVN nằm trên trụ điện, cao khoảng 6 m; không thuộc quyền của nhà mình) | — |
 
 Yêu cầu bên lắp đặt **dán nhãn cho từng thiết bị đóng cắt** bằng tiếng Anh và tiếng Việt, ghi rõ chức năng và thứ tự trong quy trình tắt, đồng thời dán một bản in thẻ chủ nhà (xem [mục lục](../README.md)) cạnh TĐ-T1 và cạnh biến tần.
@@ -40,7 +40,7 @@ Yêu cầu bên lắp đặt **dán nhãn cho từng thiết bị đóng cắt**
 
 Nguyên tắc: **ngắt dòng phía AC trước, rồi đến pin, cuối cùng mới cắt DC từ tấm pin.** Như vậy không có thiết bị nào bị cắt khi đang có dòng lớn chạy qua.
 
-1. **Tắt AC:** tắt cầu dao cách ly AC của biến tần trên sân thượng, và aptomat của biến tần trong TĐ-T1. Nhà vẫn dùng điện EVN bình thường; các mạch ưu tiên sẽ mất điện, trừ khi anh/chị gạt công tắc bypass sang "lưới" (xem [bài 05](05-he-thong-dien-nha.md)).
+1. **Chuyển nhà sang lưới, rồi tắt AC:** gạt công tắc bypass 1 → 0 → 2 để cả nhà lấy điện thẳng từ EVN (xem [bài 05](05-he-thong-dien-nha.md)); nếu bỏ qua bước này, cả nhà sẽ mất điện, trừ bếp từ và lò nướng. Sau đó tắt cầu dao cách ly AC của biến tần trên sân thượng, và aptomat của biến tần trong TĐ-T1.
 2. **Tắt biến tần:** bấm nút tắt trên biến tần hoặc dùng lệnh tắt trong ứng dụng.
 3. **Tắt pin:** tắt aptomat / công tắc nguồn của pin.
 4. **Cắt DC từ tấm pin:** gạt (các) cầu dao cách ly DC về OFF (một cái cho chuỗi pin phía sau, sau này thêm cái thứ hai cho chuỗi pin phía trước).
@@ -56,7 +56,7 @@ Làm ngược lại, trừ khi sách hướng dẫn của biến tần nói khá
 2. Bật (các) cầu dao cách ly DC phía tấm pin.
 3. Bật biến tần.
 4. Bật cầu dao cách ly AC, rồi bật aptomat của biến tần trong TĐ-T1.
-5. Nếu đã dùng bypass, chỉ gạt về "biến tần" sau khi biến tần báo hoạt động bình thường.
+5. Chỉ gạt công tắc bypass về "biến tần" (2 → 0 → 1) sau khi biến tần báo hoạt động bình thường.
 
 ## Những việc không bao giờ tự làm, và không để ai làm
 
@@ -82,7 +82,7 @@ Làm ngược lại, trừ khi sách hướng dẫn của biến tần nói khá
 
 <details><summary>Đáp án</summary>
 
-1. Không. Tủ lạnh (P4) nằm trong tủ tải ưu tiên, được biến tần giữ điện bằng pin.
+1. Không. Tủ lạnh (P4) nằm trên thanh cái của TĐ-T1, được biến tần giữ điện bằng pin.
 2. Để khi cắt cầu dao cách ly DC thì dòng qua nó rất nhỏ hoặc bằng không, tránh hồ quang DC.
 3. Có. Tấm pin luôn tạo ra điện áp khi có ánh sáng; cầu dao cách ly chỉ ngắt mạch ở phía biến tần.
 4. Trên tường B của sân thượng trước, ngay phía trên biến tần (`ac_dc_isolators`).

@@ -56,9 +56,9 @@ kW
 
 **Cúp điện**
 ```
- Lưới: 0, cảnh báo "grid lost" (mất lưới); các mạch ưu tiên vẫn chạy
- Pin: xả cho các mạch ưu tiên (~0.5–1 kW); ban ngày PV sạc lại
- Máy lạnh tầng 2, lò nướng, bếp từ, máy bơm: tắt cho đến khi EVN có điện lại
+ Lưới: 0, cảnh báo "grid lost" (mất lưới); cả nhà vẫn có điện
+ Pin: cấp cho cả nhà (~0.3 kW ban ngày, 1.1–1.6 kW ban đêm khi bật máy lạnh); ban ngày PV sạc lại
+ Lò nướng và bếp từ: tắt cho đến khi EVN có điện lại
 ```
 
 ## Kiểm tra: 2 phút mỗi tuần

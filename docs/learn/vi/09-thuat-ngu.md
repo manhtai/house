@@ -74,8 +74,8 @@ flowchart LR
 | Cầu dao cách ly | Isolator | Công tắc tay để ngắt một mạch khi sửa chữa | 00 |
 | Cầu dao cách ly DC | DC isolator | Ngắt mạch tấm pin tại biến tần | 00 |
 | Thiết bị chống sét lan truyền (SPD) | Surge protective device (SPD) | Hấp thụ xung sét | 05 |
-| Công tắc chuyển nguồn (bypass) | Bypass / changeover switch | Cấp điện cho các mạch ưu tiên từ lưới hoặc từ biến tần | 05 |
-| Tủ tải ưu tiên / tủ dự phòng | Essentials panel | Các mạch vẫn giữ điện khi cúp điện | 05 |
+| Công tắc chuyển nguồn (bypass) | Bypass / changeover switch | Cấp điện cho cả nhà từ biến tần hoặc thẳng từ lưới | 05 |
+| Mạch có dự phòng | Backed-up circuits | Các mạch vẫn giữ điện khi cúp điện: ở nhà này là tất cả, trừ bếp từ và lò nướng | 05 |
 | Ống luồn dây | Conduit | Ống bảo vệ cáp | 05 |
 | Jack MC4 | MC4 connector | Đầu cắm trên cáp điện mặt trời | 07 |
 | Điện trở cách điện | Insulation resistance (Riso) | Phép đo dòng rò của cáp, ≥ 1 MΩ | 07 |

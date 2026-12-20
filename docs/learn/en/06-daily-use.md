@@ -56,9 +56,9 @@ kW
 
 **Power cut**
 ```
- Grid: 0, alarm "grid lost"; the essentials keep running
- Battery: discharges for the essentials (~0.5–1 kW); PV charges it again by day
- Floor 2 ACs, oven, hob, pump: off until EVN returns
+ Grid: 0, alarm "grid lost"; the house keeps running
+ Battery: feeds the house (~0.3 kW by day, 1.1–1.6 kW at night with the ACs); PV recharges it by day
+ Oven and hob: off until EVN returns
 ```
 
 ## Checking it: 2 minutes a week

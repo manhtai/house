@@ -41,7 +41,7 @@ Dòng điện làm dây nóng lên. Dòng quá lớn so với cỡ dây thì l�
 > - Dây cấp nguồn EVN vào TĐ-T1: 2 × 10 mm², bảo vệ bằng aptomat tổng 50 A.
 > - Từ TĐ-T1 lên tủ điện tầng 2 và tầng 3 (TĐ-T2, TĐ-T3): 2 × 6 mm², aptomat 32 A.
 > - Tuyến dây mới từ TĐ-T1 lên biến tần (15.3 m, đi trên mặt tiền): 2 × 16 mm² cho nguồn lưới vào, thêm 2 × 16 mm² cho ngõ ra dự phòng, cộng một dây tiếp địa.
-> - Chuỗi pin về biến tần: 2 × 6 mm² dây chuyên dụng cho điện mặt trời (PV1-F), dài 18.5 m.
+> - Chuỗi pin về biến tần: 2 × 6 mm² dây chuyên dụng cho điện mặt trời (PV1-F), dài 21.3 m.
 
 Dây dài còn bị mất một phần điện áp trên đường đi ("sụt áp", voltage drop), đó cũng là lý do tuyến dây lên biến tần được chọn cỡ dư.
 
@@ -56,7 +56,7 @@ Dây dài còn bị mất một phần điện áp trên đường đi ("sụt �
 ## Tự kiểm tra
 
 1. Màn hình biến tần báo phụ tải của nhà là 2.3 kW. Dòng từ TĐ-T1 khoảng bao nhiêu ampe?
-2. Các mạch ưu tiên dùng trung bình 0.5 kW. Pin 16 kWh đầy sẽ dùng được bao lâu nếu không có nắng? (Lấy dung lượng sử dụng được khoảng 14.4 kWh; bài 04 giải thích vì sao.)
+2. Khi cúp điện, cả nhà dùng trung bình 0.5 kW. Pin 16 kWh đầy sẽ dùng được bao lâu nếu không có nắng? (Lấy dung lượng sử dụng được khoảng 14.4 kWh; bài 04 giải thích vì sao.)
 3. Thiết bị nào bảo vệ người chạm vào một thiết bị bị rò điện: aptomat (MCB) hay CB chống giật (RCD)?
 4. Vì sao với cùng công suất, dây pin lại to hơn nhiều so với dây AC lên biến tần?
 

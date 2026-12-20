@@ -41,7 +41,7 @@ Current heats a cable. Too much current for its size and the insulation melts. T
 > - Incoming EVN service to TĐ-T1: 2 × 10 mm², protected by the 50 A main.
 > - TĐ-T1 to the floor-2 and floor-3 sub-boards (TĐ-T2, TĐ-T3): 2 × 6 mm² on 32 A breakers.
 > - New feeder from TĐ-T1 to the inverter (15.3 m, down the front facade): 2 × 16 mm² for grid-in and another 2 × 16 mm² for the backup output, plus an earth wire.
-> - Panel string to the inverter: 2 × 6 mm² solar cable (PV1-F), 18.5 m.
+> - Panel string to the inverter: 2 × 6 mm² solar cable (PV1-F), 21.3 m.
 
 Long cables also lose some voltage along the way ("voltage drop"), which is another reason the feeder is sized generously.
 
@@ -56,7 +56,7 @@ Long cables also lose some voltage along the way ("voltage drop"), which is anot
 ## Self-check
 
 1. The inverter's display shows the house load at 2.3 kW. About how many amps flow from TĐ-T1?
-2. Your essentials use 0.5 kW on average. How long would a full 16 kWh battery last without sun? (Use about 14.4 kWh usable; lesson 04 explains why.)
+2. During an outage the house uses 0.5 kW on average. How long would a full 16 kWh battery last without sun? (Use about 14.4 kWh usable; lesson 04 explains why.)
 3. Which device protects a person who touches a faulty appliance: the MCB or the RCD?
 4. Why is the battery cable much thicker than the AC feeder, for the same power?
 

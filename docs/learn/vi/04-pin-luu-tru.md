@@ -40,9 +40,9 @@ Nhiệt làm cell lithium già nhanh hơn: theo kinh nghiệm, cứ mỗi 10 °C
 
 Ở chế độ tự dùng bình thường, mỗi tối biến tần dùng pin cho đến một ngưỡng do anh/chị cài: **mức pin dự phòng (reserve SOC)** (còn gọi là "backup SOC" hay "discharge cut-off"). Phần trên ngưỡng đó dùng để giảm tiền điện; phần dưới ngưỡng được giữ lại cho lúc mất điện.
 
-- Mức dự phòng **20–30 %** giữ lại khoảng 3–5 kWh cho các mạch ưu tiên khi EVN mất điện ban đêm, đủ cho tủ lạnh, đèn và wifi đến khi có nắng trở lại.
+- Mức dự phòng **20–30 %** giữ lại khoảng 3–5 kWh cho lúc EVN mất điện ban đêm: đủ cho tủ lạnh, đèn, wifi và quạt đến khi có nắng trở lại, nhưng chỉ được 2–4 giờ nếu chạy cả ba máy lạnh phòng ngủ. Vào mùa nóng, hoặc khi dễ bị cúp điện, nâng lên khoảng 50 %.
 - Nâng lên 80–100 % (hoặc chuyển sang chế độ dự phòng) trước bão hoặc trước lịch cắt điện của EVN.
-- Khi pin đầy và không có nắng, các mạch ưu tiên dùng trung bình 0.5–1 kW sẽ chạy được khoảng **15–30 giờ** (14.4 kWh sử dụng được). [AGENTS.md](../../../AGENTS.md) ghi 15–25 giờ; ở mức đều 0.5 kW thì gần 29 giờ.
+- Khi pin đầy và không có nắng (14.4 kWh sử dụng được), cả nhà chạy được khoảng **9–13 giờ nếu bật cả ba máy lạnh phòng ngủ** (1.1–1.6 kW), tức là một đêm. Nếu dùng quạt thay máy lạnh (0.25–0.4 kW) thì được khoảng **1.5–2 ngày**. Số liệu máy lạnh là giả định cho máy inverter; khi hệ thống chạy, xem lại trên ứng dụng.
 
 ## Sạc từ lưới buổi sáng, dùng buổi tối?
 
@@ -65,7 +65,7 @@ Về kỹ thuật thì được: chế độ theo khung giờ cho phép hẹn gi
 
 <details><summary>Đáp án</summary>
 
-1. Các mạch ưu tiên chạy bằng 25 % đó (khoảng 3.5–4 kWh) cộng với nắng buổi sáng.
+1. Cả nhà chạy bằng 25 % đó (khoảng 3.5–4 kWh) cộng với nắng buổi sáng.
 2. BMS cân bằng cell chủ yếu khi pin đầy; nếu không, các cell lệch dần và dung lượng sử dụng được giảm đi.
 3. Nhiệt độ: giữ pin trong bóng râm và thông thoáng.
 4. Không. Giá điện như nhau cả ngày, nên chỉ mất thêm điện năng do hao hụt sạc-xả.

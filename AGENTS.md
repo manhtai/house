@@ -139,7 +139,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
   - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable. Most single 16 kWh packs are indoor-rated. If no outdoor one is on offer, stand an indoor pack in a ventilated IP55 outdoor cabinet in the same corner, or use stacked outdoor modules.
   - The pack is carried up three floors.
   - The 140 kg point load on the slab needs an engineer to confirm.
-- **DC run:** about 20 m from the rear-terrace PV pergola, over the roof.
+- **DC run:** 21.3 m from the rear-terrace PV pergola, over the roof and around the street edge of the terrace's polycarbonate roof.
 - **Places considered and rejected:**
   - The front yard: it is the garage and the only exit.
   - The rear terrace: afternoon sun, and a 30 m AC run.
@@ -170,11 +170,11 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 
 **Proposed topology** (`house_data.json → electrical.proposed_topology`):
 - **Grid in:** pole → EVN meter → TĐ-T1 main breaker → inverter GRID port.
-- **Backup out:** the inverter's LOAD/BACKUP port feeds a backup-loads panel next to TĐ-T1, through a manual bypass / changeover switch. Both are modelled at x 12.9–13.4 on the A wall.
-- **Heavy loads** (the hob and the water heaters) stay on the grid side.
+- **Backup out:** the inverter's LOAD/BACKUP port feeds TĐ-T1's busbar (the whole house) through a manual bypass / changeover switch.
+- **Grid only:** the hob and the oven move to a small grid-only box ahead of the bypass. The box and the switch are modelled at x 12.98–13.32 on the A wall.
 - **Zero export** until EVN approves.
 
-**Grid connection** (`electrical.grid_connection` and `electrical.retrofit`; owner, Dec 2026). The house is finished. Bill savings come first, essentials stay on during outages, and visible conduit is OK.
+**Grid connection** (`electrical.grid_connection` and `electrical.retrofit`; owner, Dec 2026). The house is finished. Bill savings come first, the whole house except the hob and oven stays on during outages, and visible conduit is OK.
 - **Supply:** the existing buried service still feeds TĐ-T1. A smart meter (CT) on TĐ-T1's incoming main lets the inverter offset whole-house use. Zero export until EVN approves.
 - **Inverter feeder (15.3 m, surface-mounted on the facade):**
   - From the inverter's lower right side, along the face of wall B just above the planter (z ≈ 8.1).
@@ -183,17 +183,19 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
   - Under the porch soffit (z ≈ 3.45) to the front wall, along it to the pier.
   - One core hole through the front-wall pier above door D1 (y 0.2–0.7), then down inside to TĐ-T1.
   - Conduit: one heavy-duty PVC D40–50, UV-stable and painted.
-- **Essentials panel:** `backup_loads_panel` + `bypass_changeover_switch` beside TĐ-T1, fed from the inverter's LOAD port. Circuit numbers follow ME sheet E 11.
-  - **On backup:** P3 living-room sockets, P4 fridge, P9 living and kitchen lighting, P11 wifi and cameras, P2 floor-3 feeder.
-  - **Grid only:** P1 floor 2 (bedroom ACs, water heater), P5 oven, P6 hob, P7/P8 bedroom 1 and its AC, P10 pump (the roof tank gravity-feeds during outages).
-  - **Backup time:** about 0.5–1 kW average, so ≈15–25 h on the 16 kWh pack with no sun.
+- **Backup scope (owner, Dec 2026): the whole house except the hob and oven.** The owner wants internet, the fridge and all three bedrooms on during outages so the family can sleep. Circuit numbers follow ME sheet E 11.
+  - **Wiring:** TĐ-T1's main breaker feeds three things: the inverter's GRID breaker, `grid_only_box` (P5 oven, P6 hob) and the bypass path. `bypass_changeover_switch` (1 inverter / 0 off / 2 grid) then feeds TĐ-T1's busbar with every other circuit, P1–P4 and P7–P11.
+  - **Backup time** (14.4 kWh usable, no sun): ≈9–13 h with the three bedroom ACs running (1.1–1.6 kW, assumed for inverter-type units), so one night; ≈1.5–2 days on fans (0.25–0.4 kW).
+  - **Inverter:** backup output of at least 5–6 kW (three ACs starting together draw about 2.5–3.5 kW), and a pass-through current of about 40 A or more, since the whole house runs through it.
+  - **Outage rule:** no water heater, kettle or hair dryer while the ACs run. TĐ-T2 has no separate water-heater circuit (ME sheet E 11), so heaters can't be split off at the board.
+  - **Rejected:** a separate essentials panel (more circuits to move, and sockets to trace), and the whole house including the hob (overload risk, and it needs a 50 A pass-through).
 - **Breaking and making good** (rough Đà Nẵng labour + materials, ±50%; equipment and cable extra):
 
   | Item | M VND |
   |---|---|
   | Core through the front-wall pier, plus patch | 0.2–0.4 |
   | Facade conduit installed (mostly hidden in the corner by the white box), clips, paint touch-up | 1.5–2.5 |
-  | TĐ-T1 / essentials panel rework (electrician) | 1–1.5 |
+  | TĐ-T1 rework: bypass switch and grid-only box (electrician) | 1–1.5 |
   | **Total** | **≈3–4.5** |
 
 - **Rejected (don't propose again without new information):**
@@ -208,8 +210,7 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 |---|---|---|
 | `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
 | `cable_ac_TD_T1_to_inverter` | 15.3 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), a 10 mm² PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
-| `cable_pv_dc_array_to_isolator` | 18.5 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit, with a DC surge arrester at each end. It goes from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
-| `cable_pv_bonding_array_to_inverter` | 17.3 m | Earth bonding for the pergola steel and the module frames: 1 × 6 mm² Cu clipped beside the DC conduit, to the inverter's earth bar. The feeder's PE takes it on to TĐ-T1 and the earth rods. |
+| `cable_pv_dc_array_to_isolator` | 21.3 m | The PV string and its earth bonding in one UV-resistant conduit: 2 × 6 mm² PV1-F plus the 1 × 6 mm² Cu bonding wire for the pergola steel and the module frames, with a DC surge arrester at each end. It goes from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet and over the front parapet. It then stays above the polycarbonate roof along wall B, turns around the roof's street edge with a drip loop, and comes back underneath to the DC isolator. **The roof sheet is not drilled** (owner, Dec 2026). The bonding wire ends on the inverter's earth bar; the feeder's PE takes it on to TĐ-T1 and the earth rods. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The existing main earth (10 mm²), from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
 
@@ -232,7 +233,7 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
 - **Protection** (`house_data.json → electrical.retrofit.protection`):
   - `pv_dc_isolator_spd_array_end`: a DC switch and surge arrester on the floor-3 back wall, 1.8 m above the terrace floor, so the string can be switched off at the array.
   - A second DC surge arrester sits in the isolator box above the inverter, and AC surge arresters at TĐ-T1 and at the inverter.
-  - `cable_pv_bonding_array_to_inverter` earths the steel and every module frame.
+  - A 6 mm² bonding wire in the PV DC conduit earths the steel and every module frame.
 - **Cleaning and repairs:** there is no walkway, and nobody may step on the modules.
   - Wash the array from the main roof, standing behind the 1.1 m rear parapet, with a water-fed pole about 6 m long. The installer adds a hose tap on the roof and a fall-arrest anchor in the reinforced-concrete roof edge.
   - Swapping a module needs a scaffold tower on the terrace.
@@ -263,7 +264,7 @@ The owner plans to add panels over the front terrace later (Dec 2026). It is mod
   The sizes are trial values. The wall-top fixings and typhoon uplift need an engineer.
 - **Why raised:** above the side walls and the main-roof parapet, which are all at z 12.2, nothing shades it. At pergola level it would lose about 20–25%.
 - **Yield:** about 9–9.5 kWh/day on average, or 3,300–3,500 kWh/yr. With the rear array (7.2 kWp in total) that is ≈29–33 kWh/day in the sunny months and 17–21 in the rainy season, enough to fill the 16 kWh pack most of the year.
-- **Electrical:** a separate string into the inverter's second MPPT. `cable_pv_dc_front_array_to_isolator` (4.6 m) runs down the B wall beside the existing string. Choose an inverter with 2 MPPTs whose minimum operating voltage is below ≈150 V.
+- **Electrical:** a separate string into the inverter's second MPPT. `cable_pv_dc_front_array_to_isolator` (7.7 m) follows the existing conduit around the street edge of the polycarbonate roof, so the sheet is not drilled. Choose an inverter with 2 MPPTs whose minimum operating voltage is below ≈150 V.
 - **Clearance:** the rear array's DC cable now drops at x 13.88, just behind the new rear beam.
 
 ## Adding solar / battery objects

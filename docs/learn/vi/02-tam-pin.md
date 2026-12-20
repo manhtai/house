@@ -24,7 +24,7 @@ flowchart LR
   F["Chuỗi phía trước<br/>4 tấm ≈ 175 V"] --> ISO2["Cầu dao cách ly DC 2"] --> MPPT2["MPPT 2 của biến tần"]
 ```
 
-Vì sao mắc nối tiếp? Điện áp cao hơn thì cùng công suất cần dòng nhỏ hơn, nên dây nhỏ hơn và hao hụt ít hơn trên đoạn dây 18.5 m từ sân thượng sau đến biến tần.
+Vì sao mắc nối tiếp? Điện áp cao hơn thì cùng công suất cần dòng nhỏ hơn, nên dây nhỏ hơn và hao hụt ít hơn trên đoạn dây 21.3 m từ sân thượng sau đến biến tần.
 
 ## Các thông số trên nhãn tấm pin
 

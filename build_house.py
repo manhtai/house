@@ -637,7 +637,7 @@ box("evn_meter_box", POLE["x"] - 0.38, POLE["x"] - 0.14, -0.15, 0.15, POLE["mete
     "sheet", "Site", kind="evn_meter")
 for i, (x, y) in enumerate(((16.4, 0.8), (19.4, 0.8), (19.4, 4.2), (16.4, 4.2))):
     box(f"earth_rod_{i + 1}", x - 0.015, x + 0.015, y - 0.015, y + 0.015, -2.85, -0.35, "aluminium", "Site", kind="earthing")
-box("backup_loads_panel", 12.90, 13.40, 0.20, 0.32, 1.25, 1.85, "sheet", "Floor 1", kind="electrical_panel")
+box("grid_only_box", 12.98, 13.32, 0.20, 0.30, 1.45, 1.85, "sheet", "Floor 1", kind="electrical_panel")
 box("bypass_changeover_switch", 12.98, 13.32, 0.20, 0.30, 1.95, 2.25, "metal", "Floor 1", kind="electrical_panel")
 
 CABLES = []
@@ -662,8 +662,8 @@ iso_top = BAT["inverter_z"][1] + 0.38
 TD = (13.75, 0.10)
 PV_DC_PTS = [(6.25, 4.60, L3 + 1.97), (6.25, 4.60, 10.62), (5.80, 4.72, 10.62), (5.80, 4.72, 12.30),
              (6.20, 4.72, 12.30), (6.20, 4.65, 11.15), (13.55, 4.65, 11.15), (13.55, 4.65, 12.30),
-             (13.88, 4.72, 12.30), (13.88, 4.74, 10.90), ((inv_x0 + inv_x1) / 2, 4.74, 10.90),
-             ((inv_x0 + inv_x1) / 2, 4.74, iso_top)]
+             (13.88, 4.72, 12.30), (13.88, 4.74, 11.30), (16.95, 4.74, 11.30), (16.95, 4.74, 10.85),
+             ((inv_x0 + inv_x1) / 2, 4.74, 10.85), ((inv_x0 + inv_x1) / 2, 4.74, iso_top)]
 cable("cable_service_meter_to_TD_T1",
       [(POLE["x"] - 0.26, 0.0, POLE["meter_z"] - 0.25), (POLE["x"] - 0.2, 0.0, -1.05), (20.0, 0.6, -1.05),
        (19.6, 0.6, -0.75), (14.4, 0.6, -0.75), (TD[0], TD[1], -0.75), (TD[0], TD[1], 1.25)],
@@ -676,7 +676,7 @@ cable("cable_ac_TD_T1_to_inverter",
        (16.49, 2.03, 8.445), (16.49, 1.87, 8.445), (16.49, 1.87, 3.45), (14.35, 1.87, 3.45), (14.35, 0.48, 3.45), (13.75, 0.48, 3.45), (13.75, 0.30, 3.45),
        (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
-      "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
+      "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> bypass switch -> TD-T1 busbar) + PE + RS485 smart-meter link",
       "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
       "10 mm2 PE (it also earths the PV steel; same size as the house's main earth cable), shielded RS485 pair",
       "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall "
@@ -688,19 +688,15 @@ cable("cable_pv_dc_array_to_isolator",
       PV_DC_PTS, 0.018, "cable_dc",
       f"PV string DC (+/-), 1 string of {N_PV_MODULES} modules, ~{STRING_VMP:.0f} V / ~{PV['imp']:.0f} A working, "
       f"open-circuit ~{STRING_VOC:.0f} V (~{STRING_VOC_COLD:.0f} V on a cool morning)",
-      "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed glands through the strip cover and at "
-      "the polycarbonate edge; DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
+      "one UV-resistant conduit ~D25-32: 2 x 6 mm2 PV1-F (UV-rated) + the 1 x 6 mm2 Cu green/yellow bonding wire "
+      "for the pergola steel and module frames (16 mm2 if a lightning rod system is ever fitted); sealed gland "
+      "through the strip cover; DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
       "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof "
       "overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), "
-      "over the front parapet, down the B wall to the DC isolator")
-cable("cable_pv_bonding_array_to_inverter",
-      [(6.15, 4.55, 10.70)] + [(x, y - 0.05, z) for x, y, z in PV_DC_PTS[2:]],
-      0.008, "cable_earth",
-      "equipotential bonding of the pergola steel and the module frames to the inverter's earth bar",
-      "1 x 6 mm2 Cu green/yellow clipped beside the DC conduit (the ME has no lightning rod system; 16 mm2 "
-      "if one is ever fitted); each module frame bonded with earthing clips or lugs, the steel at the ledger",
-      "from the pergola ledger along the PV string route to the earth bar at the inverter; from there the "
-      "10 mm2 PE in the feeder conduit takes it to TD-T1 and the existing yard earth rods; no new rods")
+      "over the front parapet, along the B wall above the polycarbonate roof to its street edge, around the "
+      "edge with a drip loop (no hole in the roof sheet), and back under the roof to the DC isolator; the "
+      "bonding wire ends on the inverter's earth bar, and the 10 mm2 PE in the feeder conduit takes it on to "
+      "TD-T1 and the existing yard earth rods")
 cable("cable_battery_to_inverter",
       [(14.95, 4.55, 8.55), (14.95, 4.55, 8.65), (15.26, 4.62, 8.65), (15.26, 4.62, 8.20), (inv_x0, 4.62, 8.20)],
       0.02, "cable_battery", "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
@@ -773,13 +769,13 @@ def build_front_pv():
 FPV_Y0, FPV_WIDTH = build_front_pv()
 coll(FRONT_PV).hide_viewport = coll(FRONT_PV).hide_render = True  # far-future option: still exported, off by default
 cable("cable_pv_dc_front_array_to_isolator",
-      [(FPV["x_rear"] + 0.10, 4.70, FPV["z_rear"] + 0.04), (14.10, 4.77, FPV["z_rear"] + 0.04), (14.10, 4.77, 10.80),
-       (15.45, 4.77, 10.80), (15.45, 4.77, iso_top)],
+      [(FPV["x_rear"] + 0.10, 4.70, FPV["z_rear"] + 0.04), (14.10, 4.77, FPV["z_rear"] + 0.04), (14.10, 4.77, 11.36),
+       (16.99, 4.77, 11.36), (16.99, 4.77, 10.80), (15.45, 4.77, 10.80), (15.45, 4.77, iso_top)],
       0.018, "cable_dc", "PV string 2 DC (+/-): 4 front modules into the inverter's second MPPT",
       "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; needs an inverter with 2 MPPTs whose minimum "
       "operating voltage is below ~150 V (4 x 600 Wp in hot weather)",
-      "from the rear edge of the front array over the B wall top, down its inside face beside the existing PV "
-      "string, along to the DC isolator above the inverter", layer=FRONT_PV)
+      "from the rear edge of the front array over the B wall top, down its inside face, then beside the existing "
+      "PV conduit around the street edge of the polycarbonate roof and back to the DC isolator above the inverter", layer=FRONT_PV)
 
 # ================================================================= ROOF
 F = "Roof"
@@ -986,29 +982,37 @@ def write_house_data():
             "evn_pole": (f"on the sidewalk in line with wall A, 3.5 m out from the gate (x {POLE['x']}, y {POLE['y']}); "
                          f"EVN meter on the pole ~6 m above the ground (z {POLE['meter_z']:.2f}) (owner, Dec 2026)"),
             "proposed_topology": ("pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> "
-                                  "backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads "
-                                  "(hob, water heaters) stay on the grid side; zero export until EVN approves"),
+                                  "TD-T1 busbar (the whole house) via a manual bypass / changeover switch; the hob and oven move to "
+                                  "a small grid-only box ahead of the bypass; zero export until EVN approves"),
             "grid_connection": ("keep the existing buried service to TD-T1; the inverter feeder runs surface-mounted down "
-                                "the front facade (~16 m) into TD-T1; a smart meter (CT) on TD-T1's incoming main lets "
+                                "the front facade (15.3 m) into TD-T1; a smart meter (CT) on TD-T1's incoming main lets "
                                 "the inverter offset whole-house use (zero export until EVN approves); the LOAD port "
-                                "feeds the essentials panel next to TD-T1 through the bypass / changeover switch"),
+                                "feeds TD-T1's busbar through the bypass / changeover switch"),
             "retrofit": {
-                "context": "house finished (Dec 2026): bill savings first, essentials kept on in outages, visible conduit OK",
+                "context": "house finished (Dec 2026): bill savings first; the whole house except the hob and oven kept on in outages; visible conduit OK",
                 "route": "facade: inverter -> front parapet -> down the open void in the corner between the flat "
                          "window wall and the white box side -> under the porch soffit -> core through the front-wall "
                          "pier above door D1 -> TD-T1",
-                "essential_circuits": ["P3 living-room sockets", "P4 fridge", "P9 living + kitchen lighting",
-                                       "P11 low-voltage (wifi, cameras)", "P2 floor-3 feeder (altar room, terrace)"],
-                "grid_only_circuits": ["P1 floor 2 (bedroom ACs, water heater)", "P5 oven", "P6 hob",
-                                       "P7 / P8 bedroom 1 + its AC", "P10 pump (roof tank gravity-feeds in outages)"],
-                "backup_estimate": "essentials ~0.5-1 kW average -> 16 kWh lasts ~15-25 h with no sun",
+                "backup_scope": "whole house except the hob and oven (owner, Dec 2026): TD-T1's busbar is fed from the inverter's "
+                                "LOAD port through the bypass switch; P5 and P6 move to grid_only_box ahead of the bypass",
+                "essential_circuits": ["P1 floor-2 feeder (TD-T2: master bedroom, bedroom 3, their ACs, common room)",
+                                       "P2 floor-3 feeder (altar room, terrace)", "P3 living-room sockets", "P4 fridge",
+                                       "P7 / P8 bedroom 1 + its AC", "P9 living + kitchen lighting", "P10 pump",
+                                       "P11 low-voltage (wifi, cameras)"],
+                "grid_only_circuits": ["P5 oven", "P6 hob"],
+                "backup_estimate": "14.4 kWh usable, no sun: ~9-13 h with the three bedroom ACs running (1.1-1.6 kW, "
+                                   "assumed for inverter-type units); ~1.5-2 days on fans (0.25-0.4 kW)",
+                "inverter_requirements": "backup output >= 5-6 kW (three ACs starting together draw ~2.5-3.5 kW); "
+                                         "pass-through (bypass) current ~40 A or more, since the whole house runs through it",
+                "outage_rule": "no water heater, kettle or hair dryer while the ACs run: TD-T2 has no separate "
+                               "water-heater circuit, so the inverter can overload",
                 "protection": {
                     "pv_dc": "switch-disconnector + type 2 DC surge arrester at the array end (pv_dc_isolator_spd_array_end, "
                              "floor-3 back wall, 1.8 m above the terrace) and again in the isolator box above the inverter",
                     "ac": "type 2 AC surge arrester at TD-T1 and at the inverter's AC isolator (the feeder is longer than 10 m)",
                     "bonding": "pergola steel and every module frame bonded to the inverter earth bar "
-                               "(cable_pv_bonding_array_to_inverter); 10 mm2 PE in the feeder conduit to TD-T1 and the existing earth rods",
-                    "backup_circuits": "30 mA RCDs on the essentials panel that still trip in backup mode (P3, P9 and P11 are drawn "
+                               "(the 6 mm2 bonding wire in the PV DC conduit, cable_pv_dc_array_to_isolator); 10 mm2 PE in the feeder conduit to TD-T1 and the existing earth rods",
+                    "backup_circuits": "30 mA RCDs on TD-T1 that still trip in backup mode (P3, P9 and P11 are drawn "
                                        "without an earth wire, so the RCD is their only shock protection); neutral-earth "
                                        "link in backup mode set up as the inverter manual says",
                     "note": "for the licensed electrician to confirm",
@@ -1016,7 +1020,7 @@ def write_house_data():
                 "breaking_costs_vnd_million": {
                     "core through the front-wall pier + patch": [0.2, 0.4],
                     "facade conduit installed (mostly hidden in the corner by the white box), clips, paint touch-up": [1.5, 2.5],
-                    "TD-T1 / essentials panel rework (electrician)": [1.0, 1.5],
+                    "TD-T1 rework: bypass switch + grid-only box for the hob and oven (electrician)": [1.0, 1.5],
                 },
                 "breaking_costs_note": "rough Da Nang labour + materials, +/-50%; equipment and cable extra; total ~3-4.5 M VND",
                 "rejected": {
