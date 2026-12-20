@@ -14,13 +14,13 @@ flowchart TD
     MAIN --> INVCB["Inverter GRID breaker"]
     MAIN -.->|"bypass path"| BYP
   end
-  INVCB -->|"facade feeder, 15.2 m<br/>grid-in 2 × 16 mm²"| ACISO
+  INVCB -->|"facade feeder, 16.3 m<br/>grid-in 2 × 16 mm²"| ACISO
   subgraph TER["Front terrace, B wall"]
     ACISO["AC isolator<br/>(+ AC SPD)"] --> INV["Hybrid inverter"]
     DCISO["DC isolator(s)<br/>+ DC SPD"] --> INV
     BAT["16 kWh LFP<br/>+ battery breaker"] <--> INV
   end
-  PV["Rear string 4.8 kWp<br/>(front 2.4 kWp later)"] -->|"2 × 6 mm² PV1-F, 21.1 m"| DCISO
+  PV["Rear string 4.8 kWp<br/>(front 2.4 kWp later)"] -->|"2 × 6 mm² PV1-F, 21.7 m"| DCISO
   INV -->|"backup out, 2 × 16 mm²<br/>same conduit"| BYP["Bypass / changeover switch<br/>INVERTER · OFF · GRID"]
   BYP --> ESS["TĐ-T1 busbar: everything else<br/>P1 floor 2 · P2 floor 3 · P7/P8 bedroom 1 + AC<br/>P3 sockets · P4 fridge · P9 lights · P10 pump · P11 wifi"]
   CT["CT"] -.-> INV
@@ -31,9 +31,9 @@ Grid-in and backup-out run in **one** painted PVC conduit down the front facade,
 
 **Earthing: the house's own is reused.** The house already has a ring of 4 earth rods in the front yard, joined to TĐ-T1's earth bar by a 10 mm² cable. The solar system adds no rods: a new 10 mm² earth wire in the facade conduit carries the inverter, the battery, the panel frames and the pergola steel down to that earth bar. The floor-3 board's earth wire is only 2.5 mm², too thin for this job, so it is not used. Before the system is switched on, the electrician measures the rods (≤ 4 Ω) and checks that TĐ-T1's earth bar really connects to them.
 
-**The AC isolator.** The concept route in the 3D model draws the feeder straight from the inverter's side, past the isolator box above it. In the real installation the feeder must go **through** the AC isolator first, so the inverter can be cut off on the terrace. Check this at handover.
+**The breaker box.** The isolators and surge arresters on the terrace sit together in one lockable IP65 box above the inverter (`breaker_box_ip65`). The inverter's cables run up to it in a short conduit (`cable_inverter_to_breaker_box`), and the feeder to TĐ-T1 leaves from it, so the feeder passes **through** the AC isolator and the inverter can be cut off on the terrace. Every cable enters the box from below, through a gland with a drip loop; a cable entering from the top lets rain run in. Check this at handover.
 
-**Surge protection (SPD, chống sét lan truyền).** The panels sit high and exposed, and Đà Nẵng has many thunderstorms, so the plan has four: a DC SPD at each end of the long panel cable (one in the switch box on the rear-terrace back wall, `pv_dc_isolator_spd_array_end`, and one in the isolator box above the inverter), and an AC SPD at TĐ-T1 and at the inverter's AC isolator. That switch box on the rear terrace also lets you switch the panel string off at the array. A green-and-yellow bonding wire, in the same conduit as the panel cable (`cable_pv_dc_array_to_isolator`), earths the pergola steel and every panel frame. Each SPD has a small window that turns red when it has done its job and needs replacing (lesson 07).
+**Surge protection (SPD, chống sét lan truyền).** The panels sit high and exposed, and Đà Nẵng has many thunderstorms, so the plan has four: a DC SPD at each end of the long panel cable (one in the switch box on the rear-terrace back wall, `pv_dc_isolator_spd_array_end`, and one in the IP65 breaker box above the inverter), and an AC SPD at TĐ-T1 and at the inverter's AC isolator. That switch box on the rear terrace also lets you switch the panel string off at the array. A green-and-yellow bonding wire, in the same conduit as the panel cable (`cable_pv_dc_array_to_isolator`), earths the pergola steel and every panel frame. Each SPD has a small window that turns red when it has done its job and needs replacing (lesson 07).
 
 ## What is backed up and what is not
 
@@ -57,7 +57,7 @@ The hob and oven get cheaper too: through the CT, the inverter covers them from 
 | TĐ-T1 | Living room, A wall, by the front door, 1.5 m high | `main_switchboard_TD_T1` |
 | Grid-only box (hob, oven) + bypass switch | Right next to TĐ-T1 | `grid_only_box`, `bypass_changeover_switch` |
 | TĐ-T2 / TĐ-T3 sub-boards | Front of the stair core, floors 2 and 3 | `sub_board_TD_T2`, `sub_board_TD_T3` |
-| Inverter, isolators | Front terrace, B wall | `hybrid_inverter`, `ac_dc_isolators` |
+| Inverter, breaker box | Front terrace, B wall | `hybrid_inverter`, `breaker_box_ip65` |
 | Battery | Front terrace, B corner, on a skid | `battery_LFP_16kWh` |
 | Earth rods | Front yard | `earth_rod_1…4` |
 
@@ -82,6 +82,6 @@ Practise it once with the installer at handover, so you know how it feels.
 
 1. Move the bypass switch 1 → 0 → 2 so the house runs on the grid, then call the installer.
 2. All of them except P5 (oven) and P6 (hob).
-3. Through the AC isolator above the inverter.
+3. Through the AC isolator in the IP65 box above the inverter.
 4. The SPD has absorbed a surge and must be replaced; it no longer protects.
 </details>

@@ -14,13 +14,13 @@ flowchart TD
     MAIN --> INVCB["CB cổng GRID của biến tần"]
     MAIN -.->|"đường bypass"| BYP
   end
-  INVCB -->|"tuyến cáp mặt tiền, 15.2 m<br/>lưới vào 2 × 16 mm²"| ACISO
+  INVCB -->|"tuyến cáp mặt tiền, 16.3 m<br/>lưới vào 2 × 16 mm²"| ACISO
   subgraph TER["Sân thượng trước, tường trục B"]
     ACISO["Cầu dao cách ly AC<br/>(+ SPD AC)"] --> INV["Biến tần hybrid"]
     DCISO["Cầu dao cách ly DC<br/>+ SPD DC"] --> INV
     BAT["Pin LFP 16 kWh<br/>+ CB pin"] <--> INV
   end
-  PV["Chuỗi pin sau 4.8 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 6 mm² PV1-F, 21.1 m"| DCISO
+  PV["Chuỗi pin sau 4.8 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 6 mm² PV1-F, 21.7 m"| DCISO
   INV -->|"ngõ ra dự phòng, 2 × 16 mm²<br/>chung ống luồn dây"| BYP["Công tắc chuyển nguồn (bypass)<br/>INVERTER · OFF · GRID"]
   BYP --> ESS["Thanh cái TĐ-T1: mọi mạch còn lại<br/>P1 tầng 2 · P2 tầng 3 · P7/P8 phòng ngủ 1 + máy lạnh<br/>P3 ổ cắm · P4 tủ lạnh · P9 đèn · P10 máy bơm · P11 wifi"]
   CT["CT"] -.-> INV
@@ -31,9 +31,9 @@ Dây lưới vào và dây dự phòng ra đi chung **một** ống luồn dây 
 
 **Tiếp địa: dùng lại hệ thống sẵn có của nhà.** Nhà đã có một vòng 4 cọc tiếp địa ở sân trước, nối về thanh tiếp địa của TĐ-T1 bằng cáp 10 mm². Hệ thống điện mặt trời không cần đóng thêm cọc: một dây tiếp địa 10 mm² mới, đi chung trong ống trên mặt tiền, nối biến tần, pin lưu trữ, khung tấm pin và khung thép pergola về thanh tiếp địa đó. Dây tiếp địa của tủ điện tầng 3 chỉ 2.5 mm², quá nhỏ cho việc này nên không dùng. Trước khi đóng điện, thợ điện đo điện trở cọc (≤ 4 Ω) và kiểm tra thanh tiếp địa của TĐ-T1 có thật sự thông với các cọc.
 
-**Cầu dao cách ly AC.** Tuyến cáp vẽ trong mô hình 3D chỉ là phương án sơ bộ: cáp đi thẳng ra từ hông biến tần, ngang qua hộp cầu dao cách ly phía trên. Khi lắp thực tế, cáp bắt buộc phải đi **qua** cầu dao cách ly AC trước, để có thể ngắt biến tần ngay tại sân thượng. Nhớ kiểm tra điểm này lúc bàn giao.
+**Hộp cầu dao.** Các cầu dao cách ly và thiết bị chống sét trên sân thượng nằm chung trong một hộp IP65 có khóa phía trên biến tần (`breaker_box_ip65`). Dây của biến tần đi lên hộp trong một đoạn ống ngắn (`cable_inverter_to_breaker_box`), và tuyến cáp về TĐ-T1 đi ra từ hộp này, nên cáp đi **qua** cầu dao cách ly AC và có thể ngắt biến tần ngay tại sân thượng. Mọi dây đều vào hộp từ phía dưới, qua ốc siết cáp và có võng chống nước; dây vào từ phía trên sẽ dẫn nước mưa vào hộp. Nhớ kiểm tra điểm này lúc bàn giao.
 
-**Chống sét lan truyền (surge protective device, SPD).** Tấm pin đặt cao, lộ thiên, mà Đà Nẵng lại nhiều giông sét, nên phương án có bốn cái: một SPD DC ở mỗi đầu của đoạn cáp dài từ tấm pin (một cái trong hộp cầu dao trên tường sau của sân thượng sau, `pv_dc_isolator_spd_array_end`, và một cái trong hộp cầu dao cách ly phía trên biến tần), cùng một SPD AC tại TĐ-T1 và một tại cầu dao cách ly AC của biến tần. Hộp cầu dao ở sân thượng sau cũng cho phép cắt chuỗi pin ngay tại dàn pin. Một dây nối đất vàng-xanh, đi chung ống với cáp tấm pin (`cable_pv_dc_array_to_isolator`), nối đất khung thép pergola và khung của từng tấm pin. Mỗi SPD có một ô cửa sổ nhỏ, chuyển sang màu đỏ khi nó đã cắt sét xong và cần thay (bài 07).
+**Chống sét lan truyền (surge protective device, SPD).** Tấm pin đặt cao, lộ thiên, mà Đà Nẵng lại nhiều giông sét, nên phương án có bốn cái: một SPD DC ở mỗi đầu của đoạn cáp dài từ tấm pin (một cái trong hộp cầu dao trên tường sau của sân thượng sau, `pv_dc_isolator_spd_array_end`, và một cái trong hộp cầu dao IP65 phía trên biến tần), cùng một SPD AC tại TĐ-T1 và một tại cầu dao cách ly AC của biến tần. Hộp cầu dao ở sân thượng sau cũng cho phép cắt chuỗi pin ngay tại dàn pin. Một dây nối đất vàng-xanh, đi chung ống với cáp tấm pin (`cable_pv_dc_array_to_isolator`), nối đất khung thép pergola và khung của từng tấm pin. Mỗi SPD có một ô cửa sổ nhỏ, chuyển sang màu đỏ khi nó đã cắt sét xong và cần thay (bài 07).
 
 ## Mạch nào có điện dự phòng, mạch nào không
 
@@ -57,7 +57,7 @@ Bếp từ và lò nướng cũng được giảm tiền điện: nhờ CT, bi�
 | TĐ-T1 | Phòng khách, tường trục A, cạnh cửa chính, cao 1.5 m | `main_switchboard_TD_T1` |
 | Hộp chỉ dùng lưới (bếp từ, lò nướng) + công tắc chuyển nguồn | Ngay cạnh TĐ-T1 | `grid_only_box`, `bypass_changeover_switch` |
 | Tủ điện phụ TĐ-T2 / TĐ-T3 | Mặt trước lõi cầu thang, tầng 2 và tầng 3 | `sub_board_TD_T2`, `sub_board_TD_T3` |
-| Biến tần, cầu dao cách ly | Sân thượng trước, tường trục B | `hybrid_inverter`, `ac_dc_isolators` |
+| Biến tần, hộp cầu dao | Sân thượng trước, tường trục B | `hybrid_inverter`, `breaker_box_ip65` |
 | Pin lưu trữ | Sân thượng trước, góc trục B, đặt trên đế kê | `battery_LFP_16kWh` |
 | Cọc tiếp địa | Sân trước | `earth_rod_1…4` |
 
@@ -82,6 +82,6 @@ Lúc bàn giao, tập thao tác một lần cùng đơn vị lắp đặt để 
 
 1. Gạt công tắc chuyển nguồn 1 → 0 → 2 để cả nhà chạy bằng điện lưới, rồi gọi đơn vị lắp đặt.
 2. Tất cả, trừ P5 (lò nướng) và P6 (bếp từ).
-3. Qua cầu dao cách ly AC phía trên biến tần.
+3. Qua cầu dao cách ly AC trong hộp IP65 phía trên biến tần.
 4. SPD đã hấp thụ một xung sét và phải thay; nó không còn bảo vệ nữa.
 </details>

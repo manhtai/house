@@ -27,7 +27,7 @@ DC is also harder to switch off than AC: AC passes through zero volts 100 times 
 
 | Switch | Where | Model object |
 |---|---|---|
-| Inverter AC isolator and PV DC isolator(s) | Front terrace, B wall, just above the inverter (about 1.4–1.6 m above the terrace floor) | `ac_dc_isolators` |
+| Inverter AC isolator and PV DC isolator(s) | Front terrace, B wall, in the locked IP65 box above the inverter (about 1.8 m above the terrace floor; keep its key with the shutdown card) | `breaker_box_ip65` |
 | Inverter on/off | On the inverter (button, or in the app) | `hybrid_inverter` |
 | Battery breaker / power switch | On the battery pack, front panel | `battery_LFP_16kWh` |
 | Breaker feeding the inverter's GRID port | In the main switchboard TĐ-T1, living room, A wall, by the front door | `main_switchboard_TD_T1` |
@@ -85,5 +85,5 @@ The reverse, unless the inverter manual says otherwise (it wins):
 1. No. The fridge (P4) is on TĐ-T1's busbar, which the inverter keeps powered from the battery.
 2. So the DC isolator is opened with little or no current flowing, which avoids a DC arc.
 3. Yes. The panels make voltage whenever there is light; the isolator only cuts the circuit at the inverter end.
-4. On the B wall of the front terrace, just above the inverter (`ac_dc_isolators`).
+4. On the B wall of the front terrace, in the locked IP65 box above the inverter (`breaker_box_ip65`).
 </details>

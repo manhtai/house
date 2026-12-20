@@ -171,66 +171,79 @@
     "battery": "16 kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, model TBC: see battery_shortlist) on a skid + wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner (x 14.45-15.9, y 4.15-4.8, floor +7.48)",
     "battery_why": "the shadiest outdoor spot: north of the roof mass, side walls to 12.0 on both sides (the B wall blocks the WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the altar-room door swing and the floor and planter drains; behind grid 1",
     "battery_fixing": "battery is floor-standing on a skid: no wall anchors, and no floor anchors along the B wall, where the terrace rain drains run just under the slab (x 13.6-16.4, y ~4.66) and drop at x ~15.03. The only B-wall pipe above the terrace is the roof downpipe at x ~13.6, clear of the inverter; still locate pipes with the ME drawing and a detector before drilling",
-    "battery_enclosure": "sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable. IP65 single 16 kWh packs are on sale in Da Nang (battery_shortlist), so no cabinet is needed: put the breakers, isolators and SPDs in a lockable IP65 box with bottom cable entries. An indoor pack (IP20/IP21, e.g. Dyness PowerBrick SC, Deye SE-F16-E) would need a ventilated IP55 outdoor cabinet with a fan, which costs back most of the saving",
+    "battery_enclosure": "sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable. IP65 single 16 kWh packs are on sale in Da Nang (battery_shortlist), so no cabinet is needed: put the breakers, isolators and SPDs in a lockable IP65 box with bottom cable entries. An indoor pack (IP20/IP21, e.g. Deye RW-F16, Deye SE-F16-E, Dyness PowerBrick SC) would need a ventilated IP55 outdoor cabinet with a fan, which costs back most of the saving",
     "battery_shortlist": [
       {
-        "model": "Deye RW-F16",
-        "brand": "Deye",
-        "kwh": 16.1,
-        "v": 51.2,
-        "ip": "IP65",
-        "size_mm": "600 x 850 x 190 (W x H x D)",
-        "kg": 131,
-        "mount": "wall or floor",
-        "price_m_vnd": 56.3,
-        "seller": "SinSolar, Da Nang branch, 108 Hoang Du Khuong, Cam Le",
-        "inverter": "Deye SUN-xK-SG LV hybrid (e.g. 6-8 kW, 2 MPPT)",
-        "url": "https://sinsolar.net/shop/pin-luu-tru-deye-lithium-rw-f16-16kwh/"
-      },
-      {
-        "model": "GoodWe GW16.1-BAT-LV-G10",
-        "brand": "GoodWe",
-        "kwh": 16.1,
-        "v": 51.2,
-        "ip": "IP65",
-        "size_mm": "470 x ~895 x 245",
-        "kg": 122,
-        "mount": "TBC",
-        "price_m_vnd": 55.8,
-        "seller": "EPC Solar, 67 Truong Cong Hy, Ngu Hanh Son, Da Nang",
-        "inverter": "GoodWe ES / ES G2 low-voltage hybrid",
-        "url": "https://epcsolar.vn/goodwe-16kwh-ap-thap"
-      },
-      {
-        "model": "Solis IntelliHome-16kWh-OD",
-        "brand": "Solis",
-        "kwh": 16,
-        "v": 51.2,
+        "rank": 1,
+        "battery": "Solis IntelliHome-16kWh-OD",
         "ip": "IP66",
         "size_mm": "470 x 950 x 240 (W x H x D)",
         "kg": 126,
-        "mount": "wall or floor",
-        "price_m_vnd": 55.0,
-        "seller": "Sunny Solar (Ho Chi Minh City), ships nationwide",
-        "inverter": "Solis S6 low-voltage hybrid",
-        "url": "https://sunnysolar.vn/san-pham/pin-luu-tru-solis-16kwh-intellihome-16kwh-od/"
+        "battery_price_m_vnd": [
+          55.0,
+          61.1
+        ],
+        "inverter": "Solis S6-EH1P8K-L-PLUS",
+        "inverter_ip": "IP66",
+        "inverter_price_m_vnd": 27.0,
+        "inverter_specs": "2 MPPT, PV max 500 V, MPPT 90-435 V, 32 A per MPPT, backup 8 kW, 50 A pass-through, CT/meter zero export",
+        "pairing": "listed in the battery's manual and Solis's matching list",
+        "note": "passes every requirement and is the cheapest pair (~82-88 M VND); only weak point: the 500 V PV limit against the string's ~430 V cold Voc",
+        "sellers": "Sunny Solar (HCMC) 55.0 M, SinSolar Da Nang 61.1 M; inverter at SinSolar"
       },
       {
-        "model": "Pylontech FB-L-16",
-        "brand": "Pylontech",
-        "kwh": 16,
-        "v": 51.2,
-        "ip": "IP65 (per a seller article)",
+        "rank": 2,
+        "battery": "GoodWe GW16.1-BAT-LV-G10 (Lynx Home A)",
+        "ip": "IP65",
         "size_mm": "TBC",
-        "kg": null,
-        "mount": "TBC",
-        "price_m_vnd": 47.6,
-        "seller": "Sunrise Solar, 30 Hoa Minh 1, Hoa Khanh, Da Nang (lists a 'Pylontech 16 kWh': confirm it is the FB-L-16)",
-        "inverter": "no own inverter: pick one with Pylontech on its battery list (Deye, GoodWe, Solis, Growatt all list it)",
-        "url": "https://sunrisedana.com/product-category/pin-luu-tru/"
+        "kg": 122,
+        "battery_price_m_vnd": [
+          55.8,
+          58.0
+        ],
+        "inverter": "GoodWe GW8000-ES-C10 (ES Uniq)",
+        "inverter_ip": "IP66",
+        "inverter_price_m_vnd": 34.0,
+        "inverter_specs": "2 MPPT, PV max 600 V, MPPT 60-550 V, 32 A / 16 A, backup 8 kVA, 75 A with the grid present, RS485 meter",
+        "pairing": "on GoodWe's battery compatibility list (Dec 2026); needs ES Uniq ARM firmware 15 or later",
+        "note": "the most headroom (600 V PV, 60 V MPPT floor for the future front string, 75 A pass-through); ~90-92 M VND for the pair. Not the ES G2: it stops at 6 kW and 27 A backup",
+        "sellers": "EPC Solar, 67 Truong Cong Hy, Ngu Hanh Son, Da Nang 55.8 M; SinSolar 58.0 M; inverter at SinSolar"
+      },
+      {
+        "rank": 3,
+        "battery": "Pylontech FB-L-16 (Fidus Battery Plus)",
+        "ip": "IP65, C5-M anti-corrosion",
+        "size_mm": "435 x 900 x 240 (W x H x D)",
+        "kg": 130,
+        "battery_price_m_vnd": [
+          47.6,
+          52.0
+        ],
+        "inverter": "Deye SUN-8K-SG05LP1-EU-SM2-P",
+        "inverter_ip": "IP65",
+        "inverter_price_m_vnd": 33.2,
+        "inverter_specs": "2 MPPT, PV max 500 V, MPPT 150-425 V, 32 A per MPPT, backup 8 kW, 50 A pass-through, zero export with a CT",
+        "pairing": "FB-L-16 is named on Deye's approved battery list DY-LV48-0133 (Dec 2026); not on GoodWe's list; Solis lists Pylontech Fidus but not the FB-L-16 by name",
+        "note": "the only pack with a stated coastal (C5-M) rating, and the cheapest (~81-85 M VND); the Deye's 150 V MPPT floor is borderline for the future 4-module front string (~150-176 V)",
+        "sellers": "Sunrise Solar, 30 Hoa Minh 1, Hoa Khanh, Da Nang 47.6 M and SinSolar 52.0 M (confirm both are the FB-L-16); inverter at SinSolar"
+      },
+      {
+        "rank": 4,
+        "battery": "Deye SE-F16 Max",
+        "ip": "IP65",
+        "size_mm": "464 x 914 x 245",
+        "kg": 118,
+        "battery_price_m_vnd": null,
+        "inverter": "Deye SUN-8K-SG05LP1-EU-SM2-P",
+        "inverter_ip": "IP65",
+        "inverter_price_m_vnd": 33.2,
+        "inverter_specs": "as rank 3",
+        "pairing": "not named on Deye's approved battery list (Dec 2026): get it confirmed in writing",
+        "note": "Deye's outdoor 16 kWh pack; no Vietnamese price found",
+        "sellers": "ask Deye distributors (e.g. SinSolar Da Nang)"
       }
     ],
-    "battery_shortlist_checks": "before buying: the official datasheet (IP rating, charging up to >= 50 C), whether the warranty covers an outdoor coastal install and the case finish (C4/C5), warranty years and end-of-warranty capacity, BMS protocol support if the inverter is another brand, and whether the price includes VAT, delivery and carrying it up to floor 3",
+    "battery_shortlist_checks": "before buying: the official datasheet (IP rating, charging up to >= 50 C), whether the warranty covers an outdoor coastal install and the case finish (C4/C5; no inverter datasheet states one), warranty years and end-of-warranty capacity, that the battery is on the inverter maker's approved list, and whether the price includes VAT, delivery and carrying it up to floor 3",
     "battery_watch": "carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: engineer to confirm; keep the 0.1 m skid so terrace water never reaches it",
     "dc_route": "the PV string runs ~19 m from the rear-terrace pergola over the roof to the front terrace",
     "string_electrical": "typical values for a 600 Wp module of this size (replace with the datasheet): Voc ~52.5 V, Vmp ~44 V, Isc ~14.5 A, Imp ~13.7 A. String of 8: Vmp ~352 V, Voc ~420 V, ~430 V at 15 C. The inverter needs a PV input limit of at least 500 V (550-600 V gives margin) and at least 16 A per MPPT",
@@ -374,8 +387,9 @@
       "inverter_requirements": "backup output >= 5-6 kW (three ACs starting together draw ~2.5-3.5 kW); pass-through (bypass) current ~40 A or more, since the whole house runs through it",
       "outage_rule": "no water heater, kettle or hair dryer while the ACs run: TD-T2 has no separate water-heater circuit, so the inverter can overload",
       "protection": {
-        "pv_dc": "switch-disconnector + type 2 DC surge arrester at the array end (pv_dc_isolator_spd_array_end, floor-3 back wall, 1.8 m above the terrace) and again in the isolator box above the inverter",
+        "pv_dc": "switch-disconnector + type 2 DC surge arrester at the array end (pv_dc_isolator_spd_array_end, floor-3 back wall, 1.8 m above the terrace) and again in the IP65 breaker box above the inverter",
         "ac": "type 2 AC surge arrester at TD-T1 and at the inverter's AC isolator (the feeder is longer than 10 m)",
+        "breaker_box": "breaker_box_ip65 on the B wall 0.35 m above the inverter (~0.48 x 0.45 x 0.18 m, handles ~1.8 m above the terrace floor, out of children's reach): a lockable IP65 polycarbonate or GRP enclosure, UV-stable, with a clear door and ~24 DIN modules. It holds the PV DC isolators (one per string), the DC SPD, the AC isolators for GRID in and LOAD out, and the AC SPD. All cables enter through glands in the bottom, with a drip loop; keep a breather/drain plug at the lowest point against condensation. The battery's own DC breaker stays on the battery",
         "bonding": "pergola steel and every module frame bonded to the inverter earth bar (the 6 mm2 bonding wire in the PV DC conduit, cable_pv_dc_array_to_isolator); 10 mm2 PE in the feeder conduit to TD-T1 and the existing earth rods",
         "backup_circuits": "30 mA RCDs on TD-T1 that still trip in backup mode (P3, P9 and P11 are drawn without an earth wire, so the RCD is their only shock protection); neutral-earth link in backup mode set up as the inverter manual says",
         "note": "for the licensed electrician to confirm"
@@ -455,17 +469,27 @@
       "layer": "Cables",
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> bypass switch -> TD-T1 busbar) + PE + RS485 smart-meter link",
       "spec": "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, 10 mm2 PE (it also earths the PV steel; same size as the house's main earth cable), shielded RS485 pair",
-      "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner between the flat timber-clad window wall and the white box side, under the porch soffit to the front wall, one core through the pier above door D1, and down inside to TD-T1",
-      "length_m": 15.2,
-      "length_with_slack_m": 16.7,
+      "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the bottom of the IP65 breaker box (through the AC isolators), down the street side of the inverter, along the B wall face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner between the flat timber-clad window wall and the white box side, under the porch soffit to the front wall, one core through the pier above door D1, and down inside to TD-T1",
+      "length_m": 16.3,
+      "length_with_slack_m": 18.0,
       "points": [
         [
-          15.78,
-          4.72,
-          8.1
+          15.62,
+          4.77,
+          9.1
         ],
         [
-          15.8,
+          15.62,
+          4.77,
+          8.98
+        ],
+        [
+          15.86,
+          4.77,
+          8.98
+        ],
+        [
+          15.86,
           4.77,
           8.1
         ],
@@ -531,9 +555,9 @@
       "layer": "Cables",
       "carries": "PV string DC (+/-), 1 string of 8 modules, ~352 V / ~14 A working, open-circuit ~420 V (~430 V on a cool morning)",
       "spec": "one UV-resistant conduit ~D25-32: 2 x 6 mm2 PV1-F (UV-rated) + the 1 x 6 mm2 Cu green/yellow bonding wire for the pergola steel and module frames (16 mm2 if a lightning rod system is ever fitted); sealed gland through the strip cover; DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
-      "note": "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, along the B wall above the polycarbonate roof to its street edge, around the edge with a drip loop (no hole in the roof sheet), and back under the roof to the DC isolator; the bonding wire ends on the inverter's earth bar, and the 10 mm2 PE in the feeder conduit takes it on to TD-T1 and the existing yard earth rods",
-      "length_m": 21.1,
-      "length_with_slack_m": 23.2,
+      "note": "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, along the B wall above the polycarbonate roof to its street edge, around the edge with a drip loop (no hole in the roof sheet), back under the roof and down beside the inverter into the bottom of the IP65 breaker box; the bonding wire ends on the inverter's earth bar, and the 10 mm2 PE in the feeder conduit takes it on to TD-T1 and the existing yard earth rods",
+      "length_m": 21.7,
+      "length_with_slack_m": 23.9,
       "points": [
         [
           6.25,
@@ -596,14 +620,65 @@
           10.62
         ],
         [
-          15.54,
+          15.24,
           4.74,
           10.62
         ],
         [
-          15.54,
+          15.24,
           4.74,
-          9.13
+          9.04
+        ],
+        [
+          15.4,
+          4.74,
+          9.04
+        ],
+        [
+          15.4,
+          4.74,
+          9.1
+        ]
+      ]
+    },
+    {
+      "name": "cable_inverter_to_breaker_box",
+      "layer": "Cables",
+      "carries": "inverter tails to the breaker box: PV DC in, GRID in and LOAD/BACKUP out",
+      "spec": "PVC trunking or conduit from the inverter's bottom glands up the street side into the box's bottom glands; 2 x 6 mm2 PV1-F per string, 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out",
+      "note": "short tails beside the inverter; nothing enters the box from the top",
+      "length_m": 1.5,
+      "length_with_slack_m": 1.7,
+      "points": [
+        [
+          15.7,
+          4.68,
+          8.05
+        ],
+        [
+          15.7,
+          4.68,
+          7.97
+        ],
+        [
+          15.85,
+          4.68,
+          7.97
+        ],
+        [
+          15.85,
+          4.68,
+          9.04
+        ],
+        [
+          15.7,
+          4.68,
+          9.04
+        ],
+        [
+          15.7,
+          4.68,
+          9.1
         ]
       ]
     },
@@ -694,9 +769,9 @@
       "layer": "Solar Front",
       "carries": "PV string 2 DC (+/-): 4 front modules into the inverter's second MPPT",
       "spec": "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; needs an inverter with 2 MPPTs whose minimum operating voltage is below ~150 V (4 x 600 Wp in hot weather)",
-      "note": "from the rear edge of the front array over the B wall top, down its inside face, then beside the existing PV conduit around the street edge of the polycarbonate roof and back to the DC isolator above the inverter",
-      "length_m": 7.5,
-      "length_with_slack_m": 8.2,
+      "note": "from the rear edge of the front array over the B wall top, down its inside face, then beside the existing PV conduit around the street edge of the polycarbonate roof and back into the bottom of the IP65 breaker box above the inverter",
+      "length_m": 8.3,
+      "length_with_slack_m": 9.1,
       "points": [
         [
           14.05,
@@ -724,14 +799,24 @@
           10.6
         ],
         [
-          15.45,
+          15.19,
           4.77,
           10.6
         ],
         [
-          15.45,
+          15.19,
           4.77,
-          9.13
+          9.0
+        ],
+        [
+          15.5,
+          4.77,
+          9.0
+        ],
+        [
+          15.5,
+          4.77,
+          9.1
         ]
       ]
     }
@@ -2943,21 +3028,21 @@
       }
     },
     {
-      "name": "ac_dc_isolators",
-      "kind": "pv_structure",
+      "name": "breaker_box_ip65",
+      "kind": "electrical_panel",
       "layer": "Battery",
       "bbox": {
         "x": [
-          15.35,
-          15.73
+          15.3,
+          15.78
         ],
         "y": [
-          4.68,
+          4.62,
           4.8
         ],
         "z": [
-          8.83,
-          9.13
+          9.1,
+          9.55
         ]
       }
     },

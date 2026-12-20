@@ -575,31 +575,49 @@ PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, l
 # out of the garage and the exit route. The A-side wall has the terrace tap (ME: voi nuoc H=600) and the
 # water risers, so the electrics stay off it. Clear of the altar-room door swing, behind grid 1.
 BAT = dict(kwh=16, x=(14.55, 15.20), y=(4.33, 4.78), skid=0.10, h=0.95,
-           inverter_x=(15.30, 15.78), inverter_y=(4.57, 4.80), inverter_z=(L3 + 0.55, L3 + 1.25))
+           inverter_x=(15.30, 15.78), inverter_y=(4.57, 4.80), inverter_z=(L3 + 0.55, L3 + 1.25),
+           breaker_box_z=(L3 + 1.60, L3 + 2.05))
 
-# Outdoor-rated 16 kWh packs offered in Vietnam (seller listings, Dec 2026; check the datasheet before buying).
-# Buy the battery and the hybrid inverter from the same brand so the BMS link and the warranty are one system.
+# Outdoor-rated 16 kWh packs and their matching single-phase LV hybrid inverters, checked against the makers'
+# datasheets and battery lists (Dec 2026); prices from Vietnamese sellers. Pick the 8 kW inverters: the 6 kW ones sit
+# right at the 40 A pass-through and 16 A per MPPT this house needs. Not suitable: Deye RW-F16 (IP20, despite a
+# seller listing it as IP65), Deye SE-F16-E (IP21), Dyness PowerBrick SC (IP20).
 BAT_SHORTLIST = [
-    dict(model="Deye RW-F16", brand="Deye", kwh=16.1, v=51.2, ip="IP65", size_mm="600 x 850 x 190 (W x H x D)",
-         kg=131, mount="wall or floor", price_m_vnd=56.3,
-         seller="SinSolar, Da Nang branch, 108 Hoang Du Khuong, Cam Le",
-         inverter="Deye SUN-xK-SG LV hybrid (e.g. 6-8 kW, 2 MPPT)",
-         url="https://sinsolar.net/shop/pin-luu-tru-deye-lithium-rw-f16-16kwh/"),
-    dict(model="GoodWe GW16.1-BAT-LV-G10", brand="GoodWe", kwh=16.1, v=51.2, ip="IP65", size_mm="470 x ~895 x 245",
-         kg=122, mount="TBC", price_m_vnd=55.8,
-         seller="EPC Solar, 67 Truong Cong Hy, Ngu Hanh Son, Da Nang",
-         inverter="GoodWe ES / ES G2 low-voltage hybrid",
-         url="https://epcsolar.vn/goodwe-16kwh-ap-thap"),
-    dict(model="Solis IntelliHome-16kWh-OD", brand="Solis", kwh=16, v=51.2, ip="IP66", size_mm="470 x 950 x 240 (W x H x D)",
-         kg=126, mount="wall or floor", price_m_vnd=55.0,
-         seller="Sunny Solar (Ho Chi Minh City), ships nationwide",
-         inverter="Solis S6 low-voltage hybrid",
-         url="https://sunnysolar.vn/san-pham/pin-luu-tru-solis-16kwh-intellihome-16kwh-od/"),
-    dict(model="Pylontech FB-L-16", brand="Pylontech", kwh=16, v=51.2, ip="IP65 (per a seller article)", size_mm="TBC",
-         kg=None, mount="TBC", price_m_vnd=47.6,
-         seller="Sunrise Solar, 30 Hoa Minh 1, Hoa Khanh, Da Nang (lists a 'Pylontech 16 kWh': confirm it is the FB-L-16)",
-         inverter="no own inverter: pick one with Pylontech on its battery list (Deye, GoodWe, Solis, Growatt all list it)",
-         url="https://sunrisedana.com/product-category/pin-luu-tru/"),
+    dict(rank=1, battery="Solis IntelliHome-16kWh-OD", ip="IP66", size_mm="470 x 950 x 240 (W x H x D)", kg=126,
+         battery_price_m_vnd=(55.0, 61.1),
+         inverter="Solis S6-EH1P8K-L-PLUS", inverter_ip="IP66", inverter_price_m_vnd=27.0,
+         inverter_specs="2 MPPT, PV max 500 V, MPPT 90-435 V, 32 A per MPPT, backup 8 kW, 50 A pass-through, "
+                        "CT/meter zero export",
+         pairing="listed in the battery's manual and Solis's matching list",
+         note="passes every requirement and is the cheapest pair (~82-88 M VND); only weak point: the 500 V PV limit "
+              "against the string's ~430 V cold Voc",
+         sellers="Sunny Solar (HCMC) 55.0 M, SinSolar Da Nang 61.1 M; inverter at SinSolar"),
+    dict(rank=2, battery="GoodWe GW16.1-BAT-LV-G10 (Lynx Home A)", ip="IP65", size_mm="TBC", kg=122,
+         battery_price_m_vnd=(55.8, 58.0),
+         inverter="GoodWe GW8000-ES-C10 (ES Uniq)", inverter_ip="IP66", inverter_price_m_vnd=34.0,
+         inverter_specs="2 MPPT, PV max 600 V, MPPT 60-550 V, 32 A / 16 A, backup 8 kVA, 75 A with the grid present, "
+                        "RS485 meter",
+         pairing="on GoodWe's battery compatibility list (Dec 2026); needs ES Uniq ARM firmware 15 or later",
+         note="the most headroom (600 V PV, 60 V MPPT floor for the future front string, 75 A pass-through); "
+              "~90-92 M VND for the pair. Not the ES G2: it stops at 6 kW and 27 A backup",
+         sellers="EPC Solar, 67 Truong Cong Hy, Ngu Hanh Son, Da Nang 55.8 M; SinSolar 58.0 M; inverter at SinSolar"),
+    dict(rank=3, battery="Pylontech FB-L-16 (Fidus Battery Plus)", ip="IP65, C5-M anti-corrosion",
+         size_mm="435 x 900 x 240 (W x H x D)", kg=130, battery_price_m_vnd=(47.6, 52.0),
+         inverter="Deye SUN-8K-SG05LP1-EU-SM2-P", inverter_ip="IP65", inverter_price_m_vnd=33.2,
+         inverter_specs="2 MPPT, PV max 500 V, MPPT 150-425 V, 32 A per MPPT, backup 8 kW, 50 A pass-through, "
+                        "zero export with a CT",
+         pairing="FB-L-16 is named on Deye's approved battery list DY-LV48-0133 (Dec 2026); not on GoodWe's list; "
+                 "Solis lists Pylontech Fidus but not the FB-L-16 by name",
+         note="the only pack with a stated coastal (C5-M) rating, and the cheapest (~81-85 M VND); the Deye's 150 V "
+              "MPPT floor is borderline for the future 4-module front string (~150-176 V)",
+         sellers="Sunrise Solar, 30 Hoa Minh 1, Hoa Khanh, Da Nang 47.6 M and SinSolar 52.0 M (confirm both are the "
+                 "FB-L-16); inverter at SinSolar"),
+    dict(rank=4, battery="Deye SE-F16 Max", ip="IP65", size_mm="464 x 914 x 245", kg=118, battery_price_m_vnd=None,
+         inverter="Deye SUN-8K-SG05LP1-EU-SM2-P", inverter_ip="IP65", inverter_price_m_vnd=33.2,
+         inverter_specs="as rank 3",
+         pairing="not named on Deye's approved battery list (Dec 2026): get it confirmed in writing",
+         note="Deye's outdoor 16 kWh pack; no Vietnamese price found",
+         sellers="ask Deye distributors (e.g. SinSolar Da Nang)"),
 ]
 
 
@@ -706,8 +724,8 @@ def build_sample_pv():
     box("battery_skid", b["x"][0] + 0.03, b["x"][1] - 0.03, b["y"][0] + 0.03, b["y"][1] - 0.03, L3, z0, "aluminium", B, kind="pv_structure")
     box(f"battery_LFP_{b['kwh']}kWh", *b["x"], *b["y"], z0, z0 + b["h"], "battery", B, kind="battery")
     box("hybrid_inverter", *b["inverter_x"], *b["inverter_y"], *b["inverter_z"], "inverter", B, kind="inverter")
-    box("ac_dc_isolators", b["inverter_x"][0] + 0.05, b["inverter_x"][1] - 0.05, b["inverter_y"][1] - 0.12, b["inverter_y"][1],
-        b["inverter_z"][1] + 0.08, b["inverter_z"][1] + 0.38, "sheet", B, kind="pv_structure")
+    # 0.35 m above the inverter for its heat; every cable enters through glands in the bottom
+    box("breaker_box_ip65", *b["inverter_x"], 4.62, 4.80, *b["breaker_box_z"], "sheet", B, kind="electrical_panel")
     return n
 
 
@@ -751,12 +769,12 @@ STRING_VOC = N_PV_MODULES * PV["voc"]
 STRING_VOC_COLD = STRING_VOC * PV["voc_cold_factor"]
 STRING_VMP = N_PV_MODULES * PV["vmp"]
 inv_zb = BAT["inverter_z"][0]
-iso_top = BAT["inverter_z"][1] + 0.38
+BOX_Z0 = BAT["breaker_box_z"][0]
 TD = (13.75, 0.10)
 PV_DC_PTS = [(6.25, 4.60, L3 + 1.97), (6.25, 4.60, 10.62), (5.80, 4.72, 10.62), (5.80, 4.72, 12.30),
              (6.20, 4.72, 12.30), (6.20, 4.65, 11.15), (13.55, 4.65, 11.15), (13.55, 4.65, 12.30),
              (13.88, 4.72, 12.30), (13.88, 4.74, 10.95), (16.85, 4.74, 10.95), (16.85, 4.74, 10.62),
-             ((inv_x0 + inv_x1) / 2, 4.74, 10.62), ((inv_x0 + inv_x1) / 2, 4.74, iso_top)]
+             (15.24, 4.74, 10.62), (15.24, 4.74, BOX_Z0 - 0.06), (15.40, 4.74, BOX_Z0 - 0.06), (15.40, 4.74, BOX_Z0)]
 cable("cable_service_meter_to_TD_T1",
       [(POLE["x"] - 0.26, 0.0, POLE["meter_z"] - 0.25), (POLE["x"] - 0.2, 0.0, -1.05), (20.0, 0.6, -1.05),
        (19.6, 0.6, -0.75), (14.4, 0.6, -0.75), (TD[0], TD[1], -0.75), (TD[0], TD[1], 1.25)],
@@ -765,14 +783,16 @@ cable("cable_service_meter_to_TD_T1",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
 cable("cable_ac_TD_T1_to_inverter",
-      [(inv_x1, 4.72, 8.10), (15.80, 4.77, 8.10), (16.67, 4.77, 8.10), (16.67, 1.93, 8.10), (16.49, 1.93, 8.10),
+      [(15.62, 4.77, BOX_Z0), (15.62, 4.77, BOX_Z0 - 0.12), (15.86, 4.77, BOX_Z0 - 0.12), (15.86, 4.77, 8.10),
+       (16.67, 4.77, 8.10), (16.67, 1.93, 8.10), (16.49, 1.93, 8.10),
        (16.49, 1.93, 8.425), (16.49, 1.67, 8.425), (16.49, 1.67, 3.45), (14.35, 1.67, 3.45), (14.35, 0.48, 3.45),
        (13.75, 0.48, 3.45), (13.75, 0.30, 3.45), (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> bypass switch -> TD-T1 busbar) + PE + RS485 smart-meter link",
       "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
       "10 mm2 PE (it also earths the PV steel; same size as the house's main earth cable), shielded RS485 pair",
-      "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall "
+      "surface-mounted retrofit route (house finished, visible conduit accepted): from the bottom of the IP65 breaker "
+      "box (through the AC isolators), down the street side of the inverter, along the B wall "
       "face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white "
       "box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner "
       "between the flat timber-clad window wall and the white box side, under the porch soffit to the front "
@@ -787,9 +807,17 @@ cable("cable_pv_dc_array_to_isolator",
       "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof "
       "overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), "
       "over the front parapet, along the B wall above the polycarbonate roof to its street edge, around the "
-      "edge with a drip loop (no hole in the roof sheet), and back under the roof to the DC isolator; the "
+      "edge with a drip loop (no hole in the roof sheet), back under the roof and down beside the inverter into the bottom of the IP65 breaker box; the "
       "bonding wire ends on the inverter's earth bar, and the 10 mm2 PE in the feeder conduit takes it on to "
       "TD-T1 and the existing yard earth rods")
+cable("cable_inverter_to_breaker_box",
+      [(15.70, 4.68, BAT["inverter_z"][0]), (15.70, 4.68, BAT["inverter_z"][0] - 0.08),
+       (15.85, 4.68, BAT["inverter_z"][0] - 0.08), (15.85, 4.68, BOX_Z0 - 0.06), (15.70, 4.68, BOX_Z0 - 0.06),
+       (15.70, 4.68, BOX_Z0)],
+      0.02, "cable_ac", "inverter tails to the breaker box: PV DC in, GRID in and LOAD/BACKUP out",
+      "PVC trunking or conduit from the inverter's bottom glands up the street side into the box's bottom glands; "
+      "2 x 6 mm2 PV1-F per string, 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out",
+      "short tails beside the inverter; nothing enters the box from the top")
 cable("cable_battery_to_inverter",
       [(14.95, 4.55, 8.55), (14.95, 4.55, 8.65), (15.26, 4.62, 8.65), (15.26, 4.62, 8.20), (inv_x0, 4.62, 8.20)],
       0.02, "cable_battery", "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
@@ -863,12 +891,13 @@ FPV_Y0, FPV_WIDTH = build_front_pv()
 coll(FRONT_PV).hide_viewport = coll(FRONT_PV).hide_render = True  # far-future option: still exported, off by default
 cable("cable_pv_dc_front_array_to_isolator",
       [(FPV["x_rear"] + 0.10, 4.70, FPV["z_rear"] + 0.04), (14.10, 4.77, FPV["z_rear"] + 0.04), (14.10, 4.77, 10.96),
-       (16.87, 4.77, 10.96), (16.87, 4.77, 10.60), (15.45, 4.77, 10.60), (15.45, 4.77, iso_top)],
+       (16.87, 4.77, 10.96), (16.87, 4.77, 10.60), (15.19, 4.77, 10.60), (15.19, 4.77, BOX_Z0 - 0.10),
+       (15.50, 4.77, BOX_Z0 - 0.10), (15.50, 4.77, BOX_Z0)],
       0.018, "cable_dc", "PV string 2 DC (+/-): 4 front modules into the inverter's second MPPT",
       "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; needs an inverter with 2 MPPTs whose minimum "
       "operating voltage is below ~150 V (4 x 600 Wp in hot weather)",
       "from the rear edge of the front array over the B wall top, down its inside face, then beside the existing "
-      "PV conduit around the street edge of the polycarbonate roof and back to the DC isolator above the inverter", layer=FRONT_PV)
+      "PV conduit around the street edge of the polycarbonate roof and back into the bottom of the IP65 breaker box above the inverter", layer=FRONT_PV)
 
 # ================================================================= ROOF
 F = "Roof"
@@ -1037,13 +1066,14 @@ def write_house_data():
                                   "cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable. "
                                   "IP65 single 16 kWh packs are on sale in Da Nang (battery_shortlist), so no cabinet is "
                                   "needed: put the breakers, isolators and SPDs in a lockable IP65 box with bottom cable "
-                                  "entries. An indoor pack (IP20/IP21, e.g. Dyness PowerBrick SC, Deye SE-F16-E) would need "
+                                  "entries. An indoor pack (IP20/IP21, e.g. Deye RW-F16, Deye SE-F16-E, Dyness PowerBrick SC) would need "
                                   "a ventilated IP55 outdoor cabinet with a fan, which costs back most of the saving"),
             "battery_shortlist": BAT_SHORTLIST,
             "battery_shortlist_checks": ("before buying: the official datasheet (IP rating, charging up to >= 50 C), "
                                          "whether the warranty covers an outdoor coastal install and the case finish "
-                                         "(C4/C5), warranty years and end-of-warranty capacity, BMS protocol support "
-                                         "if the inverter is another brand, and whether the price includes VAT, "
+                                         "(C4/C5; no inverter datasheet states one), warranty years and end-of-warranty "
+                                         "capacity, that the battery is on the inverter maker's approved list, and "
+                                         "whether the price includes VAT, "
                                          "delivery and carrying it up to floor 3"),
             "battery_watch": ("carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: "
                               "engineer to confirm; keep the 0.1 m skid so terrace water never reaches it"),
@@ -1132,8 +1162,15 @@ def write_house_data():
                                "water-heater circuit, so the inverter can overload",
                 "protection": {
                     "pv_dc": "switch-disconnector + type 2 DC surge arrester at the array end (pv_dc_isolator_spd_array_end, "
-                             "floor-3 back wall, 1.8 m above the terrace) and again in the isolator box above the inverter",
+                             "floor-3 back wall, 1.8 m above the terrace) and again in the IP65 breaker box above the inverter",
                     "ac": "type 2 AC surge arrester at TD-T1 and at the inverter's AC isolator (the feeder is longer than 10 m)",
+                    "breaker_box": ("breaker_box_ip65 on the B wall 0.35 m above the inverter (~0.48 x 0.45 x 0.18 m, "
+                                    "handles ~1.8 m above the terrace floor, out of children's reach): a lockable IP65 "
+                                    "polycarbonate or GRP enclosure, UV-stable, with a clear door and ~24 DIN modules. It "
+                                    "holds the PV DC isolators (one per string), the DC SPD, the AC isolators for GRID in "
+                                    "and LOAD out, and the AC SPD. All cables enter through glands in the bottom, with a "
+                                    "drip loop; keep a breather/drain plug at the lowest point against condensation. "
+                                    "The battery's own DC breaker stays on the battery"),
                     "bonding": "pergola steel and every module frame bonded to the inverter earth bar "
                                "(the 6 mm2 bonding wire in the PV DC conduit, cable_pv_dc_array_to_isolator); 10 mm2 PE in the feeder conduit to TD-T1 and the existing earth rods",
                     "backup_circuits": "30 mA RCDs on TD-T1 that still trip in backup mode (P3, P9 and P11 are drawn "

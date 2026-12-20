@@ -27,7 +27,7 @@ flowchart LR
 
 | Thiết bị đóng cắt | Vị trí | Đối tượng trong mô hình |
 |---|---|---|
-| Cầu dao cách ly AC của biến tần và cầu dao cách ly DC phía tấm pin | Sân thượng trước, tường B, ngay phía trên biến tần (cao khoảng 1.4–1.6 m so với sàn sân thượng) | `ac_dc_isolators` |
+| Cầu dao cách ly AC của biến tần và cầu dao cách ly DC phía tấm pin | Sân thượng trước, tường B, trong hộp IP65 có khóa phía trên biến tần (cao khoảng 1.8 m so với sàn sân thượng; giữ chìa khóa cùng thẻ hướng dẫn tắt hệ thống) | `breaker_box_ip65` |
 | Bật/tắt biến tần | Trên biến tần (nút bấm, hoặc trong ứng dụng) | `hybrid_inverter` |
 | Aptomat / công tắc nguồn của pin | Trên khối pin, mặt trước | `battery_LFP_16kWh` |
 | Aptomat cấp cho cổng GRID của biến tần | Trong tủ điện tổng (main switchboard) TĐ-T1, phòng khách, tường A, cạnh cửa chính | `main_switchboard_TD_T1` |
@@ -85,5 +85,5 @@ Làm ngược lại, trừ khi sách hướng dẫn của biến tần nói khá
 1. Không. Tủ lạnh (P4) nằm trên thanh cái của TĐ-T1, được biến tần giữ điện bằng pin.
 2. Để khi cắt cầu dao cách ly DC thì dòng qua nó rất nhỏ hoặc bằng không, tránh hồ quang DC.
 3. Có. Tấm pin luôn tạo ra điện áp khi có ánh sáng; cầu dao cách ly chỉ ngắt mạch ở phía biến tần.
-4. Trên tường B của sân thượng trước, ngay phía trên biến tần (`ac_dc_isolators`).
+4. Trên tường B của sân thượng trước, trong hộp IP65 có khóa phía trên biến tần (`breaker_box_ip65`).
 </details>

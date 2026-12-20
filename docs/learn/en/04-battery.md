@@ -21,18 +21,20 @@ The battery is a stack of lithium iron phosphate cells (**LFP**, LiFePO₄). LFP
 
 ## Which pack to buy
 
-The pack stands outdoors on a roofed terrace that is open to blown-in rain and salty air, so it must be **outdoor-rated: IP65 or better**. Then it needs no cabinet. Indoor packs (IP20/IP21, such as the Dyness PowerBrick SC or the Deye SE-F16-E) are 10–15 M VND cheaper, but they would need a ventilated IP55 cabinet with a fan, which costs that back.
+The pack stands outdoors on a roofed terrace that is open to blown-in rain and salty air, so it must be **outdoor-rated: IP65 or better**. Then it needs no cabinet. Indoor packs (IP20/IP21, such as the Deye RW-F16, the Deye SE-F16-E or the Dyness PowerBrick SC) are 10–15 M VND cheaper, but they would need a ventilated IP55 cabinet with a fan, which costs that back.
 
-Buy the battery from the **same brand as the hybrid inverter**. The two then talk over the BMS cable without trouble, and one warranty covers both.
+Buy the battery and the hybrid inverter as a **pair the inverter maker approves**. The two then talk over the BMS cable without trouble, and the warranty covers both. Take the **8 kW** inverter: the 6 kW versions sit right at the limits this house needs (the whole house runs through it).
 
-| Pack | IP | Size (mm), weight | ≈ M VND (Dec 2026) | Where | Matching inverter |
-|---|---|---|---|---|---|
-| Deye RW-F16 (16.1 kWh) | IP65 | 600 × 850 × 190, 131 kg | 56.3 | SinSolar, Cẩm Lệ, Đà Nẵng | Deye low-voltage hybrid |
-| GoodWe GW16.1-BAT-LV-G10 | IP65 | 470 × ~895 × 245, 122 kg | 55.8 | EPC Solar, Ngũ Hành Sơn, Đà Nẵng | GoodWe ES / ES G2 |
-| Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55.0 | Sunny Solar (HCMC), ships nationwide | Solis S6 low-voltage hybrid |
-| Pylontech FB-L-16 | IP65 | TBC | ~47.6 | Sunrise Solar, Hoà Khánh, Đà Nẵng (confirm the model) | Any inverter that lists Pylontech |
+| # | Battery | IP | Size (mm), weight | ≈ M VND | Inverter | ≈ M VND | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55–61 | Solis S6-EH1P8K-L-PLUS | 27 | Meets every need, and the cheapest pair |
+| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 kg | 56–58 | GoodWe GW8000-ES-C10 (ES Uniq) | 34 | The most headroom, also for the future front panels |
+| 3 | Pylontech FB-L-16 | IP65, C5-M (salt-air rated) | 435 × 900 × 240, 130 kg | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | The only one rated for salty air; on Deye's approved list |
+| 4 | Deye SE-F16 Max | IP65 | 464 × 914 × 245, 118 kg | ? | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | No Vietnamese price yet; not on Deye's list yet |
 
-Prices come from seller websites and change often: get two or three quotes. Before you pay, ask for:
+Sellers: EPC Solar (Ngũ Hành Sơn), Sunrise Solar (Hoà Khánh) and SinSolar (Cẩm Lệ) in Đà Nẵng, and Sunny Solar in HCMC. Not suitable outdoors: Deye RW-F16 (IP20, although one seller lists it as IP65), Deye SE-F16-E and Dyness PowerBrick SC.
+
+Prices change often: get two or three quotes. Before you pay, ask for:
 - the official datasheet, showing the IP rating and charging up to at least 50 °C
 - whether the warranty covers an outdoor install near the sea, and whether the case has a C4/C5 coastal finish
 - the warranty years and the capacity promised at the end (for example 70 % after 10 years)

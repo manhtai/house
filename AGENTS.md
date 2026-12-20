@@ -130,7 +130,8 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 **Battery: chosen location (owner, Dec 2026: 16 kWh, front terrace).** The pack goes on the **floor-3 front terrace, in the grid-B corner** (x 14.45–15.9, y 4.15–4.8; `house_data.json → battery_location`).
 - **What's there:**
   - a 16 kWh LFP floor-standing pack on a 0.1 m skid, about 0.65 × 0.45 × 0.95 m and about 140 kg (model TBC: see the shortlist below)
-  - a hybrid inverter on the B wall beside it, with AC/DC isolators above
+  - a hybrid inverter on the B wall beside it
+  - `breaker_box_ip65` on the B wall 0.35 m above the inverter (clear space for its heat): a lockable IP65 polycarbonate/GRP box, about 0.48 × 0.45 × 0.18 m, with its switches about 1.8 m above the terrace floor. It holds the PV DC isolators, the DC surge arrester, the AC isolators for GRID in and LOAD out, and the AC surge arrester. **Every cable enters through glands in its bottom**, with a drip loop. The inverter's tails reach it in a short conduit up its street side (`cable_inverter_to_breaker_box`).
 - **Why there:**
   - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.0 on both sides, and the B wall blocks the WNW afternoon sun.
   - The AC run to TĐ-T1 is about 10 m.
@@ -140,19 +141,21 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - **Clearances:** the set stays clear of the altar-room door swing and the floor drain at x ≈ 16.04. The battery stands free and needs no wall anchors. Don't anchor its skid into the floor along the B wall: the floor drain's pipe goes down through the slab, and the terrace rain drains run just under the slab there (y ≈ 4.66, x 13.6–16.4) and drop at x ≈ 15.03. The only pipe in the B wall above the terrace floor is the roof downpipe at x ≈ 13.6, clear of the inverter.
 - **Watch out for:**
   - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable. IP65 single 16 kWh packs are on sale in Đà Nẵng (see the shortlist below), so no cabinet is needed. Put the breakers, isolators and surge arresters in a lockable IP65 box with cable entries from below. An indoor pack would need a ventilated IP55 cabinet with a fan, which costs back most of the saving.
-- **Shortlist** (`house_data.json → sample_pv_layout.battery_shortlist`, from `BAT_SHORTLIST` in `build_house.py`; seller listings, Dec 2026). Buy the battery and the hybrid inverter from the same brand, so the BMS link and the warranty cover one system.
-
-  | Pack | IP | Size (mm), weight | ≈ M VND | Seller | Matching inverter |
-  |---|---|---|---|---|---|
-  | Deye RW-F16 (16.1 kWh) | IP65 | 600 × 850 × 190, 131 kg | 56.3 | SinSolar, Cẩm Lệ, Đà Nẵng | Deye low-voltage hybrid |
-  | GoodWe GW16.1-BAT-LV-G10 | IP65 | 470 × ~895 × 245, 122 kg | 55.8 | EPC Solar, Ngũ Hành Sơn, Đà Nẵng | GoodWe ES / ES G2 |
-  | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55.0 | Sunny Solar (HCMC) | Solis S6 low-voltage hybrid |
-  | Pylontech FB-L-16 | IP65 (seller article) | TBC | ~47.6 | Sunrise Solar, Hoà Khánh, Đà Nẵng (confirm the model) | Any inverter that lists Pylontech |
-
-  All of them fit the corner and are lighter than the 140 kg block in the model. Before buying, check the official datasheet (IP rating, charging up to at least 50 °C), whether the warranty covers an outdoor coastal install, the C4/C5 finish, the warranty years and end-of-warranty capacity, and whether the price includes VAT, delivery and the carry up to floor 3.
   - The pack is carried up three floors.
   - The 140 kg point load on the slab needs an engineer to confirm.
-- **DC run:** 21.1 m from the rear-terrace PV pergola, over the roof and around the street edge of the terrace's polycarbonate roof.
+- **Shortlist** (`house_data.json → sample_pv_layout.battery_shortlist`, from `BAT_SHORTLIST` in `build_house.py`). Each outdoor pack is paired with an inverter whose maker approves it, checked against the makers' datasheets and battery lists (Dec 2026). Prices are from Vietnamese sellers. All of them fit the corner and weigh less than the 140 kg block in the model.
+
+  | # | Battery | IP | Size (mm), kg | ≈ M VND | Inverter (8 kW) | ≈ M VND | Why / watch |
+  |---|---|---|---|---|---|---|---|
+  | 1 | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 | 55–61 | Solis S6-EH1P8K-L-PLUS (IP66) | 27 | Passes everything, and the cheapest pair. PV limit 500 V vs the string's ≈430 V cold Voc. |
+  | 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 | 56–58 | GoodWe GW8000-ES-C10, ES Uniq (IP66) | 34 | Most headroom: 600 V PV, 60 V MPPT floor, 75 A pass-through. Not the ES G2, which stops at 6 kW and 27 A. |
+  | 3 | Pylontech FB-L-16 | IP65, **C5-M** | 435 × 900 × 240, 130 | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P (IP65) | 33 | The only stated coastal rating. It's on Deye's approved list, but not on GoodWe's. Deye's 150 V MPPT floor is borderline for the future front string. |
+  | 4 | Deye SE-F16 Max | IP65 | 464 × 914 × 245, 118 | n/a | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | Not named on Deye's approved list yet, and no Vietnamese price. |
+
+  - **Inverter size:** take the 8 kW inverters. The 6 kW ones sit right at the 40 A pass-through and 16 A per MPPT this house needs.
+  - **Not suitable:** Deye RW-F16 (IP20, even though a seller lists it as IP65), Deye SE-F16-E (IP21) and Dyness PowerBrick SC (IP20).
+  - **Before buying:** check the official datasheet, that the warranty covers an outdoor coastal install, the warranty years and end-of-warranty capacity, and whether the price includes VAT, delivery and the carry up to floor 3. No inverter datasheet gives a corrosion class.
+- **DC run:** 21.7 m from the rear-terrace PV pergola, over the roof and around the street edge of the terrace's polycarbonate roof.
 - **Places considered and rejected:**
   - The front yard: it is the garage and the only exit.
   - The rear terrace: afternoon sun, and a 30 m AC run.
@@ -196,8 +199,9 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 
 **Grid connection** (`electrical.grid_connection` and `electrical.retrofit`; owner, Dec 2026). The house is finished. Bill savings come first, the whole house except the hob and oven stays on during outages, and visible conduit is OK.
 - **Supply:** the existing buried service still feeds TĐ-T1. A smart meter (CT) on TĐ-T1's incoming main lets the inverter offset whole-house use. Zero export until EVN approves.
-- **Inverter feeder (15.2 m, surface-mounted on the facade):**
-  - From the inverter's lower right side, along the face of wall B just above the planter (z ≈ 8.1).
+- **Inverter feeder (16.3 m, surface-mounted on the facade):**
+  - From the bottom of the IP65 breaker box (through its AC isolators), down the street side of the inverter.
+  - Along the face of wall B just above the planter (z ≈ 8.1).
   - Along the corner between the planter top and the inside of the front parapet, hidden by the plants.
   - Up the terrace face of the white box's reinforced-concrete side wall and over its 0.2 m top (no coring), then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street.
   - Under the porch soffit (z ≈ 3.45) to the front wall, along it to the pier.
@@ -229,8 +233,9 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 | Route | Length | What it carries |
 |---|---|---|
 | `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
-| `cable_ac_TD_T1_to_inverter` | 15.2 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), a 10 mm² PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
-| `cable_pv_dc_array_to_isolator` | 21.1 m | The PV string and its earth bonding in one UV-resistant conduit: 2 × 6 mm² PV1-F plus the 1 × 6 mm² Cu bonding wire for the pergola steel and the module frames, with a DC surge arrester at each end. It goes from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet and over the front parapet. It then stays above the polycarbonate roof along wall B, turns around the roof's street edge with a drip loop, and comes back underneath to the DC isolator. **The roof sheet is not drilled** (owner, Dec 2026). The bonding wire ends on the inverter's earth bar; the feeder's PE takes it on to TĐ-T1 and the earth rods. |
+| `cable_ac_TD_T1_to_inverter` | 16.3 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), a 10 mm² PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
+| `cable_pv_dc_array_to_isolator` | 21.7 m | The PV string and its earth bonding in one UV-resistant conduit: 2 × 6 mm² PV1-F plus the 1 × 6 mm² Cu bonding wire for the pergola steel and the module frames, with a DC surge arrester at each end. It goes from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet and over the front parapet. It then stays above the polycarbonate roof along wall B, turns around the roof's street edge with a drip loop, and comes back underneath, down beside the inverter into the bottom of the breaker box. **The roof sheet is not drilled** (owner, Dec 2026). The bonding wire ends on the inverter's earth bar; the feeder's PE takes it on to TĐ-T1 and the earth rods. |
+| `cable_inverter_to_breaker_box` | 1.5 m | The inverter's PV, GRID and LOAD tails, from its bottom glands up its street side into the bottom of the breaker box. Nothing enters the box from the top. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The existing main earth (10 mm²), from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
 
@@ -252,7 +257,7 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
 - **String:** one string of 8. The `PV` dict holds typical values for a module of this size (Voc 52.5 V, Vmp 44 V, Isc 14.5 A); replace them with the datasheet's. That gives about 350 V working and about 430 V open-circuit on a cool morning, so the inverter needs a PV input limit of at least 500 V and at least 16 A per MPPT.
 - **Protection** (`house_data.json → electrical.retrofit.protection`):
   - `pv_dc_isolator_spd_array_end`: a DC switch and surge arrester on the floor-3 back wall, 1.8 m above the terrace floor, so the string can be switched off at the array.
-  - A second DC surge arrester sits in the isolator box above the inverter, and AC surge arresters at TĐ-T1 and at the inverter.
+  - A second DC surge arrester sits in the IP65 breaker box above the inverter, and AC surge arresters at TĐ-T1 and at the inverter.
   - A 6 mm² bonding wire in the PV DC conduit earths the steel and every module frame.
 - **Cleaning and repairs:** there is no walkway, and nobody may step on the modules.
   - Wash the array from the main roof, standing behind the 1.1 m rear parapet, with a water-fed pole about 6 m long. The installer adds a hose tap on the roof and a fall-arrest anchor in the reinforced-concrete roof edge.
@@ -284,7 +289,7 @@ The owner plans to add panels over the front terrace later (Dec 2026). It is mod
   The sizes are trial values. The wall-top fixings and typhoon uplift need an engineer.
 - **Why raised:** above the side walls (z 12.0) and the main-roof parapet (z 12.2), nothing shades it. At pergola level it would lose about 20–25%.
 - **Yield:** about 9–9.5 kWh/day on average, or 3,300–3,500 kWh/yr. With the rear array (7.2 kWp in total) that is ≈29–33 kWh/day in the sunny months and 17–21 in the rainy season, enough to fill the 16 kWh pack most of the year.
-- **Electrical:** a separate string into the inverter's second MPPT. `cable_pv_dc_front_array_to_isolator` (7.5 m) follows the existing conduit around the street edge of the polycarbonate roof, so the sheet is not drilled. Choose an inverter with 2 MPPTs whose minimum operating voltage is below ≈150 V.
+- **Electrical:** a separate string into the inverter's second MPPT. `cable_pv_dc_front_array_to_isolator` (8.3 m) follows the existing conduit around the street edge of the polycarbonate roof, so the sheet is not drilled. Choose an inverter with 2 MPPTs whose minimum operating voltage is below ≈150 V.
 - **Clearance:** the rear array's DC cable now drops at x 13.88, just behind the new rear beam.
 
 ## Adding solar / battery objects

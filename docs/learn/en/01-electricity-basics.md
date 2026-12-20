@@ -40,8 +40,8 @@ Current heats a cable. Too much current for its size and the insulation melts. T
 > **In this house** (from the ME drawings, sheet E 11)
 > - Incoming EVN service to TĐ-T1: 2 × 10 mm², protected by the 50 A main.
 > - TĐ-T1 to the floor-2 and floor-3 sub-boards (TĐ-T2, TĐ-T3): 2 × 6 mm² on 32 A breakers.
-> - New feeder from TĐ-T1 to the inverter (15.2 m, down the front facade): 2 × 16 mm² for grid-in and another 2 × 16 mm² for the backup output, plus an earth wire.
-> - Panel string to the inverter: 2 × 6 mm² solar cable (PV1-F), 21.1 m.
+> - New feeder from TĐ-T1 to the inverter (16.3 m, down the front facade): 2 × 16 mm² for grid-in and another 2 × 16 mm² for the backup output, plus an earth wire.
+> - Panel string to the inverter: 2 × 6 mm² solar cable (PV1-F), 21.7 m.
 
 Long cables also lose some voltage along the way ("voltage drop"), which is another reason the feeder is sized generously.
 
