@@ -15,7 +15,8 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
 L1, L2, L3, LR = 0.0, 3.9, 7.5, 11.1
 SLAB = 0.15
-TOP = 12.2
+TOP = 12.2  # main-roof parapets (KT-04: H 1100 above +11.100)
+FT_TOP = 12.0  # front-terrace side walls (KT-04: H 900 above +11.100)
 
 # grid axes along X
 X5, X4, X3, X2, X1, XF = 1.15, 5.4, 7.8, 10.35, 15.5, 20.0
@@ -225,56 +226,99 @@ box("ground", -10, 40, -15, 20, -0.6, -0.46, "grass", S)
 box("sidewalk", XF, 24.5, -15, 20, -0.6, -0.45, "paver", S)
 box("road", 24.5, 40, -15, 20, -0.6, -0.55, "asphalt", S)
 box("lightwell_floor", 0.15, X5, 0.2, 4.8, -0.46, -0.15, "paver", S)
-box("porch_floor", 14.3, X1, 0.2, 4.8, -0.46, -0.05, "floor", S)
-box("yard_floor", X1, 19.85, 0.2, 4.8, -0.46, -0.35, "paver", S)
+# KT-01: the porch (-0.050) is L-shaped: a 500 strip along the front wall, widening to grid 1 on the B side,
+# where a 12% motorbike ramp runs down to the yard (-0.350); a 250 step joins the two on the A side
+box("porch_floor", 14.3, 14.8, 0.2, 4.8, -0.46, -0.05, "floor", S)
+box("porch_floor_ramp_head", 14.8, X1, 3.2, 4.8, -0.46, -0.05, "floor", S)
+box("porch_step", 14.8, 15.05, 0.2, 3.2, -0.46, -0.20, "floor", S)
+box("yard_floor", 15.05, 19.85, 0.15, 4.85, -0.46, -0.35, "paver", S)
 box("gate_threshold", 19.85, XF, 0.0, 5.0, -0.46, -0.35, "paver", S)
 
-box("rear_fence", 0, 0.15, 0, 5, -0.45, 2.35, "white", S)
+# KT-01: rear fence H 2500 above the light well (-0.150), with a steel door DTH (910 x 2500)
+box("rear_fence", 0, 0.15, 0, 5, -0.45, 2.35, "white", S, holes=[(-0.05, 0.2, 0.55, 1.46, -0.16, 2.35)])
+box("rear_fence_door_DTH", 0.05, 0.09, 0.55, 1.46, -0.15, 2.35, "metal", S)
 box("lightwell_wall_A", 0.15, X5, 0, 0.2, -0.45, 2.35, "white", S)
 box("lightwell_wall_B", 0.15, X5, 4.8, 5.0, -0.45, 2.35, "white", S, tags=B)
-box("yard_wall_A", 16.9, 19.85, 0, 0.2, -0.45, 3.5, "white", S)
-box("yard_wall_B", 16.9, 19.85, 4.8, 5.0, -0.45, 3.5, "white", S, tags=B)
+# KT-01 / KT-37: 150 brick yard walls from grid 1 to the street, H 2800 above the yard (-0.350)
+YARD_TOP = -0.35 + 2.8
+box("yard_wall_A", X1, 19.85, 0, 0.15, -0.45, YARD_TOP, "white", S)
+box("yard_wall_B", X1, 19.85, 4.85, 5.0, -0.45, YARD_TOP, "white", S, tags=B)
 
-# street frame + gates (cổng DC): main gate 2750, pedestrian gate on the B side
-GATE_MAIN = (0.45, 3.2)
-GATE_SIDE = (3.55, 4.6)
-GZ = (-0.35, 2.35)
-box("gate_frame", 19.85, XF, 0, 5, -0.35, 3.55, "white", S, holes=[
+# street frame + gates (cổng DC, KT-37): 5000 x 2900 frame, main gate DC 3000, a 300 pier, side gate DC' 910,
+# leaves 2400 high on a 100 sill, opening out to the sidewalk
+GATE_MAIN = (0.3, 3.3)
+GATE_SIDE = (3.6, 4.51)
+GZ = (-0.35, -0.35 + 2.4)
+box("gate_frame", 19.85, XF, 0, 5, -0.45, YARD_TOP, "white", S, holes=[
     (19.8, 20.05, *GATE_MAIN, GZ[0], GZ[1]),
     (19.8, 20.05, *GATE_SIDE, GZ[0], GZ[1]),
 ])
 for gname, (ga, gb) in (("gate_main", GATE_MAIN), ("gate_side", GATE_SIDE)):
-    box(f"{gname}_frame_b", 19.9, 19.96, ga, gb, GZ[0] + 0.05, GZ[0] + 0.1, "metal", S)
+    box(f"{gname}_frame_b", 19.9, 19.96, ga, gb, GZ[0], GZ[0] + 0.05, "metal", S)
     box(f"{gname}_frame_t", 19.9, 19.96, ga, gb, GZ[1] - 0.05, GZ[1], "metal", S)
-    box(f"{gname}_panel_lo", 19.92, 19.94, ga, gb, GZ[0] + 0.1, 0.6, "metal", S)
+    for k, z in enumerate((0.25, 1.35)):
+        box(f"{gname}_rail{k}", 19.9, 19.96, ga, gb, z - 0.025, z + 0.025, "metal", S)
+    box(f"{gname}_panel_lo", 19.92, 19.94, ga, gb, GZ[0] + 0.05, 0.25, "metal", S)
     n = int((gb - ga) / 0.22)
     for i in range(n + 1):
         y = ga + i * (gb - ga) / n
-        h = 2.3 - (0.5 if i % 3 == 1 else 0.0)
-        box(f"{gname}_slat{i}", 19.89, 19.97, y - 0.04, y + 0.04, 0.6, h, "metal", S)
+        h = GZ[1] - 0.05 - (0.45 if i % 3 == 1 else 0.0)
+        box(f"{gname}_slat{i}", 19.89, 19.97, y - 0.04, y + 0.04, 0.25, h, "metal", S)
 
-# steel pergola over the front yard (mái che khung thép 01)
+# steel pergola over the front yard (mái che khung thép 01, KT-40): 4500 x 5000 box-section frame (50x100) on
+# four 400 posts standing on the yard-wall tops, 20x40 slats at 80 mm, 10 mm polycarbonate on top
 P1 = "Site"
-box("pergola1_beam_front", 19.6, 19.75, 0.2, 4.8, 3.25, 3.45, "metal", P1)
-box("pergola1_beam_back", 16.9, 17.05, 0.2, 4.8, 3.25, 3.45, "metal", P1)
-for i in range(31):
-    y = 0.3 + i * 0.145
-    box(f"pergola1_slat{i}", 17.05, 19.6, y - 0.02, y + 0.02, 3.3, 3.42, "metal", P1, kind="pergola")
-box("pergola1_polycarbonate_10mm", 16.9, 19.75, 0.2, 4.8, 3.45, 3.46, "polycarbonate", P1, kind="pergola")
+PG1_Z = YARD_TOP + 0.4
+for i, x in enumerate((16.1, 19.4)):
+    for j, (y0, y1) in enumerate(((0.025, 0.125), (4.875, 4.975))):
+        box(f"pergola1_post_{i}{j}", x - 0.025, x + 0.025, y0, y1, YARD_TOP, PG1_Z, "metal", P1)
+for name, x0, x1 in (("back", X1, X1 + 0.05), ("mid", 17.05, 17.1), ("front", XF - 0.05, XF)):
+    box(f"pergola1_beam_{name}", x0, x1, 0.0, 5.0, PG1_Z, PG1_Z + 0.1, "metal", P1)
+for name, y0, y1 in (("A", 0.0, 0.05), ("B", 4.95, 5.0)):
+    box(f"pergola1_beam_{name}", X1, XF, y0, y1, PG1_Z, PG1_Z + 0.1, "metal", P1)
+for i in range(int(1.45 / 0.08)):
+    x = X1 + 0.09 + i * 0.08
+    box(f"pergola1_slat_x{i}", x - 0.01, x + 0.01, 0.05, 4.95, PG1_Z + 0.06, PG1_Z + 0.1, "metal", P1, kind="pergola")
+for i in range(int(4.85 / 0.08)):
+    y = 0.09 + i * 0.08
+    box(f"pergola1_slat_y{i}", 17.1, XF - 0.05, y - 0.01, y + 0.01, PG1_Z + 0.06, PG1_Z + 0.1, "metal", P1, kind="pergola")
+box("pergola1_polycarbonate_10mm", X1, XF, 0.0, 5.0, PG1_Z + 0.1, PG1_Z + 0.11, "polycarbonate", P1, kind="pergola")
 
-box("yard_planter", 16.2, 19.6, 4.35, 4.8, -0.35, 0.05, "stone", S)
+# KT-01: brick planter along the B yard wall, H 300 above the yard
+box("yard_planter", X1, 19.85, 4.51, 4.85, -0.35, -0.05, "stone", S)
+
+
+def wedge(name, x0, x1, y0, y1, z_lo, z_hi, material, collection):
+    """Ramp falling from z_hi at x0 to z_lo at x1, on a base at z_lo - 0.1."""
+    zb = z_lo - 0.1
+    verts = [(x0, y0, zb), (x1, y0, zb), (x1, y1, zb), (x0, y1, zb),
+             (x0, y0, z_hi), (x1, y0, z_lo), (x1, y1, z_lo), (x0, y1, z_hi)]
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    coll(collection).objects.link(ob)
+    me.materials.append(MATS[material])
+    ob["layer"] = collection
+    return ob
+
+
+wedge("yard_ramp_12pct", X1, 18.0, 3.2, 4.51, -0.35, -0.05, "paver", S)
 
 # ================================================================= FLOOR 1
 F = "Floor 1"
 box("f1_slab", X5, 14.3, 0.2, 4.8, -0.45, L1, "floor", F)
-box("f1_wall_A", X5, 16.9, 0, 0.2, -0.45, L2, "white", F)
-box("f1_wall_B", X5, 16.9, 4.8, 5.0, -0.45, L2, "white", F, tags=B)
+box("f1_wall_A", X5, X1, 0, 0.2, -0.45, L2, "white", F)
+box("f1_wall_B", X5, X1, 4.8, 5.0, -0.45, L2, "white", F, tags=B)
+# rear wall: bedroom 01 opens onto the light well through sliding door D3 (2200 x 2700); WC 01 window SW
+# (800 x 500, sill 2100)
 box("f1_rear_wall", X5, 1.35, 0.2, 4.8, L1, L2 - SLAB, "white", F, holes=[
-    (1.1, 1.4, 2.6, 3.8, 0.9, 2.4),
-    (1.1, 1.4, 0.6, 1.2, 1.6, 2.2),
+    (1.1, 1.4, 2.225, 4.425, L1 - 0.01, 2.7),
+    (1.1, 1.4, 0.7, 1.5, 2.1, 2.6),
 ])
-win_x("f1_rear_win_bed", 1.25, 2.6, 3.8, 0.9, 2.4, F, panels=2)
-win_x("f1_rear_win_wc", 1.25, 0.6, 1.2, 1.6, 2.2, F)
+win_x("f1_D3", 1.25, 2.225, 4.425, L1, 2.7, F, panels=2)
+win_x("f1_rear_win_wc", 1.25, 0.7, 1.5, 2.1, 2.6, F)
 
 # front wall with D1 (3600 x 2700 folding door)
 box("f1_front_wall", 14.1, 14.3, 0.2, 4.8, L1, L2 - SLAB, "seal_grey", F, holes=[
@@ -287,8 +331,8 @@ box("f1_bed_wall_x", 5.35, 5.5, 1.85, 4.8, L1, L2 - SLAB, "white", F)
 box("f1_bed_wall_y", 1.35, 5.5, 1.7, 1.85, L1, L2 - SLAB, "white", F, holes=[
     (4.39, 5.3, 1.65, 1.9, L1 - 0.01, 2.2),
 ])
-box("f1_wc_wall", 3.8, 3.9, 0.2, 1.7, L1, L2 - SLAB, "white", F, holes=[
-    (3.75, 3.95, 0.7, 1.49, L1 - 0.01, 2.2),
+box("f1_wc_wall", 4.05, 4.15, 0.2, 1.7, L1, L2 - SLAB, "white", F, holes=[
+    (4.0, 4.2, 0.86, 1.65, L1 - 0.01, 2.2),
 ])
 stair("f1_stair", L1, L2, F)
 
@@ -302,69 +346,74 @@ box("f1_tv_console", 11.0, 13.2, 0.2, 0.6, L1, L1 + 0.5, "furniture", F)
 
 # ================================================================= FLOOR 2
 F = "Floor 2"
-# KT-02/03: on the A side the front is one flat wall at x 16.2-16.4 (WC 02 window wall, then the floor-3
-# parapet), with an open void in front of it up to the sky, between the stone fin (wall A) and the white box side
+# KT-02/03/09: on the A side the front is one flat wall at x 16.2-16.4 (WC 02 window wall, then the floor-3
+# parapet), with an open void in front of it up to the sky, between the stone fin (wall A) and the white box
+# side (y 1.7-1.9); the box opening is y 1.9-4.8
 WC2_FRONT = (16.2, 16.4)
-RECESS_Y = (0.2, 1.9)
+RECESS_Y = (0.2, 1.7)
+BOX_JAMB_A = (1.7, 1.9)
 RECESS_HOLE = (WC2_FRONT[1], 16.95, *RECESS_Y)
 box("f2_slab", X5, 16.9, 0.2, 4.8, L2 - SLAB, L2, "floor", F,
     holes=slab_holes(L2 - SLAB, L2, [STAIR_HOLE, LIGHTWELL_HOLE, RECESS_HOLE]))
 box("f2_wall_A", X5, 16.9, 0, 0.2, L2, L3, "white", F)
 box("f2_wall_B", X5, 16.9, 4.8, 5.0, L2, L3, "white", F, tags=B)
+# rear wall: bedroom 03 window S3 (1600 x 1800, sill 900), WC 03 window SW' (800 x 1700, sill 900)
 box("f2_rear_wall", X5, 1.35, 0.2, 4.8, L2, L3 - SLAB, "white", F, holes=[
-    (1.1, 1.4, 2.25, 3.85, L2 + 0.9, L2 + 2.6),
-    (1.1, 1.4, 0.6, 1.2, L2 + 1.6, L2 + 2.2),
+    (1.1, 1.4, 2.8, 4.4, L2 + 0.9, L2 + 2.7),
+    (1.1, 1.4, 0.675, 1.475, L2 + 0.9, L2 + 2.6),
 ])
-win_x("f2_rear_win_bed", 1.25, 2.25, 3.85, L2 + 0.9, L2 + 2.6, F, panels=2)
-win_x("f2_rear_win_wc", 1.25, 0.6, 1.2, L2 + 1.6, L2 + 2.2, F)
+win_x("f2_S3", 1.25, 2.8, 4.4, L2 + 0.9, L2 + 2.7, F, panels=2)
+win_x("f2_rear_win_wc", 1.25, 0.675, 1.475, L2 + 0.9, L2 + 2.6, F)
 
 # bedroom 03 (child), WC 03, laundry
 box("f2_bed3_wall_x", 5.3, 5.4, 0.2, 4.8, L2, L3 - SLAB, "white", F, holes=[
     (5.25, 5.45, 1.95, 2.86, L2 - 0.01, L2 + 2.2),
-    (5.25, 5.45, 0.7, 1.5, L2 - 0.01, L2 + 2.2),
+    (5.25, 5.45, 0.9, 1.7, L2 - 0.01, L2 + 2.2),
 ])
 box("f2_bed3_wall_y", 1.35, 5.3, 1.7, 1.85, L2, L3 - SLAB, "white", F)
-box("f2_wc3_wall", 3.75, 3.85, 0.2, 1.7, L2, L3 - SLAB, "white", F, holes=[
-    (3.7, 3.9, 0.8, 1.55, L2 - 0.01, L2 + 2.2),
+box("f2_wc3_wall", 4.05, 4.15, 0.2, 1.7, L2, L3 - SLAB, "white", F, holes=[
+    (4.0, 4.2, 0.9, 1.65, L2 - 0.01, L2 + 2.2),
 ])
 
 # master bedroom 02, WC 02, balcony
-box("f2_master_wall_x", 10.35, 10.5, 2.0, 4.8, L2, L3 - SLAB, "white", F)
-box("f2_master_wall_y", 10.35, WC2_FRONT[1], 1.85, 2.0, L2, L3 - SLAB, "white", F, holes=[
-    (11.0, 11.91, 1.8, 2.05, L2 - 0.01, L2 + 2.2),
+# KT-02: the wall between the master bedroom / balcony and WC 02 runs on to the front as the box's A side
+box("f2_master_wall_x", 10.35, 10.5, BOX_JAMB_A[1], 4.8, L2, L3 - SLAB, "white", F)
+box("f2_master_wall_y", 10.35, 16.9, *BOX_JAMB_A, L2, L3 - SLAB, "white", F, holes=[
+    (11.15, 12.06, BOX_JAMB_A[0] - 0.05, BOX_JAMB_A[1] + 0.05, L2 - 0.01, L2 + 2.2),
 ])
-box("f2_wc2_wall", 13.6, 13.7, 0.2, 1.85, L2, L3 - SLAB, "white", F, holes=[
-    (13.55, 13.75, 0.6, 1.35, L2 - 0.01, L2 + 2.2),
+box("f2_wc2_wall", 13.7, 13.8, 0.2, BOX_JAMB_A[0], L2, L3 - SLAB, "white", F, holes=[
+    (13.65, 13.85, 0.6, 1.35, L2 - 0.01, L2 + 2.2),
 ])
-box("f2_master_front", 15.3, 15.5, 2.0, 4.8, L2, L3 - SLAB, "white", F, holes=[
-    (15.25, 15.55, 2.4, 4.4, L2 - 0.01, L2 + 2.7),
+box("f2_master_front", 15.3, 15.5, BOX_JAMB_A[1], 4.8, L2, L3 - SLAB, "seal_grey", F, holes=[
+    (15.25, 15.55, 2.35, 4.35, L2 - 0.01, L2 + 2.7),
 ])
-win_x("f2_D2", 15.4, 2.4, 4.4, L2, L2 + 2.7, F, panels=2)
+win_x("f2_D2", 15.4, 2.35, 4.35, L2, L2 + 2.7, F, panels=2)
 
 # WC 02 front wall with window S1 and timber lap-siding over the A-side bay
-box("f2_wc2_front", *WC2_FRONT, 0.2, 1.85, L2, L3 - SLAB, "white", F, holes=[
+box("f2_wc2_front", *WC2_FRONT, 0.2, BOX_JAMB_A[0], L2, L3 - SLAB, "white", F, holes=[
     (WC2_FRONT[0] - 0.05, WC2_FRONT[1] + 0.05, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
 ])
 win_x("f2_S1", WC2_FRONT[1] - 0.02, 0.5, 1.4, L2 + 0.9, L2 + 2.6, F)
 box("f2_recess_edge", WC2_FRONT[0], WC2_FRONT[1], 0.2, RECESS_Y[1], L2 - 0.4, L2, "white", F)
-box("f2_recess_return_wall", WC2_FRONT[1], 16.9, RECESS_Y[1], 2.0, L2 - 0.4, 8.42, "white", F)
-box("f2_wood_cladding", WC2_FRONT[1], WC2_FRONT[1] + 0.04, 0.23, RECESS_Y[1], L2 - 0.4, 8.42, "wood", F, holes=[
+box("f2_box_jamb_A", WC2_FRONT[1], 16.9, *BOX_JAMB_A, L2 - 0.4, L3 + 0.9, "white", F)
+box("f2_wood_cladding", WC2_FRONT[1], WC2_FRONT[1] + 0.04, 0.23, RECESS_Y[1], L2 - 0.4, L3 + 0.9, "wood", F, holes=[
     (WC2_FRONT[1] - 0.05, WC2_FRONT[1] + 0.1, 0.5, 1.4, L2 + 0.9, L2 + 2.6),
 ])
-box("f2_fin_inner_stone", WC2_FRONT[1], 16.9, 0.2, 0.23, L2 - 0.4, TOP, "stone", F)
-for i in range(int((8.42 - L2 + 0.4) / 0.12)):
+box("f2_fin_inner_stone", WC2_FRONT[1], 16.9, 0.2, 0.23, L2 - 0.4, FT_TOP, "stone", F)
+for i in range(int((L3 + 0.9 - L2 + 0.4) / 0.12)):
     z = L2 - 0.4 + i * 0.12
     if not (L2 + 0.85 < z < L2 + 2.65):
         box(f"f2_wood_lap{i}", WC2_FRONT[1] + 0.04, WC2_FRONT[1] + 0.06, 0.23, RECESS_Y[1], z, z + 0.02, "wood", F)
 
-# white box frame around the balcony
-box("f2_box_jamb_A", 16.9, 17.15, RECESS_Y[1], 2.1, L2 - 0.4, 8.42, "white", F)
-box("f2_box_jamb_B", 16.9, 17.15, 4.8, 5.0, L2 - 0.4, 8.42, "white", F, tags=B)
-box("f2_box_bottom", 16.9, 17.15, 2.1, 4.8, L2 - 0.4, L2, "white", F)
-box("f2_box_top", 16.9, 17.15, 2.1, 4.8, 6.9, 8.42, "white", F)
-box("f2_box_beam", 15.5, 16.9, 2.0, 4.8, 6.9, L3 - SLAB, "white", F)
-box("f2_box_soffit", 15.5, 16.9, 2.0, 4.8, 6.86, 6.9, "wood", F)
-bars_y("f2_balcony_rail", 16.84, 16.88, 2.1, 4.8, L2, L2 + 1.0, 0.12, 0.03, F)
+# white box frame around the balcony (KT-09): flush with the floor-2 front at x 16.9, from +3.500 to the top
+# of the floor-3 parapet (+8.400); opening y 1.9-4.8 up to +7.100, timber soffit; railing 855 on a 100 curb
+box("f2_box_jamb_B_end", 16.7, 16.9, 4.8, 5.0, L2 - 0.4, L2, "white", F, tags=B)
+box("f2_box_bottom", 16.7, 16.9, BOX_JAMB_A[1], 4.8, L2 - 0.4, L2 - SLAB, "white", F)
+box("f2_box_head", 16.7, 16.9, BOX_JAMB_A[1], 4.8, 7.1, L3, "white", F)
+box("f2_box_beam", 15.5, 16.7, BOX_JAMB_A[1], 4.8, 7.1, L3 - SLAB, "white", F)
+box("f2_box_soffit", 15.5, 16.7, BOX_JAMB_A[1], 4.8, 7.06, 7.1, "wood", F)
+box("f2_balcony_curb", 16.75, 16.9, BOX_JAMB_A[1], 4.8, L2, L2 + 0.1, "white", F)
+bars_y("f2_balcony_rail", 16.8, 16.84, BOX_JAMB_A[1] + 0.05, 4.75, L2 + 0.1, L2 + 0.855, 0.12, 0.03, F)
 
 stair("f2_stair", L2, L3, F)
 box("f2_guard", 8.7, 9.45, 1.33, 1.35, L2, L2 + 0.95, "glass", F)
@@ -384,12 +433,13 @@ box("f3_rear_parapet_B", 1.3, 6.3, 4.85, 5.0, L3, L3 + 0.92, "white", F, tags=B)
 box("f3_wall_A", 6.5, 13.45, 0, 0.2, L3, LR - SLAB, "white", F)
 box("f3_wall_B", 6.5, 13.45, 4.8, 5.0, L3, LR - SLAB, "white", F, tags=B)
 # rear wall sits 400 behind the roof edge (x 5.9), so the roof overhangs the terrace
+# D4 to the rear terrace; the storage room has window S4 (800 x 1800, sill 900), not a door (KT-36)
 box("f3_rear_wall", 6.3, 6.5, 0.5, 5.0, L3, 10.7, "white", F, holes=[
     (6.25, 6.55, 0.5, 1.46, L3 - 0.01, L3 + 2.7),
-    (6.25, 6.55, 3.025, 3.825, L3 - 0.01, L3 + 2.2),
+    (6.25, 6.55, 3.025, 3.825, L3 + 0.9, L3 + 2.7),
 ])
 win_x("f3_D4", 6.4, 0.5, 1.46, L3, L3 + 2.7, F)
-box("f3_kho_door", 6.36, 6.4, 3.025, 3.825, L3, L3 + 2.2, "wood", F)
+win_x("f3_S4", 6.4, 3.025, 3.825, L3 + 0.9, L3 + 2.7, F)
 
 # storage (kho), door opens onto the rear terrace
 box("f3_kho_wall_y", 6.3, 7.65, 1.95, 2.1, L3, LR - SLAB, "white", F, holes=[
@@ -407,13 +457,14 @@ win_x("f3_S2", 13.35, 0.5, 1.4, L3 + 0.9, L3 + 2.7, F)
 win_x("f3_D2", 13.35, 2.35, 4.35, L3, L3 + 2.7, F, panels=2)
 box("f3_altar", 10.6, 11.1, 2.9, 4.5, L3, L3 + 1.2, "wood", F)
 
-# front terrace: tall side walls (stone on A side), parapet + planter
-box("f3_front_wall_A", 13.45, 16.9, 0, 0.2, L3, TOP, "stone", F)
-box("f3_front_wall_B", 13.45, 16.9, 4.8, 5.0, L3, TOP, "white", F, tags=B)
-box("f3_stone_fin_face", 16.9, 16.93, 0, 0.2, L2 - 0.4, TOP, "stone", F)
-box("f3_front_parapet", 16.7, 16.9, 2.0, 4.8, L3, 8.42, "white", F)
-box("f3_front_parapet_A", *WC2_FRONT, 0.2, 2.0, L3, 8.42, "white", F)
-box("f3_planter", 16.2, 16.7, 2.0, 4.8, L3, L3 + 0.5, "white", F)
+# front terrace: side walls H 900 above the roof slab (+12.000, KT-04), clad in dark grey stone (đá ong xám,
+# KT-09 / KT-10); parapet + planter at the front
+box("f3_front_wall_A", 13.45, 16.9, 0, 0.2, L3, FT_TOP, "stone", F)
+box("f3_front_wall_B", 13.45, 16.9, 4.8, 5.0, L3, FT_TOP, "stone", F, tags=B)
+box("f3_stone_fin_face", 16.9, 16.93, 0, 0.2, L2 - 0.4, FT_TOP, "stone", F)
+box("f3_front_parapet", 16.7, 16.9, BOX_JAMB_A[1], 4.8, L3, L3 + 0.9, "white", F)
+box("f3_front_parapet_A", *WC2_FRONT, 0.2, BOX_JAMB_A[0], L3, L3 + 0.9, "white", F)
+box("f3_planter", 16.2, 16.7, BOX_JAMB_A[1], 4.8, L3, L3 + 0.5, "white", F)
 
 box("f3_guard", 8.7, 10.35, 1.33, 1.35, L3, L3 + 0.95, "glass", F)
 
@@ -478,7 +529,7 @@ PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, l
           voc=52.5, vmp=44.0, isc=14.5, imp=13.7, voc_cold_factor=1.025)
 
 # 16 kWh LFP + hybrid inverter on the front terrace, grid-B corner: the shadiest outdoor spot (north of
-# the roof mass, walls to 12.2 on both sides; the B wall blocks the WNW afternoon sun), TD-T1 ~10 m away,
+# the roof mass, walls to 12.0 on both sides; the B wall blocks the WNW afternoon sun), TD-T1 ~10 m away,
 # out of the garage and the exit route. The A-side wall has the terrace tap (ME: voi nuoc H=600) and the
 # water risers, so the electrics stay off it. Clear of the altar-room door swing, behind grid 1.
 BAT = dict(kwh=16, x=(14.55, 15.20), y=(4.33, 4.78), skid=0.10, h=0.95,
@@ -662,8 +713,8 @@ iso_top = BAT["inverter_z"][1] + 0.38
 TD = (13.75, 0.10)
 PV_DC_PTS = [(6.25, 4.60, L3 + 1.97), (6.25, 4.60, 10.62), (5.80, 4.72, 10.62), (5.80, 4.72, 12.30),
              (6.20, 4.72, 12.30), (6.20, 4.65, 11.15), (13.55, 4.65, 11.15), (13.55, 4.65, 12.30),
-             (13.88, 4.72, 12.30), (13.88, 4.74, 11.30), (16.95, 4.74, 11.30), (16.95, 4.74, 10.85),
-             ((inv_x0 + inv_x1) / 2, 4.74, 10.85), ((inv_x0 + inv_x1) / 2, 4.74, iso_top)]
+             (13.88, 4.72, 12.30), (13.88, 4.74, 10.95), (16.85, 4.74, 10.95), (16.85, 4.74, 10.62),
+             ((inv_x0 + inv_x1) / 2, 4.74, 10.62), ((inv_x0 + inv_x1) / 2, 4.74, iso_top)]
 cable("cable_service_meter_to_TD_T1",
       [(POLE["x"] - 0.26, 0.0, POLE["meter_z"] - 0.25), (POLE["x"] - 0.2, 0.0, -1.05), (20.0, 0.6, -1.05),
        (19.6, 0.6, -0.75), (14.4, 0.6, -0.75), (TD[0], TD[1], -0.75), (TD[0], TD[1], 1.25)],
@@ -672,9 +723,9 @@ cable("cable_service_meter_to_TD_T1",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
 cable("cable_ac_TD_T1_to_inverter",
-      [(inv_x1, 4.72, 8.10), (15.80, 4.77, 8.10), (16.67, 4.77, 8.10), (16.67, 2.03, 8.10), (16.49, 2.03, 8.10),
-       (16.49, 2.03, 8.445), (16.49, 1.87, 8.445), (16.49, 1.87, 3.45), (14.35, 1.87, 3.45), (14.35, 0.48, 3.45), (13.75, 0.48, 3.45), (13.75, 0.30, 3.45),
-       (13.75, 0.30, 1.85)],
+      [(inv_x1, 4.72, 8.10), (15.80, 4.77, 8.10), (16.67, 4.77, 8.10), (16.67, 1.93, 8.10), (16.49, 1.93, 8.10),
+       (16.49, 1.93, 8.425), (16.49, 1.67, 8.425), (16.49, 1.67, 3.45), (14.35, 1.67, 3.45), (14.35, 0.48, 3.45),
+       (13.75, 0.48, 3.45), (13.75, 0.30, 3.45), (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> bypass switch -> TD-T1 busbar) + PE + RS485 smart-meter link",
       "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
@@ -712,8 +763,8 @@ cable("cable_earth_TD_T1_to_rods",
       "down inside wall A, buried under the porch to the rod ring in the front yard")
 
 # ================================================================= FRONT PV (future option, own layer)
-# A separate steel frame bearing on the tops of the two front-terrace side walls (z 12.2), clear of the
-# KT-41 polycarbonate pergola below; 4 x 600 Wp portrait, pitched 10 deg down toward the rear (south).
+# A separate steel frame bearing on the tops of the two front-terrace side walls (z 12.0), clear of the
+# KT-41 polycarbonate pergola below (+10.8); 4 x 600 Wp portrait, pitched 10 deg down toward the rear (south).
 FPV = dict(n=4, wp=600, long=2.278, short=1.134, gap=0.02, t=0.035, pitch=10.0,
            x_rear=13.95, x_front=16.30, z_rear=12.30, rafter=0.08, rail=0.04, rafter_y=(0.35, 2.50, 4.65))
 FRONT_PV = "Solar Front"
@@ -743,12 +794,12 @@ def build_front_pv():
     p = math.radians(FPV["pitch"])
     run = (FPV["x_front"] - FPV["x_rear"]) / math.cos(p)
     z_front = FPV["z_rear"] + (FPV["x_front"] - 0.05 - FPV["x_rear"]) * math.tan(p)
-    box("fpv_rear_beam", FPV["x_rear"], FPV["x_rear"] + 0.10, 0.02, 4.98, TOP, FPV["z_rear"], "metal", FRONT_PV,
+    box("fpv_rear_beam", FPV["x_rear"], FPV["x_rear"] + 0.10, 0.02, 4.98, FT_TOP, FPV["z_rear"], "metal", FRONT_PV,
         kind="pv_structure")
     box("fpv_front_beam", FPV["x_front"] - 0.10, FPV["x_front"], 0.02, 4.98, z_front - 0.10, z_front, "metal",
         FRONT_PV, kind="pv_structure")
     for i, y in enumerate((0.10, 4.90)):
-        box(f"fpv_post_{i + 1}", FPV["x_front"] - 0.09, FPV["x_front"] - 0.01, y - 0.04, y + 0.04, TOP, z_front - 0.10,
+        box(f"fpv_post_{i + 1}", FPV["x_front"] - 0.09, FPV["x_front"] - 0.01, y - 0.04, y + 0.04, FT_TOP, z_front - 0.10,
             "metal", FRONT_PV, kind="pv_structure")
     for i, y in enumerate(FPV["rafter_y"]):
         tilted_box(f"fpv_rafter_{i + 1}", 0.0, run, y - 0.03, y + 0.03, 0.0, FPV["rafter"], "metal", "pv_structure")
@@ -769,8 +820,8 @@ def build_front_pv():
 FPV_Y0, FPV_WIDTH = build_front_pv()
 coll(FRONT_PV).hide_viewport = coll(FRONT_PV).hide_render = True  # far-future option: still exported, off by default
 cable("cable_pv_dc_front_array_to_isolator",
-      [(FPV["x_rear"] + 0.10, 4.70, FPV["z_rear"] + 0.04), (14.10, 4.77, FPV["z_rear"] + 0.04), (14.10, 4.77, 11.36),
-       (16.99, 4.77, 11.36), (16.99, 4.77, 10.80), (15.45, 4.77, 10.80), (15.45, 4.77, iso_top)],
+      [(FPV["x_rear"] + 0.10, 4.70, FPV["z_rear"] + 0.04), (14.10, 4.77, FPV["z_rear"] + 0.04), (14.10, 4.77, 10.96),
+       (16.87, 4.77, 10.96), (16.87, 4.77, 10.60), (15.45, 4.77, 10.60), (15.45, 4.77, iso_top)],
       0.018, "cable_dc", "PV string 2 DC (+/-): 4 front modules into the inverter's second MPPT",
       "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; needs an inverter with 2 MPPTs whose minimum "
       "operating voltage is below ~150 V (4 x 600 Wp in hot weather)",
@@ -781,18 +832,25 @@ cable("cable_pv_dc_front_array_to_isolator",
 F = "Roof"
 SKY2 = (8.7, 9.45, 2.15, 3.9)
 SKY1 = (7.8, 10.35, 0.2, 0.95)
-box("roof_slab", 5.9, 13.85, 0.2, 4.8, LR - SLAB, LR, "concrete", F,
+# KT-04: 150 brick parapets, H 1100 above the slab
+box("roof_slab", 5.9, 13.85, 0.15, 4.85, LR - SLAB, LR, "concrete", F,
     holes=slab_holes(LR - SLAB, LR, [SKY1, SKY2]), kind="roof_surface")
-box("roof_parapet_A", 5.9, 13.45, 0, 0.2, LR - SLAB, TOP, "white", F, kind="parapet")
-box("roof_parapet_B", 5.9, 13.45, 4.8, 5.0, LR - SLAB, TOP, "white", F, tags=B, kind="parapet")
-box("roof_parapet_rear", 5.9, 6.05, 0.2, 4.8, LR, TOP, "white", F, kind="parapet")
+box("roof_wall_A_below_slab", 5.9, 13.45, 0, 0.2, LR - SLAB, LR, "white", F)
+box("roof_wall_B_below_slab", 5.9, 13.45, 4.8, 5.0, LR - SLAB, LR, "white", F, tags=B)
+box("roof_parapet_A", 5.9, 13.85, 0, 0.15, LR, TOP, "white", F, kind="parapet")
+box("roof_parapet_B", 5.9, 13.85, 4.85, 5.0, LR, TOP, "white", F, tags=B, kind="parapet")
+box("roof_parapet_rear", 5.9, 6.05, 0.15, 4.85, LR, TOP, "white", F, kind="parapet")
 box("roof_edge_beam", 6.3, 6.5, 0.5, 5.0, 10.7, LR - SLAB, "white", F)
-box("roof_parapet_front", 13.7, 13.85, 0.2, 4.8, LR, TOP, "white", F, kind="parapet")
+box("roof_parapet_front", 13.7, 13.85, 0.15, 4.85, LR, TOP, "white", F, kind="parapet")
 
-# skylight curbs (ô lấy sáng) with glass tops
-box("sky2_curb", 8.55, 9.6, 2.0, 4.05, LR, LR + 1.0, "white", F,
-    holes=[(SKY2[0], SKY2[1], SKY2[2], SKY2[3], LR - 0.1, LR + 1.1)], kind="obstruction")
-box("sky2_glass", 8.55, 9.6, 2.0, 4.05, LR + 1.0, LR + 1.02, "glass", F, kind="obstruction")
+# skylight curbs (ô lấy sáng) with glass tops; skylight 2 is 1100 high with a top-hung window STT
+# (600 x 500, sill 500) in each long side (KT-04 / KT-36)
+box("sky2_curb", 8.55, 9.6, 2.0, 4.05, LR, LR + 1.1, "white", F,
+    holes=[(SKY2[0], SKY2[1], SKY2[2], SKY2[3], LR - 0.1, LR + 1.2),
+           (8.5, 9.65, 2.725, 3.325, LR + 0.5, LR + 1.0)], kind="obstruction")
+box("sky2_glass", 8.55, 9.6, 2.0, 4.05, LR + 1.1, LR + 1.12, "glass", F, kind="obstruction")
+for i, xc in enumerate((8.625, 9.525)):
+    win_x(f"sky2_STT_{i + 1}", xc, 2.725, 3.325, LR + 0.5, LR + 1.0, F)
 box("sky1_curb", 7.65, 10.5, 0.2, 1.07, LR, LR + 0.9, "white", F,
     holes=[(SKY1[0], SKY1[1], SKY1[2], SKY1[3], LR - 0.1, LR + 1.0)], kind="obstruction")
 box("sky1_glass", 7.65, 10.5, 0.2, 1.07, LR + 0.9, LR + 0.92, "glass", F, kind="obstruction")
@@ -809,18 +867,33 @@ recenter(collector)
 collector.rotation_euler.y = math.radians(-25)
 box("solar_water_heater_tank", 7.75, 8.0, 1.8, 2.95, LR + 0.55, LR + 0.85, "white", F, kind="obstruction")
 
-box("roof_hatch", 6.6, 7.5, 0.2, 1.0, LR, LR + 0.3, "metal", F, kind="obstruction")
+box("roof_hatch", 6.6, 7.5, 0.15, 1.05, LR, LR + 0.3, "metal", F, kind="obstruction")
 box("vent_cap_wc2", 13.25, 13.35, 0.2, 0.3, LR, LR + 0.5, "metal", F, kind="obstruction")
 box("power_point_booster_pump", 6.33, 6.43, 1.49, 1.59, LR, LR + 0.4, "metal", F, kind="power_point")
 box("power_point_water_treatment", 10.15, 10.25, 4.35, 4.45, LR, LR + 0.4, "metal", F, kind="power_point")
 
-# steel pergola over the front terrace (mái che khung thép 02)
-box("pergola2_beam_front", 16.75, 16.9, 0.2, 4.8, LR - 0.15, LR + 0.05, "metal", F)
-box("pergola2_beam_back", 13.85, 14.0, 0.2, 4.8, LR - 0.15, LR + 0.05, "metal", F)
-for i in range(31):
-    y = 0.3 + i * 0.145
-    box(f"pergola2_slat{i}", 14.0, 16.75, y - 0.02, y + 0.02, LR - 0.1, LR + 0.02, "metal", F, kind="pergola")
-box("pergola2_polycarbonate_10mm", 13.85, 16.9, 0.2, 4.8, LR + 0.05, LR + 0.06, "polycarbonate", F, kind="pergola")
+# steel pergola over the front terrace (mái che khung thép 02, KT-41): 2950 x 4600 frame of 50x100 boxes
+# between the side walls, hung at +10.800 (section A-A: 1300 below the wall tops), some bays filled with
+# 20x40 slats, the whole frame under one 10 mm polycarbonate sheet
+PG2 = dict(x=(13.85, 16.8), y=(0.2, 4.8), z=10.8)
+pz = PG2["z"]
+for name, x0, x1, y0, y1 in (("back", 13.85, 13.9, 0.2, 4.8), ("mid", 15.783, 15.833, 0.2, 4.8),
+                             ("front", 16.75, 16.8, 0.2, 4.8), ("A", 13.85, 16.8, 0.2, 0.25),
+                             ("B", 13.85, 16.8, 4.75, 4.8), ("row1", 13.9, 15.783, 1.717, 1.767),
+                             ("row2", 14.667, 16.75, 3.233, 3.283), ("col", 14.667, 14.717, 1.767, 4.75)):
+    box(f"pergola2_frame_{name}", x0, x1, y0, y1, pz - 0.1, pz, "metal", F)
+slat_bays = (("e", 13.9, 15.783, 0.25, 1.717, "x"), ("c", 14.717, 15.783, 1.767, 3.233, "y"),
+             ("b", 14.717, 16.75, 3.283, 4.75, "x"))
+for bay, x0, x1, y0, y1, along in slat_bays:
+    if along == "x":
+        for i in range(int((y1 - y0) / 0.08)):
+            y = y0 + 0.04 + i * 0.08
+            box(f"pergola2_slat_{bay}{i}", x0, x1, y - 0.01, y + 0.01, pz - 0.04, pz, "metal", F, kind="pergola")
+    else:
+        for i in range(int((x1 - x0) / 0.08)):
+            x = x0 + 0.04 + i * 0.08
+            box(f"pergola2_slat_{bay}{i}", x - 0.01, x + 0.01, y0, y1, pz - 0.04, pz, "metal", F, kind="pergola")
+box("pergola2_polycarbonate_10mm", *PG2["x"], *PG2["y"], pz, pz + 0.01, "polycarbonate", F, kind="pergola")
 
 # ================================================================= data for solar / battery planning
 def bbox(ob):
@@ -856,22 +929,22 @@ def write_house_data():
         },
         "location": {"city": "Da Nang, Viet Nam", "lat_approx": 16.0, "lon_approx": 108.25},
         "levels": {"floor_1": L1, "floor_2": L2, "floor_3": L3, "roof_slab_top": LR,
-                   "parapet_top": TOP, "front_yard": -0.35, "sidewalk": -0.45},
+                   "parapet_top": TOP, "front_terrace_wall_top": FT_TOP, "front_yard": -0.35, "sidewalk": -0.45},
         "grid_axes_x": {"5": X5, "4": X4, "3": X3, "2": X2, "1": X1, "street": XF},
         "solar_candidate_surfaces": [
             {"name": "main_roof", "type": "flat RC slab", "top_z": LR,
-             "usable_bbox": {"x": [6.05, 13.7], "y": [0.2, 4.8]},
+             "usable_bbox": {"x": [6.05, 13.7], "y": [0.15, 4.85]},
              "outer_bbox": {"x": [5.9, 13.85], "y": [0.0, 5.0]},
              "edges": "parapets 1.1 m high (top z 12.2) on all four sides",
              "note": "best surface; tilt panels toward -x (SSW, azimuth ~195°). The rear parapet and water tank are on the sunny (south) side, so they shade the strip just north of them; subtract obstructions listed below"},
             {"name": "front_terrace_pergola", "type": "steel frame with a 10 mm polycarbonate roof sheet (mái che khung thép 02, KT-41)",
-             "top_z": LR + 0.02, "usable_bbox": {"x": [13.85, 16.9], "y": [0.2, 4.8]},
+             "top_z": PG2["z"] + 0.01, "usable_bbox": {"x": list(PG2["x"]), "y": list(PG2["y"])},
              "outer_bbox": {"x": [13.85, 16.9], "y": [0.0, 5.0]},
-             "edges": "side walls rise to z 12.2 on y=0 (stone) and y=5; open to the street side",
-             "note": "on the north side of the roof mass: the roof parapet (z 12.2) is 1.1 m above it to the south; panels would replace or sit on the polycarbonate; light steel frame (50x100x1.2 box), structural capacity unverified"},
+             "edges": f"hung at z {PG2['z']} between stone-clad side walls that rise to z {FT_TOP} on y=0 and y=5; open to the street side",
+             "note": f"on the north side of the roof mass: the roof parapet (z {TOP}) is {TOP - PG2['z']:.1f} m above it to the south and the side walls {FT_TOP - PG2['z']:.1f} m on both sides; panels would replace or sit on the polycarbonate; light steel frame (50x100x1.2 box), structural capacity unverified"},
             {"name": "front_yard_pergola", "type": "steel frame with a 10 mm polycarbonate roof sheet (mái che khung thép 01, KT-40)",
-             "top_z": 3.42, "usable_bbox": {"x": [16.9, 19.75], "y": [0.2, 4.8]},
-             "edges": "yard walls to z 3.5; the 3-storey house mass stands directly behind (x < 16.9)",
+             "top_z": round(PG1_Z + 0.11, 2), "usable_bbox": {"x": [X1, XF], "y": [0.0, 5.0]},
+             "edges": f"on 400 posts on the yard walls (top z {YARD_TOP:.2f}); the first 1.4 m (x < 16.9) is under the floor-2 overhang; the 3-storey house mass stands directly behind",
              "note": "north of a 12 m building, in its shadow most of the year; poor candidate"},
             {"name": "rear_terrace", "type": "tiled terrace floor (sân thượng)", "top_z": 7.48,
              "usable_bbox": {"x": [1.3, 5.9], "y": [0.15, 4.85]},
@@ -887,11 +960,11 @@ def write_house_data():
                        f"{FPV['n'] * FPV['wp'] / 1000:.1f} kWp, pitched {FPV['pitch']:.0f} deg down to the rear (195 deg SSW)",
             "array_extent": {"x": [FPV["x_rear"], FPV["x_front"]], "y": [round(FPV_Y0, 3), round(FPV_Y0 + FPV_WIDTH, 3)],
                              "z_low_edge": round(FPV["z_rear"] + FPV["rafter"] + FPV["rail"], 2)},
-            "structure": "own steel frame bearing on the tops of both front-terrace side walls (z 12.2): rear beam on "
+            "structure": f"own steel frame bearing on the tops of both front-terrace side walls (z {FT_TOP}): rear beam on "
                          "the wall tops, front beam on two short posts, 3 rafters, 2 rails; it does not load the "
                          "KT-41 polycarbonate pergola below. Trial sizes only; wall-top fixing and typhoon uplift "
                          "need an engineer",
-            "why_raised": "above the side walls and the main-roof parapet (all z 12.2), so they no longer shade it",
+            "why_raised": f"above the side walls (z {FT_TOP}) and the main-roof parapet (z {TOP}), so they no longer shade it",
             "yield_estimate": "~9-9.5 kWh/day average, ~3,300-3,500 kWh/yr; with the rear array (7.2 kWp total) "
                               "~29-33 kWh/day in the sunny months and ~17-21 in the rainy season",
             "electrical": "own string into the inverter's 2nd MPPT; DC run ~3 m down the B wall "
@@ -908,7 +981,7 @@ def write_house_data():
             "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid "
                         "+ wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner "
                         "(x 14.45-15.9, y 4.15-4.8, floor +7.48)"),
-            "battery_why": ("the shadiest outdoor spot: north of the roof mass, side walls to 12.2 on both sides (the B wall blocks the "
+            "battery_why": ("the shadiest outdoor spot: north of the roof mass, side walls to 12.0 on both sides (the B wall blocks the "
                             "WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only "
                             "exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the "
                             "altar-room door swing, the B-wall rainwater downpipes and the floor drain; behind grid 1"),

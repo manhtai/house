@@ -25,6 +25,7 @@
     "floor_3": 7.5,
     "roof_slab_top": 11.1,
     "parapet_top": 12.2,
+    "front_terrace_wall_top": 12.0,
     "front_yard": -0.35,
     "sidewalk": -0.45
   },
@@ -47,8 +48,8 @@
           13.7
         ],
         "y": [
-          0.2,
-          4.8
+          0.15,
+          4.85
         ]
       },
       "outer_bbox": {
@@ -67,11 +68,11 @@
     {
       "name": "front_terrace_pergola",
       "type": "steel frame with a 10 mm polycarbonate roof sheet (mái che khung thép 02, KT-41)",
-      "top_z": 11.12,
+      "top_z": 10.81,
       "usable_bbox": {
         "x": [
           13.85,
-          16.9
+          16.8
         ],
         "y": [
           0.2,
@@ -88,24 +89,24 @@
           5.0
         ]
       },
-      "edges": "side walls rise to z 12.2 on y=0 (stone) and y=5; open to the street side",
-      "note": "on the north side of the roof mass: the roof parapet (z 12.2) is 1.1 m above it to the south; panels would replace or sit on the polycarbonate; light steel frame (50x100x1.2 box), structural capacity unverified"
+      "edges": "hung at z 10.8 between stone-clad side walls that rise to z 12.0 on y=0 and y=5; open to the street side",
+      "note": "on the north side of the roof mass: the roof parapet (z 12.2) is 1.4 m above it to the south and the side walls 1.2 m on both sides; panels would replace or sit on the polycarbonate; light steel frame (50x100x1.2 box), structural capacity unverified"
     },
     {
       "name": "front_yard_pergola",
       "type": "steel frame with a 10 mm polycarbonate roof sheet (mái che khung thép 01, KT-40)",
-      "top_z": 3.42,
+      "top_z": 2.96,
       "usable_bbox": {
         "x": [
-          16.9,
-          19.75
+          15.5,
+          20.0
         ],
         "y": [
-          0.2,
-          4.8
+          0.0,
+          5.0
         ]
       },
-      "edges": "yard walls to z 3.5; the 3-storey house mass stands directly behind (x < 16.9)",
+      "edges": "on 400 posts on the yard walls (top z 2.45); the first 1.4 m (x < 16.9) is under the floor-2 overhang; the 3-storey house mass stands directly behind",
       "note": "north of a 12 m building, in its shadow most of the year; poor candidate"
     },
     {
@@ -151,8 +152,8 @@
       ],
       "z_low_edge": 12.42
     },
-    "structure": "own steel frame bearing on the tops of both front-terrace side walls (z 12.2): rear beam on the wall tops, front beam on two short posts, 3 rafters, 2 rails; it does not load the KT-41 polycarbonate pergola below. Trial sizes only; wall-top fixing and typhoon uplift need an engineer",
-    "why_raised": "above the side walls and the main-roof parapet (all z 12.2), so they no longer shade it",
+    "structure": "own steel frame bearing on the tops of both front-terrace side walls (z 12.0): rear beam on the wall tops, front beam on two short posts, 3 rafters, 2 rails; it does not load the KT-41 polycarbonate pergola below. Trial sizes only; wall-top fixing and typhoon uplift need an engineer",
+    "why_raised": "above the side walls (z 12.0) and the main-roof parapet (z 12.2), so they no longer shade it",
     "yield_estimate": "~9-9.5 kWh/day average, ~3,300-3,500 kWh/yr; with the rear array (7.2 kWp total) ~29-33 kWh/day in the sunny months and ~17-21 in the rainy season",
     "electrical": "own string into the inverter's 2nd MPPT; DC run ~3 m down the B wall (cable_pv_dc_front_array_to_isolator)",
     "load": "~160 kg modules + frame, ~12 kg/m2 over the terrace"
@@ -168,7 +169,7 @@
     "faces_bearing_deg": 195,
     "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
     "battery": "16 kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid + wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner (x 14.45-15.9, y 4.15-4.8, floor +7.48)",
-    "battery_why": "the shadiest outdoor spot: north of the roof mass, side walls to 12.2 on both sides (the B wall blocks the WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the altar-room door swing, the B-wall rainwater downpipes and the floor drain; behind grid 1",
+    "battery_why": "the shadiest outdoor spot: north of the roof mass, side walls to 12.0 on both sides (the B wall blocks the WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the altar-room door swing, the B-wall rainwater downpipes and the floor drain; behind grid 1",
     "battery_fixing": "battery is floor-standing on a skid (no wall anchors); the inverter's anchors avoid the concealed rainwater downpipe at x ~15.03 in the B wall: locate pipes with the ME drawing and a detector before drilling",
     "battery_enclosure": "sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable. Most single 16 kWh packs are indoor-rated: if no outdoor one is on offer, stand an indoor pack in a ventilated IP55 outdoor cabinet (light colour, louvred) in the same corner, or use stacked outdoor modules",
     "battery_watch": "carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: engineer to confirm; keep the 0.1 m skid so terrace water never reaches it",
@@ -396,8 +397,8 @@
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> bypass switch -> TD-T1 busbar) + PE + RS485 smart-meter link",
       "spec": "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, 10 mm2 PE (it also earths the PV steel; same size as the house's main earth cable), shielded RS485 pair",
       "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner between the flat timber-clad window wall and the white box side, under the porch soffit to the front wall, one core through the pier above door D1, and down inside to TD-T1",
-      "length_m": 15.3,
-      "length_with_slack_m": 16.8,
+      "length_m": 15.2,
+      "length_with_slack_m": 16.7,
       "points": [
         [
           15.78,
@@ -416,32 +417,32 @@
         ],
         [
           16.67,
-          2.03,
+          1.93,
           8.1
         ],
         [
           16.49,
-          2.03,
+          1.93,
           8.1
         ],
         [
           16.49,
-          2.03,
-          8.445
+          1.93,
+          8.425
         ],
         [
           16.49,
-          1.87,
-          8.445
+          1.67,
+          8.425
         ],
         [
           16.49,
-          1.87,
+          1.67,
           3.45
         ],
         [
           14.35,
-          1.87,
+          1.67,
           3.45
         ],
         [
@@ -472,8 +473,8 @@
       "carries": "PV string DC (+/-), 1 string of 8 modules, ~352 V / ~14 A working, open-circuit ~420 V (~430 V on a cool morning)",
       "spec": "one UV-resistant conduit ~D25-32: 2 x 6 mm2 PV1-F (UV-rated) + the 1 x 6 mm2 Cu green/yellow bonding wire for the pergola steel and module frames (16 mm2 if a lightning rod system is ever fitted); sealed gland through the strip cover; DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
       "note": "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, along the B wall above the polycarbonate roof to its street edge, around the edge with a drip loop (no hole in the roof sheet), and back under the roof to the DC isolator; the bonding wire ends on the inverter's earth bar, and the 10 mm2 PE in the feeder conduit takes it on to TD-T1 and the existing yard earth rods",
-      "length_m": 21.3,
-      "length_with_slack_m": 23.5,
+      "length_m": 21.1,
+      "length_with_slack_m": 23.2,
       "points": [
         [
           6.25,
@@ -523,22 +524,22 @@
         [
           13.88,
           4.74,
-          11.3
+          10.95
         ],
         [
-          16.95,
+          16.85,
           4.74,
-          11.3
+          10.95
         ],
         [
-          16.95,
+          16.85,
           4.74,
-          10.85
+          10.62
         ],
         [
           15.54,
           4.74,
-          10.85
+          10.62
         ],
         [
           15.54,
@@ -635,8 +636,8 @@
       "carries": "PV string 2 DC (+/-): 4 front modules into the inverter's second MPPT",
       "spec": "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; needs an inverter with 2 MPPTs whose minimum operating voltage is below ~150 V (4 x 600 Wp in hot weather)",
       "note": "from the rear edge of the front array over the B wall top, down its inside face, then beside the existing PV conduit around the street edge of the polycarbonate roof and back to the DC isolator above the inverter",
-      "length_m": 7.7,
-      "length_with_slack_m": 8.5,
+      "length_m": 7.5,
+      "length_with_slack_m": 8.2,
       "points": [
         [
           14.05,
@@ -651,22 +652,22 @@
         [
           14.1,
           4.77,
-          11.36
+          10.96
         ],
         [
-          16.99,
+          16.87,
           4.77,
-          11.36
+          10.96
         ],
         [
-          16.99,
+          16.87,
           4.77,
-          10.8
+          10.6
         ],
         [
           15.45,
           4.77,
-          10.8
+          10.6
         ],
         [
           15.45,
@@ -2763,7 +2764,7 @@
           4.98
         ],
         "z": [
-          12.2,
+          12.0,
           12.3
         ]
       }
@@ -2801,7 +2802,7 @@
           0.14
         ],
         "z": [
-          12.2,
+          12.0,
           12.606
         ]
       }
@@ -2820,7 +2821,7 @@
           4.94
         ],
         "z": [
-          12.2,
+          12.0,
           12.606
         ]
       }
@@ -3082,8 +3083,8 @@
           13.85
         ],
         "y": [
-          0.2,
-          4.8
+          0.15,
+          4.85
         ],
         "z": [
           10.95,
@@ -3098,14 +3099,14 @@
       "bbox": {
         "x": [
           5.9,
-          13.45
+          13.85
         ],
         "y": [
           0.0,
-          0.2
+          0.15
         ],
         "z": [
-          10.95,
+          11.1,
           12.2
         ]
       }
@@ -3117,14 +3118,14 @@
       "bbox": {
         "x": [
           5.9,
-          13.45
+          13.85
         ],
         "y": [
-          4.8,
+          4.85,
           5.0
         ],
         "z": [
-          10.95,
+          11.1,
           12.2
         ]
       }
@@ -3139,8 +3140,8 @@
           6.05
         ],
         "y": [
-          0.2,
-          4.8
+          0.15,
+          4.85
         ],
         "z": [
           11.1,
@@ -3158,8 +3159,8 @@
           13.85
         ],
         "y": [
-          0.2,
-          4.8
+          0.15,
+          4.85
         ],
         "z": [
           11.1,
@@ -3182,7 +3183,7 @@
         ],
         "z": [
           11.1,
-          12.1
+          12.2
         ]
       }
     },
@@ -3200,8 +3201,8 @@
           4.05
         ],
         "z": [
-          12.1,
-          12.12
+          12.2,
+          12.22
         ]
       }
     },
@@ -3348,8 +3349,8 @@
           7.5
         ],
         "y": [
-          0.2,
-          1.0
+          0.15,
+          1.05
         ],
         "z": [
           11.1,

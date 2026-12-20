@@ -73,17 +73,20 @@ The value is stored in `house_data.json → coordinates.north_bearing_of_plus_x_
 | Floor 1 / Floor 2 / Floor 3 | 0.00 / 3.90 / 7.50 |
 | Rear and front terrace floors (floor 3) | 7.48 |
 | Main roof slab top | 11.10 |
-| Roof parapets and front-terrace side walls, top | 12.20 |
+| Roof parapets, top | 12.20 |
+| Front-terrace side walls, top | 12.00 |
+| Front-terrace pergola (KT-41), polycarbonate | ≈ 10.80 |
+| Yard walls and gate frame, top / front-yard pergola | 2.45 / ≈ 2.95 |
 | Water tank top (highest object) | 13.40 |
 
 ## Massing in one paragraph
 
-The lot is 20 m × 5 m. From the street: a gated front yard (x 15.5–19.85) under a steel pergola at
-z ≈ 3.4, then the porch and front door (x 14.1–15.5). The house body runs back to x 1.15, and behind
+The lot is 20 m × 5 m. From the street: a gated front yard (x 15.5–19.85) between 2.8 m yard walls (top 2.45), under a steel pergola
+on 0.4 m posts on the wall tops (z ≈ 2.95), with a 12% motorbike ramp on the B side up to the porch, then the porch and front door (x 14.1–15.5). The house body runs back to x 1.15, and behind
 it is a 1 m light well with a 2.35 m fence. Floor 2 cantilevers to x 16.9 over the yard, with a
-balcony inside a white box frame. On the A side, the front is one flat timber-clad wall at x 16.2–16.4: the WC 02 window wall, continuing up as the floor-3 parapet. In front of it, between the stone fin (wall A) and the side of the white box (y 1.9), a void (y 0.2–1.9) is open from the porch to the sky. Floor 3 is set back at both ends: a rear terrace (x 1.3–5.9), an
+balcony inside a white box frame. On the A side, the front is one flat timber-clad wall at x 16.2–16.4: the WC 02 window wall, continuing up as the floor-3 parapet. In front of it, between the stone fin (wall A) and the side of the white box (y 1.7–1.9), a void (y 0.2–1.7) is open from the porch to the sky. The box is flush with the floor-2 front at x 16.9; its opening is y 1.9–4.8, from the floor up to z 7.1. Floor 3 is set back at both ends: a rear terrace (x 1.3–5.9), an
 enclosed core (storage room, stair, altar room; x 6.3–13.45) and a front terrace (x 13.45–16.9)
-under a steel pergola at z 11.1. The main roof slab covers x 5.9–13.85. It overhangs the rear
+under a steel pergola hung at z ≈ 10.8, between stone-clad side walls that rise to 12.0. The main roof slab covers x 5.9–13.85. It overhangs the rear
 terrace by 0.4 m: the floor-3 back wall is at x 6.3–6.5, and a full-height service shaft fills
 the A-side corner (x 5.9–6.5, y 0–0.5).
 The side walls at y=0 and y=5 are boundary walls: neighbours are built right up to them. Their heights are unknown, so they are not modelled.
@@ -91,21 +94,21 @@ The side walls at y=0 and y=5 are boundary walls: neighbours are built right up 
 ## Solar-relevant facts (details and bounding boxes in `house_data.json`)
 
 **Candidate PV surfaces** (`solar_candidate_surfaces`):
-1. `main_roof` (best surface): flat concrete slab at z 11.10, clear area x 6.05–13.7 × y 0.2–4.8, with 1.1 m parapets all round.
+1. `main_roof` (best surface): flat concrete slab at z 11.10, clear area x 6.05–13.7 × y 0.15–4.85, with 1.1 m parapets (150 brick) all round.
    Already occupied (all `kind: "obstruction"`):
    - water tank on two supports, x 6.6–7.8, y 3.2–4.6, up to z 13.4
    - existing solar water heater, x 6.6–8.0, y 1.8–2.95
-   - skylight 2 over the stair, x 8.55–9.6, y 2.0–4.05, 1.0 m curb
+   - skylight 2 over the stair, x 8.55–9.6, y 2.0–4.05, 1.1 m curb with a small window (STT) in each long side
    - skylight 1, x 7.65–10.5, y 0.2–1.07, 0.9 m curb
-   - roof hatch, x 6.6–7.5, y 0.2–1.0
+   - roof hatch, x 6.6–7.5, y 0.15–1.05
    - vent cap, x ≈ 13.3, y ≈ 0.25
 
-   The largest clear block is roughly x 10.5–13.7 × y 0.2–4.8 (≈ 15 m²), plus strips around the skylights.
+   The largest clear block is roughly x 10.5–13.7 × y 0.15–4.85 (≈ 15 m²), plus strips around the skylights.
    Tilt panels toward −x (azimuth ≈ 195°, SSW). The rear parapet, water tank and solar water heater
    are on the sunny (south) side of the roof, so they shade the area just north (+x) of them.
-2. `front_terrace_pergola`: a steel frame roofed with a 10 mm polycarbonate sheet (KT-41) at z ≈ 11.1, x 13.85–16.9 × y 0.2–4.8, open towards the street. The walls on both sides rise to 12.2. The front-yard canopy (KT-40) has the same polycarbonate roof.
-   It sits on the north side of the roof: the 1.1 m roof parapet to its south shades it, mostly in winter.
-3. `front_yard_pergola`: steel pergola at z ≈ 3.4. It is low and north of the 12 m house, so it is in shadow most of the year. Poor candidate.
+2. `front_terrace_pergola`: a steel frame roofed with a 10 mm polycarbonate sheet (KT-41) hung at z ≈ 10.8 (section A-A), x 13.85–16.8 × y 0.2–4.8, open towards the street. The stone-clad walls on both sides rise to 12.0. The front-yard canopy (KT-40) has the same polycarbonate roof.
+   It sits low on the north side of the roof: the roof parapet (12.2) to its south and the side walls (1.2 m above it) shade it.
+3. `front_yard_pergola`: steel pergola at z ≈ 2.95, x 15.5–20 × y 0–5, on 0.4 m posts on the yard walls. It is low and north of the 12 m house, so it is in shadow most of the year. Poor candidate.
 4. `rear_terrace`: floor at z 7.48 with 0.92 m parapets. It faces south and is open to the sun. Its own house is to the north, so only the parapets and the unknown rear neighbour shade it.
 
 Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacity is unverified.
@@ -129,7 +132,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
   - a 16 kWh LFP floor-standing pack on a 0.1 m skid, about 0.65 × 0.45 × 0.95 m and about 140 kg (modular, model TBC)
   - a hybrid inverter on the B wall beside it, with AC/DC isolators above
 - **Why there:**
-  - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.2 on both sides, and the B wall blocks the WNW afternoon sun.
+  - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.0 on both sides, and the B wall blocks the WNW afternoon sun.
   - The AC run to TĐ-T1 is about 10 m.
   - It is outdoors, out of the garage, and away from the only exit route and the stair.
   - It is hidden from the street.
@@ -139,7 +142,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
   - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable. Most single 16 kWh packs are indoor-rated. If no outdoor one is on offer, stand an indoor pack in a ventilated IP55 outdoor cabinet in the same corner, or use stacked outdoor modules.
   - The pack is carried up three floors.
   - The 140 kg point load on the slab needs an engineer to confirm.
-- **DC run:** 21.3 m from the rear-terrace PV pergola, over the roof and around the street edge of the terrace's polycarbonate roof.
+- **DC run:** 21.1 m from the rear-terrace PV pergola, over the roof and around the street edge of the terrace's polycarbonate roof.
 - **Places considered and rejected:**
   - The front yard: it is the garage and the only exit.
   - The rear terrace: afternoon sun, and a 30 m AC run.
@@ -176,10 +179,10 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 
 **Grid connection** (`electrical.grid_connection` and `electrical.retrofit`; owner, Dec 2026). The house is finished. Bill savings come first, the whole house except the hob and oven stays on during outages, and visible conduit is OK.
 - **Supply:** the existing buried service still feeds TĐ-T1. A smart meter (CT) on TĐ-T1's incoming main lets the inverter offset whole-house use. Zero export until EVN approves.
-- **Inverter feeder (15.3 m, surface-mounted on the facade):**
+- **Inverter feeder (15.2 m, surface-mounted on the facade):**
   - From the inverter's lower right side, along the face of wall B just above the planter (z ≈ 8.1).
   - Along the corner between the planter top and the inside of the front parapet, hidden by the plants.
-  - Up the terrace face of the white box's reinforced-concrete side wall and over its 0.1 m top (no coring), then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street.
+  - Up the terrace face of the white box's reinforced-concrete side wall and over its 0.2 m top (no coring), then down the open void in the right-hand corner (seen from the street) between the flat timber-clad window wall and the box side, to the porch. The box hides it from the street.
   - Under the porch soffit (z ≈ 3.45) to the front wall, along it to the pier.
   - One core hole through the front-wall pier above door D1 (y 0.2–0.7), then down inside to TĐ-T1.
   - Conduit: one heavy-duty PVC D40–50, UV-stable and painted.
@@ -209,8 +212,8 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 | Route | Length | What it carries |
 |---|---|---|
 | `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
-| `cable_ac_TD_T1_to_inverter` | 15.3 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), a 10 mm² PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
-| `cable_pv_dc_array_to_isolator` | 21.3 m | The PV string and its earth bonding in one UV-resistant conduit: 2 × 6 mm² PV1-F plus the 1 × 6 mm² Cu bonding wire for the pergola steel and the module frames, with a DC surge arrester at each end. It goes from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet and over the front parapet. It then stays above the polycarbonate roof along wall B, turns around the roof's street edge with a drip loop, and comes back underneath to the DC isolator. **The roof sheet is not drilled** (owner, Dec 2026). The bonding wire ends on the inverter's earth bar; the feeder's PE takes it on to TĐ-T1 and the earth rods. |
+| `cable_ac_TD_T1_to_inverter` | 15.2 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), a 10 mm² PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
+| `cable_pv_dc_array_to_isolator` | 21.1 m | The PV string and its earth bonding in one UV-resistant conduit: 2 × 6 mm² PV1-F plus the 1 × 6 mm² Cu bonding wire for the pergola steel and the module frames, with a DC surge arrester at each end. It goes from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet and over the front parapet. It then stays above the polycarbonate roof along wall B, turns around the roof's street edge with a drip loop, and comes back underneath to the DC isolator. **The roof sheet is not drilled** (owner, Dec 2026). The bonding wire ends on the inverter's earth bar; the feeder's PE takes it on to TĐ-T1 and the earth rods. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
 | `cable_earth_TD_T1_to_rods` | 17.4 m | The existing main earth (10 mm²), from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
 
@@ -257,14 +260,14 @@ The roof edge follows rooftop's (owner-confirmed) geometry. The roof slab overha
 The owner plans to add panels over the front terrace later (Dec 2026). It is modelled in `build_front_pv()` from the `FPV` dict, in the collection and viewer layer **"Solar Front"**. It is a far-future option, so it is off by default in the viewer, hidden in `house.blend` and left out of the renders. A summary is in `house_data.json → front_pv_option`.
 - **Panels:** 4 × 600 Wp in portrait = **2.4 kWp**, at y 0.20–4.80, pitched 10° down toward the rear (195°, SSW). The low edge is at z ≈ 12.42 and the high edge at x 16.3. Five don't fit: the clear width is 4.6–5.0 m.
 - **Frame:** a separate steel frame, not the KT-41 polycarbonate pergola below. It is made of:
-  - a rear beam lying on the tops of both side walls (z 12.2) at x 13.95
+  - a 0.3 m deep rear beam lying on the tops of both side walls (z 12.0) at x 13.95
   - a front beam on two short posts on the wall tops at x 16.2
   - 3 rafters and 2 rails
 
   The sizes are trial values. The wall-top fixings and typhoon uplift need an engineer.
-- **Why raised:** above the side walls and the main-roof parapet, which are all at z 12.2, nothing shades it. At pergola level it would lose about 20–25%.
+- **Why raised:** above the side walls (z 12.0) and the main-roof parapet (z 12.2), nothing shades it. At pergola level it would lose about 20–25%.
 - **Yield:** about 9–9.5 kWh/day on average, or 3,300–3,500 kWh/yr. With the rear array (7.2 kWp in total) that is ≈29–33 kWh/day in the sunny months and 17–21 in the rainy season, enough to fill the 16 kWh pack most of the year.
-- **Electrical:** a separate string into the inverter's second MPPT. `cable_pv_dc_front_array_to_isolator` (7.7 m) follows the existing conduit around the street edge of the polycarbonate roof, so the sheet is not drilled. Choose an inverter with 2 MPPTs whose minimum operating voltage is below ≈150 V.
+- **Electrical:** a separate string into the inverter's second MPPT. `cable_pv_dc_front_array_to_isolator` (7.5 m) follows the existing conduit around the street edge of the polycarbonate roof, so the sheet is not drilled. Choose an inverter with 2 MPPTs whose minimum operating voltage is below ≈150 V.
 - **Clearance:** the rear array's DC cable now drops at x 13.88, just behind the new rear beam.
 
 ## Adding solar / battery objects
@@ -291,6 +294,7 @@ box("battery_1", 14.4, 14.6, 0.25, 0.85, -0.05, 1.05, "battery", "Battery", kind
 - **Not modelled**: furniture beyond a few boxes, beams and columns, plumbing fixtures.
 - **Not modelled**: the rear steel canopy over the light well ("mái che khung thép 03" on the ME floor-2 sheet).
 - **Dimensions**: taken from 1:100 sheets, so small items may be off by about 0.1–0.2 m. The light-well AC unit's mounting height is assumed.
+- **Design renders vs drawings**: the designer's 3D renders (KT pages 1–3) differ from the drawings in places (a sloping top on one side wall, which fin is stone). The model follows the dimensioned drawings: KT-01…04 plans, KT-09 elevation, KT-10 section, KT-36 schedule, KT-37/40/41 details.
 - **Neighbours and trees**: none modelled. Shading from adjacent buildings is unknown.
   The A side (ESE) neighbour matters most for morning sun, and the B side (WNW) neighbour for afternoon sun.
   Ask the user for their heights, or treat both sides as potentially shaded.

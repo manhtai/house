@@ -14,13 +14,13 @@ flowchart TD
     MAIN --> INVCB["CB cổng GRID của biến tần"]
     MAIN -.->|"đường bypass"| BYP
   end
-  INVCB -->|"tuyến cáp mặt tiền, 15.3 m<br/>lưới vào 2 × 16 mm²"| ACISO
+  INVCB -->|"tuyến cáp mặt tiền, 15.2 m<br/>lưới vào 2 × 16 mm²"| ACISO
   subgraph TER["Sân thượng trước, tường trục B"]
     ACISO["Cầu dao cách ly AC<br/>(+ SPD AC)"] --> INV["Biến tần hybrid"]
     DCISO["Cầu dao cách ly DC<br/>+ SPD DC"] --> INV
     BAT["Pin LFP 16 kWh<br/>+ CB pin"] <--> INV
   end
-  PV["Chuỗi pin sau 4.8 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 6 mm² PV1-F, 21.3 m"| DCISO
+  PV["Chuỗi pin sau 4.8 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 6 mm² PV1-F, 21.1 m"| DCISO
   INV -->|"ngõ ra dự phòng, 2 × 16 mm²<br/>chung ống luồn dây"| BYP["Công tắc chuyển nguồn (bypass)<br/>INVERTER · OFF · GRID"]
   BYP --> ESS["Thanh cái TĐ-T1: mọi mạch còn lại<br/>P1 tầng 2 · P2 tầng 3 · P7/P8 phòng ngủ 1 + máy lạnh<br/>P3 ổ cắm · P4 tủ lạnh · P9 đèn · P10 máy bơm · P11 wifi"]
   CT["CT"] -.-> INV

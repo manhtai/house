@@ -24,7 +24,7 @@ flowchart LR
   F["Chuỗi phía trước<br/>4 tấm ≈ 175 V"] --> ISO2["Cầu dao cách ly DC 2"] --> MPPT2["MPPT 2 của biến tần"]
 ```
 
-Vì sao mắc nối tiếp? Điện áp cao hơn thì cùng công suất cần dòng nhỏ hơn, nên dây nhỏ hơn và hao hụt ít hơn trên đoạn dây 21.3 m từ sân thượng sau đến biến tần.
+Vì sao mắc nối tiếp? Điện áp cao hơn thì cùng công suất cần dòng nhỏ hơn, nên dây nhỏ hơn và hao hụt ít hơn trên đoạn dây 21.1 m từ sân thượng sau đến biến tần.
 
 ## Các thông số trên nhãn tấm pin
 
@@ -45,7 +45,7 @@ Mỗi tấm pin đều có nhãn và bảng thông số kỹ thuật (datasheet)
 
 Trong một chuỗi, cùng một dòng điện phải đi qua tất cả các tấm. Nếu một tấm bị che, nó có thể kéo cả chuỗi xuống. Tấm pin có **đi-ốt bypass (bypass diode)** cho dòng đi vòng qua phần bị che, nên tổn thất nhỏ hơn trước đây, nhưng bóng che vẫn làm mất nhiều hơn hẳn so với diện tích bị che.
 
-- **Bóng che (shading):** đây là lý do dàn pin phía trước được nâng lên trên đỉnh tường 12.2 m: nếu đặt ngang tầm giàn pergola, hai tường bên và lan can mái chính sẽ che bóng và làm mất khoảng 20–25 %.
+- **Bóng che (shading):** đây là lý do dàn pin phía trước được nâng lên trên đỉnh tường 12.0 m: nếu đặt ngang tầm giàn pergola, hai tường bên và lan can mái chính sẽ che bóng và làm mất khoảng 20–25 %.
 - **Bụi và muối:** bụi, phân chim và không khí mặn từ biển để lại một lớp màng. Ở góc nghiêng thấp 10°, mưa chỉ rửa trôi được một phần. Dàn pin bẩn có thể mất 5–15 %; một bãi phân chim phủ lên một cell có thể gây **điểm nóng (hot spot)**, lâu dần làm hỏng cell.
 
 ## Sản lượng điện dự kiến ở Đà Nẵng

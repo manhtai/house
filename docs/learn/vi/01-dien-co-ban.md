@@ -40,8 +40,8 @@ Dòng điện làm dây nóng lên. Dòng quá lớn so với cỡ dây thì l�
 > **Trong ngôi nhà này** (theo bản vẽ ME, tờ E 11)
 > - Dây cấp nguồn EVN vào TĐ-T1: 2 × 10 mm², bảo vệ bằng aptomat tổng 50 A.
 > - Từ TĐ-T1 lên tủ điện tầng 2 và tầng 3 (TĐ-T2, TĐ-T3): 2 × 6 mm², aptomat 32 A.
-> - Tuyến dây mới từ TĐ-T1 lên biến tần (15.3 m, đi trên mặt tiền): 2 × 16 mm² cho nguồn lưới vào, thêm 2 × 16 mm² cho ngõ ra dự phòng, cộng một dây tiếp địa.
-> - Chuỗi pin về biến tần: 2 × 6 mm² dây chuyên dụng cho điện mặt trời (PV1-F), dài 21.3 m.
+> - Tuyến dây mới từ TĐ-T1 lên biến tần (15.2 m, đi trên mặt tiền): 2 × 16 mm² cho nguồn lưới vào, thêm 2 × 16 mm² cho ngõ ra dự phòng, cộng một dây tiếp địa.
+> - Chuỗi pin về biến tần: 2 × 6 mm² dây chuyên dụng cho điện mặt trời (PV1-F), dài 21.1 m.
 
 Dây dài còn bị mất một phần điện áp trên đường đi ("sụt áp", voltage drop), đó cũng là lý do tuyến dây lên biến tần được chọn cỡ dư.
 

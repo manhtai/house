@@ -14,13 +14,13 @@ flowchart TD
     MAIN --> INVCB["Inverter GRID breaker"]
     MAIN -.->|"bypass path"| BYP
   end
-  INVCB -->|"facade feeder, 15.3 m<br/>grid-in 2 × 16 mm²"| ACISO
+  INVCB -->|"facade feeder, 15.2 m<br/>grid-in 2 × 16 mm²"| ACISO
   subgraph TER["Front terrace, B wall"]
     ACISO["AC isolator<br/>(+ AC SPD)"] --> INV["Hybrid inverter"]
     DCISO["DC isolator(s)<br/>+ DC SPD"] --> INV
     BAT["16 kWh LFP<br/>+ battery breaker"] <--> INV
   end
-  PV["Rear string 4.8 kWp<br/>(front 2.4 kWp later)"] -->|"2 × 6 mm² PV1-F, 21.3 m"| DCISO
+  PV["Rear string 4.8 kWp<br/>(front 2.4 kWp later)"] -->|"2 × 6 mm² PV1-F, 21.1 m"| DCISO
   INV -->|"backup out, 2 × 16 mm²<br/>same conduit"| BYP["Bypass / changeover switch<br/>INVERTER · OFF · GRID"]
   BYP --> ESS["TĐ-T1 busbar: everything else<br/>P1 floor 2 · P2 floor 3 · P7/P8 bedroom 1 + AC<br/>P3 sockets · P4 fridge · P9 lights · P10 pump · P11 wifi"]
   CT["CT"] -.-> INV

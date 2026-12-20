@@ -24,7 +24,7 @@ flowchart LR
   F["Front string<br/>4 panels ≈ 175 V"] --> ISO2["DC isolator 2"] --> MPPT2["Inverter MPPT 2"]
 ```
 
-Why series? Higher voltage means less current for the same power, so thinner cable and smaller losses over the 21.3 m run from the rear terrace to the inverter.
+Why series? Higher voltage means less current for the same power, so thinner cable and smaller losses over the 21.1 m run from the rear terrace to the inverter.
 
 ## The numbers on the panel label
 
@@ -45,7 +45,7 @@ Every panel has a label and a datasheet. The four numbers your electrician uses 
 
 In a string, the same current must pass through every panel. If one panel is shaded, it can drag the whole string down. Panels have **bypass diodes** that let current skip a shaded section, so the loss is smaller than it used to be, but shade still costs far more than its area suggests.
 
-- **Shade:** this is why the front array is lifted above the 12.2 m wall tops: at pergola level, the side walls and the main-roof parapet would shade it and cost about 20–25 %.
+- **Shade:** this is why the front array is lifted above the 12.0 m wall tops: at pergola level, the side walls and the main-roof parapet would shade it and cost about 20–25 %.
 - **Dirt and salt:** dust, bird droppings and the salty sea air leave a film. At a low 10° tilt, rain only partly washes it off. A dirty array can lose 5–15 %; a bird dropping over one cell can cause a **hot spot**, which damages the cell over time.
 
 ## How much energy to expect in Đà Nẵng
