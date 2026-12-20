@@ -129,7 +129,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 
 **Battery: chosen location (owner, Dec 2026: 16 kWh, front terrace).** The pack goes on the **floor-3 front terrace, in the grid-B corner** (x 14.45–15.9, y 4.15–4.8; `house_data.json → battery_location`).
 - **What's there:**
-  - a 16 kWh LFP floor-standing pack on a 0.1 m skid, about 0.65 × 0.45 × 0.95 m and about 140 kg (modular, model TBC)
+  - a 16 kWh LFP floor-standing pack on a 0.1 m skid, about 0.65 × 0.45 × 0.95 m and about 140 kg (model TBC: see the shortlist below)
   - a hybrid inverter on the B wall beside it, with AC/DC isolators above
 - **Why there:**
   - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.0 on both sides, and the B wall blocks the WNW afternoon sun.
@@ -139,7 +139,17 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - **Why not the A-side corner of the same terrace:** the ME sheets put the terrace water tap there (vòi nước, H=600, x ≈ 14.85), along with the cold, hot and roof-tank water risers, two drain stacks, and a drain line along the wall. That is no place for an inverter.
 - **Clearances:** the set stays clear of the altar-room door swing and the floor drain at x ≈ 16.04. The battery stands free and needs no wall anchors. Don't anchor its skid into the floor along the B wall: the floor drain's pipe goes down through the slab, and the terrace rain drains run just under the slab there (y ≈ 4.66, x 13.6–16.4) and drop at x ≈ 15.03. The only pipe in the B wall above the terrace floor is the roof downpipe at x ≈ 13.6, clear of the inverter.
 - **Watch out for:**
-  - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable. Most single 16 kWh packs are indoor-rated. If no outdoor one is on offer, stand an indoor pack in a ventilated IP55 outdoor cabinet in the same corner, or use stacked outdoor modules.
+  - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable. IP65 single 16 kWh packs are on sale in Đà Nẵng (see the shortlist below), so no cabinet is needed. Put the breakers, isolators and surge arresters in a lockable IP65 box with cable entries from below. An indoor pack would need a ventilated IP55 cabinet with a fan, which costs back most of the saving.
+- **Shortlist** (`house_data.json → sample_pv_layout.battery_shortlist`, from `BAT_SHORTLIST` in `build_house.py`; seller listings, Dec 2026). Buy the battery and the hybrid inverter from the same brand, so the BMS link and the warranty cover one system.
+
+  | Pack | IP | Size (mm), weight | ≈ M VND | Seller | Matching inverter |
+  |---|---|---|---|---|---|
+  | Deye RW-F16 (16.1 kWh) | IP65 | 600 × 850 × 190, 131 kg | 56.3 | SinSolar, Cẩm Lệ, Đà Nẵng | Deye low-voltage hybrid |
+  | GoodWe GW16.1-BAT-LV-G10 | IP65 | 470 × ~895 × 245, 122 kg | 55.8 | EPC Solar, Ngũ Hành Sơn, Đà Nẵng | GoodWe ES / ES G2 |
+  | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55.0 | Sunny Solar (HCMC) | Solis S6 low-voltage hybrid |
+  | Pylontech FB-L-16 | IP65 (seller article) | TBC | ~47.6 | Sunrise Solar, Hoà Khánh, Đà Nẵng (confirm the model) | Any inverter that lists Pylontech |
+
+  All of them fit the corner and are lighter than the 140 kg block in the model. Before buying, check the official datasheet (IP rating, charging up to at least 50 °C), whether the warranty covers an outdoor coastal install, the C4/C5 finish, the warranty years and end-of-warranty capacity, and whether the price includes VAT, delivery and the carry up to floor 3.
   - The pack is carried up three floors.
   - The 140 kg point load on the slab needs an engineer to confirm.
 - **DC run:** 21.1 m from the rear-terrace PV pergola, over the roof and around the street edge of the terrace's polycarbonate roof.

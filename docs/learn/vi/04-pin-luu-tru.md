@@ -6,7 +6,7 @@
 
 Pin lưu trữ (battery) là một khối gồm nhiều cell pin lithium sắt phốt phát (**LFP**, LiFePO₄). LFP là loại dùng cho nhà ở vì đây là loại pin lithium khó bắt lửa nhất và chịu được hàng nghìn chu kỳ sạc-xả. Mỗi cell 3.2 V; 16 cell mắc nối tiếp tạo thành **51.2 V** của cả khối. Trong khối pin còn có **BMS (hệ thống quản lý pin, battery management system)**: một máy tính nhỏ theo dõi điện áp và nhiệt độ của từng cell, và ngắt một công tắc nếu có gì vượt ngưỡng.
 
-> **Trong ngôi nhà này** — `battery_LFP_16kWh`, khối pin đặt sàn kích thước khoảng 0.65 × 0.45 × 0.95 m, nặng khoảng 140 kg, kê trên đế cao 0.1 m ở góc phía trục B của sân thượng trước, cạnh biến tần. Model TBC. Lớp trong mô hình: "Battery".
+> **Trong ngôi nhà này** — `battery_LFP_16kWh`, khối pin đặt sàn kích thước khoảng 0.65 × 0.45 × 0.95 m, nặng khoảng 140 kg, kê trên đế cao 0.1 m ở góc phía trục B của sân thượng trước, cạnh biến tần. Model TBC (xem danh sách bên dưới). Lớp trong mô hình: "Battery".
 
 ## Các thuật ngữ trên datasheet
 
@@ -18,6 +18,27 @@ Pin lưu trữ (battery) là một khối gồm nhiều cell pin lithium sắt p
 | **C-rate** (tốc độ sạc/xả) | Tốc độ sạc/xả so với dung lượng. 0.5 C = từ đầy đến cạn trong 2 giờ. | 0.5 C ≈ 8 kW; thường biến tần mới là giới hạn |
 | **Tuổi thọ chu kỳ (cycle life)** | Số chu kỳ sạc-xả đầy trước khi dung lượng còn khoảng 70–80 % | ~6000 chu kỳ ở DoD 80–90 %: khoảng 16 năm nếu mỗi ngày một chu kỳ |
 | **Nhiệt độ hoạt động** | Sạc thường ở 0–50 °C, xả khoảng −10 đến 55 °C | Bền nhất ở 15–30 °C |
+
+## Nên mua pin nào
+
+Pin đặt ngoài trời, trên sân thượng có mái che nhưng vẫn bị mưa tạt và không khí mặn, nên phải là loại **dùng ngoài trời: IP65 trở lên**. Khi đó không cần tủ che. Pin trong nhà (IP20/IP21, như Dyness PowerBrick SC hay Deye SE-F16-E) rẻ hơn 10–15 triệu VND, nhưng phải đặt trong tủ ngoài trời IP55 có quạt thông gió, nên tốn lại khoản đó.
+
+Hãy mua pin **cùng hãng với biến tần hybrid**. Khi đó hai thiết bị giao tiếp qua dây BMS ổn định, và một chế độ bảo hành áp dụng cho cả hai.
+
+| Pin | IP | Kích thước (mm), khối lượng | ≈ triệu VND (12/2026) | Nơi bán | Biến tần cùng hãng |
+|---|---|---|---|---|---|
+| Deye RW-F16 (16.1 kWh) | IP65 | 600 × 850 × 190, 131 kg | 56.3 | SinSolar, Cẩm Lệ, Đà Nẵng | Biến tần hybrid điện áp thấp của Deye |
+| GoodWe GW16.1-BAT-LV-G10 | IP65 | 470 × ~895 × 245, 122 kg | 55.8 | EPC Solar, Ngũ Hành Sơn, Đà Nẵng | GoodWe ES / ES G2 |
+| Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55.0 | Sunny Solar (TP.HCM), giao toàn quốc | Biến tần hybrid điện áp thấp Solis S6 |
+| Pylontech FB-L-16 | IP65 | TBC | ~47.6 | Sunrise Solar, Hoà Khánh, Đà Nẵng (hỏi lại đúng model) | Biến tần nào có Pylontech trong danh sách pin tương thích |
+
+Giá lấy từ website của các đơn vị bán và thay đổi thường xuyên: nên lấy hai, ba báo giá. Trước khi trả tiền, hãy yêu cầu:
+- datasheet chính hãng, ghi rõ chuẩn IP và sạc được đến ít nhất 50 °C
+- bảo hành có áp dụng khi lắp ngoài trời gần biển không, và vỏ có lớp sơn phủ chịu môi trường ven biển C4/C5 không
+- số năm bảo hành và dung lượng cam kết khi hết bảo hành (ví dụ 70 % sau 10 năm)
+- giá đã gồm VAT, vận chuyển và công khiêng lên tầng 3 chưa
+
+Aptomat, cầu dao cách ly và thiết bị chống sét đặt cạnh pin thì cho vào một hộp IP65 có khóa, dây đi vào từ phía dưới.
 
 ## BMS bảo vệ pin như thế nào
 

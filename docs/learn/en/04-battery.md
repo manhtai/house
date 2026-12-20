@@ -6,7 +6,7 @@
 
 The battery is a stack of lithium iron phosphate cells (**LFP**, LiFePO₄). LFP is the type used for homes because it is the hardest lithium chemistry to set on fire and it lasts thousands of cycles. Each cell is 3.2 V; 16 in series make the pack's **51.2 V**. The pack also contains a **BMS (battery management system)**: a small computer that watches every cell's voltage and temperature and opens a switch if anything goes out of range.
 
-> **In this house** — `battery_LFP_16kWh`, a floor-standing pack of about 0.65 × 0.45 × 0.95 m and ~140 kg, on a 0.1 m skid in the grid-B corner of the front terrace, next to the inverter. Model TBC. Viewer layer: "Battery".
+> **In this house** — `battery_LFP_16kWh`, a floor-standing pack of about 0.65 × 0.45 × 0.95 m and ~140 kg, on a 0.1 m skid in the grid-B corner of the front terrace, next to the inverter. Model TBC (shortlist below). Viewer layer: "Battery".
 
 ## The words on the datasheet
 
@@ -18,6 +18,27 @@ The battery is a stack of lithium iron phosphate cells (**LFP**, LiFePO₄). LFP
 | **C-rate** | Charge/discharge speed relative to size. 0.5 C = full to empty in 2 hours. | 0.5 C ≈ 8 kW; the inverter will usually be the limit |
 | **Cycle life** | How many full charge-discharge cycles before it falls to ~70–80 % of its capacity | ~6,000 cycles at 80–90 % DoD: about 16 years of one cycle a day |
 | **Operating temperature** | Charging usually 0–50 °C, discharging about −10 to 55 °C | Lives longest at 15–30 °C |
+
+## Which pack to buy
+
+The pack stands outdoors on a roofed terrace that is open to blown-in rain and salty air, so it must be **outdoor-rated: IP65 or better**. Then it needs no cabinet. Indoor packs (IP20/IP21, such as the Dyness PowerBrick SC or the Deye SE-F16-E) are 10–15 M VND cheaper, but they would need a ventilated IP55 cabinet with a fan, which costs that back.
+
+Buy the battery from the **same brand as the hybrid inverter**. The two then talk over the BMS cable without trouble, and one warranty covers both.
+
+| Pack | IP | Size (mm), weight | ≈ M VND (Dec 2026) | Where | Matching inverter |
+|---|---|---|---|---|---|
+| Deye RW-F16 (16.1 kWh) | IP65 | 600 × 850 × 190, 131 kg | 56.3 | SinSolar, Cẩm Lệ, Đà Nẵng | Deye low-voltage hybrid |
+| GoodWe GW16.1-BAT-LV-G10 | IP65 | 470 × ~895 × 245, 122 kg | 55.8 | EPC Solar, Ngũ Hành Sơn, Đà Nẵng | GoodWe ES / ES G2 |
+| Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55.0 | Sunny Solar (HCMC), ships nationwide | Solis S6 low-voltage hybrid |
+| Pylontech FB-L-16 | IP65 | TBC | ~47.6 | Sunrise Solar, Hoà Khánh, Đà Nẵng (confirm the model) | Any inverter that lists Pylontech |
+
+Prices come from seller websites and change often: get two or three quotes. Before you pay, ask for:
+- the official datasheet, showing the IP rating and charging up to at least 50 °C
+- whether the warranty covers an outdoor install near the sea, and whether the case has a C4/C5 coastal finish
+- the warranty years and the capacity promised at the end (for example 70 % after 10 years)
+- whether the price includes VAT, delivery and carrying it up to floor 3
+
+The breakers, isolators and surge arresters beside it go in a lockable IP65 box, with the cables entering from below.
 
 ## How the BMS protects it
 

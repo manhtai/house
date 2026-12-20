@@ -577,6 +577,31 @@ PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, l
 BAT = dict(kwh=16, x=(14.55, 15.20), y=(4.33, 4.78), skid=0.10, h=0.95,
            inverter_x=(15.30, 15.78), inverter_y=(4.57, 4.80), inverter_z=(L3 + 0.55, L3 + 1.25))
 
+# Outdoor-rated 16 kWh packs offered in Vietnam (seller listings, Dec 2026; check the datasheet before buying).
+# Buy the battery and the hybrid inverter from the same brand so the BMS link and the warranty are one system.
+BAT_SHORTLIST = [
+    dict(model="Deye RW-F16", brand="Deye", kwh=16.1, v=51.2, ip="IP65", size_mm="600 x 850 x 190 (W x H x D)",
+         kg=131, mount="wall or floor", price_m_vnd=56.3,
+         seller="SinSolar, Da Nang branch, 108 Hoang Du Khuong, Cam Le",
+         inverter="Deye SUN-xK-SG LV hybrid (e.g. 6-8 kW, 2 MPPT)",
+         url="https://sinsolar.net/shop/pin-luu-tru-deye-lithium-rw-f16-16kwh/"),
+    dict(model="GoodWe GW16.1-BAT-LV-G10", brand="GoodWe", kwh=16.1, v=51.2, ip="IP65", size_mm="470 x ~895 x 245",
+         kg=122, mount="TBC", price_m_vnd=55.8,
+         seller="EPC Solar, 67 Truong Cong Hy, Ngu Hanh Son, Da Nang",
+         inverter="GoodWe ES / ES G2 low-voltage hybrid",
+         url="https://epcsolar.vn/goodwe-16kwh-ap-thap"),
+    dict(model="Solis IntelliHome-16kWh-OD", brand="Solis", kwh=16, v=51.2, ip="IP66", size_mm="470 x 950 x 240 (W x H x D)",
+         kg=126, mount="wall or floor", price_m_vnd=55.0,
+         seller="Sunny Solar (Ho Chi Minh City), ships nationwide",
+         inverter="Solis S6 low-voltage hybrid",
+         url="https://sunnysolar.vn/san-pham/pin-luu-tru-solis-16kwh-intellihome-16kwh-od/"),
+    dict(model="Pylontech FB-L-16", brand="Pylontech", kwh=16, v=51.2, ip="IP65 (per a seller article)", size_mm="TBC",
+         kg=None, mount="TBC", price_m_vnd=47.6,
+         seller="Sunrise Solar, 30 Hoa Minh 1, Hoa Khanh, Da Nang (lists a 'Pylontech 16 kWh': confirm it is the FB-L-16)",
+         inverter="no own inverter: pick one with Pylontech on its battery list (Deye, GoodWe, Solis, Growatt all list it)",
+         url="https://sunrisedana.com/product-category/pin-luu-tru/"),
+]
+
 
 def rt(X, Y, Z):
     return (X5 + X / 1000, Y / 1000, 7.48 + Z / 1000)
@@ -995,7 +1020,7 @@ def write_house_data():
             "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
             "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
             "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
-            "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid "
+            "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, model TBC: see battery_shortlist) on a skid "
                         "+ wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner "
                         "(x 14.45-15.9, y 4.15-4.8, floor +7.48)"),
             "battery_why": ("the shadiest outdoor spot: north of the roof mass, side walls to 12.0 on both sides (the B wall blocks the "
@@ -1010,9 +1035,16 @@ def write_house_data():
                                   "is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is "
                                   "salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra "
                                   "cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable. "
-                                  "Most single 16 kWh packs are indoor-rated: if no outdoor one is on offer, stand an "
-                                  "indoor pack in a ventilated IP55 outdoor cabinet (light colour, louvred) in the "
-                                  "same corner, or use stacked outdoor modules"),
+                                  "IP65 single 16 kWh packs are on sale in Da Nang (battery_shortlist), so no cabinet is "
+                                  "needed: put the breakers, isolators and SPDs in a lockable IP65 box with bottom cable "
+                                  "entries. An indoor pack (IP20/IP21, e.g. Dyness PowerBrick SC, Deye SE-F16-E) would need "
+                                  "a ventilated IP55 outdoor cabinet with a fan, which costs back most of the saving"),
+            "battery_shortlist": BAT_SHORTLIST,
+            "battery_shortlist_checks": ("before buying: the official datasheet (IP rating, charging up to >= 50 C), "
+                                         "whether the warranty covers an outdoor coastal install and the case finish "
+                                         "(C4/C5), warranty years and end-of-warranty capacity, BMS protocol support "
+                                         "if the inverter is another brand, and whether the price includes VAT, "
+                                         "delivery and carrying it up to floor 3"),
             "battery_watch": ("carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: "
                               "engineer to confirm; keep the 0.1 m skid so terrace water never reaches it"),
             "dc_route": "the PV string runs ~19 m from the rear-terrace pergola over the roof to the front terrace",
