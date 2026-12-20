@@ -17,7 +17,7 @@ flowchart LR
 
 | Word | Water picture | Unit | In this house |
 |---|---|---|---|
-| **Voltage** | Pressure pushing the water | volt (V) | EVN supply: 230 V AC. Battery: 51.2 V DC. Rear panel string: about 280 V DC while working. |
+| **Voltage** | Pressure pushing the water | volt (V) | EVN supply: 230 V AC. Battery: 51.2 V DC. Rear panel string: about 350 V DC while working. |
 | **Current** | How much water flows | ampere (A) | TĐ-T1's main breaker trips above 50 A. |
 | **Power** | Pressure × flow: how hard the system is working right now | watt (W), kilowatt (kW = 1,000 W) | 230 V × 50 A ≈ **11.5 kW**, the most the house can draw from EVN. |
 | **Energy** | Total water delivered over time | kilowatt-hour (kWh) | The battery holds **16 kWh**. Your EVN bill counts kWh ("số điện"). |
@@ -41,7 +41,7 @@ Current heats a cable. Too much current for its size and the insulation melts. T
 > - Incoming EVN service to TĐ-T1: 2 × 10 mm², protected by the 50 A main.
 > - TĐ-T1 to the floor-2 and floor-3 sub-boards (TĐ-T2, TĐ-T3): 2 × 6 mm² on 32 A breakers.
 > - New feeder from TĐ-T1 to the inverter (15.3 m, down the front facade): 2 × 16 mm² for grid-in and another 2 × 16 mm² for the backup output, plus an earth wire.
-> - Panel string to the inverter: 2 × 6 mm² solar cable (PV1-F), 17 m.
+> - Panel string to the inverter: 2 × 6 mm² solar cable (PV1-F), 18.5 m.
 
 Long cables also lose some voltage along the way ("voltage drop"), which is another reason the feeder is sized generously.
 

@@ -19,12 +19,12 @@ Panels are wired in a chain called a **string**: plus of one to minus of the nex
 
 ```mermaid
 flowchart LR
-  P1["Panel 1<br/>~35 V"] --- P2["Panel 2"] --- P3["Panel 3"] --- P4["…"] --- P8["Panel 8<br/>~35 V"]
-  P8 -->|"string ≈ 8 × 35 ≈ 280 V, ~17 A"| ISO["DC isolator"] --> MPPT["Inverter MPPT 1"]
-  F["Front string<br/>4 panels ≈ 140 V"] --> ISO2["DC isolator 2"] --> MPPT2["Inverter MPPT 2"]
+  P1["Panel 1<br/>~44 V"] --- P2["Panel 2"] --- P3["Panel 3"] --- P4["…"] --- P8["Panel 8<br/>~44 V"]
+  P8 -->|"string ≈ 8 × 44 ≈ 350 V, ~14 A"| ISO["DC isolator"] --> MPPT["Inverter MPPT 1"]
+  F["Front string<br/>4 panels ≈ 175 V"] --> ISO2["DC isolator 2"] --> MPPT2["Inverter MPPT 2"]
 ```
 
-Why series? Higher voltage means less current for the same power, so thinner cable and smaller losses over the 17 m run from the rear terrace to the inverter.
+Why series? Higher voltage means less current for the same power, so thinner cable and smaller losses over the 18.5 m run from the rear terrace to the inverter.
 
 ## The numbers on the panel label
 
@@ -32,14 +32,14 @@ Every panel has a label and a datasheet. The four numbers your electrician uses 
 
 | Label | Meaning | One panel (typical) | Rear string of 8 |
 |---|---|---|---|
-| **Voc** — open-circuit voltage | Voltage with nothing connected (the highest it gets) | ~41–42 V | ~335 V |
-| **Vmp** — voltage at max power | Voltage while working | ~35 V | ~280 V |
-| **Isc** — short-circuit current | Current if the ends are shorted (the highest it gets) | ~18 A | ~18 A (same) |
-| **Imp** — current at max power | Current while working | ~17 A | ~17 A |
+| **Voc** — open-circuit voltage | Voltage with nothing connected (the highest it gets) | ~52–53 V | ~420 V |
+| **Vmp** — voltage at max power | Voltage while working | ~44 V | ~350 V |
+| **Isc** — short-circuit current | Current if the ends are shorted (the highest it gets) | ~14.5 A | ~14.5 A (same) |
+| **Imp** — current at max power | Current while working | ~14 A | ~14 A |
 
-**Temperature changes them.** Panels make *more voltage when cold* and less when hot (about −0.25 to −0.3 % per °C). A cool clear morning gives the highest voltage; that sets the inverter's maximum input voltage check. A hot noon gives the lowest; that must stay above the inverter's minimum MPPT voltage. Đà Nẵng rarely goes below ~15 °C, so the rear string stays well under 400 V, but the short front string (4 panels, ~140 V working, lower when hot) needs an inverter whose MPPT works below about 150 V.
+**Temperature changes them.** Panels make *more voltage when cold* and less when hot (about −0.25 to −0.3 % per °C). A cool clear morning gives the highest voltage; that sets the inverter's maximum input voltage check. A hot noon gives the lowest; that must stay above the inverter's minimum MPPT voltage. Đà Nẵng rarely goes below ~15 °C, so the rear string reaches about 430 V open-circuit at most: the inverter's maximum PV input voltage must be at least 500 V (550–600 V gives margin). The short front string (4 panels, ~175 V working, ~150 V when hot) needs an inverter whose MPPT works well below 150 V.
 
-**Current is the trap with big panels.** ~18 A per string is more than some older inverters accept per MPPT (some are limited to 13–16 A). When the inverter is chosen, check "max input current per MPPT ≥ panel Isc".
+**Check the current too.** ~14.5 A per string is more than some older inverters accept per MPPT (some are limited to 13 A), and other 600 Wp panels, wider and shorter than this one, give ~18 A. When the inverter is chosen, check "max input current per MPPT ≥ panel Isc".
 
 ## Shading and dirt
 

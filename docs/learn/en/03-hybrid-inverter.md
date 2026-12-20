@@ -70,7 +70,7 @@ That is why the heavy loads stay grid-only: the hob (P6), the oven (P5), the flo
 
 ## What to look for when choosing one (with the installer)
 
-- Two MPPTs, each accepting ≥ 18 A input current (lesson 02), with a lowest MPPT voltage below ~150 V for the future front string.
+- Two MPPTs, each accepting ≥ 16 A input current, and a maximum PV input voltage of at least 500 V (lesson 02). A lowest MPPT voltage well below 150 V keeps the future front string possible.
 - Rated for a 51.2 V LFP battery, and on the battery maker's compatibility list (so their BMS can talk).
 - Backup output ≥ the essentials' peak, and a short switch time.
 - Outdoor enclosure IP54/IP55 or better, coastal-grade finish (the terrace is sheltered but open to driven rain and salt air).

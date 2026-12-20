@@ -472,7 +472,10 @@ for i, y in enumerate((1.35, 4.64)):
 PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, ledger_y=(600, 4900),
           rear_beam_x=175, mid_x=2900, rafter_y=(700, 2500, 4300),
           pv_long=2278, pv_short=1134, pv_t=35, pv_wp=600, rows=2, cols=4, gap=20, margin=30,
-          column=120, main_beam=100, rafter=90, purlin=60, shaft_x0=4750, shaft_y1=500)
+          column=120, main_beam=100, rafter=90, purlin=60, shaft_x0=4750, shaft_y1=500,
+          floor_drains=((300, 4680), (300, 330)),
+          # typical for a 600 Wp module of this size (144 half cells); replace with the datasheet values
+          voc=52.5, vmp=44.0, isc=14.5, imp=13.7, voc_cold_factor=1.025)
 
 # 16 kWh LFP + hybrid inverter on the front terrace, grid-B corner: the shadiest outdoor spot (north of
 # the roof mass, walls to 12.2 on both sides; the B wall blocks the WNW afternoon sun), TD-T1 ~10 m away,
@@ -519,6 +522,31 @@ def pv_zr(X):
     return PV["ledger_top"] - (x_lf - X) * math.tan(math.radians(PV["pitch"]))
 
 
+def tube(name, pts, radius, material, layer, kind):
+    """Round tube along a polyline."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for i, p in enumerate(pts):
+        sp.points[i].co = (*p, 1.0)
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 2
+    cu.use_fill_caps = True
+    tmp = bpy.data.objects.new(name + "_curve", cu)
+    scene.collection.objects.link(tmp)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(cu)
+    ob = bpy.data.objects.new(name, me)
+    coll(layer).objects.link(ob)
+    me.materials.clear()
+    me.materials.append(MATS[material])
+    ob["layer"], ob["kind"] = layer, kind
+    return ob
+
+
 def build_sample_pv():
     C, D = "Solar", PV
     p = math.radians(D["pitch"])
@@ -559,6 +587,27 @@ def build_sample_pv():
     sloped_box("pv_strip_cover", u_pv1 + 10, Lr, notch_y, y_pv0 + arr_y, pd, pd + 30, "sheet", C, "pv_structure")
     sloped_box("pv_strip_cover_shaft_corner", u_pv1 + 10, notch_u, y_pv0, notch_y, pd, pd + 30, "sheet", C, "pv_structure")
 
+    # rain: capped module gaps, flashings at the high edge, a rear gutter and two downpipes
+    for c in range(1, D["cols"]):
+        y = y_pv0 + c * (D["pv_short"] + D["gap"]) - D["gap"] / 2
+        sloped_box(f"pv_gap_seal_{c}", D["margin"], u_pv1, y - 20, y + 20, w1 - 2, w1 + 4, "aluminium", C, "pv_structure")
+    for r in range(1, D["rows"]):
+        u = D["margin"] + r * (D["pv_long"] + D["gap"]) - D["gap"] / 2
+        sloped_box(f"pv_gap_seal_row_{r}", u - 20, u + 20, y_pv0, y_pv0 + arr_y, w1 - 2, w1 + 4, "aluminium", C, "pv_structure")
+    sloped_box("pv_flashing_cover_to_modules", u_pv1 - 25, u_pv1 + 60, y_pv0, y_pv0 + arr_y, w1, w1 + 4, "aluminium", C, "pv_structure")
+    rbox("pv_flashing_wall", x_lf, D["wall_x"], notch_y, y_pv0 + arr_y, pv_zr(x_lf) + pd + 20, pv_zr(x_lf) + pd + 40,
+         "aluminium", C, "pv_structure")
+    R = D["rear_x"]
+    gz = pv_zr(R) + w0 - 40
+    for k, (X0, X1, Z0, Z1) in enumerate(((R - 130, R - 110, gz - 110, gz), (R - 130, R + 40, gz - 110, gz - 90),
+                                          (R + 20, R + 40, gz - 110, gz))):
+        rbox(f"pv_gutter_rear_{k + 1}", X0, X1, 60, 4940, Z0, Z1, "aluminium", C, "pv_structure")
+    for i, (dx, dy) in enumerate(D["floor_drains"]):
+        tube(f"pv_downpipe_{i + 1}", [rt(R - 45, dy, gz - 110), rt(R - 45, dy, 1250), rt(dx - 150, dy, 1050),
+                                      rt(dx, dy, 1000), rt(dx, dy, 60)], 0.04, "aluminium", C, "pv_structure")
+    # switch-disconnector + surge arrester for the string, reachable from the terrace floor
+    box("pv_dc_isolator_spd_array_end", 6.20, 6.30, 4.45, 4.70, L3 + 1.72, L3 + 1.97, "sheet", C, kind="pv_structure")
+
     B, b = "Battery", BAT
     z0 = L3 + b["skid"]
     box("battery_skid", b["x"][0] + 0.03, b["x"][1] - 0.03, b["y"][0] + 0.03, b["y"][1] - 0.03, L3, z0, "aluminium", B, kind="pv_structure")
@@ -596,26 +645,7 @@ CABLES = []
 
 def cable(name, pts, radius, material, carries, spec, note, slack=0.10, layer="Cables"):
     """Tube along a polyline, plus a record of its length for house_data.json."""
-    cu = bpy.data.curves.new(name, "CURVE")
-    cu.dimensions = "3D"
-    sp = cu.splines.new("POLY")
-    sp.points.add(len(pts) - 1)
-    for i, p in enumerate(pts):
-        sp.points[i].co = (*p, 1.0)
-    cu.bevel_depth = radius
-    cu.bevel_resolution = 2
-    cu.use_fill_caps = True
-    tmp = bpy.data.objects.new(name + "_curve", cu)
-    scene.collection.objects.link(tmp)
-    dg = bpy.context.evaluated_depsgraph_get()
-    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
-    bpy.data.objects.remove(tmp)
-    bpy.data.curves.remove(cu)
-    ob = bpy.data.objects.new(name, me)
-    coll(layer).objects.link(ob)
-    me.materials.clear()
-    me.materials.append(MATS[material])
-    ob["layer"], ob["kind"] = layer, "cable"
+    ob = tube(name, pts, radius, material, layer, "cable")
     length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
     CABLES.append({"name": name, "layer": layer, "carries": carries, "spec": spec, "note": note,
                    "length_m": round(length, 1), "length_with_slack_m": round(length * (1 + slack), 1),
@@ -624,9 +654,16 @@ def cable(name, pts, radius, material, carries, spec, note, slack=0.10, layer="C
 
 
 inv_x0, inv_x1 = BAT["inverter_x"]
+STRING_VOC = N_PV_MODULES * PV["voc"]
+STRING_VOC_COLD = STRING_VOC * PV["voc_cold_factor"]
+STRING_VMP = N_PV_MODULES * PV["vmp"]
 inv_zb = BAT["inverter_z"][0]
 iso_top = BAT["inverter_z"][1] + 0.38
 TD = (13.75, 0.10)
+PV_DC_PTS = [(6.25, 4.60, L3 + 1.97), (6.25, 4.60, 10.62), (5.80, 4.72, 10.62), (5.80, 4.72, 12.30),
+             (6.20, 4.72, 12.30), (6.20, 4.65, 11.15), (13.55, 4.65, 11.15), (13.55, 4.65, 12.30),
+             (13.88, 4.72, 12.30), (13.88, 4.74, 10.90), ((inv_x0 + inv_x1) / 2, 4.74, 10.90),
+             ((inv_x0 + inv_x1) / 2, 4.74, iso_top)]
 cable("cable_service_meter_to_TD_T1",
       [(POLE["x"] - 0.26, 0.0, POLE["meter_z"] - 0.25), (POLE["x"] - 0.2, 0.0, -1.05), (20.0, 0.6, -1.05),
        (19.6, 0.6, -0.75), (14.4, 0.6, -0.75), (TD[0], TD[1], -0.75), (TD[0], TD[1], 1.25)],
@@ -641,20 +678,29 @@ cable("cable_ac_TD_T1_to_inverter",
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
       "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
-      "PE, shielded RS485 pair",
+      "10 mm2 PE (it also earths the PV steel; same size as the house's main earth cable), shielded RS485 pair",
       "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall "
       "face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white "
       "box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner "
       "between the flat timber-clad window wall and the white box side, under the porch soffit to the front "
       "wall, one core through the pier above door D1, and down inside to TD-T1")
 cable("cable_pv_dc_array_to_isolator",
-      [(5.50, 4.62, 10.85), (5.80, 4.72, 10.85), (5.80, 4.72, 12.30), (6.20, 4.72, 12.30), (6.20, 4.65, 11.15),
-       (13.55, 4.65, 11.15), (13.55, 4.65, 12.30), (13.88, 4.72, 12.30), (13.88, 4.74, 10.90),
-       ((inv_x0 + inv_x1) / 2, 4.74, 10.90), ((inv_x0 + inv_x1) / 2, 4.74, iso_top)],
-      0.018, "cable_dc", "PV string DC (+/-), 1 string of 8 modules, ~340 V / ~14 A",
-      "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed gland where it passes the polycarbonate edge",
-      "from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B "
-      "parapet (clear of the water-tank stand), over the front parapet, down the B wall to the DC isolator")
+      PV_DC_PTS, 0.018, "cable_dc",
+      f"PV string DC (+/-), 1 string of {N_PV_MODULES} modules, ~{STRING_VMP:.0f} V / ~{PV['imp']:.0f} A working, "
+      f"open-circuit ~{STRING_VOC:.0f} V (~{STRING_VOC_COLD:.0f} V on a cool morning)",
+      "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed glands through the strip cover and at "
+      "the polycarbonate edge; DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
+      "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof "
+      "overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), "
+      "over the front parapet, down the B wall to the DC isolator")
+cable("cable_pv_bonding_array_to_inverter",
+      [(6.15, 4.55, 10.70)] + [(x, y - 0.05, z) for x, y, z in PV_DC_PTS[2:]],
+      0.008, "cable_earth",
+      "equipotential bonding of the pergola steel and the module frames to the inverter's earth bar",
+      "1 x 6 mm2 Cu green/yellow clipped beside the DC conduit (the ME has no lightning rod system; 16 mm2 "
+      "if one is ever fitted); each module frame bonded with earthing clips or lugs, the steel at the ledger",
+      "from the pergola ledger along the PV string route to the earth bar at the inverter; from there the "
+      "10 mm2 PE in the feeder conduit takes it to TD-T1 and the existing yard earth rods; no new rods")
 cable("cable_battery_to_inverter",
       [(14.95, 4.55, 8.55), (14.95, 4.55, 8.65), (15.26, 4.62, 8.65), (15.26, 4.62, 8.20), (inv_x0, 4.62, 8.20)],
       0.02, "cable_battery", "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
@@ -663,8 +709,10 @@ cable("cable_battery_to_inverter",
 cable("cable_earth_TD_T1_to_rods",
       [(TD[0], TD[1], 1.25), (TD[0], TD[1], -0.65), (16.4, 0.8, -0.65), (19.4, 0.8, -0.65), (19.4, 4.2, -0.65),
        (16.4, 4.2, -0.65), (16.4, 0.8, -0.65)],
-      0.01, "cable_earth", "main earth: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
-      "16 mm2 Cu (size per electrician); ME: 4 rods D16, L = 2.4 m, R <= 4 ohm",
+      0.01, "cable_earth", "existing main earth, reused for the solar system: TD-T1 earth bar to the yard earth-rod ring "
+      "(the inverter PE rides in the AC conduit)",
+      "existing, per the ME quantities: 10 mm2 earth cable (cap tiep dia M10, 15 m), 4 copper-plated rods D16, "
+      "L = 2.4 m, R <= 4 ohm",
       "down inside wall A, buried under the porch to the rod ring in the front yard")
 
 # ================================================================= FRONT PV (future option, own layer)
@@ -723,6 +771,7 @@ def build_front_pv():
 
 
 FPV_Y0, FPV_WIDTH = build_front_pv()
+coll(FRONT_PV).hide_viewport = coll(FRONT_PV).hide_render = True  # far-future option: still exported, off by default
 cable("cable_pv_dc_front_array_to_isolator",
       [(FPV["x_rear"] + 0.10, 4.70, FPV["z_rear"] + 0.04), (14.10, 4.77, FPV["z_rear"] + 0.04), (14.10, 4.77, 10.80),
        (15.45, 4.77, 10.80), (15.45, 4.77, iso_top)],
@@ -836,7 +885,8 @@ def write_house_data():
              "note": "south-facing and open to the sun, except for the parapets and whatever stands on the neighbouring rear lot (unknown)"},
         ],
         "front_pv_option": {
-            "status": "future option (owner, Dec 2026); collection / viewer layer 'Solar Front', off by default",
+            "status": "far-future option (owner, Dec 2026); collection / viewer layer 'Solar Front', off by "
+                      "default in the viewer, hidden in house.blend and left out of the renders",
             "modules": f"{FPV['n']} x {FPV['wp']} Wp portrait ({FPV['long'] * 1000:.0f} x {FPV['short'] * 1000:.0f} mm) = "
                        f"{FPV['n'] * FPV['wp'] / 1000:.1f} kWp, pitched {FPV['pitch']:.0f} deg down to the rear (195 deg SSW)",
             "array_extent": {"x": [FPV["x_rear"], FPV["x_front"]], "y": [round(FPV_Y0, 3), round(FPV_Y0 + FPV_WIDTH, 3)],
@@ -860,7 +910,7 @@ def write_house_data():
             "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
             "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
             "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid "
-                        "+ wall-mounted hybrid inverter and isolators under a rain hood, on the front terrace in the grid-B corner "
+                        "+ wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner "
                         "(x 14.45-15.9, y 4.15-4.8, floor +7.48)"),
             "battery_why": ("the shadiest outdoor spot: north of the roof mass, side walls to 12.2 on both sides (the B wall blocks the "
                             "WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only "
@@ -871,10 +921,34 @@ def write_house_data():
             "battery_enclosure": ("sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side "
                                   "is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is "
                                   "salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra "
-                                  "cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable"),
+                                  "cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable. "
+                                  "Most single 16 kWh packs are indoor-rated: if no outdoor one is on offer, stand an "
+                                  "indoor pack in a ventilated IP55 outdoor cabinet (light colour, louvred) in the "
+                                  "same corner, or use stacked outdoor modules"),
             "battery_watch": ("carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: "
                               "engineer to confirm; keep the 0.1 m skid so terrace water never reaches it"),
-            "dc_route": "PV strings run ~20 m from the rear-terrace pergola over the roof to the front terrace",
+            "dc_route": "the PV string runs ~19 m from the rear-terrace pergola over the roof to the front terrace",
+            "string_electrical": (
+                f"typical values for a {PV['pv_wp']} Wp module of this size (replace with the datasheet): Voc ~{PV['voc']} V, "
+                f"Vmp ~{PV['vmp']:.0f} V, Isc ~{PV['isc']} A, Imp ~{PV['imp']} A. String of {N_PV_MODULES}: Vmp ~{STRING_VMP:.0f} V, "
+                f"Voc ~{STRING_VOC:.0f} V, ~{STRING_VOC_COLD:.0f} V at 15 C. The inverter needs a PV input limit of at least "
+                "500 V (550-600 V gives margin) and at least 16 A per MPPT"),
+            "rain": ("capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and "
+                     "to the wall, a rear gutter under the low edge (x 0.87-1.04) and two downpipes over the rear "
+                     "parapet into the terrace floor drains at x 1.45, y 0.33 / 4.68. It sheds rain; the sides are "
+                     "open, so wind-driven rain still reaches the terrace. Gutter size and the drain capacity TBC"),
+            "maintenance_access": (
+                "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main "
+                "roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and "
+                "1.4 m below the parapet top); the installer adds a hose tap on the roof and a fall-arrest anchor in "
+                "the RC roof edge. Module swaps need a scaffold tower on the terrace (2.3-3.3 m clear underneath); "
+                "the gutter is cleared from the terrace side"),
+            "wind_uplift_screening": (
+                "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon "
+                "zone -> net uplift roughly 40-80 kN (4-8 t) against ~8 kN of steel and modules. The five column "
+                "bases and the wall ledger must be designed as tension anchors into RC beams and columns (never "
+                "brick or the parapet), with the terrace waterproofing made good; module clamps and rails to the "
+                "maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel"),
             "status": "concept only; steel sizes are trial sizes and not checked for this scheme",
         },
         "battery_location": {"name": "front_terrace_grid_B_corner", "bbox": {"x": [14.45, 15.9], "y": [4.15, 4.8], "z": [7.48, 9.3]}},
@@ -892,6 +966,22 @@ def write_house_data():
             "main_switchboard": "TD-T1 on the grid-A wall of the living room, ~0.4 m inside the front wall, mounted at H=1.5 m",
             "grid_supply": "street cable enters from x=20 along the grid-A side of the front yard",
             "earthing": "4 earth rods (D16, L=2.4 m, R<=4 ohm) in the front yard near x 16.4 / 19.4, y 0.8 / 4.2",
+            "existing_earthing": {
+                "source": "ME sheets E 01 (rod ring), E 11 (single-line diagrams) and the electrical quantities table",
+                "electrode": "ring of 4 copper-plated rods D16 x 2.4 m in the front yard, target R <= 4 ohm, joined to "
+                             "TD-T1's earth bar by a 10 mm2 earth cable (15 m in the quantities)",
+                "reuse_for_solar": "yes: the solar system uses this electrode and TD-T1's earth bar; no new rods. The "
+                                   "inverter, battery, PV frames and pergola steel reach it through a new 10 mm2 PE in "
+                                   "the feeder conduit",
+                "not_reusable": "the floor-3 board's earth: feeder P2 has only a 2.5 mm2 earth wire, too small for the "
+                                "inverter and the PV steel, so they do not earth through TD-T3",
+                "circuits_drawn_without_earth_wire": ["P3 living-room sockets", "P9 living + kitchen lighting",
+                                                      "P11 low-voltage"],
+                "rcd_as_drawn": "only P6 (hob) has a 30 mA RCBO",
+                "lightning_rod_system": "none in the ME set",
+                "check_on_site": "measure the electrode (<= 4 ohm) and the continuity from TD-T1's earth bar to the rods "
+                                 "before relying on it; confirm what was really built, since these are design drawings",
+            },
             "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)",
             "evn_pole": (f"on the sidewalk in line with wall A, 3.5 m out from the gate (x {POLE['x']}, y {POLE['y']}); "
                          f"EVN meter on the pole ~6 m above the ground (z {POLE['meter_z']:.2f}) (owner, Dec 2026)"),
@@ -912,6 +1002,17 @@ def write_house_data():
                 "grid_only_circuits": ["P1 floor 2 (bedroom ACs, water heater)", "P5 oven", "P6 hob",
                                        "P7 / P8 bedroom 1 + its AC", "P10 pump (roof tank gravity-feeds in outages)"],
                 "backup_estimate": "essentials ~0.5-1 kW average -> 16 kWh lasts ~15-25 h with no sun",
+                "protection": {
+                    "pv_dc": "switch-disconnector + type 2 DC surge arrester at the array end (pv_dc_isolator_spd_array_end, "
+                             "floor-3 back wall, 1.8 m above the terrace) and again in the isolator box above the inverter",
+                    "ac": "type 2 AC surge arrester at TD-T1 and at the inverter's AC isolator (the feeder is longer than 10 m)",
+                    "bonding": "pergola steel and every module frame bonded to the inverter earth bar "
+                               "(cable_pv_bonding_array_to_inverter); 10 mm2 PE in the feeder conduit to TD-T1 and the existing earth rods",
+                    "backup_circuits": "30 mA RCDs on the essentials panel that still trip in backup mode (P3, P9 and P11 are drawn "
+                                       "without an earth wire, so the RCD is their only shock protection); neutral-earth "
+                                       "link in backup mode set up as the inverter manual says",
+                    "note": "for the licensed electrician to confirm",
+                },
                 "breaking_costs_vnd_million": {
                     "core through the front-wall pier + patch": [0.2, 0.4],
                     "facade conduit installed (mostly hidden in the corner by the white box), clips, paint touch-up": [1.5, 2.5],

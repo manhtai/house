@@ -17,7 +17,7 @@ flowchart LR
 
 | Khái niệm | Hình ảnh ống nước | Đơn vị | Trong ngôi nhà này |
 |---|---|---|---|
-| **Điện áp (voltage)** | Áp lực đẩy nước đi | vôn (V) | Nguồn EVN: 230 V AC. Pin lưu trữ: 51.2 V DC. Chuỗi pin phía sau: khoảng 280 V DC khi đang phát. |
+| **Điện áp (voltage)** | Áp lực đẩy nước đi | vôn (V) | Nguồn EVN: 230 V AC. Pin lưu trữ: 51.2 V DC. Chuỗi pin phía sau: khoảng 350 V DC khi đang phát. |
 | **Dòng điện (current)** | Lượng nước chảy qua | ampe (A) | Aptomat tổng của TĐ-T1 nhảy khi vượt 50 A. |
 | **Công suất (power)** | Áp lực × lưu lượng: hệ thống đang làm việc mạnh cỡ nào ngay lúc này | oát (W), kilô-oát (kW = 1000 W) | 230 V × 50 A ≈ **11.5 kW**, mức tối đa nhà có thể lấy từ EVN. |
 | **Điện năng (energy)** | Tổng lượng nước đã chảy qua theo thời gian | kilô-oát giờ (kWh) | Pin chứa được **16 kWh**. Hóa đơn EVN tính theo kWh ("số điện"). |
@@ -41,7 +41,7 @@ Dòng điện làm dây nóng lên. Dòng quá lớn so với cỡ dây thì l�
 > - Dây cấp nguồn EVN vào TĐ-T1: 2 × 10 mm², bảo vệ bằng aptomat tổng 50 A.
 > - Từ TĐ-T1 lên tủ điện tầng 2 và tầng 3 (TĐ-T2, TĐ-T3): 2 × 6 mm², aptomat 32 A.
 > - Tuyến dây mới từ TĐ-T1 lên biến tần (15.3 m, đi trên mặt tiền): 2 × 16 mm² cho nguồn lưới vào, thêm 2 × 16 mm² cho ngõ ra dự phòng, cộng một dây tiếp địa.
-> - Chuỗi pin về biến tần: 2 × 6 mm² dây chuyên dụng cho điện mặt trời (PV1-F), dài 17 m.
+> - Chuỗi pin về biến tần: 2 × 6 mm² dây chuyên dụng cho điện mặt trời (PV1-F), dài 18.5 m.
 
 Dây dài còn bị mất một phần điện áp trên đường đi ("sụt áp", voltage drop), đó cũng là lý do tuyến dây lên biến tần được chọn cỡ dư.
 

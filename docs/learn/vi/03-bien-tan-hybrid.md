@@ -70,7 +70,7 @@ Biến tần nào cũng có giới hạn công suất ngõ ra dự phòng (ví d
 
 ## Những điểm cần xem khi chọn biến tần (cùng bên lắp đặt)
 
-- Hai MPPT, mỗi MPPT nhận dòng vào ≥ 18 A (bài 02), điện áp MPPT thấp nhất dưới khoảng 150 V để dùng cho chuỗi phía trước sau này.
+- Hai MPPT, mỗi MPPT nhận dòng vào ≥ 16 A, và điện áp vào tối đa phía tấm pin từ 500 V trở lên (bài 02). Điện áp MPPT thấp nhất nên thấp hơn hẳn 150 V để sau này còn lắp được chuỗi phía trước.
 - Hỗ trợ pin LFP 51.2 V, và có trong danh sách tương thích của hãng pin (để BMS của pin giao tiếp được).
 - Công suất ngõ ra dự phòng ≥ mức đỉnh của các mạch ưu tiên, và thời gian chuyển mạch ngắn.
 - Vỏ dùng ngoài trời đạt IP54/IP55 trở lên, lớp sơn phủ chịu môi trường ven biển (sân thượng có mái che nhưng vẫn hở với mưa tạt và không khí mặn).

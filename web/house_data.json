@@ -138,7 +138,7 @@
     }
   ],
   "front_pv_option": {
-    "status": "future option (owner, Dec 2026); collection / viewer layer 'Solar Front', off by default",
+    "status": "far-future option (owner, Dec 2026); collection / viewer layer 'Solar Front', off by default in the viewer, hidden in house.blend and left out of the renders",
     "modules": "4 x 600 Wp portrait (2278 x 1134 mm) = 2.4 kWp, pitched 10 deg down to the rear (195 deg SSW)",
     "array_extent": {
       "x": [
@@ -167,12 +167,16 @@
     "pitch_deg": 10.0,
     "faces_bearing_deg": 195,
     "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
-    "battery": "16 kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid + wall-mounted hybrid inverter and isolators under a rain hood, on the front terrace in the grid-B corner (x 14.45-15.9, y 4.15-4.8, floor +7.48)",
+    "battery": "16 kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, modular, model TBC) on a skid + wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner (x 14.45-15.9, y 4.15-4.8, floor +7.48)",
     "battery_why": "the shadiest outdoor spot: north of the roof mass, side walls to 12.2 on both sides (the B wall blocks the WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the altar-room door swing, the B-wall rainwater downpipes and the floor drain; behind grid 1",
     "battery_fixing": "battery is floor-standing on a skid (no wall anchors); the inverter's anchors avoid the concealed rainwater downpipe at x ~15.03 in the B wall: locate pipes with the ME drawing and a detector before drilling",
-    "battery_enclosure": "sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable",
+    "battery_enclosure": "sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is salty and humid near the sea. Use an outdoor-rated unit, at least IP54/IP55 (IP65 if little extra cost), coastal-grade (C4/C5) finish; indoor-only IP20/IP21 units are not suitable. Most single 16 kWh packs are indoor-rated: if no outdoor one is on offer, stand an indoor pack in a ventilated IP55 outdoor cabinet (light colour, louvred) in the same corner, or use stacked outdoor modules",
     "battery_watch": "carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: engineer to confirm; keep the 0.1 m skid so terrace water never reaches it",
-    "dc_route": "PV strings run ~20 m from the rear-terrace pergola over the roof to the front terrace",
+    "dc_route": "the PV string runs ~19 m from the rear-terrace pergola over the roof to the front terrace",
+    "string_electrical": "typical values for a 600 Wp module of this size (replace with the datasheet): Voc ~52.5 V, Vmp ~44 V, Isc ~14.5 A, Imp ~13.7 A. String of 8: Vmp ~352 V, Voc ~420 V, ~430 V at 15 C. The inverter needs a PV input limit of at least 500 V (550-600 V gives margin) and at least 16 A per MPPT",
+    "rain": "capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and to the wall, a rear gutter under the low edge (x 0.87-1.04) and two downpipes over the rear parapet into the terrace floor drains at x 1.45, y 0.33 / 4.68. It sheds rain; the sides are open, so wind-driven rain still reaches the terrace. Gutter size and the drain capacity TBC",
+    "maintenance_access": "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and 1.4 m below the parapet top); the installer adds a hose tap on the roof and a fall-arrest anchor in the RC roof edge. Module swaps need a scaffold tower on the terrace (2.3-3.3 m clear underneath); the gutter is cleared from the terrace side",
+    "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~8 kN of steel and modules. The five column bases and the wall ledger must be designed as tension anchors into RC beams and columns (never brick or the parapet), with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
     "status": "concept only; steel sizes are trial sizes and not checked for this scheme"
   },
   "battery_location": {
@@ -270,6 +274,20 @@
     "main_switchboard": "TD-T1 on the grid-A wall of the living room, ~0.4 m inside the front wall, mounted at H=1.5 m",
     "grid_supply": "street cable enters from x=20 along the grid-A side of the front yard",
     "earthing": "4 earth rods (D16, L=2.4 m, R<=4 ohm) in the front yard near x 16.4 / 19.4, y 0.8 / 4.2",
+    "existing_earthing": {
+      "source": "ME sheets E 01 (rod ring), E 11 (single-line diagrams) and the electrical quantities table",
+      "electrode": "ring of 4 copper-plated rods D16 x 2.4 m in the front yard, target R <= 4 ohm, joined to TD-T1's earth bar by a 10 mm2 earth cable (15 m in the quantities)",
+      "reuse_for_solar": "yes: the solar system uses this electrode and TD-T1's earth bar; no new rods. The inverter, battery, PV frames and pergola steel reach it through a new 10 mm2 PE in the feeder conduit",
+      "not_reusable": "the floor-3 board's earth: feeder P2 has only a 2.5 mm2 earth wire, too small for the inverter and the PV steel, so they do not earth through TD-T3",
+      "circuits_drawn_without_earth_wire": [
+        "P3 living-room sockets",
+        "P9 living + kitchen lighting",
+        "P11 low-voltage"
+      ],
+      "rcd_as_drawn": "only P6 (hob) has a 30 mA RCBO",
+      "lightning_rod_system": "none in the ME set",
+      "check_on_site": "measure the electrode (<= 4 ohm) and the continuity from TD-T1's earth bar to the rods before relying on it; confirm what was really built, since these are design drawings"
+    },
     "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)",
     "evn_pole": "on the sidewalk in line with wall A, 3.5 m out from the gate (x 23.5, y 0.0); EVN meter on the pole ~6 m above the ground (z 5.55) (owner, Dec 2026)",
     "proposed_topology": "pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> backup-loads panel next to TD-T1 via a manual bypass / changeover switch; heavy loads (hob, water heaters) stay on the grid side; zero export until EVN approves",
@@ -292,6 +310,13 @@
         "P10 pump (roof tank gravity-feeds in outages)"
       ],
       "backup_estimate": "essentials ~0.5-1 kW average -> 16 kWh lasts ~15-25 h with no sun",
+      "protection": {
+        "pv_dc": "switch-disconnector + type 2 DC surge arrester at the array end (pv_dc_isolator_spd_array_end, floor-3 back wall, 1.8 m above the terrace) and again in the isolator box above the inverter",
+        "ac": "type 2 AC surge arrester at TD-T1 and at the inverter's AC isolator (the feeder is longer than 10 m)",
+        "bonding": "pergola steel and every module frame bonded to the inverter earth bar (cable_pv_bonding_array_to_inverter); 10 mm2 PE in the feeder conduit to TD-T1 and the existing earth rods",
+        "backup_circuits": "30 mA RCDs on the essentials panel that still trip in backup mode (P3, P9 and P11 are drawn without an earth wire, so the RCD is their only shock protection); neutral-earth link in backup mode set up as the inverter manual says",
+        "note": "for the licensed electrician to confirm"
+      },
       "breaking_costs_vnd_million": {
         "core through the front-wall pier + patch": [
           0.2,
@@ -366,7 +391,7 @@
       "name": "cable_ac_TD_T1_to_inverter",
       "layer": "Cables",
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> essentials panel / bypass) + PE + RS485 smart-meter link",
-      "spec": "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, PE, shielded RS485 pair",
+      "spec": "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, 10 mm2 PE (it also earths the PV steel; same size as the house's main earth cable), shielded RS485 pair",
       "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the inverter along the B wall face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner between the flat timber-clad window wall and the white box side, under the porch soffit to the front wall, one core through the pier above door D1, and down inside to TD-T1",
       "length_m": 15.3,
       "length_with_slack_m": 16.8,
@@ -441,21 +466,26 @@
     {
       "name": "cable_pv_dc_array_to_isolator",
       "layer": "Cables",
-      "carries": "PV string DC (+/-), 1 string of 8 modules, ~340 V / ~14 A",
-      "spec": "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed gland where it passes the polycarbonate edge",
-      "note": "from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, down the B wall to the DC isolator",
-      "length_m": 17.0,
-      "length_with_slack_m": 18.7,
+      "carries": "PV string DC (+/-), 1 string of 8 modules, ~352 V / ~14 A working, open-circuit ~420 V (~430 V on a cool morning)",
+      "spec": "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; sealed glands through the strip cover and at the polycarbonate edge; DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
+      "note": "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, down the B wall to the DC isolator",
+      "length_m": 18.5,
+      "length_with_slack_m": 20.4,
       "points": [
         [
-          5.5,
-          4.62,
-          10.85
+          6.25,
+          4.6,
+          9.47
+        ],
+        [
+          6.25,
+          4.6,
+          10.62
         ],
         [
           5.8,
           4.72,
-          10.85
+          10.62
         ],
         [
           5.8,
@@ -505,6 +535,72 @@
       ]
     },
     {
+      "name": "cable_pv_bonding_array_to_inverter",
+      "layer": "Cables",
+      "carries": "equipotential bonding of the pergola steel and the module frames to the inverter's earth bar",
+      "spec": "1 x 6 mm2 Cu green/yellow clipped beside the DC conduit (the ME has no lightning rod system; 16 mm2 if one is ever fitted); each module frame bonded with earthing clips or lugs, the steel at the ledger",
+      "note": "from the pergola ledger along the PV string route to the earth bar at the inverter; from there the 10 mm2 PE in the feeder conduit takes it to TD-T1 and the existing yard earth rods; no new rods",
+      "length_m": 17.3,
+      "length_with_slack_m": 19.0,
+      "points": [
+        [
+          6.15,
+          4.55,
+          10.7
+        ],
+        [
+          5.8,
+          4.67,
+          10.62
+        ],
+        [
+          5.8,
+          4.67,
+          12.3
+        ],
+        [
+          6.2,
+          4.67,
+          12.3
+        ],
+        [
+          6.2,
+          4.6,
+          11.15
+        ],
+        [
+          13.55,
+          4.6,
+          11.15
+        ],
+        [
+          13.55,
+          4.6,
+          12.3
+        ],
+        [
+          13.88,
+          4.67,
+          12.3
+        ],
+        [
+          13.88,
+          4.69,
+          10.9
+        ],
+        [
+          15.54,
+          4.69,
+          10.9
+        ],
+        [
+          15.54,
+          4.69,
+          9.13
+        ]
+      ]
+    },
+    {
       "name": "cable_battery_to_inverter",
       "layer": "Cables",
       "carries": "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
@@ -543,8 +639,8 @@
     {
       "name": "cable_earth_TD_T1_to_rods",
       "layer": "Cables",
-      "carries": "main earth: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
-      "spec": "16 mm2 Cu (size per electrician); ME: 4 rods D16, L = 2.4 m, R <= 4 ohm",
+      "carries": "existing main earth, reused for the solar system: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
+      "spec": "existing, per the ME quantities: 10 mm2 earth cable (cap tiep dia M10, 15 m), 4 copper-plated rods D16, L = 2.4 m, R <= 4 ohm",
       "note": "down inside wall A, buried under the porch to the rod ring in the front yard",
       "length_m": 17.4,
       "length_with_slack_m": 19.2,
@@ -2389,6 +2485,234 @@
         "z": [
           10.784,
           10.867
+        ]
+      }
+    },
+    {
+      "name": "pv_gap_seal_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          5.518
+        ],
+        "y": [
+          1.326,
+          1.366
+        ],
+        "z": [
+          10.03,
+          10.83
+        ]
+      }
+    },
+    {
+      "name": "pv_gap_seal_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          5.518
+        ],
+        "y": [
+          2.48,
+          2.52
+        ],
+        "z": [
+          10.03,
+          10.83
+        ]
+      }
+    },
+    {
+      "name": "pv_gap_seal_3",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.011,
+          5.518
+        ],
+        "y": [
+          3.634,
+          3.674
+        ],
+        "z": [
+          10.03,
+          10.83
+        ]
+      }
+    },
+    {
+      "name": "pv_gap_seal_row_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          3.244,
+          3.285
+        ],
+        "y": [
+          0.202,
+          4.798
+        ],
+        "z": [
+          10.424,
+          10.436
+        ]
+      }
+    },
+    {
+      "name": "pv_flashing_cover_to_modules",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.492,
+          5.577
+        ],
+        "y": [
+          0.202,
+          4.798
+        ],
+        "z": [
+          10.822,
+          10.841
+        ]
+      }
+    },
+    {
+      "name": "pv_flashing_wall",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          6.2,
+          6.3
+        ],
+        "y": [
+          0.55,
+          4.798
+        ],
+        "z": [
+          10.92,
+          10.94
+        ]
+      }
+    },
+    {
+      "name": "pv_gutter_rear_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          0.87,
+          0.89
+        ],
+        "y": [
+          0.06,
+          4.94
+        ],
+        "z": [
+          9.843,
+          9.953
+        ]
+      }
+    },
+    {
+      "name": "pv_gutter_rear_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          0.87,
+          1.04
+        ],
+        "y": [
+          0.06,
+          4.94
+        ],
+        "z": [
+          9.843,
+          9.863
+        ]
+      }
+    },
+    {
+      "name": "pv_gutter_rear_3",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.02,
+          1.04
+        ],
+        "y": [
+          0.06,
+          4.94
+        ],
+        "z": [
+          9.843,
+          9.953
+        ]
+      }
+    },
+    {
+      "name": "pv_downpipe_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          0.915,
+          1.49
+        ],
+        "y": [
+          4.64,
+          4.72
+        ],
+        "z": [
+          7.54,
+          9.843
+        ]
+      }
+    },
+    {
+      "name": "pv_downpipe_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          0.915,
+          1.49
+        ],
+        "y": [
+          0.29,
+          0.37
+        ],
+        "z": [
+          7.54,
+          9.843
+        ]
+      }
+    },
+    {
+      "name": "pv_dc_isolator_spd_array_end",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          6.2,
+          6.3
+        ],
+        "y": [
+          4.45,
+          4.7
+        ],
+        "z": [
+          9.22,
+          9.47
         ]
       }
     },

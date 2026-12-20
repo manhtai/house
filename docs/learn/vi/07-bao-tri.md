@@ -22,7 +22,7 @@ flowchart LR
 - **Sân thượng:** không có nước đọng gần đế kê pin; mái polycarbonate phía trên còn nguyên vẹn.
 - **Ống luồn dây và cáp:** ống trên mặt tiền không bị nứt, cáp không bị võng tuột khỏi kẹp, vỏ cách điện không bị gặm (chuột).
 - **Cầu dao cách ly và SPD:** cần gạt ở vị trí bình thường, ô cửa sổ SPD màu xanh (không đỏ).
-- **Tấm pin** (nhìn từ sân thượng sau và sân thượng trước): kính không nứt, không có nhiều phân chim, không có lá cây kẹt dọc mép thấp.
+- **Tấm pin** (nhìn từ sân thượng sau và sân thượng trước): kính không nứt, không có nhiều phân chim, không có lá cây kẹt dọc mép thấp hoặc trong máng xối phía sau, và khi mưa hai ống thoát nước chảy thông.
 
 ## 3–6 tháng một lần: vệ sinh tấm pin
 
@@ -32,7 +32,8 @@ flowchart LR
 | **Khi nào** | Sáng sớm hoặc chiều muộn, khi mặt kính còn mát (nước lạnh tạt lên kính nóng có thể làm nứt kính). Làm thường xuyên hơn vào mùa khô và sau khi gần đó có làm đường bụi bặm. |
 | **Vì sao** | Bụi và lớp màng muối làm giảm 5–15 % sản lượng; phân chim gây điểm nóng. Độ nghiêng 10° không đủ để mưa rửa sạch. |
 | **Kết quả đạt** | Sau khi vệ sinh, sản lượng kWh của một ngày trời quang trở lại ngang với những ngày tương tự trước đó. |
-| **An toàn** | Dàn pin sau nằm phía trên giếng trời; dàn pin trước (làm sau) cao ~12.4 m so với sàn nhà, lại sát mép hở. Người vệ sinh phải đeo dây an toàn và không được giẫm lên tấm pin. |
+| **Cách làm ở nhà mình** | Dàn pin sau không có lối đi. Người vệ sinh đứng trên mái chính, sau tường chắn mái cao 1.1 m phía sau, và rửa xuôi theo chiều dốc bằng cây chổi cấp nước dài khoảng 6 m, lấy nước từ vòi trên mái. Máng xối được dọn từ sân thượng sau. |
+| **An toàn** | Dàn pin sau nằm phía trên giếng trời; dàn pin trước (làm sau) cao ~12.4 m so với sàn nhà, lại sát mép hở. Không ai được giẫm lên tấm pin. Ai phải với người ra ngoài hoặc trèo qua tường chắn mái thì phải đeo dây an toàn móc vào điểm neo ở mép mái. |
 
 ## Hằng năm: thợ điện kiểm tra
 

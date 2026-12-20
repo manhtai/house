@@ -21,7 +21,7 @@ flowchart TD
     DCISO["DC isolator(s)<br/>+ DC SPD"] --> INV
     BAT["16 kWh LFP<br/>+ battery breaker"] <--> INV
   end
-  PV["Rear string 4.8 kWp<br/>(front 2.4 kWp later)"] -->|"2 × 6 mm² PV1-F, 17 m"| DCISO
+  PV["Rear string 4.8 kWp<br/>(front 2.4 kWp later)"] -->|"2 × 6 mm² PV1-F, 18.5 m"| DCISO
   INV -->|"backup out, 2 × 16 mm²<br/>same conduit"| BYP["Bypass / changeover switch<br/>INVERTER · OFF · GRID"]
   BYP --> ESS["Essentials panel<br/>P2 floor 3 · P3 living sockets · P4 fridge<br/>P9 living + kitchen lights · P11 wifi, cameras"]
   CT["CT"] -.-> INV
@@ -30,9 +30,11 @@ flowchart TD
 
 Grid-in and backup-out run in **one** painted PVC conduit down the front facade, together with the earth wire and the smart meter's data cable. Inside the conduit they are two separate circuits.
 
+**Earthing: the house's own is reused.** The house already has a ring of 4 earth rods in the front yard, joined to TĐ-T1's earth bar by a 10 mm² cable. The solar system adds no rods: a new 10 mm² earth wire in the facade conduit carries the inverter, the battery, the panel frames and the pergola steel down to that earth bar. The floor-3 board's earth wire is only 2.5 mm², too thin for this job, so it is not used. Before the system is switched on, the electrician measures the rods (≤ 4 Ω) and checks that TĐ-T1's earth bar really connects to them.
+
 **The AC isolator.** The concept route in the 3D model draws the feeder straight from the inverter's side, past the isolator box above it. In the real installation the feeder must go **through** the AC isolator first, so the inverter can be cut off on the terrace. Check this at handover.
 
-**Surge protection (SPD, chống sét lan truyền).** It is not drawn in the model or the ME drawings, but you should have it: a DC SPD in the PV isolator box (the panels sit high and exposed, and Đà Nẵng has many thunderstorms), and an AC SPD at TĐ-T1 or in the inverter's AC box. Each SPD has a small window that turns red when it has done its job and needs replacing (lesson 07).
+**Surge protection (SPD, chống sét lan truyền).** The panels sit high and exposed, and Đà Nẵng has many thunderstorms, so the plan has four: a DC SPD at each end of the long panel cable (one in the switch box on the rear-terrace back wall, `pv_dc_isolator_spd_array_end`, and one in the isolator box above the inverter), and an AC SPD at TĐ-T1 and at the inverter's AC isolator. That switch box on the rear terrace also lets you switch the panel string off at the array. A green-and-yellow bonding wire (`cable_pv_bonding_array_to_inverter`) earths the pergola steel and every panel frame. Each SPD has a small window that turns red when it has done its job and needs replacing (lesson 07).
 
 ## What is backed up and what is not
 

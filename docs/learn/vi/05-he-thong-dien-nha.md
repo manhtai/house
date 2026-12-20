@@ -21,7 +21,7 @@ flowchart TD
     DCISO["Cầu dao cách ly DC<br/>+ SPD DC"] --> INV
     BAT["Pin LFP 16 kWh<br/>+ CB pin"] <--> INV
   end
-  PV["Chuỗi pin sau 4.8 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 6 mm² PV1-F, 17 m"| DCISO
+  PV["Chuỗi pin sau 4.8 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 6 mm² PV1-F, 18.5 m"| DCISO
   INV -->|"ngõ ra dự phòng, 2 × 16 mm²<br/>chung ống luồn dây"| BYP["Công tắc chuyển nguồn (bypass)<br/>INVERTER · OFF · GRID"]
   BYP --> ESS["Tủ tải ưu tiên<br/>P2 tầng 3 · P3 ổ cắm phòng khách · P4 tủ lạnh<br/>P9 đèn phòng khách + bếp · P11 wifi, camera"]
   CT["CT"] -.-> INV
@@ -30,9 +30,11 @@ flowchart TD
 
 Dây lưới vào và dây dự phòng ra đi chung **một** ống luồn dây PVC sơn màu chạy dọc mặt tiền, cùng với dây tiếp địa và cáp dữ liệu của đồng hồ thông minh. Trong ống, đó vẫn là hai mạch riêng biệt.
 
+**Tiếp địa: dùng lại hệ thống sẵn có của nhà.** Nhà đã có một vòng 4 cọc tiếp địa ở sân trước, nối về thanh tiếp địa của TĐ-T1 bằng cáp 10 mm². Hệ thống điện mặt trời không cần đóng thêm cọc: một dây tiếp địa 10 mm² mới, đi chung trong ống trên mặt tiền, nối biến tần, pin lưu trữ, khung tấm pin và khung thép pergola về thanh tiếp địa đó. Dây tiếp địa của tủ điện tầng 3 chỉ 2.5 mm², quá nhỏ cho việc này nên không dùng. Trước khi đóng điện, thợ điện đo điện trở cọc (≤ 4 Ω) và kiểm tra thanh tiếp địa của TĐ-T1 có thật sự thông với các cọc.
+
 **Cầu dao cách ly AC.** Tuyến cáp vẽ trong mô hình 3D chỉ là phương án sơ bộ: cáp đi thẳng ra từ hông biến tần, ngang qua hộp cầu dao cách ly phía trên. Khi lắp thực tế, cáp bắt buộc phải đi **qua** cầu dao cách ly AC trước, để có thể ngắt biến tần ngay tại sân thượng. Nhớ kiểm tra điểm này lúc bàn giao.
 
-**Chống sét lan truyền (surge protective device, SPD).** Mô hình và bản vẽ ME đều chưa thể hiện, nhưng nhà mình nên có: một SPD DC trong hộp cầu dao cách ly phía tấm pin (tấm pin đặt cao, lộ thiên, mà Đà Nẵng lại nhiều giông sét), và một SPD AC tại TĐ-T1 hoặc trong hộp AC của biến tần. Mỗi SPD có một ô cửa sổ nhỏ, chuyển sang màu đỏ khi nó đã cắt sét xong và cần thay (bài 07).
+**Chống sét lan truyền (surge protective device, SPD).** Tấm pin đặt cao, lộ thiên, mà Đà Nẵng lại nhiều giông sét, nên phương án có bốn cái: một SPD DC ở mỗi đầu của đoạn cáp dài từ tấm pin (một cái trong hộp cầu dao trên tường sau của sân thượng sau, `pv_dc_isolator_spd_array_end`, và một cái trong hộp cầu dao cách ly phía trên biến tần), cùng một SPD AC tại TĐ-T1 và một tại cầu dao cách ly AC của biến tần. Hộp cầu dao ở sân thượng sau cũng cho phép cắt chuỗi pin ngay tại dàn pin. Một dây nối đất vàng-xanh (`cable_pv_bonding_array_to_inverter`) nối đất khung thép pergola và khung của từng tấm pin. Mỗi SPD có một ô cửa sổ nhỏ, chuyển sang màu đỏ khi nó đã cắt sét xong và cần thay (bài 07).
 
 ## Mạch nào có điện dự phòng, mạch nào không
 

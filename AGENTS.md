@@ -114,7 +114,12 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - Main switchboard **TĐ-T1** (`main_switchboard_TD_T1`): on the grid-A wall of the living room, about 0.4 m inside the front wall, x ≈ 13.75, mounted at H = 1.5 m. Its main is an MCB-2P 50 A (sheet E 11).
 - Sub-boards **TĐ-T2** (floor 2, H 1.5) and **TĐ-T3** (floor 3, H 1.4) (`sub_board_TD_T2/T3`): stacked at the front face of the stair core (grid 2, x ≈ 10.6, y ≈ 1.9). Each is fed from TĐ-T1 on a 32 A MCB with CV 2 × 6 mm². This stack is the ME's electrical riser.
 - Grid supply: comes in from the street (x = 20) along the A side of the front yard.
-- Earthing: 4 rods in the front yard, near x 16.4 / 19.4, y 0.8 / 4.2.
+- Earthing (existing, and reused for the solar system; `electrical.existing_earthing`):
+  - A ring of 4 copper-plated rods (D16, 2.4 m, target ≤ 4 Ω) in the front yard, near x 16.4 / 19.4, y 0.8 / 4.2, joined to TĐ-T1's earth bar by a 10 mm² cable.
+  - The solar system adds no rods. The inverter, battery, PV frames and pergola steel reach TĐ-T1's earth bar through a new 10 mm² PE in the feeder conduit.
+  - The floor-3 board's earth can't be used: its feeder (P2) has only a 2.5 mm² earth wire.
+  - As drawn, circuits P3, P9 and P11 have no earth wire, only P6 has a 30 mA RCBO, and there is no lightning rod system.
+  - Measure the electrode and its continuity to TĐ-T1 on site before relying on it; these are design drawings, not as-built.
 - Roof: two spare power points (`power_point_*`), for a booster pump and for water treatment.
 - AC outdoor unit (`ac_outdoor_unit`), 9000 BTU, in the rear light well, x ≈ 0.9.
   The ME drawings also show one on each floor-3 terrace, but **the owner confirmed they are not there** (Dec 2026), so they are not modelled.
@@ -131,7 +136,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - **Why not the A-side corner of the same terrace:** the ME sheets put the terrace water tap there (vòi nước, H=600, x ≈ 14.85), along with the cold, hot and roof-tank water risers, two drain stacks, and a drain line along the wall. That is no place for an inverter.
 - **Clearances:** the set stays clear of the altar-room door swing, the floor drain at x ≈ 16.04, and the concealed rainwater downpipe at x ≈ 15.03 in the B wall. The battery stands free and needs no wall anchors. The inverter's anchors avoid the downpipe.
 - **Watch out for:**
-  - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable.
+  - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable. Most single 16 kWh packs are indoor-rated. If no outdoor one is on offer, stand an indoor pack in a ventilated IP55 outdoor cabinet in the same corner, or use stacked outdoor modules.
   - The pack is carried up three floors.
   - The 140 kg point load on the slab needs an engineer to confirm.
 - **DC run:** about 20 m from the rear-terrace PV pergola, over the roof.
@@ -202,10 +207,11 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 | Route | Length | What it carries |
 |---|---|---|
 | `cable_service_meter_to_TD_T1` | 18.2 m | The existing service from the pole cabinet to TĐ-T1. Per ME sheet E 11 it is CVV-1C 2 × 10 mm² in a buried HDPE DN32 duct, into TĐ-T1's MCB-2P 50 A main. It runs down the pole, buried across the sidewalk and along the A side of the yard, then up inside wall A. |
-| `cable_ac_TD_T1_to_inverter` | 15.3 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
-| `cable_pv_dc_array_to_isolator` | 17.0 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit. It goes from the array's high edge out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
+| `cable_ac_TD_T1_to_inverter` | 15.3 m | One painted PVC conduit (D40–50) carrying grid-in and load-out (2 × 16 mm² each), a 10 mm² PE, and the RS485 smart-meter link. Surface-mounted down the front facade (see "Grid connection" above). |
+| `cable_pv_dc_array_to_isolator` | 18.5 m | The PV string: 2 × 6 mm² PV1-F in UV-resistant conduit, with a DC surge arrester at each end. It goes from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet, over the front parapet, and down the B wall to the DC isolator. A sealed gland takes it through the polycarbonate edge. |
+| `cable_pv_bonding_array_to_inverter` | 17.3 m | Earth bonding for the pergola steel and the module frames: 1 × 6 mm² Cu clipped beside the DC conduit, to the inverter's earth bar. The feeder's PE takes it on to TĐ-T1 and the earth rods. |
 | `cable_battery_to_inverter` | 0.9 m | Battery DC (51.2 V, ~120 A) plus the BMS link. It must stay this short. |
-| `cable_earth_TD_T1_to_rods` | 17.4 m | The main earth, from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
+| `cable_earth_TD_T1_to_rods` | 17.4 m | The existing main earth (10 mm²), from TĐ-T1 to the ring of 4 earth rods in the yard. The inverter's PE rides in the AC conduit. |
 
 The routes are concept paths for sizing and quoting. Cable sizes, breakers and loop impedance are for a licensed electrician to confirm. The viewer's "Cables" view turns on the cutaway, and clicking a cable shows its length and spec.
 
@@ -218,6 +224,19 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
   - **High edge:** a ledger on the floor-3 back wall (x 6.2–6.3, top z 10.84), just under the roof slab overhang.
   - **Supports:** three rear columns, a mid beam on two posts against the parapets, three rafters and purlins.
 - **Strip cover:** a plain metal sheet covers the access strip between the modules and the wall, cut around the service shaft.
+- **Rain:** the pergola sheds rain but is not a sealed roof, because its sides are open.
+  - Caps close the 20 mm gaps between the modules (`pv_gap_seal_*`), and flashings join the strip cover to the modules and to the wall.
+  - A rear gutter hangs under the low edge (x 0.87–1.04), so nothing drips on the light-well AC unit or the rear neighbour.
+  - Two downpipes cross the rear parapet into the terrace floor drains at x 1.45, y 0.33 and 4.68. The gutter size and the drains' capacity are TBC.
+- **String:** one string of 8. The `PV` dict holds typical values for a module of this size (Voc 52.5 V, Vmp 44 V, Isc 14.5 A); replace them with the datasheet's. That gives about 350 V working and about 430 V open-circuit on a cool morning, so the inverter needs a PV input limit of at least 500 V and at least 16 A per MPPT.
+- **Protection** (`house_data.json → electrical.retrofit.protection`):
+  - `pv_dc_isolator_spd_array_end`: a DC switch and surge arrester on the floor-3 back wall, 1.8 m above the terrace floor, so the string can be switched off at the array.
+  - A second DC surge arrester sits in the isolator box above the inverter, and AC surge arresters at TĐ-T1 and at the inverter.
+  - `cable_pv_bonding_array_to_inverter` earths the steel and every module frame.
+- **Cleaning and repairs:** there is no walkway, and nobody may step on the modules.
+  - Wash the array from the main roof, standing behind the 1.1 m rear parapet, with a water-fed pole about 6 m long. The installer adds a hose tap on the roof and a fall-arrest anchor in the reinforced-concrete roof edge.
+  - Swapping a module needs a scaffold tower on the terrace.
+- **Wind (the main open risk):** a rough screening figure is 4–8 t of uplift on the canopy in a typhoon, against about 0.8 t of steel and modules. The five column bases and the ledger must be designed as tension anchors into reinforced-concrete beams and columns, never into brick or the parapet. An engineer must calculate this before any steel is ordered (`sample_pv_layout.wind_uplift_screening`).
 - **Battery and inverter:** not on the terrace. `../rooftop` v3 put an outdoor cabinet along the grid-B parapet there, but this model uses the owner's later choice of a 16 kWh pack on the front terrace (see "Battery: chosen location" above). Its parameters are in the `BAT` dict.
 
 How it's built and shown:
@@ -228,13 +247,13 @@ How it's built and shown:
 - **Data:** a summary is in `house_data.json → sample_pv_layout`.
 - **Steel sizes:** trial sizes copied from rooftop's v2 screening check, **not checked** for this scheme. It is a concept, not a design.
 
-Two things I left out of the port: rooftop's louvred sun screen on side B, and its gutters, downpipes and cable routes.
+Two things I left out of the port: rooftop's louvred sun screen on side B, and its cable routes.
 
 The roof edge follows rooftop's (owner-confirmed) geometry. The roof slab overhangs the floor-3 back wall by 0.4 m (x 5.9–6.3), and the deep roof beam (z 10.70) sits only over the wall (x 6.3–6.5). The pergola ledger fixes below it.
 
 ## Front PV option (future, layer "Solar Front")
 
-The owner plans to add panels over the front terrace later (Dec 2026). It is modelled in `build_front_pv()` from the `FPV` dict, in the collection and viewer layer **"Solar Front"**, which is off by default. A summary is in `house_data.json → front_pv_option`.
+The owner plans to add panels over the front terrace later (Dec 2026). It is modelled in `build_front_pv()` from the `FPV` dict, in the collection and viewer layer **"Solar Front"**. It is a far-future option, so it is off by default in the viewer, hidden in `house.blend` and left out of the renders. A summary is in `house_data.json → front_pv_option`.
 - **Panels:** 4 × 600 Wp in portrait = **2.4 kWp**, at y 0.20–4.80, pitched 10° down toward the rear (195°, SSW). The low edge is at z ≈ 12.42 and the high edge at x 16.3. Five don't fit: the clear width is 4.6–5.0 m.
 - **Frame:** a separate steel frame, not the KT-41 polycarbonate pergola below. It is made of:
   - a rear beam lying on the tops of both side walls (z 12.2) at x 13.95

@@ -22,7 +22,7 @@ flowchart LR
 - **Terrace:** no water pooling near the battery skid; the polycarbonate roof above is intact.
 - **Conduits and cables:** no cracked conduit on the facade, no cable sagging out of its clips, no chewed insulation (rats).
 - **Isolators and SPDs:** handles in the normal position, SPD windows green (not red).
-- **Panels** (from the rear terrace and the front terrace): no cracked glass, no heavy bird droppings, no leaves trapped along the low edge.
+- **Panels** (from the rear terrace and the front terrace): no cracked glass, no heavy bird droppings, no leaves trapped along the low edge or in the rear gutter, and the two downpipes run freely in rain.
 
 ## Every 3–6 months: cleaning the panels
 
@@ -32,7 +32,8 @@ flowchart LR
 | **When** | Early morning or late afternoon, when the glass is cool (cold water on hot glass can crack it). More often in the dry season and after dusty roadworks. |
 | **Why** | Dust and salt film cost 5–15 %; droppings cause hot spots. The 10° tilt does not let rain wash them well. |
 | **Good result** | After cleaning, a clear day's kWh goes back to what similar days gave before. |
-| **Safety** | The rear array is above the light well; the future front array is at ~12.4 m above the house floor, over open edges. The cleaner must be harnessed and must not step on the modules. |
+| **How, here** | The rear array has no walkway. The cleaner stands on the main roof behind the 1.1 m rear parapet and washes downhill with a water-fed pole about 6 m long, from a hose tap on the roof. The gutter is cleared from the rear terrace. |
+| **Safety** | The rear array is above the light well; the future front array is at ~12.4 m above the house floor, over open edges. Nobody steps on the modules. Anyone who leans over or climbs past a parapet is harnessed to the anchor point on the roof edge. |
 
 ## Yearly: the electrician's inspection
 

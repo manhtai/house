@@ -19,12 +19,12 @@ Các tấm pin được đấu thành một dây gọi là **chuỗi pin (string
 
 ```mermaid
 flowchart LR
-  P1["Tấm 1<br/>~35 V"] --- P2["Tấm 2"] --- P3["Tấm 3"] --- P4["…"] --- P8["Tấm 8<br/>~35 V"]
-  P8 -->|"chuỗi ≈ 8 × 35 ≈ 280 V, ~17 A"| ISO["Cầu dao cách ly DC"] --> MPPT["MPPT 1 của biến tần"]
-  F["Chuỗi phía trước<br/>4 tấm ≈ 140 V"] --> ISO2["Cầu dao cách ly DC 2"] --> MPPT2["MPPT 2 của biến tần"]
+  P1["Tấm 1<br/>~44 V"] --- P2["Tấm 2"] --- P3["Tấm 3"] --- P4["…"] --- P8["Tấm 8<br/>~44 V"]
+  P8 -->|"chuỗi ≈ 8 × 44 ≈ 350 V, ~14 A"| ISO["Cầu dao cách ly DC"] --> MPPT["MPPT 1 của biến tần"]
+  F["Chuỗi phía trước<br/>4 tấm ≈ 175 V"] --> ISO2["Cầu dao cách ly DC 2"] --> MPPT2["MPPT 2 của biến tần"]
 ```
 
-Vì sao mắc nối tiếp? Điện áp cao hơn thì cùng công suất cần dòng nhỏ hơn, nên dây nhỏ hơn và hao hụt ít hơn trên đoạn dây 17 m từ sân thượng sau đến biến tần.
+Vì sao mắc nối tiếp? Điện áp cao hơn thì cùng công suất cần dòng nhỏ hơn, nên dây nhỏ hơn và hao hụt ít hơn trên đoạn dây 18.5 m từ sân thượng sau đến biến tần.
 
 ## Các thông số trên nhãn tấm pin
 
@@ -32,14 +32,14 @@ Mỗi tấm pin đều có nhãn và bảng thông số kỹ thuật (datasheet)
 
 | Thông số | Ý nghĩa | Một tấm (điển hình) | Chuỗi 8 tấm phía sau |
 |---|---|---|---|
-| **Voc** — điện áp hở mạch (open-circuit voltage) | Điện áp khi không nối tải (mức cao nhất) | ~41–42 V | ~335 V |
-| **Vmp** — điện áp tại điểm công suất cực đại | Điện áp khi đang phát | ~35 V | ~280 V |
-| **Isc** — dòng ngắn mạch (short-circuit current) | Dòng khi hai đầu bị nối tắt (mức cao nhất) | ~18 A | ~18 A (như một tấm) |
-| **Imp** — dòng tại điểm công suất cực đại | Dòng khi đang phát | ~17 A | ~17 A |
+| **Voc** — điện áp hở mạch (open-circuit voltage) | Điện áp khi không nối tải (mức cao nhất) | ~52–53 V | ~420 V |
+| **Vmp** — điện áp tại điểm công suất cực đại | Điện áp khi đang phát | ~44 V | ~350 V |
+| **Isc** — dòng ngắn mạch (short-circuit current) | Dòng khi hai đầu bị nối tắt (mức cao nhất) | ~14.5 A | ~14.5 A (như một tấm) |
+| **Imp** — dòng tại điểm công suất cực đại | Dòng khi đang phát | ~14 A | ~14 A |
 
-**Nhiệt độ làm các thông số thay đổi.** Tấm pin cho *điện áp cao hơn khi lạnh* và thấp hơn khi nóng (khoảng −0.25 đến −0.3 % mỗi °C, gọi là hệ số nhiệt độ). Buổi sáng trời trong và mát cho điện áp cao nhất; đó là mức dùng để kiểm tra điện áp vào tối đa của biến tần. Buổi trưa nóng cho điện áp thấp nhất; mức này phải luôn cao hơn điện áp MPPT tối thiểu của biến tần. Đà Nẵng hiếm khi lạnh dưới khoảng 15 °C, nên chuỗi phía sau luôn thấp hơn hẳn 400 V; nhưng chuỗi ngắn phía trước (4 tấm, khoảng 140 V khi phát, thấp hơn khi nóng) cần biến tần có MPPT làm việc được dưới khoảng 150 V.
+**Nhiệt độ làm các thông số thay đổi.** Tấm pin cho *điện áp cao hơn khi lạnh* và thấp hơn khi nóng (khoảng −0.25 đến −0.3 % mỗi °C, gọi là hệ số nhiệt độ). Buổi sáng trời trong và mát cho điện áp cao nhất; đó là mức dùng để kiểm tra điện áp vào tối đa của biến tần. Buổi trưa nóng cho điện áp thấp nhất; mức này phải luôn cao hơn điện áp MPPT tối thiểu của biến tần. Đà Nẵng hiếm khi lạnh dưới khoảng 15 °C, nên điện áp hở mạch của chuỗi phía sau cao nhất khoảng 430 V: điện áp vào tối đa phía tấm pin của biến tần phải từ 500 V trở lên (550–600 V thì dư an toàn). Chuỗi ngắn phía trước (4 tấm, khoảng 175 V khi phát, khoảng 150 V khi nóng) cần biến tần có MPPT làm việc được ở mức thấp hơn hẳn 150 V.
 
-**Dòng điện là cái bẫy với tấm pin công suất lớn.** Khoảng 18 A mỗi chuỗi là vượt mức mà một số biến tần đời cũ chấp nhận cho mỗi MPPT (có loại chỉ 13–16 A). Khi chọn biến tần, kiểm tra "dòng vào tối đa mỗi MPPT ≥ Isc của tấm pin".
+**Kiểm tra cả dòng điện.** Khoảng 14.5 A mỗi chuỗi là vượt mức mà một số biến tần đời cũ chấp nhận cho mỗi MPPT (có loại chỉ 13 A); một số tấm 600 Wp khác, bản rộng và ngắn hơn tấm này, cho tới khoảng 18 A. Khi chọn biến tần, kiểm tra "dòng vào tối đa mỗi MPPT ≥ Isc của tấm pin".
 
 ## Bóng che và bụi bẩn
 
