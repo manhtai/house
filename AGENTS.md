@@ -15,6 +15,7 @@ battery and inverter go, and how the cables run between them.
 | `index.html` | Browser viewer (three.js), published at https://manhtai.github.io/house/. Loads `web/house.glb` and `web/house_data.json`. Open it with `?dims` to start in the rooftop-dimensions view. |
 | `web/` | Copies of `house.glb` and `house_data.json` that the viewer loads, plus a redirect from the old viewer URL. |
 | `renders/` | PNG previews (street, aerial, rear, roof overhang, cutaway, floor plans). |
+| `docs/quotes/` | Installer quotes, one file each: line items, equipment checks against datasheets, gaps and questions to send. |
 | `docs/learn/` | Owner's course on the solar + battery system, in English (`en/`) and Vietnamese (`vi/`), with an owner card in `README.md`. It quotes the house facts here; when a system fact changes (equipment, circuits, routes, settings), update both languages. |
 
 The drawings are in `~/Library/Mobile Documents/com~apple~CloudDocs/House/`:
@@ -145,16 +146,24 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
   - The 140 kg point load on the slab needs an engineer to confirm.
 - **Shortlist** (`house_data.json → sample_pv_layout.battery_shortlist`, from `BAT_SHORTLIST` in `build_house.py`). Each outdoor pack is paired with an inverter whose maker approves it, checked against the makers' datasheets and battery lists (Dec 2026). Prices are from Vietnamese sellers. All of them fit the corner and weigh less than the 140 kg block in the model.
 
-  | # | Battery | IP | Size (mm), kg | ≈ M VND | Inverter (8 kW) | ≈ M VND | Why / watch |
+  | # | Battery | IP | Size (mm), kg | ≈ M VND | Inverter | ≈ M VND | Why / watch |
   |---|---|---|---|---|---|---|---|
   | 1 | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 | 55–61 | Solis S6-EH1P8K-L-PLUS (IP66) | 27 | Passes everything, and the cheapest pair. PV limit 500 V vs the string's ≈430 V cold Voc. |
-  | 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 | 56–58 | GoodWe GW8000-ES-C10, ES Uniq (IP66) | 34 | Most headroom: 600 V PV, 60 V MPPT floor, 75 A pass-through. Not the ES G2, which stops at 6 kW and 27 A. |
+  | 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 | 56–58 | GoodWe GW6000-ES-C10 or GW8000-ES-C10, ES Uniq (IP66) | 18.8 (6 kW, SINPOWER) / 34 (8 kW) | 600 V PV and a 60 V MPPT floor, good for the future front string. Both give 40 A of backup output with the grid up. Not the ES G2 (GW6000M-ES), which stops at 27 A. |
   | 3 | Pylontech FB-L-16 | IP65, **C5-M** | 435 × 900 × 240, 130 | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P (IP65) | 33 | The only stated coastal rating. It's on Deye's approved list, but not on GoodWe's. Deye's 150 V MPPT floor is borderline for the future front string. |
   | 4 | Deye SE-F16 Max | IP65 | 464 × 914 × 245, 118 | n/a | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | Not named on Deye's approved list yet, and no Vietnamese price. |
 
-  - **Inverter size:** take the 8 kW inverters. The 6 kW ones sit right at the 40 A pass-through and 16 A per MPPT this house needs.
+  - **Inverter size: 6 kW is enough** (owner, Dec 2026: during outages normally one AC plus the fridge, at most two ACs at once).
+    - Check two figures on the datasheet: at least 40 A of backup output with the grid up (the whole house runs through it), and at least 16 A per MPPT.
+    - The GoodWe GW6000-ES-C10 meets both (ES Uniq 3–6 kW datasheet, Aug 2026): 40 A / 8.8 kVA with the grid up, 30 A / 6.6 kVA without it (12 kVA for 10 s), and 20 A per MPPT.
+    - The 8 kW models don't pass more current to the house: the GW8000-ES-C10's backup output is also 40 A. Its 75 A "from utility grid" includes battery charging.
+    - The 6 kW Solis and Deye models are not checked yet.
   - **Not suitable:** Deye RW-F16 (IP20, even though a seller lists it as IP65), Deye SE-F16-E (IP21) and Dyness PowerBrick SC (IP20).
   - **Before buying:** check the official datasheet, that the warranty covers an outdoor coastal install, the warranty years and end-of-warranty capacity, and whether the price includes VAT, delivery and the carry up to floor 3. No inverter datasheet gives a corrosion class.
+- **Quotes received** (`docs/quotes/`):
+  - **SINPOWER, 21 Dec 2026** (`2026-12-21-sinpower-goodwe-6kw.md`): 126.4 M VND including VAT.
+    - **Equipment:** 8 × Jinko Tiger Neo 640 W (5.12 kWp), GoodWe GW6000-ES-C10 and GW16.1-BAT-LV-G10. The equipment suits the house.
+    - **Not yet acceptable:** its 14.4 M "flat-roof frame" is not the rear-terrace pergola and comes with no wind design. Its wiring (ATS 100 A, CVV 4 × 10 mm², new earth rods, steel flexible conduit) differs from the plan here.
 - **DC run:** 21.7 m from the rear-terrace PV pergola, over the roof and around the street edge of the terrace's polycarbonate roof.
 - **Places considered and rejected:**
   - The front yard: it is the garage and the only exit.
@@ -209,8 +218,12 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
   - Conduit: one heavy-duty PVC D40–50, UV-stable and painted.
 - **Backup scope (owner, Dec 2026): the whole house except the hob and oven.** The owner wants internet, the fridge and all three bedrooms on during outages so the family can sleep. Circuit numbers follow ME sheet E 11.
   - **Wiring:** TĐ-T1's main breaker feeds three things: the inverter's GRID breaker, `grid_only_box` (P5 oven, P6 hob) and the bypass path. `bypass_changeover_switch` (1 inverter / 0 off / 2 grid) then feeds TĐ-T1's busbar with every other circuit, P1–P4 and P7–P11.
-  - **Backup time** (14.4 kWh usable, no sun): ≈9–13 h with the three bedroom ACs running (1.1–1.6 kW, assumed for inverter-type units), so one night; ≈1.5–2 days on fans (0.25–0.4 kW).
-  - **Inverter:** backup output of at least 5–6 kW (three ACs starting together draw about 2.5–3.5 kW), and a pass-through current of about 40 A or more, since the whole house runs through it.
+  - **AC use in an outage (owner, Dec 2026):** normally one bedroom AC plus the fridge; two ACs at once is rare and the most allowed.
+  - **Backup time** (14.4 kWh usable, no sun; inverter-type ACs assumed at ≈0.3–0.4 kW each through the night):
+    - ≈18–26 h with one AC (0.55–0.8 kW)
+    - ≈12–17 h with two (0.85–1.2 kW)
+    - ≈1.5–2 days on fans (0.25–0.4 kW)
+  - **Inverter:** backup output of at least 5–6 kW (two ACs plus the fridge draw ≈2–3 kW, ≈3.5 kW while starting), and at least 40 A of backup output with the grid up, since the whole house runs through it. A busy evening on the grid (2 ACs, water heater, kettle, rice cooker, washer) is ≈8 kW / 36 A.
   - **Outage rule:** no water heater, kettle or hair dryer while the ACs run. TĐ-T2 has no separate water-heater circuit (ME sheet E 11), so heaters can't be split off at the board.
   - **Rejected:** a separate essentials panel (more circuits to move, and sockets to trace), and the whole house including the hob (overload risk, and it needs a 50 A pass-through).
 - **Breaking and making good** (rough Đà Nẵng labour + materials, ±50%; equipment and cable extra):

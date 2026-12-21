@@ -1,0 +1,65 @@
+# Quote 1: SINPOWER, 6 kW GoodWe package (21 Dec 2026)
+
+**From:** CÔNG TY TNHH SINPOWER, 108 Hoàng Dư Khương, Khuê Trung, Cẩm Lệ, Đà Nẵng.
+**Document:** "BG Trọn gói 6kw Goodwe.pdf" (báo giá trọn gói), dated 21 Dec 2026, valid 15 days.
+**Total:** **126,371,900 VND including 8% VAT.** The line items add up to this total.
+**Payment:** 30% deposit at signing, 50% when all materials are on site, 20% at the end.
+**Status:** under review; not accepted.
+
+## What it offers
+
+| Group | Item | Qty | Unit price | Total (VND) |
+|---|---|---|---|---|
+| A | Jinko Tiger Neo 640 W (N-type TOPCon, bifacial, glass-glass), 2382 × 1134 × 30 mm, 32.4 kg; Voc 49.88 V, Vmp 41.30 V, Isc 16.26 A, Imp 15.50 A; warranty 12 years product, 30 years power | 8 | 2,420,000 | 19,360,000 |
+| A | GoodWe GW6000-ES-C10 (ES Uniq) 6 kW hybrid inverter, IP66; warranty 10 years with a GoodWe battery, otherwise 5 | 1 | 18,820,000 | 18,820,000 |
+| A | GoodWe GW16.1-BAT-LV-G10, 16.1 kWh LFP, 51.2 V, IP65, 90% DoD, 122 kg; warranty 10 years with a GoodWe inverter | 1 | 48,890,000 | 48,890,000 |
+| B | "Flat-roof frame": M12 stainless anchors set in Ramset, galvanised 90 box posts (1.8 mm) on 150 × 150 × 8 base plates, trusses, 40 × 80 × 1.8 purlins, a technical walkway, Taiwanese zinc screws, 2-pack paint | 24 m² | 600,000 | 14,400,000 |
+| B | Stainless "typhoon" module clamps | 24 | 60,000 | 1,440,000 |
+| C | Solar cable 4 mm², red + black | 40 + 40 m | 20,000 | 1,600,000 |
+| C | Cadivi CVV 4 × 10 mm² (AC) | 20 m | 256,500 | 5,130,000 |
+| C | Cadivi CV 6 mm² | 40 m | 30,000 | 1,200,000 |
+| C | Trunking, steel flexible conduit, clips | lot | | 630,000 |
+| C | Distribution box: glass-front enclosure, **ATS 100 A**, type II surge arrester, AC and DC breakers, busbars, labels, terminations | 1 | 4,000,000 | 4,000,000 |
+| D | Signal cable, lugs, sealant, clips, screws, silicone, MC4 | lot | | 1,250,000 |
+| D* | Earthing: 3 × D16 2.4 m rods (India), 2 couplers, 1 clamp, a borehole down to groundwater (2,000,000), 30 m Cadivi CV 10 mm² | | | 4,531,900 |
+| E | Installation, transport, 2 services a year, 5-year warranty against gusts up to Beaufort level 12, remote monitoring | 5.12 kWp | 1,000,000 | 5,120,000 |
+
+It claims 537.6 kWh/month (5.12 kWp × 3.5 kWh per kWp per day) and savings of 1.38–2.15 M VND/month.
+
+## Equipment check
+
+- **Battery:** this is shortlist #2 (`BAT_SHORTLIST`), at 48.89 M against the 56–58 M other sellers asked. It is on GoodWe's approved list for the ES Uniq.
+- **Inverter: the GW6000-ES-C10 is enough for this house.** Checked against GoodWe's ES Uniq 3–6 kW datasheet (V2.0, 20 Aug 2026):
+  - **Backup output, grid down:** 6.0 kVA nominal, 6.6 kVA max (30 A), 12 kVA for 10 s.
+  - **Backup output, grid up:** 8.8 kVA (40 A).
+  - **Max current from the grid:** 40 A.
+  - **PV input:** 600 V max, MPPT 60–550 V, start-up 58 V, 2 MPPTs with 1 string each, 20 A per MPPT (26 A short-circuit). Above 490 V of PV input, battery charging is gradually limited.
+  - **Battery:** 140 A charge/discharge (6 kW). The enclosure is IP66 with natural convection (no fan), 15.5 kg, 560 × 415 × 204 mm.
+  - **How the owner uses it (Dec 2026):** normally one AC plus the fridge during an outage, at most two ACs at once. That is ≈2–3 kW with start-up surges inside 12 kVA. A busy evening with the grid up (2 ACs, water heater, kettle, rice cooker, washer) is ≈8 kW / 36 A, under the 40 A limit.
+  - **The 8 kW model is no better here:** the GW8000-ES-C10's datasheet gives 40 A backup output. Its 75 A "from utility grid" includes battery charging, so the house gets no more current through it.
+- **String:** 8 × 640 W gives Voc ≈ 400 V (≈ 415 V on a cold morning) and Vmp ≈ 330 V, inside the inverter's limits. The panel's Imp of 15.5 A sits under the inverter's 16 A per-string limit, so the panels' back-side gain will be clipped a little on bright days. A future front string of 4 × 640 W (Vmp ≈ 150–165 V) fits MPPT 2.
+- **Fit on the rear pergola:** each module is 104 mm longer than the model's 2278 mm. Two rows push the array ≈ 0.2 m toward the wall, so the strip cover shrinks from ≈ 0.73 m to ≈ 0.53 m. The array then ends ≈ 130 mm short of the service-shaft corner. It fits. The panels add 35 kg in total (259 kg), to include in the wind and structure checks. The model still uses 600 W modules.
+
+## Gaps to resolve before signing
+
+1. **The frame isn't the rear-terrace pergola.** 14.4 M for a 24 m² "flat-roof frame" is a low rack. The `../rooftop` estimate for the real pergola is 62–115 M before VAT. That pergola has 5 columns, a ledger anchored into the RC beam, a gutter and downpipes, a strip cover, gap caps and flashings. The quote doesn't say which surface the panels go on. Its walkway line suggests the main roof, whose largest clear block (≈ 15 m²) can't take 8 modules (≈ 21.6 m²).
+2. **No structural design.** Typhoon uplift on the canopy screens at 4–8 t. The anchors must go into RC, never brick or the parapet. A warranty against gusts up to level 12 for 5 years is not a design. Ask for the TCVN 2737 wind load and the anchor calculation.
+3. **The wiring doesn't match the house plan.**
+   - **ATS:** the quote's 100 A ATS can stand in for the manual bypass if it is 2-pole (switching L and N) and mechanically interlocked. A lockable manual maintenance bypass is still needed.
+   - **Not included:** the grid-only box for the hob and oven (P5, P6), the TĐ-T1 rework, and the CT/meter on the incoming main for zero export.
+   - **Protection missing:** the DC isolator and surge arrester at the array end (the DC run is 21.7 m) and the AC surge arrester at TĐ-T1.
+4. **Feeder size:** 20 m of CVV 4 × 10 mm² covers the 18 m route with slack. The plan is 2 × 16 mm² for grid-in and 2 × 16 mm² for load-out. With the inverter capped at 40 A, 10 mm² can work if the GRID and LOAD breakers are 40 A and the 4-core cable's rating holds in a sun-heated conduit. The electrician confirms this. The earth should be 10 mm², not 6 mm².
+5. **Earthing (4.53 M):** the house already has a ring of 4 rods tied to TĐ-T1. Measure it first. If it reads ≤ 4 Ω, drop this line. Any new rods must be bonded to the existing earth.
+6. **Conduit:** the quote has steel flexible conduit (630k), which rusts near the sea. Use UV-stable PVC D40–50, painted, on the facade route in `AGENTS.md`, plus one core hole through the pier above D1.
+7. **DC cable:** 4 mm² gives ≈ 1% drop over 21.7 m, which is acceptable. 6 mm² is the plan, and it carries the bonding wire in the same conduit.
+8. **Not mentioned:** carrying the 122 kg battery to floor 3, scaffolding, the roof hose tap and fall-arrest anchor, the EVN paperwork, and a layout drawing.
+9. **Payment:** ask to hold the last 20% until commissioning, a measured earth test, a backup changeover test and the EVN paperwork.
+
+## Questions to send
+
+- Where exactly do the panels go? Send a drawing of the frame, its height and anchors, and price our rear-terrace pergola.
+- Send the distribution-box spec and single-line diagram: ATS poles and interlock, surge arresters, the grid-only box for the hob and oven, the CT/meter.
+- Can the feeder be 2 × (2 × 16 mm²), or 10 mm² on 40 A breakers, with a 10 mm² earth, in UV-stable PVC conduit along our facade route?
+- Will you measure the existing earth before adding rods?
+- Can the wind warranty be stated as a TCVN 2737 wind load, and can it run longer than 5 years?
+- Does the price include the carry to floor 3 and the EVN registration?

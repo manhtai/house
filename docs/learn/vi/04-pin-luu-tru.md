@@ -23,18 +23,18 @@ Pin lưu trữ (battery) là một khối gồm nhiều cell pin lithium sắt p
 
 Pin đặt ngoài trời, trên sân thượng có mái che nhưng vẫn bị mưa tạt và không khí mặn, nên phải là loại **dùng ngoài trời: IP65 trở lên**. Khi đó không cần tủ che. Pin trong nhà (IP20/IP21, như Deye RW-F16, Deye SE-F16-E hay Dyness PowerBrick SC) rẻ hơn 10–15 triệu VND, nhưng phải đặt trong tủ ngoài trời IP55 có quạt thông gió, nên tốn lại khoản đó.
 
-Hãy mua pin và biến tần hybrid theo **cặp được hãng biến tần chấp thuận**. Khi đó hai thiết bị giao tiếp qua dây BMS ổn định, và bảo hành áp dụng cho cả hai. Chọn biến tần **8 kW**: bản 6 kW nằm sát giới hạn mà ngôi nhà này cần (cả nhà đều chạy qua biến tần).
+Hãy mua pin và biến tần hybrid theo **cặp được hãng biến tần chấp thuận**. Khi đó hai thiết bị giao tiếp qua dây BMS ổn định, và bảo hành áp dụng cho cả hai. Biến tần **6 kW** là đủ nếu khi cúp điện chỉ bật tối đa hai máy lạnh. Hãy kiểm tra ngõ ra dự phòng khi có lưới đạt ít nhất 40 A, vì cả nhà chạy qua biến tần. Bản GoodWe 6 kW đạt (40 A), và bản GoodWe 8 kW cũng không cho nhà dùng nhiều hơn.
 
 | # | Pin | IP | Kích thước (mm), khối lượng | ≈ triệu VND | Biến tần | ≈ triệu VND | Vì sao |
 |---|---|---|---|---|---|---|---|
 | 1 | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55–61 | Solis S6-EH1P8K-L-PLUS | 27 | Đáp ứng mọi yêu cầu, và là cặp rẻ nhất |
-| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 kg | 56–58 | GoodWe GW8000-ES-C10 (ES Uniq) | 34 | Dư thông số nhiều nhất, cả cho dàn pin phía trước sau này |
+| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 kg | 56–58 | GoodWe GW6000-ES-C10 hoặc GW8000-ES-C10 (ES Uniq) | 19 (6 kW) / 34 (8 kW) | Dư thông số, cả cho dàn pin phía trước sau này; đã có báo giá đầu tiên (bên dưới) |
 | 3 | Pylontech FB-L-16 | IP65, C5-M (chịu không khí mặn) | 435 × 900 × 240, 130 kg | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | Loại duy nhất có chứng nhận chịu không khí mặn; có trong danh sách pin Deye chấp thuận |
 | 4 | Deye SE-F16 Max | IP65 | 464 × 914 × 245, 118 kg | ? | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | Chưa có giá ở Việt Nam; chưa có trong danh sách của Deye |
 
 Nơi bán: EPC Solar (Ngũ Hành Sơn), Sunrise Solar (Hoà Khánh) và SinSolar (Cẩm Lệ) ở Đà Nẵng, và Sunny Solar ở TP.HCM. Không dùng ngoài trời được: Deye RW-F16 (IP20, dù có nơi bán ghi IP65), Deye SE-F16-E và Dyness PowerBrick SC.
 
-Giá thay đổi thường xuyên: nên lấy hai, ba báo giá. Trước khi trả tiền, hãy yêu cầu:
+Giá thay đổi thường xuyên: nên lấy hai, ba báo giá. Báo giá đầu tiên của SINPOWER (21/12/2026, 126,4 triệu VND gồm VAT, GoodWe 6 kW + 16 kWh + 8 × 640 W) được nhận xét trong [docs/quotes](../../quotes/2026-12-21-sinpower-goodwe-6kw.md) (tiếng Anh). Trước khi trả tiền, hãy yêu cầu:
 - datasheet chính hãng, ghi rõ chuẩn IP và sạc được đến ít nhất 50 °C
 - bảo hành có áp dụng khi lắp ngoài trời gần biển không, và vỏ có lớp sơn phủ chịu môi trường ven biển C4/C5 không
 - số năm bảo hành và dung lượng cam kết khi hết bảo hành (ví dụ 70 % sau 10 năm)
@@ -63,9 +63,9 @@ Nhiệt làm cell lithium già nhanh hơn: theo kinh nghiệm, cứ mỗi 10 °C
 
 Ở chế độ tự dùng bình thường, mỗi tối biến tần dùng pin cho đến một ngưỡng do anh/chị cài: **mức pin dự phòng (reserve SOC)** (còn gọi là "backup SOC" hay "discharge cut-off"). Phần trên ngưỡng đó dùng để giảm tiền điện; phần dưới ngưỡng được giữ lại cho lúc mất điện.
 
-- Mức dự phòng **20–30 %** giữ lại khoảng 3–5 kWh cho lúc EVN mất điện ban đêm: đủ cho tủ lạnh, đèn, wifi và quạt đến khi có nắng trở lại, nhưng chỉ được 2–4 giờ nếu chạy cả ba máy lạnh phòng ngủ. Vào mùa nóng, hoặc khi dễ bị cúp điện, nâng lên khoảng 50 %.
+- Mức dự phòng **20–30 %** giữ lại khoảng 3–5 kWh cho lúc EVN mất điện ban đêm: đủ cho tủ lạnh, đèn, wifi và quạt đến khi có nắng trở lại, hoặc khoảng 4–9 giờ nếu bật một máy lạnh phòng ngủ. Vào mùa nóng, hoặc khi dễ bị cúp điện, nâng lên khoảng 50 %.
 - Nâng lên 80–100 % (hoặc chuyển sang chế độ dự phòng) trước bão hoặc trước lịch cắt điện của EVN.
-- Khi pin đầy và không có nắng (14.4 kWh sử dụng được), cả nhà chạy được khoảng **9–13 giờ nếu bật cả ba máy lạnh phòng ngủ** (1.1–1.6 kW), tức là một đêm. Nếu dùng quạt thay máy lạnh (0.25–0.4 kW) thì được khoảng **1.5–2 ngày**. Số liệu máy lạnh là giả định cho máy inverter; khi hệ thống chạy, xem lại trên ứng dụng.
+- Khi pin đầy và không có nắng (14.4 kWh sử dụng được), cả nhà chạy được khoảng **18–26 giờ với một máy lạnh phòng ngủ và tủ lạnh** (0.55–0.8 kW), là trường hợp thường gặp, hoặc **12–17 giờ với hai máy lạnh** (0.85–1.2 kW). Trường hợp nào cũng đủ trọn một đêm. Nếu dùng quạt thay máy lạnh (0.25–0.4 kW) thì được khoảng **1.5–2 ngày**. Số liệu máy lạnh là giả định cho máy inverter; khi hệ thống chạy, xem lại trên ứng dụng.
 
 ## Sạc từ lưới buổi sáng, dùng buổi tối?
 

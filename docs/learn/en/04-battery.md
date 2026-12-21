@@ -23,18 +23,18 @@ The battery is a stack of lithium iron phosphate cells (**LFP**, LiFePO₄). LFP
 
 The pack stands outdoors on a roofed terrace that is open to blown-in rain and salty air, so it must be **outdoor-rated: IP65 or better**. Then it needs no cabinet. Indoor packs (IP20/IP21, such as the Deye RW-F16, the Deye SE-F16-E or the Dyness PowerBrick SC) are 10–15 M VND cheaper, but they would need a ventilated IP55 cabinet with a fan, which costs that back.
 
-Buy the battery and the hybrid inverter as a **pair the inverter maker approves**. The two then talk over the BMS cable without trouble, and the warranty covers both. Take the **8 kW** inverter: the 6 kW versions sit right at the limits this house needs (the whole house runs through it).
+Buy the battery and the hybrid inverter as a **pair the inverter maker approves**. The two then talk over the BMS cable without trouble, and the warranty covers both. A **6 kW** inverter is enough if you run at most two ACs during an outage. Check that it gives at least 40 A of backup output with the grid up, because the whole house runs through it. The GoodWe 6 kW does (40 A), and the GoodWe 8 kW gives the house no more.
 
 | # | Battery | IP | Size (mm), weight | ≈ M VND | Inverter | ≈ M VND | Why |
 |---|---|---|---|---|---|---|---|
 | 1 | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55–61 | Solis S6-EH1P8K-L-PLUS | 27 | Meets every need, and the cheapest pair |
-| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 kg | 56–58 | GoodWe GW8000-ES-C10 (ES Uniq) | 34 | The most headroom, also for the future front panels |
+| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 kg | 56–58 | GoodWe GW6000-ES-C10 or GW8000-ES-C10 (ES Uniq) | 19 (6 kW) / 34 (8 kW) | Plenty of headroom, also for the future front panels; first quote received (below) |
 | 3 | Pylontech FB-L-16 | IP65, C5-M (salt-air rated) | 435 × 900 × 240, 130 kg | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | The only one rated for salty air; on Deye's approved list |
 | 4 | Deye SE-F16 Max | IP65 | 464 × 914 × 245, 118 kg | ? | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | No Vietnamese price yet; not on Deye's list yet |
 
 Sellers: EPC Solar (Ngũ Hành Sơn), Sunrise Solar (Hoà Khánh) and SinSolar (Cẩm Lệ) in Đà Nẵng, and Sunny Solar in HCMC. Not suitable outdoors: Deye RW-F16 (IP20, although one seller lists it as IP65), Deye SE-F16-E and Dyness PowerBrick SC.
 
-Prices change often: get two or three quotes. Before you pay, ask for:
+Prices change often: get two or three quotes. The first one, from SINPOWER (21 Dec 2026, 126.4 M VND with VAT, GoodWe 6 kW + 16 kWh + 8 × 640 W), is reviewed in [docs/quotes](../../quotes/2026-12-21-sinpower-goodwe-6kw.md). Before you pay, ask for:
 - the official datasheet, showing the IP rating and charging up to at least 50 °C
 - whether the warranty covers an outdoor install near the sea, and whether the case has a C4/C5 coastal finish
 - the warranty years and the capacity promised at the end (for example 70 % after 10 years)
@@ -63,9 +63,9 @@ Heat ages lithium cells faster: as a rule of thumb, every 10 °C above ~25 °C r
 
 In normal self-use, the inverter uses the battery each evening down to a floor you set: the **reserve SOC** (also called "backup SOC" or "discharge cut-off"). Whatever stays above that is spent on cutting the bill; whatever is below is kept for a power cut.
 
-- A reserve of **20–30 %** keeps about 3–5 kWh for when EVN fails at night: enough for the fridge, lights, wifi and fans until the sun comes back, but only 2–4 hours with the three bedroom ACs running. In the hot months, or when cuts are likely, raise it to about 50 %.
+- A reserve of **20–30 %** keeps about 3–5 kWh for when EVN fails at night: enough for the fridge, lights, wifi and fans until the sun comes back, or about 4–9 hours with one bedroom AC. In the hot months, or when cuts are likely, raise it to about 50 %.
 - Raise it to 80–100 % (or switch to backup mode) before a typhoon or an announced EVN cut.
-- With the battery full and no sun (14.4 kWh usable), the house lasts about **9–13 hours with the three bedroom ACs running** (1.1–1.6 kW), so one night. On fans in place of the ACs (0.25–0.4 kW) it lasts about **1.5–2 days**. The AC figures are assumed for inverter-type units; check them on the app once the system runs.
+- With the battery full and no sun (14.4 kWh usable), the house lasts about **18–26 hours with one bedroom AC and the fridge** (0.55–0.8 kW), the usual case, or **12–17 hours with two ACs** (0.85–1.2 kW). Either way that is a full night. On fans in place of the ACs (0.25–0.4 kW) it lasts about **1.5–2 days**. The AC figures are assumed for inverter-type units; check them on the app once the system runs.
 
 ## Charging from the grid in the morning, using it in the evening?
 

@@ -579,8 +579,9 @@ BAT = dict(kwh=16, x=(14.55, 15.20), y=(4.33, 4.78), skid=0.10, h=0.95,
            breaker_box_z=(L3 + 1.60, L3 + 2.05))
 
 # Outdoor-rated 16 kWh packs and their matching single-phase LV hybrid inverters, checked against the makers'
-# datasheets and battery lists (Dec 2026); prices from Vietnamese sellers. Pick the 8 kW inverters: the 6 kW ones sit
-# right at the 40 A pass-through and 16 A per MPPT this house needs. Not suitable: Deye RW-F16 (IP20, despite a
+# datasheets and battery lists (Dec 2026); prices from Vietnamese sellers. 6 kW is enough (owner: at most two ACs in an
+# outage) if the backup output with the grid up is >= 40 A and each MPPT takes >= 16 A; the GoodWe 8 kW passes no more
+# to the house than its 6 kW (both 40 A backup). Not suitable: Deye RW-F16 (IP20, despite a
 # seller listing it as IP65), Deye SE-F16-E (IP21), Dyness PowerBrick SC (IP20).
 BAT_SHORTLIST = [
     dict(rank=1, battery="Solis IntelliHome-16kWh-OD", ip="IP66", size_mm="470 x 950 x 240 (W x H x D)", kg=126,
@@ -594,12 +595,20 @@ BAT_SHORTLIST = [
          sellers="Sunny Solar (HCMC) 55.0 M, SinSolar Da Nang 61.1 M; inverter at SinSolar"),
     dict(rank=2, battery="GoodWe GW16.1-BAT-LV-G10 (Lynx Home A)", ip="IP65", size_mm="TBC", kg=122,
          battery_price_m_vnd=(55.8, 58.0),
-         inverter="GoodWe GW8000-ES-C10 (ES Uniq)", inverter_ip="IP66", inverter_price_m_vnd=34.0,
-         inverter_specs="2 MPPT, PV max 600 V, MPPT 60-550 V, 32 A / 16 A, backup 8 kVA, 75 A with the grid present, "
-                        "RS485 meter",
+         inverter="GoodWe GW6000-ES-C10 or GW8000-ES-C10 (ES Uniq)", inverter_ip="IP66",
+         inverter_price_m_vnd={"GW6000-ES-C10": 18.82, "GW8000-ES-C10": 34.0},
+         inverter_specs={
+             "GW6000-ES-C10": "2 MPPT x 1 string, PV max 600 V, MPPT 60-550 V, 20 A per MPPT (Isc 26 A); backup "
+                              "6 kVA nominal, 6.6 kVA / 30 A without the grid (12 kVA for 10 s), 8.8 kVA / 40 A with the "
+                              "grid; 40 A max from the grid; 140 A battery; natural convection, 15.5 kg, IP66; RS485 meter "
+                              "(ES Uniq 3-6 kW datasheet V2.0, Aug 2026)",
+             "GW8000-ES-C10": "2 MPPT, PV max 600 V, MPPT 60-550 V, 32 A / 16 A; backup 8 kVA, 8.8 kVA (16 kVA for 10 s), "
+                              "40 A output; 75 A max from the grid (includes battery charging); 160 A battery; fan, 27 kg, "
+                              "IP66; RS485 meter"},
          pairing="on GoodWe's battery compatibility list (Dec 2026); needs ES Uniq ARM firmware 15 or later",
-         note="the most headroom (600 V PV, 60 V MPPT floor for the future front string, 75 A pass-through); "
-              "~90-92 M VND for the pair. Not the ES G2: it stops at 6 kW and 27 A backup",
+         note="600 V PV and a 60 V MPPT floor (good for the future front string); both sizes give 40 A backup with the "
+              "grid up, so the 6 kW is enough here. SINPOWER quoted the 6 kW pair at ~67.7 M VND (Dec 2026). "
+              "Not the ES G2 (GW6000M-ES): it stops at 27 A",
          sellers="EPC Solar, 67 Truong Cong Hy, Ngu Hanh Son, Da Nang 55.8 M; SinSolar 58.0 M; inverter at SinSolar"),
     dict(rank=3, battery="Pylontech FB-L-16 (Fidus Battery Plus)", ip="IP65, C5-M anti-corrosion",
          size_mm="435 x 900 x 240 (W x H x D)", kg=130, battery_price_m_vnd=(47.6, 52.0),
@@ -618,6 +627,17 @@ BAT_SHORTLIST = [
          pairing="not named on Deye's approved battery list (Dec 2026): get it confirmed in writing",
          note="Deye's outdoor 16 kWh pack; no Vietnamese price found",
          sellers="ask Deye distributors (e.g. SinSolar Da Nang)"),
+]
+
+# Installer quotes received; the full review of each is in docs/quotes/.
+QUOTES = [
+    dict(date="2026-12-21", installer="SINPOWER (Cam Le, Da Nang)", doc="docs/quotes/2026-12-21-sinpower-goodwe-6kw.md",
+         total_m_vnd_incl_vat=126.37, status="under review",
+         equipment="8 x Jinko Tiger Neo 640 W (5.12 kWp, 2382 x 1134 mm, 32.4 kg), GoodWe GW6000-ES-C10, "
+                   "GoodWe GW16.1-BAT-LV-G10",
+         gaps="14.4 M 'flat-roof frame' is not the rear-terrace pergola and has no wind design; ATS 100 A in place of "
+              "the manual bypass, no grid-only box or CT; CVV 4 x 10 mm2 feeder with a 6 mm2 earth; 3 new earth rods "
+              "instead of measuring the existing ring; steel flexible conduit; no array-end DC isolator / SPD"),
 ]
 
 
@@ -1069,6 +1089,7 @@ def write_house_data():
                                   "entries. An indoor pack (IP20/IP21, e.g. Deye RW-F16, Deye SE-F16-E, Dyness PowerBrick SC) would need "
                                   "a ventilated IP55 outdoor cabinet with a fan, which costs back most of the saving"),
             "battery_shortlist": BAT_SHORTLIST,
+            "quotes": QUOTES,
             "battery_shortlist_checks": ("before buying: the official datasheet (IP rating, charging up to >= 50 C), "
                                          "whether the warranty covers an outdoor coastal install and the case finish "
                                          "(C4/C5; no inverter datasheet states one), warranty years and end-of-warranty "
@@ -1154,10 +1175,15 @@ def write_house_data():
                                        "P7 / P8 bedroom 1 + its AC", "P9 living + kitchen lighting", "P10 pump",
                                        "P11 low-voltage (wifi, cameras)"],
                 "grid_only_circuits": ["P5 oven", "P6 hob"],
-                "backup_estimate": "14.4 kWh usable, no sun: ~9-13 h with the three bedroom ACs running (1.1-1.6 kW, "
-                                   "assumed for inverter-type units); ~1.5-2 days on fans (0.25-0.4 kW)",
-                "inverter_requirements": "backup output >= 5-6 kW (three ACs starting together draw ~2.5-3.5 kW); "
-                                         "pass-through (bypass) current ~40 A or more, since the whole house runs through it",
+                "outage_ac_use": "owner, Dec 2026: normally one bedroom AC plus the fridge; two ACs at once is rare "
+                                 "and the most allowed",
+                "backup_estimate": "14.4 kWh usable, no sun, inverter-type ACs at ~0.3-0.4 kW each overnight: ~18-26 h "
+                                   "with one AC (0.55-0.8 kW), ~12-17 h with two (0.85-1.2 kW), ~1.5-2 days on fans "
+                                   "(0.25-0.4 kW)",
+                "inverter_requirements": "backup output >= 5-6 kW (two ACs + fridge ~2-3 kW, ~3.5 kW starting); backup "
+                                         "output with the grid up >= 40 A, since the whole house runs through it (a busy "
+                                         "evening on the grid is ~8 kW / 36 A); >= 16 A per MPPT. The GoodWe "
+                                         "GW6000-ES-C10 meets all three",
                 "outage_rule": "no water heater, kettle or hair dryer while the ACs run: TD-T2 has no separate "
                                "water-heater circuit, so the inverter can overload",
                 "protection": {

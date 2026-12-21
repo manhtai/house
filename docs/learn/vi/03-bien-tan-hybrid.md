@@ -59,12 +59,12 @@ Khi lưới EVN mất, biến tần tách cổng GRID ra trong một phần nh�
 
 ## Khi tải quá lớn
 
-Biến tần nào cũng có giới hạn công suất ngõ ra dự phòng (ví dụ 6 kW liên tục, cho phép vượt trong thời gian ngắn khi động cơ khởi động). Model và công suất TBC.
+Biến tần nào cũng có giới hạn công suất ngõ ra dự phòng, cho phép vượt trong thời gian ngắn khi động cơ khởi động. Ví dụ, GoodWe GW6000-ES-C10 trong báo giá đầu tiên cấp 6.6 kVA (30 A) khi mất điện, 12 kVA trong 10 giây, và 40 A khi có lưới. Model TBC.
 
 - **Khi có lưới:** phần tải của nhà vượt khả năng biến tần sẽ được bù từ lưới đi qua biến tần, tới giới hạn cho phép đi qua (pass-through) của nó. Không có gì bị tắt.
 - **Khi mất điện:** nếu cả nhà đòi nhiều hơn công suất dự phòng của biến tần, hoặc nhiều hơn mức pin có thể cấp, biến tần sẽ ngắt ngõ ra dự phòng để tự bảo vệ (cảnh báo "overload", quá tải), chờ một lúc rồi thử lại. Nếu cứ tiếp tục cắm thêm tải, nó sẽ ngắt liên tục.
 
-Đó là lý do bếp từ (P6) và lò nướng (P5) chỉ dùng điện lưới: riêng một bếp từ đã có thể kéo 3–4 kW. Mọi mạch còn lại đều có dự phòng, nên khi cúp điện cả nhà dùng chung ngõ ra dự phòng. Ba máy lạnh phòng ngủ khởi động cùng lúc kéo khoảng 2.5–3.5 kW; bật thêm máy nước nóng, ấm đun nước hay máy sấy tóc là biến tần có thể ngắt.
+Đó là lý do bếp từ (P6) và lò nướng (P5) chỉ dùng điện lưới: riêng một bếp từ đã có thể kéo 3–4 kW. Mọi mạch còn lại đều có dự phòng, nên khi cúp điện cả nhà dùng chung ngõ ra dự phòng. Quy ước của nhà là khi cúp điện bật tối đa hai máy lạnh cùng lúc. Hai máy lạnh và tủ lạnh kéo khoảng 2–3 kW; bật thêm máy nước nóng, ấm đun nước hay máy sấy tóc là biến tần có thể ngắt.
 
 > **Trong ngôi nhà này** — biến tần (`hybrid_inverter`) treo trên tường B của sân thượng trước, cạnh pin lưu trữ, phía trên là một hộp cầu dao IP65 có khóa (`breaker_box_ip65`) chứa các cầu dao cách ly và thiết bị chống sét. Tuyến dây của nó dài 16.3 m, đi xuống theo mặt tiền về TĐ-T1 (`cable_ac_TD_T1_to_inverter`). Bật lớp "Battery" và "Cables" trong mô hình 3D.
 
@@ -72,7 +72,7 @@ Biến tần nào cũng có giới hạn công suất ngõ ra dự phòng (ví d
 
 - Hai MPPT, mỗi MPPT nhận dòng vào ≥ 16 A, và điện áp vào tối đa phía tấm pin từ 500 V trở lên (bài 02). Điện áp MPPT thấp nhất nên thấp hơn hẳn 150 V để sau này còn lắp được chuỗi phía trước.
 - Hỗ trợ pin LFP 51.2 V, và có trong danh sách tương thích của hãng pin (để BMS của pin giao tiếp được).
-- Công suất ngõ ra dự phòng ít nhất 5–6 kW, dòng cho đi qua (pass-through / bypass) khoảng 40 A trở lên vì cả nhà chạy qua biến tần, và thời gian chuyển mạch ngắn.
+- Công suất ngõ ra dự phòng ít nhất 5–6 kW, ngõ ra dự phòng khi có lưới ít nhất 40 A vì cả nhà chạy qua biến tần, và thời gian chuyển mạch ngắn.
 - Vỏ dùng ngoài trời đạt IP54/IP55 trở lên, lớp sơn phủ chịu môi trường ven biển (sân thượng có mái che nhưng vẫn hở với mưa tạt và không khí mặn).
 - Hỗ trợ chống phát ngược bằng CT / đồng hồ thông minh.
 - Có đối tác bảo hành tại Đà Nẵng và ứng dụng hoặc tổng đài hỗ trợ tiếng Việt. Một biến tần tốt mà không có hỗ trợ tại chỗ là một lựa chọn tồi.

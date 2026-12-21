@@ -59,12 +59,12 @@ When EVN fails, the inverter disconnects its GRID port within a fraction of a se
 
 ## When the load is too big
 
-Every inverter has a limit on its backup output (for example 6 kW continuous, with a short surge allowance for motors starting). Model and rating TBC.
+Every inverter has a limit on its backup output, with a short surge allowance for motors starting. For example, the GoodWe GW6000-ES-C10 in the first quote gives 6.6 kVA (30 A) during an outage, 12 kVA for 10 seconds, and 40 A with the grid up. Model TBC.
 
 - **With the grid present:** house loads above what the inverter can supply are made up from the grid through the inverter, up to its pass-through limit. Nothing goes off.
 - **During an outage:** if the house asks for more than the inverter's backup rating, or more than the battery can give, the inverter shuts its backup output off to protect itself (alarm "overload"), waits, and tries again. If you keep adding load, it will keep tripping.
 
-That is why the hob (P6) and the oven (P5) stay grid-only: one induction hob alone can draw 3–4 kW. Everything else is backed up, so during an outage the whole house shares the backup output. Three bedroom ACs starting together draw about 2.5–3.5 kW; add a water heater, a kettle or a hair dryer and the inverter can trip.
+That is why the hob (P6) and the oven (P5) stay grid-only: one induction hob alone can draw 3–4 kW. Everything else is backed up, so during an outage the whole house shares the backup output. The house rule is at most two ACs at once during an outage. Two ACs and the fridge draw about 2–3 kW; add a water heater, a kettle or a hair dryer and the inverter can trip.
 
 > **In this house** — the inverter (`hybrid_inverter`) hangs on the B wall of the front terrace, next to the battery, with a lockable IP65 breaker box above it (`breaker_box_ip65`) that holds its isolators and surge arresters. Its feeder runs 16.3 m down the front facade to TĐ-T1 (`cable_ac_TD_T1_to_inverter`). Turn on the "Battery" and "Cables" layers in the viewer.
 
@@ -72,7 +72,7 @@ That is why the hob (P6) and the oven (P5) stay grid-only: one induction hob alo
 
 - Two MPPTs, each accepting ≥ 16 A input current, and a maximum PV input voltage of at least 500 V (lesson 02). A lowest MPPT voltage well below 150 V keeps the future front string possible.
 - Rated for a 51.2 V LFP battery, and on the battery maker's compatibility list (so their BMS can talk).
-- Backup output of at least 5–6 kW, a pass-through (bypass) current of about 40 A or more because the whole house runs through the inverter, and a short switch time.
+- Backup output of at least 5–6 kW, at least 40 A of backup output with the grid up because the whole house runs through the inverter, and a short switch time.
 - Outdoor enclosure IP54/IP55 or better, coastal-grade finish (the terrace is sheltered but open to driven rain and salt air).
 - Supports zero export with a CT / smart meter.
 - A local service partner in Đà Nẵng and a Vietnamese app or support line. A good inverter with no local support is a bad choice.
