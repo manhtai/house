@@ -103,6 +103,7 @@ The side walls at y=0 and y=5 are boundary walls: neighbours are built right up 
    - skylight 1, x 7.65–10.5, y 0.2–1.07, 0.9 m curb
    - roof hatch, x 6.6–7.5, y 0.15–1.05
    - vent cap, x ≈ 13.3, y ≈ 0.25
+   - two AC outdoor units (bedroom 03 and SHC, `kind: "ac_outdoor_unit"`) along the rear parapet, x 6.15–6.45, y 1.7–3.18
 
    The largest clear block is roughly x 10.5–13.7 × y 0.15–4.85 (≈ 15 m²), plus strips around the skylights.
    Tilt panels toward −x (azimuth ≈ 195°, SSW). The rear parapet, water tank and solar water heater
@@ -186,13 +187,20 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 |---|---|---|---|---|
 | `f1_wc1_service_shaft` | 1 | 1.35–1.92 | 0.2–0.4 | WC 01 drops |
 | `f2_wc3_service_shaft` | 2 | 1.35–1.92 | 0.2–0.4 | WC 03 drops (over WC 01) |
-| `f3_service_shaft` | 3 | 5.9–6.5 | 0–0.5 | rear-terrace corner under the roof overhang, full height to the roof slab |
+| `f3_service_shaft` | 3 | 5.9–6.5 | 0–0.5 | rear-terrace corner under the roof overhang, full height to the roof slab; also the floor-2 AC pipes up to the roof units |
 | `f1_porch_service_shaft` | 1 | 14.3–15.4 | 0.2–0.4 | drain stacks from WC 02 and the front terrace, down to the ground drain |
 | `f2_wc2_service_shaft` | 2 | 15.0–15.8 | 0.2–0.4 | WC 02 drops and the drain stack at column 1A |
 | `f3_front_service_shaft` | 3 | 13.45–13.85 | 0.2–0.5 | front-terrace water risers (cold, hot, roof tank) and a drain stack |
 
 The shafts don't stack in one line: the front chain steps from x 13.45 (floor 3) to 15.0 (floor 2) to 14.3 (floor 1), with pipes crossing in the ceilings.
 The ME has no electrical shaft: house power rises in wall conduits through the TĐ-T2 / TĐ-T3 stack at the stair core. The inverter feeder doesn't use them either; it runs on the facade.
+
+**SHC working room, floor 2** (owner, Dec 2026; `house_data.json → shc_working_room`). The SHC (sinh hoạt chung, x 5.4–7.8, about 11 m²) becomes a working room with AC.
+- **Enclosure:** a full-height aluminium-framed glass wall on grid 3, against the stair well, with a sliding glass door at the stair landing (y 0.22–1.33). Without it the AC would also cool the stair well up to skylight 2. The room is still the way into bedroom 03, WC 03 and the laundry.
+- **AC:** a 9000 BTU wall split, `ac_indoor_SHC_T2`, high on wall A, blowing along the room. The desk is in the B corner.
+- **Outdoor units are on the roof** (owner: the ME sheets are out of date for AC). Both `ac_outdoor_bed3_T2` (position approximate: "near the service shaft and the water tank") and `ac_outdoor_SHC_T2` sit along the rear parapet at x 6.15–6.45. Check their front clearance to the solar water heater on site.
+- **Pipes follow the service shafts.** `ac_pipe_SHC_f2` goes up wall A to the ceiling. `ac_pipe_SHC_riser_roof` then goes through the slab, up `f3_service_shaft` (directly above the SHC's A corner), out through the roof slab, and along the rear parapet. Condensate goes to the laundry floor drain. Bed 03's pipe route is not modelled.
+- **Power:** a new circuit from TĐ-T2. It is on backup, so the outage rule (at most two ACs at once) still applies.
 
 **Vertical routes:** the stair core (x 7.8–10.35) runs from floor 1 to the roof. Skylight 2 sits over it, and the roof hatch is beside it at x 6.6–7.5.
 

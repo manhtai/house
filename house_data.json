@@ -269,6 +269,36 @@
     "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~8 kN of steel and modules. The five column bases and the wall ledger must be designed as tension anchors into RC beams and columns (never brick or the parapet), with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
     "status": "concept only; steel sizes are trial sizes and not checked for this scheme"
   },
+  "shc_working_room": {
+    "status": "owner's choice, Dec 2026 (concept; not on the KT/ME drawings)",
+    "bbox": {
+      "x": [
+        5.4,
+        7.8
+      ],
+      "y": [
+        0.2,
+        4.8
+      ],
+      "z": [
+        3.9,
+        7.35
+      ]
+    },
+    "area_m2": 11.0,
+    "enclosure": "full-height aluminium-framed tempered glass on grid 3 (x 7.74-7.78) against the stair well, with a 1.1 m sliding glass door at the stair landing (y 0.22-1.33, parks over the fixed glass); the room is still the way into bedroom 03, WC 03 and the laundry",
+    "ac": {
+      "indoor": "ac_indoor_SHC_T2, 9000 BTU inverter wall split high on wall A (blows along the 4.6 m length, away from the desk in the B corner)",
+      "outdoor": "ac_outdoor_SHC_T2 on the main roof along the rear parapet, beside bedroom 03's unit (ac_outdoor_bed3_T2, position approximate: owner says near the service shaft and the water tank). Check the front clearance to the solar water heater on site",
+      "pipes": "ac_pipe_SHC_f2 + ac_pipe_SHC_riser_roof: Cu 6.4/9.5 + power/control, up wall A in trunking, through the floor-3 slab into the terrace-corner service shaft (f3_service_shaft), out through the roof slab inside the parapet corner and along the rear parapet to the unit (~8 m)",
+      "condensate": "ac_condensate_SHC: through the laundry wall to the laundry floor drain (drain position TBC)",
+      "power": "new 16-20 A circuit from TD-T2 (x ~10.6, same floor); it is on backup, so the outage rule (at most two ACs at once) still applies"
+    },
+    "rough_cost_m_vnd": {
+      "glass wall and slider": "20-28",
+      "9000 BTU inverter split installed": "10-14"
+    }
+  },
   "battery_location": {
     "name": "front_terrace_grid_B_corner",
     "bbox": {
@@ -904,7 +934,7 @@
         0.2,
         0.4
       ],
-      "carries": "rear-terrace corner under the roof overhang (roof drainage); full height to the roof slab"
+      "carries": "rear-terrace corner under the roof overhang (roof drainage) and the floor-2 AC pipes up to the roof units; full height to the roof slab"
     },
     {
       "name": "f1_porch_service_shaft",
@@ -1370,6 +1400,120 @@
         "z": [
           3.921,
           3.948
+        ]
+      }
+    },
+    {
+      "name": "f2_shc_glass_fixed",
+      "kind": "partition",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          7.74,
+          7.78
+        ],
+        "y": [
+          1.35,
+          4.8
+        ],
+        "z": [
+          3.93,
+          7.32
+        ]
+      }
+    },
+    {
+      "name": "f2_shc_glass_transom",
+      "kind": "partition",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          7.74,
+          7.78
+        ],
+        "y": [
+          0.2,
+          1.35
+        ],
+        "z": [
+          6.15,
+          7.32
+        ]
+      }
+    },
+    {
+      "name": "f2_shc_sliding_door",
+      "kind": "door",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          7.68,
+          7.71
+        ],
+        "y": [
+          0.22,
+          1.33
+        ],
+        "z": [
+          3.91,
+          6.09
+        ]
+      }
+    },
+    {
+      "name": "ac_indoor_SHC_T2",
+      "kind": "ac_indoor_unit",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          5.55,
+          6.35
+        ],
+        "y": [
+          0.2,
+          0.43
+        ],
+        "z": [
+          6.65,
+          6.93
+        ]
+      }
+    },
+    {
+      "name": "ac_pipe_SHC_f2",
+      "kind": "ac_pipe",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          6.17,
+          6.3
+        ],
+        "y": [
+          0.25,
+          0.33
+        ],
+        "z": [
+          6.93,
+          7.45
+        ]
+      }
+    },
+    {
+      "name": "ac_condensate_SHC",
+      "kind": "ac_pipe",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          5.188,
+          5.58
+        ],
+        "y": [
+          0.248,
+          0.272
+        ],
+        "z": [
+          3.95,
+          6.712
         ]
       }
     },
@@ -3726,6 +3870,63 @@
         "z": [
           11.1,
           11.5
+        ]
+      }
+    },
+    {
+      "name": "ac_pipe_SHC_riser_roof",
+      "kind": "ac_pipe",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.062,
+          6.23
+        ],
+        "y": [
+          0.27,
+          2.829
+        ],
+        "z": [
+          7.45,
+          11.411
+        ]
+      }
+    },
+    {
+      "name": "ac_outdoor_bed3_T2",
+      "kind": "ac_outdoor_unit",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.15,
+          6.45
+        ],
+        "y": [
+          1.7,
+          2.38
+        ],
+        "z": [
+          11.2,
+          11.75
+        ]
+      }
+    },
+    {
+      "name": "ac_outdoor_SHC_T2",
+      "kind": "ac_outdoor_unit",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.15,
+          6.45
+        ],
+        "y": [
+          2.5,
+          3.18
+        ],
+        "z": [
+          11.2,
+          11.75
         ]
       }
     }
