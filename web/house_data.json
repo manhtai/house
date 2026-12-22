@@ -288,10 +288,10 @@
     "area_m2": 11.0,
     "enclosure": "full-height aluminium-framed tempered glass on grid 3 (x 7.74-7.78) against the stair well, with a 1.1 m sliding glass door at the stair landing (y 0.22-1.33, parks over the fixed glass); the room is still the way into bedroom 03, WC 03 and the laundry",
     "ac": {
-      "indoor": "ac_indoor_SHC_T2, 9000 BTU inverter wall split high on wall A (blows along the 4.6 m length, away from the desk in the B corner)",
+      "indoor": "ac_indoor_SHC_T2, 9000 BTU inverter wall split on the SHC face of the grid-4 wall, above the bedroom-03 door, back-to-back with bedroom 03's ac_indoor_bed3_T2 (ME HVAC T2)",
       "outdoor": "ac_outdoor_SHC_T2 on the main roof along the rear parapet, beside bedroom 03's unit (ac_outdoor_bed3_T2, position approximate: owner says near the service shaft and the water tank). Check the front clearance to the solar water heater on site",
-      "pipes": "ac_pipe_SHC_f2 + ac_pipe_SHC_riser_roof: Cu 6.4/9.5 + power/control, up wall A in trunking, through the floor-3 slab into the terrace-corner service shaft (f3_service_shaft), out through the roof slab inside the parapet corner and along the rear parapet to the unit (~8 m)",
-      "condensate": "ac_condensate_SHC: through the laundry wall to the laundry floor drain (drain position TBC)",
+      "pipes": "shared with bedroom 03: two sets of Cu 6.4/9.5 + CV 5 x 2.5 mm2 (ME HVAC T2). ac_pipe_T2_f2 through the wall, in the laundry and WC 03 ceilings to the WC 03 shaft; ac_pipe_T2_terrace up through the terrace slab, in a cover along the A parapet (clear of PV column 4) into f3_service_shaft and up it; ac_pipe_T2_roof through the roof slab and along the rear parapet to both units (~17 m)",
+      "condensate": "ac_condensate_T2: the existing D21 drain of bedroom 03 (concealed in the wall, through the slab to the floor-1 kitchen drain); the SHC unit joins it",
       "power": "new 16-20 A circuit from TD-T2 (x ~10.6, same floor); it is on backup, so the outage rule (at most two ACs at once) still applies"
     },
     "rough_cost_m_vnd": {
@@ -934,7 +934,7 @@
         0.2,
         0.4
       ],
-      "carries": "rear-terrace corner under the roof overhang (roof drainage) and the floor-2 AC pipes up to the roof units; full height to the roof slab"
+      "carries": "rear-terrace corner under the roof overhang (roof drainage) and the floor-2 AC pipes (bedroom 03, SHC) up to the roof units; full height to the roof slab"
     },
     {
       "name": "f1_porch_service_shaft",
@@ -1461,59 +1461,78 @@
       }
     },
     {
+      "name": "ac_indoor_bed3_T2",
+      "kind": "ac_indoor_unit",
+      "layer": "Floor 2",
+      "bbox": {
+        "x": [
+          5.07,
+          5.3
+        ],
+        "y": [
+          2.0,
+          2.8
+        ],
+        "z": [
+          6.5,
+          6.78
+        ]
+      }
+    },
+    {
       "name": "ac_indoor_SHC_T2",
       "kind": "ac_indoor_unit",
       "layer": "Floor 2",
       "bbox": {
         "x": [
-          5.55,
-          6.35
+          5.4,
+          5.63
         ],
         "y": [
-          0.2,
-          0.43
+          2.0,
+          2.8
         ],
         "z": [
-          6.65,
-          6.93
+          6.5,
+          6.78
         ]
       }
     },
     {
-      "name": "ac_pipe_SHC_f2",
+      "name": "ac_pipe_T2_f2",
       "kind": "ac_pipe",
       "layer": "Floor 2",
       "bbox": {
         "x": [
-          6.17,
-          6.3
+          1.597,
+          5.5
         ],
         "y": [
-          0.25,
-          0.33
+          0.217,
+          2.115
         ],
         "z": [
-          6.93,
-          7.45
+          6.525,
+          7.56
         ]
       }
     },
     {
-      "name": "ac_condensate_SHC",
+      "name": "ac_condensate_T2",
       "kind": "ac_pipe",
       "layer": "Floor 2",
       "bbox": {
         "x": [
-          5.188,
-          5.58
+          5.2,
+          5.461
         ],
         "y": [
-          0.248,
-          0.272
+          1.789,
+          2.032
         ],
         "z": [
-          3.95,
-          6.712
+          3.7,
+          6.532
         ]
       }
     },
@@ -1818,6 +1837,25 @@
         "z": [
           7.26,
           8.005
+        ]
+      }
+    },
+    {
+      "name": "ac_pipe_T2_terrace",
+      "kind": "ac_pipe",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.59,
+          6.24
+        ],
+        "y": [
+          0.25,
+          0.34
+        ],
+        "z": [
+          7.52,
+          11.25
         ]
       }
     },
@@ -3874,20 +3912,39 @@
       }
     },
     {
-      "name": "ac_pipe_SHC_riser_roof",
+      "name": "ac_pipe_T2_roof",
+      "kind": "ac_pipe",
+      "layer": "Roof",
+      "bbox": {
+        "x": [
+          6.057,
+          6.2
+        ],
+        "y": [
+          0.265,
+          2.835
+        ],
+        "z": [
+          11.215,
+          11.413
+        ]
+      }
+    },
+    {
+      "name": "ac_pipe_bed3_roof_branch",
       "kind": "ac_pipe",
       "layer": "Roof",
       "bbox": {
         "x": [
           6.062,
-          6.23
+          6.178
         ],
         "y": [
-          0.27,
-          2.829
+          1.97,
+          2.03
         ],
         "z": [
-          7.45,
+          11.239,
           11.411
         ]
       }
