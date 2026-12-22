@@ -21,7 +21,7 @@ Pin lưu trữ (battery) là một khối gồm nhiều cell pin lithium sắt p
 
 ## Nên mua pin nào
 
-Pin đặt ngoài trời, trên sân thượng có mái che nhưng vẫn bị mưa tạt và không khí mặn, nên phải là loại **dùng ngoài trời: IP65 trở lên**. Khi đó không cần tủ che. Pin trong nhà (IP20/IP21, như Deye RW-F16, Deye SE-F16-E hay Dyness PowerBrick SC) rẻ hơn 10–15 triệu VND, nhưng phải đặt trong tủ ngoài trời IP55 có quạt thông gió, nên tốn lại khoản đó.
+Pin đặt ngoài trời, trên sân thượng có mái che nhưng vẫn bị mưa tạt và không khí mặn, nên phải là loại **dùng ngoài trời: IP65 trở lên**. Khi đó không cần tủ che. Ngoài ra có đề xuất lắp một vách lam nhôm ở phía đường để chắn phần lớn mưa tạt vào thiết bị (lớp "Louvred rain screen" trong trình xem 3D). Pin trong nhà (IP20/IP21, như Deye RW-F16, Deye SE-F16-E hay Dyness PowerBrick SC) rẻ hơn 10–15 triệu VND, nhưng phải đặt trong tủ ngoài trời IP55 có quạt thông gió, nên tốn lại khoản đó.
 
 Hãy mua pin và biến tần hybrid theo **cặp được hãng biến tần chấp thuận**. Khi đó hai thiết bị giao tiếp qua dây BMS ổn định, và bảo hành áp dụng cho cả hai. Biến tần **6 kW** là đủ nếu khi cúp điện chỉ bật tối đa hai máy lạnh. Hãy kiểm tra ngõ ra dự phòng khi có lưới đạt ít nhất 40 A, vì cả nhà chạy qua biến tần. Bản GoodWe 6 kW đạt (40 A), và bản GoodWe 8 kW cũng không cho nhà dùng nhiều hơn.
 
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Vì sao nhiệt độ là kẻ thù
 
-Nhiệt làm cell lithium già nhanh hơn: theo kinh nghiệm, cứ mỗi 10 °C trên khoảng 25 °C thì tuổi thọ theo thời gian giảm gần một nửa. Đó là lý do khối pin được đặt ở chỗ ngoài trời râm mát nhất của nhà: phía bắc khối mái, có tường hai bên, tránh nắng chiều hướng Tây-Tây Bắc, kê trên đế để nước trên sân thượng không chạm tới. Giữ hai bên pin thông thoáng, và không bao giờ trùm phủ lên pin.
+Nhiệt làm cell lithium già nhanh hơn: theo kinh nghiệm, cứ mỗi 10 °C trên khoảng 25 °C thì tuổi thọ theo thời gian giảm gần một nửa. Đó là lý do khối pin được đặt sát tường B của sân thượng trước, tránh nắng chiều gắt hướng Tây-Tây Bắc, kê trên đế để nước trên sân thượng không chạm tới. Từ tháng 4 đến tháng 8, nắng sáng vẫn chiếu tới góc này, một phần xuyên qua mái polycarbonate trong, nên có đề xuất lắp một tấm che nắng không xuyên sáng ngay dưới mái (lớp "Battery sun shade" trong trình xem 3D). Vào tháng 6, tấm này giảm khoảng một nửa lượng nắng chiếu lên pin. Giữ hai bên pin thông thoáng, và không bao giờ trùm phủ lên chính khối pin.
 
 ## Mức pin dự phòng khi mất điện
 

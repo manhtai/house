@@ -21,7 +21,7 @@ The battery is a stack of lithium iron phosphate cells (**LFP**, LiFePO₄). LFP
 
 ## Which pack to buy
 
-The pack stands outdoors on a roofed terrace that is open to blown-in rain and salty air, so it must be **outdoor-rated: IP65 or better**. Then it needs no cabinet. Indoor packs (IP20/IP21, such as the Deye RW-F16, the Deye SE-F16-E or the Dyness PowerBrick SC) are 10–15 M VND cheaper, but they would need a ventilated IP55 cabinet with a fan, which costs that back.
+The pack stands outdoors on a roofed terrace that is open to blown-in rain and salty air, so it must be **outdoor-rated: IP65 or better**. Then it needs no cabinet. A louvred screen on the street side is also proposed, to keep most of the blown-in rain off the equipment (viewer layer: "Louvred rain screen"). Indoor packs (IP20/IP21, such as the Deye RW-F16, the Deye SE-F16-E or the Dyness PowerBrick SC) are 10–15 M VND cheaper, but they would need a ventilated IP55 cabinet with a fan, which costs that back.
 
 Buy the battery and the hybrid inverter as a **pair the inverter maker approves**. The two then talk over the BMS cable without trouble, and the warranty covers both. A **6 kW** inverter is enough if you run at most two ACs during an outage. Check that it gives at least 40 A of backup output with the grid up, because the whole house runs through it. The GoodWe 6 kW does (40 A), and the GoodWe 8 kW gives the house no more.
 
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Why heat is the enemy
 
-Heat ages lithium cells faster: as a rule of thumb, every 10 °C above ~25 °C roughly halves calendar life. That is why the pack sits in the shadiest outdoor spot of the house: north of the roof mass, walled on both sides, out of the WNW afternoon sun, on a skid so terrace water never reaches it. Keep its sides clear for air, and never cover it.
+Heat ages lithium cells faster: as a rule of thumb, every 10 °C above ~25 °C roughly halves calendar life. That is why the pack sits against the B wall of the front terrace, out of the hot WNW afternoon sun, on a skid so terrace water never reaches it. From April to August the morning sun still reaches that corner, partly through the clear polycarbonate roof, so an opaque shade panel is proposed under the roof (viewer layer: "Battery sun shade"). In June it would roughly halve the sun on the pack. Keep the pack's sides clear for air, and never cover the pack itself.
 
 ## The outage reserve
 

@@ -9,7 +9,7 @@ battery and inverter go, and how the cables run between them.
 | Path | What it is |
 |---|---|
 | `build_house.py` | **Source of truth.** Blender script that builds everything below. Edit this, never the outputs. |
-| `house.blend` | Blender scene. Collections: `Site`, `Floor 1`, `Floor 2`, `Floor 3`, `Roof`. Cameras for each preview. |
+| `house.blend` | Blender scene. Collections: `Site`, `Floor 1`, `Floor 2`, `Floor 3`, `Roof`, plus the solar, battery, shade and cable layers. Cameras for each preview. |
 | `house.glb` | glTF export (Y-up), with custom properties kept as node `extras`. |
 | `house_data.json` | Machine-readable facts: levels, grid axes, candidate surfaces, battery locations, electrical points, bounding boxes of every tagged object. **Read this first.** |
 | `index.html` | Browser viewer (three.js), published at https://manhtai.github.io/house/. Loads `web/house.glb` and `web/house_data.json`. Open it with `?dims` to start in the rooftop-dimensions view. |
@@ -135,11 +135,21 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
   - a hybrid inverter on the B wall beside it
   - `breaker_box_ip65` on the B wall 0.35 m above the inverter (clear space for its heat): a lockable IP65 polycarbonate/GRP box, about 0.48 × 0.45 × 0.18 m, with its switches about 1.8 m above the terrace floor. It holds the PV DC isolators, the DC surge arrester, the AC isolators for GRID in and LOAD out, and the AC surge arrester. **Every cable enters through glands in its bottom**, with a drip loop. The inverter's tails reach it in a short conduit up its street side (`cable_inverter_to_breaker_box`).
 - **Why there:**
-  - It is the shadiest outdoor spot: north of the roof mass, with walls rising to 12.0 on both sides, and the B wall blocks the WNW afternoon sun.
-  - The AC run to TĐ-T1 is about 10 m.
+  - The B wall (to 12.0) blocks the WNW afternoon sun, so the corner is out of the sun after about 12:15. It is **not** the shadiest spot: from April to August the morning sun reaches it, from the street side and through the clear polycarbonate (see "Sun shade" below).
+  - The AC run to TĐ-T1 is 16.3 m, against about 30 m from the rear terrace.
   - It is outdoors, out of the garage, and away from the only exit route and the stair.
   - It is hidden from the street.
 - **Why not the A-side corner of the same terrace:** the ME sheets put the terrace water tap there (vòi nước, H=600, x ≈ 14.85), along with the cold, hot and roof-tank water risers, two drain stacks, and a drain line along the wall. That is no place for an inverter.
+- **Sun shade (proposal, for the owner's review, Dec 2026):** an opaque, light-coloured solid-aluminium panel under the polycarbonate, x 13.87–16.78 × y 2.30–4.68 (2.91 × 2.38 m), z 10.56–10.58.
+  - **Build:** `build_battery_shade()` and the `SHADE` dict; collection and viewer layer `"Battery Shade"`, `kind: "sun_shade"`; render `07_battery_shade.png`. It hangs on 3 rails from the KT-41 frame with a 0.12 m air gap under the frame. Its B edge stops 0.12 m short of wall B so the PV conduits can drop there. Don't use polyethylene-core composite panel above a battery.
+  - **Effect** (clear sky, no neighbours, slats ignored, before any loss in the polycarbonate): on 21 June the battery gets 6.7 h of sun and ≈2.9 kWh/day without it, 3.8 h and ≈1.4 kWh/day with it, mostly before 09:00. There is almost no sun from October to February.
+  - **Compared (June, no shade):** the A-side corner gets ≈1.6 kWh/day, but from 11:15 to 15:30.
+  - **To check:** typhoon uplift and the extra load on the light KT-41 frame (engineer). It also darkens the altar-room door.
+- **Rain screen (proposal, for the owner's review, Dec 2026):** fixed, overlapping aluminium louvres on the street side of the corner, just behind the planter, x 16.13–16.19 × y 3.28–4.70 (1.42 m wide), z 8.00–10.20.
+  - **Build:** `build_rain_screen()` and the `SCREEN` dict; collection and viewer layer `"Rain Screen"`, `kind: "rain_screen"`; renders `08_rain_screen.png` and `09_rain_screen_inside.png`. The blades fall toward the street. A closer plate fills the gap to wall B above the AC conduit (z 8.16 and up). The only floor post is at the A end, clear of the B-side drains.
+  - **Why:** the IP65/IP66 equipment tolerates rain; the screen keeps salty, wind-driven rain off it and off whoever is at the breaker box. Don't close the whole opening: it would trap heat and take the full typhoon wind.
+  - **To check:** typhoon wind load, post base and wall fixings (engineer).
+- **Order:** battery on the house side, inverter on the street side. Swapped, the battery gets more direct sun.
 - **Clearances:** the set stays clear of the altar-room door swing and the floor drain at x ≈ 16.04. The battery stands free and needs no wall anchors. Don't anchor its skid into the floor along the B wall: the floor drain's pipe goes down through the slab, and the terrace rain drains run just under the slab there (y ≈ 4.66, x 13.6–16.4) and drop at x ≈ 15.03. The only pipe in the B wall above the terrace floor is the roof downpipe at x ≈ 13.6, clear of the inverter.
 - **Watch out for:**
   - **Enclosure rating:** the terrace is roofed (10 mm polycarbonate, KT-41), so no rain hood is needed. The street side is still open above the 0.92 m parapet, though, so typhoon and NE-monsoon rain can drive in, and the air near the sea is salty and humid. Use an outdoor-rated unit: at least **IP54/IP55** (IP65 is nice to have), with a coastal-grade (C4/C5) finish. Indoor-only IP20/IP21 units are not suitable. IP65 single 16 kWh packs are on sale in Đà Nẵng (see the shortlist below), so no cabinet is needed. Put the breakers, isolators and surge arresters in a lockable IP65 box with cable entries from below. An indoor pack would need a ventilated IP55 cabinet with a fan, which costs back most of the saving.

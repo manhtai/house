@@ -83,6 +83,7 @@ mat("cable_dc", (0.98, 0.55, 0.05), 0.5)
 mat("cable_battery", (0.50, 0.22, 0.75), 0.5)
 mat("cable_earth", (0.25, 0.62, 0.22), 0.5)
 mat("polycarbonate", (0.82, 0.88, 0.94), 0.1, 0.0, 0.6, 0.35)
+mat("shade", (0.88, 0.89, 0.88), 0.6)
 mat("battery", (0.62, 0.68, 0.74), 0.4)
 mat("inverter", (0.16, 0.17, 0.19), 0.4)
 
@@ -571,8 +572,8 @@ PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, l
           # typical for a 600 Wp module of this size (144 half cells); replace with the datasheet values
           voc=52.5, vmp=44.0, isc=14.5, imp=13.7, voc_cold_factor=1.025)
 
-# 16 kWh LFP + hybrid inverter on the front terrace, grid-B corner: the shadiest outdoor spot (north of
-# the roof mass, walls to 12.0 on both sides; the B wall blocks the WNW afternoon sun), TD-T1 ~10 m away,
+# 16 kWh LFP + hybrid inverter on the front terrace, grid-B corner: the B wall (to 12.0) blocks the WNW
+# afternoon sun, but April-August morning sun reaches it, hence build_battery_shade(). AC run to TD-T1 16.3 m,
 # out of the garage and the exit route. The A-side wall has the terrace tap (ME: voi nuoc H=600) and the
 # water risers, so the electrics stay off it. Clear of the altar-room door swing, behind grid 1.
 BAT = dict(kwh=16, x=(14.55, 15.20), y=(4.33, 4.78), skid=0.10, h=0.95,
@@ -751,6 +752,62 @@ def build_sample_pv():
 
 
 N_PV_MODULES = build_sample_pv()
+
+# Opaque shade over the battery corner (proposal). Hung below the KT-41 frame (bottom 10.70) so air passes over it;
+# its B edge stops short of wall B to leave the PV conduits (y 4.74-4.77) their drop.
+SHADE = dict(x=(13.87, 16.78), y=(2.30, 4.68), z=(10.56, 10.58))
+SHADE_LAYER = "Battery Shade"
+SUN_STUDY = ("clear sky, no neighbours, pergola slats ignored, before any loss in the polycarbonate; on the battery on 21 June: "
+             "6.7 h of sun / ~2.9 kWh a day without the shade, 3.8 h / ~1.4 kWh with it (what is left is mostly before 09:00, "
+             "from the street side); almost none from October to February either way")
+
+
+def build_battery_shade():
+    (x0, x1), (y0, y1), (z0, z1) = SHADE["x"], SHADE["y"], SHADE["z"]
+    box("battery_shade_panel", x0, x1, y0, y1, z0, z1, "shade", SHADE_LAYER, kind="sun_shade")
+    for i, y in enumerate((2.42, 3.258, 4.56)):
+        box(f"battery_shade_rail_{i + 1}", x0, x1, y - 0.02, y + 0.02, z1, z1 + 0.04, "aluminium", SHADE_LAYER,
+            kind="sun_shade")
+        for j, x in enumerate((13.89, 14.692, 15.808, 16.76)):
+            box(f"battery_shade_hanger_{i + 1}{j + 1}", x - 0.015, x + 0.015, y - 0.015, y + 0.015, z1 + 0.04, 10.70,
+                "steel", SHADE_LAYER, kind="sun_shade")
+
+
+build_battery_shade()
+
+# Louvred rain screen on the street side of the battery corner (proposal). A closer plate fills the gap to
+# wall B above the AC feeder conduit (y 4.77, z 8.10); only the A post stands on the floor, clear of the B-side drains (y ~4.66).
+SCREEN = dict(x=(16.13, 16.19), y=(3.28, 4.70), z=(8.00, 10.20), pitch=0.045, drop=0.05, t=0.004)
+SCREEN_LAYER = "Rain Screen"
+
+
+def build_rain_screen():
+    (x0, x1), (y0, y1), (z0, z1), L = SCREEN["x"], SCREEN["y"], SCREEN["z"], SCREEN_LAYER
+    box("rain_screen_post_A", x0, x1, y0, y0 + 0.04, L3, z1, "steel", L, kind="rain_screen")
+    box("rain_screen_stile_B", x0, x1, y1 - 0.04, y1, z0, z1, "steel", L, kind="rain_screen")
+    box("rain_screen_rail_top", x0, x1, y0 + 0.04, y1 - 0.04, z1 - 0.04, z1, "steel", L, kind="rain_screen")
+    box("rain_screen_rail_bottom", x0, x1, y0 + 0.04, y1 - 0.04, z0, z0 + 0.03, "steel", L, kind="rain_screen")
+    box("rain_screen_wall_closer", x0 + 0.02, x1 - 0.02, y1, 4.80, 8.16, z1, "aluminium", L, kind="rain_screen")
+    # each blade falls toward the street by more than the pitch, so no level or falling line of sight gets through
+    verts, faces, ya, yb = [], [], y0 + 0.04, y1 - 0.04
+    n = int((z1 - 0.045 - (z0 + 0.03 + SCREEN["drop"])) / SCREEN["pitch"]) + 1
+    for i in range(n):
+        z, k = z0 + 0.03 + SCREEN["drop"] + i * SCREEN["pitch"], len(verts)
+        for x, zz in ((x0 + 0.005, z), (x1 - 0.005, z - SCREEN["drop"])):
+            for y in (ya, yb):
+                verts += [(x, y, zz), (x, y, zz + SCREEN["t"])]
+        faces += [tuple(k + v for v in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4),
+                                                    (1, 5, 7, 3))]
+    me = bpy.data.meshes.new("rain_screen_blades")
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new("rain_screen_blades", me)
+    coll(L).objects.link(ob)
+    me.materials.append(MATS["aluminium"])
+    ob["layer"], ob["kind"] = L, "rain_screen"
+
+
+build_rain_screen()
 
 # ================================================================= EVN pole, meter and cable routes
 # Owner (Dec 2026): the EVN pole stands on the sidewalk in line with wall A, 3.5 m out from the gate,
@@ -1126,8 +1183,9 @@ def write_house_data():
             "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, model TBC: see battery_shortlist) on a skid "
                         "+ wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner "
                         "(x 14.45-15.9, y 4.15-4.8, floor +7.48)"),
-            "battery_why": ("the shadiest outdoor spot: north of the roof mass, side walls to 12.0 on both sides (the B wall blocks the "
-                            "WNW afternoon sun), steel pergola above; ~10 m AC run to TD-T1; out of the garage (front yard) and the only "
+            "battery_why": ("no sun after about 12:15: the B wall (to 12.0) blocks the WNW afternoon sun. April-August morning sun "
+                            "does reach it, from the street side and through the polycarbonate, so it needs the opaque shade "
+                            "(battery_shade); 16.3 m AC run to TD-T1; out of the garage (front yard) and the only "
                             "exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the "
                             "altar-room door swing and the floor and planter drains; behind grid 1"),
             "battery_fixing": ("battery is floor-standing on a skid: no wall anchors, and no floor anchors along the B wall, where the "
@@ -1142,6 +1200,26 @@ def write_house_data():
                                   "needed: put the breakers, isolators and SPDs in a lockable IP65 box with bottom cable "
                                   "entries. An indoor pack (IP20/IP21, e.g. Deye RW-F16, Deye SE-F16-E, Dyness PowerBrick SC) would need "
                                   "a ventilated IP55 outdoor cabinet with a fan, which costs back most of the saving"),
+            "battery_shade": {
+                "status": "proposal for the owner's review (Dec 2026)", "layer": SHADE_LAYER,
+                "bbox": {k: list(SHADE[k]) for k in "xyz"},
+                "size_m": [round(SHADE[k][1] - SHADE[k][0], 2) for k in "xy"],
+                "what": ("light-coloured opaque solid-aluminium sheet on 3 rails, hung from the KT-41 steel frame with a 0.12 m "
+                         "air gap under the frame; not a polyethylene-core composite panel, because it is above a battery"),
+                "sun_study": SUN_STUDY,
+                "to_check": ("typhoon uplift and the extra load on the light KT-41 frame need an engineer; it also darkens "
+                             "the B side of the terrace and the altar-room door"),
+            },
+            "rain_screen": {
+                "status": "proposal for the owner's review (Dec 2026)", "layer": SCREEN_LAYER,
+                "bbox": {k: list(SCREEN[k]) for k in "xyz"},
+                "what": ("fixed overlapping aluminium louvres falling toward the street, coastal-grade finish, in a frame "
+                         "fixed to wall B through a closer plate (open below z 8.16 for the AC conduit) and to one floor-standing post at the A end; open to air"),
+                "why": ("the IP65/IP66 equipment tolerates rain; the screen keeps salty wind-driven rain off it and off "
+                        "whoever is at the breaker box"),
+                "to_check": ("typhoon wind load, post base and wall fixings need an engineer; the planter behind it is "
+                             "reached from the A side"),
+            },
             "battery_shortlist": BAT_SHORTLIST,
             "quotes": QUOTES,
             "battery_shortlist_checks": ("before buying: the official datasheet (IP rating, charging up to >= 50 C), "
@@ -1348,6 +1426,8 @@ cams = {
     "rear": camera("Cam_Rear", (-12.0, -9.0, 16.0), (7.0, 2.5, 5.0), lens=30),
     "rear_close": camera("Cam_RearClose", (-4.0, -5.0, 12.5), (6.0, 2.5, 9.5), lens=28),
     "cutaway": camera("Cam_Cutaway", (10.0, 24.0, 9.0), (9.5, 2.5, 4.5), lens=24),
+    "terrace": camera("Cam_Terrace", (18.6, -0.6, 10.3), (14.9, 4.2, 9.2), lens=20),
+    "terrace_in": camera("Cam_TerraceIn", (13.6, 0.9, 9.3), (16.0, 4.4, 8.9), lens=18),
     "plan": camera("Cam_Plan", (10.0, 2.5, 30.0), (10.0, 2.5, 0.0), ortho=21.0),
 }
 scene.camera = cams["street"]
@@ -1396,6 +1476,13 @@ if "--render" in ARGS:
     shoot("aerial", "02_aerial.png")
     shoot("rear", "03_rear.png")
     shoot("rear_close", "06_rear_roof_overhang.png")
+
+    wall_A = ("f3_front_wall_A", "f3_stone_fin_face")
+    set_hidden(lambda ob: ob.name in wall_A or ob.get("layer") == SCREEN_LAYER)
+    shoot("terrace", "07_battery_shade.png")
+    set_hidden(lambda ob: ob.name in wall_A)
+    shoot("terrace", "08_rain_screen.png")
+    shoot("terrace_in", "09_rain_screen_inside.png")
 
     set_hidden(lambda ob: ob.get("side_B"))
     shoot("cutaway", "04_cutaway.png")
