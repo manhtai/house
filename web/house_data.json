@@ -167,7 +167,57 @@
     "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
     "pitch_deg": 10.0,
     "faces_bearing_deg": 195,
-    "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
+    "high_edge": "side beams cantilever 0.4 m past the front posts and stop at x 5.85, short of the roof edge; only a flashing touches the house",
+    "frame": {
+      "post_x": [
+        1.3,
+        5.45
+      ],
+      "beam_y": [
+        0.09,
+        4.91
+      ],
+      "rear_x": 1.06,
+      "front_x": 5.85,
+      "base_z": [
+        8.42,
+        7.4
+      ],
+      "post": [
+        0.12,
+        0.12,
+        0.006
+      ],
+      "side": [
+        0.15,
+        0.1,
+        0.005
+      ],
+      "rail": [
+        0.15,
+        0.1,
+        0.004
+      ],
+      "tie": [
+        0.15,
+        0.1,
+        0.004
+      ],
+      "rail_at": [
+        0.22,
+        0.78
+      ],
+      "rails_x": [
+        1.523,
+        2.779,
+        3.786,
+        5.042
+      ],
+      "axis_z_at_rear_x": 9.918,
+      "rear_posts": "stand on the parapet corner posts (top +8.42), over the grid-5 columns",
+      "front_posts": "go down through a 300 mm opening in each side parapet to the top of the grid-4 columns (+7.40); the opening and its concrete cap are then made good",
+      "check": "check_pergola_frame.py (screening only, assumed wind coefficients): sections at most ~90 % used, ~830 kg of steel without plates; factored uplift up to ~21 kN per rear post and ~25 kN per front post"
+    },
     "battery": "16 kWh LFP floor-standing pack (GoodWe GW16.1-BAT-LV-G10, 470 x 245 x 895 mm, 122 kg) on a skid + wall-mounted GW6000-ES-C10 hybrid inverter and isolators, on the front terrace in the grid-B corner (x 13.80-15.21, y 4.5-4.8, floor +7.48)",
     "battery_door_clearance": "altar-room door D2 opens outward; its B-side leaf stands at y 4.27-4.3 at 90 deg with its tip at x ~14.4, 0.21 m in front of the battery (less the handle). It touches the battery past ~100 deg: fit a door stop at 90. An open leaf takes up part of GoodWe's 500 mm front clearance. From the drawings: measure the 450 mm pier and the leaf on site",
     "battery_rain_check": "why beside the door (owner: less rain). Ray-cast, same GoodWe units, no rain screen, against x 14.45 / inverter x 15.30: at 5 m/s wind almost nothing reaches either unit; at 8 m/s ~30-60% less on the battery and up to 20% less on the inverter; from 12 m/s no gain, only the rain screen helps",
@@ -314,8 +364,8 @@
     "string_electrical": "typical values for a 600 Wp module of this size (replace with the datasheet): Voc ~52.5 V, Vmp ~44 V, Isc ~14.5 A, Imp ~13.7 A. String of 8: Vmp ~352 V, Voc ~420 V, ~430 V at 15 C. The inverter needs a PV input limit of at least 500 V (550-600 V gives margin) and at least 16 A per MPPT",
     "rain": "capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and to the wall, a rear gutter under the low edge (x 0.87-1.04) and two downpipes over the rear parapet into the terrace floor drains at x 1.45, y 0.33 / 4.68. It sheds rain; the sides are open, so wind-driven rain still reaches the terrace. Gutter size and the drain capacity TBC",
     "maintenance_access": "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and 1.4 m below the parapet top); the installer adds a hose tap on the roof and a fall-arrest anchor in the RC roof edge. Module swaps need a scaffold tower on the terrace (2.3-3.3 m clear underneath); the gutter is cleared from the terrace side",
-    "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~8 kN of steel and modules. The five column bases and the wall ledger must be designed as tension anchors into RC beams and columns (never brick or the parapet), with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
-    "status": "concept only; steel sizes are trial sizes and not checked for this scheme"
+    "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~12 kN of steel and modules. The four post bases must be designed as tension anchors into the RC columns (never brick or the parapet), with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
+    "status": "concept only; steel sizes pass a screening check, not an engineer's design"
   },
   "shc_working_room": {
     "status": "owner's choice, Dec 2026 (concept; not on the KT/ME drawings)",
@@ -338,7 +388,7 @@
     "ac": {
       "indoor": "ac_indoor_SHC_T2, 9000 BTU inverter wall split on the SHC face of the grid-4 wall, above the bedroom-03 door, back-to-back with bedroom 03's ac_indoor_bed3_T2 (ME HVAC T2)",
       "outdoor": "ac_outdoor_SHC_T2 on the main roof along the rear parapet, beside bedroom 03's unit (ac_outdoor_bed3_T2, position approximate: owner says near the service shaft and the water tank). Check the front clearance to the solar water heater on site",
-      "pipes": "shared with bedroom 03: two sets of Cu 6.4/9.5 + CV 5 x 2.5 mm2 (ME HVAC T2). ac_pipe_T2_f2 through the wall, in the laundry and WC 03 ceilings to the WC 03 shaft; ac_pipe_T2_terrace up through the terrace slab, in a cover along the A parapet (clear of PV column 4) into f3_service_shaft and up it; ac_pipe_T2_roof through the roof slab and along the rear parapet to both units (~17 m)",
+      "pipes": "shared with bedroom 03: two sets of Cu 6.4/9.5 + CV 5 x 2.5 mm2 (ME HVAC T2). ac_pipe_T2_f2 through the wall, in the laundry and WC 03 ceilings to the WC 03 shaft; ac_pipe_T2_terrace up through the terrace slab, in a cover along the A parapet (clear of the front PV post) into f3_service_shaft and up it; ac_pipe_T2_roof through the roof slab and along the rear parapet to both units (~17 m)",
       "condensate": "ac_condensate_T2: the existing D21 drain of bedroom 03 (concealed in the wall, through the slab to the floor-1 kitchen drain); the SHC unit joins it",
       "power": "new 16-20 A circuit from TD-T2 (x ~10.6, same floor); it is on backup, so the outage rule (at most two ACs at once) still applies"
     },
@@ -1342,10 +1392,10 @@
     ],
     "columns_below": "C3, 200 x 300, 6D18, at grid 5 (x 1.15-1.45) and grid 4 (x 5.30-5.60) on both sides; they stop at +7.40",
     "slab": "120 mm, top +7.40; the tiled floor is +7.48, so anchors pass ~80 mm of finishes and waterproofing",
-    "frame_conflicts": [
-      "rear columns pv_column_1-3 (x 1.265-1.385): their centre is 25 mm inside the grid-5 beam edge (x 1.35), and only 50 mm of the beam shows between the parapet (x 1.30) and that edge, so a normal base plate would anchor mostly into the 120 mm slab",
-      "mid posts pv_column_4-5 (x 4.05): the same 50 mm problem on the side beams, and they load them ~1.25 m from grid 4 instead of over a column",
-      "pv_ledger_on_wall (x 6.2-6.3, z 10.74-10.84) sits inside the roof overhang, which the structural set and section KT-10 draw as a 400 mm deep hollow box with its soffit at +10.65. The wall below +10.65 is brick. Measure the soffit on site before fixing the ledger level"
+    "frame_supports": [
+      "rear posts: on the owner-reported corner posts. If a rebar scan shows they are not tied into the columns, break them out and start the steel at +7.40 like the front",
+      "front posts: on the grid-4 column tops at +7.40, through the parapet",
+      "nothing is fixed to the slab alone, the brick, the parapet cap, the roof overhang or the back wall"
     ],
     "status": "design drawings, not as-built; the parapet corner posts (assumed size) and the 100 mm parapet cap are owner-reported; there are no parapet posts at grid 4 (owner). Engineer to design the anchors"
   },
@@ -2206,287 +2256,344 @@
       }
     },
     {
-      "name": "pv_column_1",
+      "name": "pv_side_beam_A",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.265,
-          1.385
-        ],
-        "y": [
-          0.64,
-          0.76
-        ],
-        "z": [
-          7.48,
-          9.79
-        ]
-      }
-    },
-    {
-      "name": "pv_column_2",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          1.265,
-          1.385
-        ],
-        "y": [
-          2.44,
-          2.56
-        ],
-        "z": [
-          7.48,
-          9.79
-        ]
-      }
-    },
-    {
-      "name": "pv_column_3",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          1.265,
-          1.385
-        ],
-        "y": [
-          4.24,
-          4.36
-        ],
-        "z": [
-          7.48,
-          9.79
-        ]
-      }
-    },
-    {
-      "name": "pv_column_4",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          3.99,
-          4.11
-        ],
-        "y": [
-          0.115,
-          0.235
-        ],
-        "z": [
-          7.48,
-          10.271
-        ]
-      }
-    },
-    {
-      "name": "pv_column_5",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          3.99,
-          4.11
-        ],
-        "y": [
-          4.765,
-          4.885
-        ],
-        "z": [
-          7.48,
-          10.271
-        ]
-      }
-    },
-    {
-      "name": "pv_beam_rear",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          1.275,
-          1.375
-        ],
-        "y": [
-          0.6,
-          4.4
-        ],
-        "z": [
-          9.79,
-          9.89
-        ]
-      }
-    },
-    {
-      "name": "pv_beam_mid",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          4.0,
-          4.1
+          1.05,
+          5.866
         ],
         "y": [
           0.04,
+          0.14
+        ],
+        "z": [
+          9.845,
+          10.837
+        ]
+      }
+    },
+    {
+      "name": "pv_side_beam_B",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.05,
+          5.866
+        ],
+        "y": [
+          4.86,
           4.96
         ],
         "z": [
-          10.271,
-          10.371
+          9.845,
+          10.837
         ]
       }
     },
     {
-      "name": "pv_ledger_on_wall",
+      "name": "pv_rail_1",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          6.2,
-          6.3
+          1.463,
+          1.588
         ],
         "y": [
-          0.6,
-          4.9
+          0.14,
+          4.86
         ],
         "z": [
-          10.74,
-          10.84
+          9.918,
+          10.083
         ]
       }
     },
     {
-      "name": "pv_rafter_1",
+      "name": "pv_rail_2",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.0,
-          6.216
+          2.72,
+          2.844
         ],
         "y": [
-          0.655,
-          0.745
+          0.14,
+          4.86
         ],
         "z": [
-          9.834,
-          10.84
+          10.14,
+          10.305
         ]
       }
     },
     {
-      "name": "pv_rafter_2",
+      "name": "pv_rail_3",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.0,
-          6.216
+          3.727,
+          3.851
         ],
         "y": [
-          2.455,
-          2.545
+          0.14,
+          4.86
         ],
         "z": [
-          9.834,
-          10.84
+          10.317,
+          10.482
         ]
       }
     },
     {
-      "name": "pv_rafter_3",
+      "name": "pv_rail_4",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.0,
-          6.216
+          4.983,
+          5.107
         ],
         "y": [
-          4.255,
-          4.345
+          0.14,
+          4.86
         ],
         "z": [
-          9.834,
-          10.84
+          10.539,
+          10.704
         ]
       }
     },
     {
-      "name": "pv_purlin_1_1",
+      "name": "pv_tie_rear",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.483,
-          1.553
+          1.24,
+          1.365
         ],
         "y": [
-          0.1,
-          4.9
+          0.14,
+          4.86
         ],
         "z": [
-          10.01,
-          10.08
+          9.879,
+          10.044
         ]
       }
     },
     {
-      "name": "pv_purlin_1_2",
+      "name": "pv_post_rear_A",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          2.739,
-          2.809
+          1.24,
+          1.36
         ],
         "y": [
-          0.1,
-          4.9
+          0.03,
+          0.15
         ],
         "z": [
-          10.232,
-          10.301
+          8.432,
+          9.885
         ]
       }
     },
     {
-      "name": "pv_purlin_2_1",
+      "name": "pv_base_plate_rear_A",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.746,
-          3.816
+          1.16,
+          1.44
         ],
         "y": [
-          0.1,
-          4.9
+          0.0,
+          0.15
         ],
         "z": [
-          10.409,
-          10.479
+          8.42,
+          8.432
         ]
       }
     },
     {
-      "name": "pv_purlin_2_2",
+      "name": "pv_post_rear_B",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.003,
-          5.072
+          1.24,
+          1.36
         ],
         "y": [
-          0.1,
-          4.9
+          4.85,
+          4.97
         ],
         "z": [
-          10.631,
-          10.7
+          8.432,
+          9.885
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_rear_B",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.16,
+          1.44
+        ],
+        "y": [
+          4.85,
+          5.0
+        ],
+        "z": [
+          8.42,
+          8.432
+        ]
+      }
+    },
+    {
+      "name": "pv_tie_front",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.39,
+          5.515
+        ],
+        "y": [
+          0.14,
+          4.86
+        ],
+        "z": [
+          10.61,
+          10.776
+        ]
+      }
+    },
+    {
+      "name": "pv_post_front_A",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.39,
+          5.51
+        ],
+        "y": [
+          0.03,
+          0.15
+        ],
+        "z": [
+          7.412,
+          10.616
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_front_A",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.31,
+          5.59
+        ],
+        "y": [
+          0.005,
+          0.195
+        ],
+        "z": [
+          7.4,
+          7.412
+        ]
+      }
+    },
+    {
+      "name": "pv_post_front_B",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.39,
+          5.51
+        ],
+        "y": [
+          4.85,
+          4.97
+        ],
+        "z": [
+          7.412,
+          10.616
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_front_B",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.31,
+          5.59
+        ],
+        "y": [
+          4.805,
+          4.995
+        ],
+        "z": [
+          7.4,
+          7.412
+        ]
+      }
+    },
+    {
+      "name": "pv_parapet_infill_A",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.3,
+          5.6
+        ],
+        "y": [
+          0.0,
+          0.153
+        ],
+        "z": [
+          7.5,
+          8.423
+        ]
+      }
+    },
+    {
+      "name": "pv_parapet_infill_B",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          5.3,
+          5.6
+        ],
+        "y": [
+          4.847,
+          5.0
+        ],
+        "z": [
+          7.5,
+          8.423
         ]
       }
     },
@@ -3257,30 +3364,11 @@
       "bbox": {
         "x": [
           5.53,
-          6.19
-        ],
-        "y": [
-          0.55,
-          4.798
-        ],
-        "z": [
-          10.784,
-          10.929
-        ]
-      }
-    },
-    {
-      "name": "pv_strip_cover_shaft_corner",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          5.53,
           5.84
         ],
         "y": [
           0.202,
-          0.55
+          4.798
         ],
         "z": [
           10.784,
@@ -3384,21 +3472,21 @@
       }
     },
     {
-      "name": "pv_flashing_wall",
+      "name": "pv_flashing_roof_edge",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          6.2,
-          6.3
+          5.79,
+          5.9
         ],
         "y": [
-          0.55,
+          0.202,
           4.798
         ],
         "z": [
-          10.92,
-          10.94
+          10.87,
+          10.874
         ]
       }
     },

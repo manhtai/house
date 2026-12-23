@@ -567,13 +567,18 @@ tube("rain_drain_TNM90_to_street", [(*B2, -0.6), (15.19, 4.21, -0.6), (21.8, 4.2
 # ================================================================= SAMPLE PV PERGOLA + BATTERY (from ../rooftop v3)
 # Ported from rooftop/scripts/build_pergola.py (Option D). That project works in mm with its
 # origin at grid 5 / grid A and Z = 0 on the terrace slab (+7.48), so x = 1.15 + X, z = 7.48 + Z.
-PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, ledger_y=(600, 4900),
-          rear_beam_x=175, mid_x=2900, rafter_y=(700, 2500, 4300),
+PV = dict(pitch=10.0, rear_x=-150, ref_x=5050, ref_z=3360,
           pv_long=2278, pv_short=1134, pv_t=35, pv_wp=600, rows=2, cols=4, gap=20, margin=30,
-          column=120, main_beam=100, rafter=90, purlin=60, shaft_x0=4750, shaft_y1=500,
+          rail_top=60,
           floor_drains=((300, 4680), (300, 330)),
           # typical for a 600 Wp module of this size (144 half cells); replace with the datasheet values
           voc=52.5, vmp=44.0, isc=14.5, imp=13.7, voc_cold_factor=1.025)
+
+# Four posts over the C3 columns (house metres). Sections h, b, t; sized by check_pergola_frame.py.
+# front_x stops the steel short of the roof edge (x 5.9), so nothing is fixed to the house wall.
+PVF = dict(post_x=(1.30, 5.45), beam_y=(0.09, 4.91), rear_x=1.06, front_x=5.85, base_z=(8.42, 7.40),
+           post=(0.12, 0.12, 0.006), side=(0.15, 0.10, 0.005), rail=(0.15, 0.10, 0.004), tie=(0.15, 0.10, 0.004),
+           rail_at=(0.22, 0.78))
 
 # GoodWe GW16.1-BAT-LV-G10 (470 x 245 x 895 mm, 122 kg) + GW6000-ES-C10 (560 x 204 x 415 mm) on the front terrace, flat
 # against wall B and as far from the open street side as the altar-room door allows, to keep driven rain off them.
@@ -681,36 +686,44 @@ def sloped_box(name, u0, u1, y0, y1, w0, w1, material, collection, kind):
 
 
 def pv_zr(X):
-    """Top of the rafters at rooftop X (flush with the ledger top at its front face)."""
-    x_lf = PV["wall_x"] - PV["ledger_d"]
-    return PV["ledger_top"] - (x_lf - X) * math.tan(math.radians(PV["pitch"]))
+    """Reference line of the array plane (w = 0) at rooftop X."""
+    return PV["ref_z"] - (PV["ref_x"] - X) * math.tan(math.radians(PV["pitch"]))
+
+
+def pv_rails_u():
+    """Slope positions of the four module rails, mm."""
+    D = PV
+    return [D["margin"] + r * (D["pv_long"] + D["gap"]) + f * D["pv_long"] for r in range(D["rows"]) for f in PVF["rail_at"]]
 
 
 def build_sample_pv():
-    C, D = "Solar", PV
+    C, D, P = "Solar", PV, PVF
     p = math.radians(D["pitch"])
-    x_lf = D["wall_x"] - D["ledger_d"]
-    Lr = (x_lf - D["rear_x"]) / math.cos(p)
-    rd, mb, cs, pd = D["rafter"], D["main_beam"], D["column"], D["purlin"]
-    for i, (X, Y) in enumerate([(D["rear_beam_x"], 700), (D["rear_beam_x"], 2500), (D["rear_beam_x"], 4300),
-                                (D["mid_x"], 175), (D["mid_x"], 4825)]):
-        rbox(f"pv_column_{i + 1}", X - cs / 2, X + cs / 2, Y - cs / 2, Y + cs / 2, 0, pv_zr(X) - rd - mb, "steel", C, "pv_structure")
-    for n, X, y0, y1 in (("pv_beam_rear", D["rear_beam_x"], 600, 4400), ("pv_beam_mid", D["mid_x"], 40, 4960)):
-        rbox(n, X - mb / 2, X + mb / 2, y0, y1, pv_zr(X) - rd - mb, pv_zr(X) - rd, "steel", C, "pv_structure")
-    rbox("pv_ledger_on_wall", x_lf, D["wall_x"], *D["ledger_y"], D["ledger_top"] - D["ledger_d"], D["ledger_top"],
-         "steel", C, "pv_structure")
-    for i, Y in enumerate(D["rafter_y"]):
-        sloped_box(f"pv_rafter_{i + 1}", 0, Lr, Y - rd / 2, Y + rd / 2, -rd, 0, "steel", C, "pv_structure")
+    S = "pv_structure"
+    u_at = lambda x: ((x - X5) * 1000 - D["rear_x"]) / math.cos(p)
+    top, depth, bw = D["rail_top"], P["side"][0] * 1000, P["side"][1] * 1000
+    u_end = u_at(P["front_x"])
+    ys = [y * 1000 for y in P["beam_y"]]
+    for side, y in zip("AB", ys):
+        sloped_box(f"pv_side_beam_{side}", u_at(P["rear_x"]), u_end, y - bw / 2, y + bw / 2, top - depth, top, "steel", C, S)
+    inner = (ys[0] + bw / 2, ys[1] - bw / 2)
+    for i, u in enumerate(pv_rails_u()):
+        sloped_box(f"pv_rail_{i + 1}", u - bw / 2, u + bw / 2, *inner, top - depth, top, "steel", C, S)
+    for end, x, zb, half_y in (("rear", P["post_x"][0], P["base_z"][0], 0.075), ("front", P["post_x"][1], P["base_z"][1], 0.095)):
+        sloped_box(f"pv_tie_{end}", u_at(x) - bw / 2, u_at(x) + bw / 2, *inner, top - depth, top, "steel", C, S)
+        z_top = 7.48 + (pv_zr((x - X5) * 1000) + (top - depth) / math.cos(p)) / 1000
+        for side, y in zip("AB", P["beam_y"]):
+            h = P["post"][0] / 2
+            box(f"pv_post_{end}_{side}", x - h, x + h, y - h, y + h, zb + 0.012, z_top, "steel", C, kind=S)
+            yb = {("rear", "A"): 0.075, ("rear", "B"): 4.925, ("front", "A"): 0.10, ("front", "B"): 4.90}[end, side]
+            box(f"pv_base_plate_{end}_{side}", x - 0.14, x + 0.14, yb - half_y, yb + half_y, zb, zb + 0.012, "steel", C, kind=S)
+    for side, y in (("A", (0.0, 0.153)), ("B", (4.847, 5.0))):
+        box(f"pv_parapet_infill_{side}", X4 - 0.1, X4 + 0.2, *y, L3, L3 + 0.923, "concrete", C, kind=S)
     arr_u = D["rows"] * D["pv_long"] + (D["rows"] - 1) * D["gap"]
     arr_y = D["cols"] * D["pv_short"] + (D["cols"] - 1) * D["gap"]
     y_pv0 = (5000 - arr_y) / 2
     u_pv1 = D["margin"] + arr_u
-    for r in range(D["rows"]):
-        u0 = D["margin"] + r * (D["pv_long"] + D["gap"])
-        for k, f in enumerate((0.22, 0.78)):
-            u = u0 + f * D["pv_long"]
-            sloped_box(f"pv_purlin_{r + 1}_{k + 1}", u - pd / 2, u + pd / 2, 100, 4900, 0, pd, "steel", C, "pv_structure")
-    w0, w1 = pd + 10, pd + 10 + D["pv_t"]
+    w0, w1 = top + 10, top + 10 + D["pv_t"]
     n = 0
     for r in range(D["rows"]):
         for c in range(D["cols"]):
@@ -722,9 +735,7 @@ def build_sample_pv():
             for side, (a0, a1, b0, b1) in enumerate(((u0, u1, y0, y0 + 30), (u0, u1, y1 - 30, y1),
                                                      (u0, u0 + 30, y0, y1), (u1 - 30, u1, y0, y1))):
                 sloped_box(f"pv_module_{n:02d}_frame{side}", a0, a1, b0, b1, w0, w1, "aluminium", C, "pv_frame")
-    notch_y, notch_u = D["shaft_y1"] + 50, (D["shaft_x0"] - 50 - D["rear_x"]) / math.cos(p)
-    sloped_box("pv_strip_cover", u_pv1 + 10, Lr, notch_y, y_pv0 + arr_y, pd, pd + 30, "sheet", C, "pv_structure")
-    sloped_box("pv_strip_cover_shaft_corner", u_pv1 + 10, notch_u, y_pv0, notch_y, pd, pd + 30, "sheet", C, "pv_structure")
+    sloped_box("pv_strip_cover", u_pv1 + 10, u_end, y_pv0, y_pv0 + arr_y, top, top + 30, "sheet", C, S)
 
     # rain: capped module gaps, flashings at the high edge, a rear gutter and two downpipes
     for c in range(1, D["cols"]):
@@ -734,8 +745,8 @@ def build_sample_pv():
         u = D["margin"] + r * (D["pv_long"] + D["gap"]) - D["gap"] / 2
         sloped_box(f"pv_gap_seal_row_{r}", u - 20, u + 20, y_pv0, y_pv0 + arr_y, w1 - 2, w1 + 4, "aluminium", C, "pv_structure")
     sloped_box("pv_flashing_cover_to_modules", u_pv1 - 25, u_pv1 + 60, y_pv0, y_pv0 + arr_y, w1, w1 + 4, "aluminium", C, "pv_structure")
-    rbox("pv_flashing_wall", x_lf, D["wall_x"], notch_y, y_pv0 + arr_y, pv_zr(x_lf) + pd + 20, pv_zr(x_lf) + pd + 40,
-         "aluminium", C, "pv_structure")
+    z_fl = 7.48 + (pv_zr((P["front_x"] - X5) * 1000) + (top + 30) / math.cos(p)) / 1000
+    box("pv_flashing_roof_edge", P["front_x"] - 0.06, 5.90, y_pv0 / 1000, (y_pv0 + arr_y) / 1000, z_fl, z_fl + 0.004, "aluminium", C, kind=S)
     R = D["rear_x"]
     gz = pv_zr(R) + w0 - 40
     for k, (X0, X1, Z0, Z1) in enumerate(((R - 130, R - 110, gz - 110, gz), (R - 130, R + 40, gz - 110, gz - 90),
@@ -1048,6 +1059,8 @@ box("roof_wall_B_below_slab", 5.9, 13.45, 4.8, 5.0, LR - SLAB, LR, "white", F, t
 box("roof_parapet_A", 5.9, 13.85, 0, 0.15, LR, TOP, "white", F, kind="parapet")
 box("roof_parapet_B", 5.9, 13.85, 4.85, 5.0, LR, TOP, "white", F, tags=B, kind="parapet")
 box("roof_parapet_rear", 5.9, 6.05, 0.15, 4.85, LR, TOP, "white", F, kind="parapet")
+# hollow overhang box, soffit +10.65 (KC-45, KT-10)
+box("roof_overhang_box", 5.9, 6.3, 0.5, 5.0, RC_ROOF_BOTTOM, LR - SLAB, "white", F)
 box("roof_edge_beam", 6.3, 6.5, 0.5, 5.0, 10.7, LR - SLAB, "white", F)
 box("roof_parapet_front", 13.7, 13.85, 0.15, 4.85, LR, TOP, "white", F, kind="parapet")
 
@@ -1238,7 +1251,19 @@ def write_house_data():
             "module_size_mm": f"{PV['pv_long']} x {PV['pv_short']} x {PV['pv_t']} (type TBC)",
             "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
             "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
-            "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
+            "high_edge": f"side beams cantilever 0.4 m past the front posts and stop at x {PVF['front_x']}, short of the roof edge; "
+                         "only a flashing touches the house",
+            "frame": {
+                **{k: list(v) if isinstance(v, tuple) else v for k, v in PVF.items()},
+                "rails_x": [round(X5 + (PV["rear_x"] + u * math.cos(math.radians(PV["pitch"]))) / 1000, 3) for u in pv_rails_u()],
+                "axis_z_at_rear_x": round(7.48 + (pv_zr((PVF["rear_x"] - X5) * 1000)
+                                                  + (PV["rail_top"] - PVF["side"][0] * 500) / math.cos(math.radians(PV["pitch"]))) / 1000, 3),
+                "rear_posts": "stand on the parapet corner posts (top +8.42), over the grid-5 columns",
+                "front_posts": "go down through a 300 mm opening in each side parapet to the top of the grid-4 columns "
+                               "(+7.40); the opening and its concrete cap are then made good",
+                "check": "check_pergola_frame.py (screening only, assumed wind coefficients): sections at most ~90 % used, "
+                         "~830 kg of steel without plates; factored uplift up to ~21 kN per rear post and ~25 kN per front post",
+            },
             "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (GoodWe GW16.1-BAT-LV-G10, 470 x 245 x 895 mm, 122 kg) on a skid "
                         "+ wall-mounted GW6000-ES-C10 hybrid inverter and isolators, on the front terrace in the grid-B corner "
                         "(x 13.80-15.21, y 4.5-4.8, floor +7.48)"),
@@ -1313,11 +1338,11 @@ def write_house_data():
                 "the gutter is cleared from the terrace side"),
             "wind_uplift_screening": (
                 "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon "
-                "zone -> net uplift roughly 40-80 kN (4-8 t) against ~8 kN of steel and modules. The five column "
-                "bases and the wall ledger must be designed as tension anchors into RC beams and columns (never "
+                "zone -> net uplift roughly 40-80 kN (4-8 t) against ~12 kN of steel and modules. The four post "
+                "bases must be designed as tension anchors into the RC columns (never "
                 "brick or the parapet), with the terrace waterproofing made good; module clamps and rails to the "
                 "maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel"),
-            "status": "concept only; steel sizes are trial sizes and not checked for this scheme",
+            "status": "concept only; steel sizes pass a screening check, not an engineer's design",
         },
         "shc_working_room": {
             "status": "owner's choice, Dec 2026 (concept; not on the KT/ME drawings)",
@@ -1335,7 +1360,7 @@ def write_house_data():
                 "pipes": "shared with bedroom 03: two sets of Cu 6.4/9.5 + CV 5 x 2.5 mm2 (ME HVAC T2). "
                          "ac_pipe_T2_f2 through the wall, in the laundry and WC 03 ceilings to the WC 03 shaft; "
                          "ac_pipe_T2_terrace up through the terrace slab, in a cover along the A parapet (clear of "
-                         "PV column 4) into f3_service_shaft and up it; ac_pipe_T2_roof through the roof slab and "
+                         "the front PV post) into f3_service_shaft and up it; ac_pipe_T2_roof through the roof slab and "
                          "along the rear parapet to both units (~17 m)",
                 "condensate": "ac_condensate_T2: the existing D21 drain of bedroom 03 (concealed in the wall, "
                               "through the slab to the floor-1 kitchen drain); the SHC unit joins it",
@@ -1449,15 +1474,11 @@ def write_house_data():
                          for ob in coll(RC_LAYER).objects],
             "columns_below": "C3, 200 x 300, 6D18, at grid 5 (x 1.15-1.45) and grid 4 (x 5.30-5.60) on both sides; they stop at +7.40",
             "slab": "120 mm, top +7.40; the tiled floor is +7.48, so anchors pass ~80 mm of finishes and waterproofing",
-            "frame_conflicts": [
-                "rear columns pv_column_1-3 (x 1.265-1.385): their centre is 25 mm inside the grid-5 beam edge (x 1.35), "
-                "and only 50 mm of the beam shows between the parapet (x 1.30) and that edge, so a normal base plate would "
-                "anchor mostly into the 120 mm slab",
-                "mid posts pv_column_4-5 (x 4.05): the same 50 mm problem on the side beams, and they load them ~1.25 m from grid 4 "
-                "instead of over a column",
-                "pv_ledger_on_wall (x 6.2-6.3, z 10.74-10.84) sits inside the roof overhang, which the structural set and "
-                "section KT-10 draw as a 400 mm deep hollow box with its soffit at +10.65. The wall below +10.65 is brick. "
-                "Measure the soffit on site before fixing the ledger level",
+            "frame_supports": [
+                "rear posts: on the owner-reported corner posts. If a rebar scan shows they are not tied into the columns, "
+                "break them out and start the steel at +7.40 like the front",
+                "front posts: on the grid-4 column tops at +7.40, through the parapet",
+                "nothing is fixed to the slab alone, the brick, the parapet cap, the roof overhang or the back wall",
             ],
             "status": "design drawings, not as-built; the parapet corner posts (assumed size) and the 100 mm parapet cap are owner-reported; there are no parapet posts at grid 4 (owner). Engineer to design the anchors",
         },
@@ -1569,7 +1590,7 @@ if "--render" in ARGS:
     shoot("terrace", "08_rain_screen.png")
     shoot("terrace_in", "09_rain_screen_inside.png")
 
-    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "pv_module", "pv_gap", "pv_strip", "pv_flashing", "pv_gutter", "pv_downpipe")
+    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "pv_module", "pv_gap", "pv_strip", "pv_flashing", "pv_gutter", "pv_downpipe", "pv_parapet_infill")
     coll(RC_LAYER).hide_render = False
     # 8 mm proud of the walls they sit in, so shared faces don't flicker (the .blend and .glb are already saved)
     for ob in coll(RC_LAYER).objects:

@@ -9,6 +9,7 @@ battery and inverter go, and how the cables run between them.
 | Path | What it is |
 |---|---|
 | `build_house.py` | **Source of truth.** Blender script that builds everything below. Edit this, never the outputs. |
+| `check_pergola_frame.py` | Screening check of the PV frame (wind and gravity). Reads the frame from `house_data.json`. |
 | `house.blend` | Blender scene. Collections: `Site`, `Floor 1`, `Floor 2`, `Floor 3`, `Roof`, plus the solar, battery, shade and cable layers. Cameras for each preview. |
 | `house.glb` | glTF export (Y-up), with custom properties kept as node `extras`. |
 | `house_data.json` | Machine-readable facts: levels, grid axes, candidate surfaces, battery locations, electrical points, bounding boxes of every tagged object. **Read this first.** |
@@ -217,7 +218,7 @@ The ME has no electrical shaft: house power rises in wall conduits through the T
 - **Outdoor units are on the roof** (owner: the ME sheets are out of date for AC). Both `ac_outdoor_bed3_T2` (position approximate: "near the service shaft and the water tank") and `ac_outdoor_SHC_T2` sit along the rear parapet at x 6.15–6.45. Check their front clearance to the solar water heater on site.
 - **Pipes and drain are shared with bedroom 03.** Above the WC 03 shaft the route follows the owner, not the ME, and it keeps to the service shafts:
   - `ac_pipe_T2_f2` runs through the wall and in the laundry and WC 03 ceilings to the WC 03 shaft, as on ME HVAC T2.
-  - `ac_pipe_T2_terrace` comes up through the terrace slab and runs in a cover along the A parapet, clear of PV column 4. It then goes up `f3_service_shaft`.
+  - `ac_pipe_T2_terrace` comes up through the terrace slab and runs in a cover along the A parapet, clear of the front PV post. It then goes up `f3_service_shaft`.
   - `ac_pipe_T2_roof` comes out through the roof slab and runs along the rear parapet to both units.
   - Condensate: both units use bedroom 03's D21 drain (`ac_condensate_T2`), which is concealed in the wall and drops through the slab to the floor-1 kitchen drain.
 - **Power:** a new circuit from TĐ-T2. It is on backup, so the outage rule (at most two ACs at once) still applies.
@@ -288,9 +289,12 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
 - **Panels:** 8 × 600 Wp modules (2278 × 1134 mm, type TBC) = **4.8 kWp**, 2 rows × 4 in portrait.
 - **Pergola:** a steel pergola over the rear terrace, pitched 10° so the modules fall to the rear and face 195° (SSW).
   - **Low edge:** 150 mm over the light well (x 1.0).
-  - **High edge:** a ledger on the floor-3 back wall (x 6.2–6.3, top z 10.84), just under the roof slab overhang.
-  - **Supports:** three rear columns, a mid beam on two posts against the parapets, three rafters and purlins.
-- **Strip cover:** a plain metal sheet covers the access strip between the modules and the wall, cut around the service shaft.
+  - **High edge:** the side beams cantilever 0.4 m past the front posts and stop at x 5.85, just short of the roof edge (x 5.9). Only a flashing touches the house; there is no wall ledger.
+  - **Supports (owner, Dec 2026: posts above the columns):** four posts, SHS 120×120×6, over the C3 columns.
+    - Rear (x 1.30): on top of the parapet corner posts, z 8.42. If a rebar scan shows those posts aren't tied into the columns, break them out and start at +7.40.
+    - Front (x 5.45): down through a 300 mm opening in each side parapet to the column top at +7.40 (`pv_parapet_infill_*` is the opening made good, including its concrete cap).
+  - **Beams:** two side beams RHS 150×100×5 along the slope (y 0.09 / 4.91), with four module rails and two ties RHS 150×100×4 flush between them. Clear height under the steel is 2.35 m at the low edge. Parameters: the `PVF` dict.
+- **Strip cover:** a plain metal sheet from the modules to the roof edge (x 5.53–5.85). The roof overhang covers the rest, and the sheet stops before the service shaft.
 - **Rain:** the pergola sheds rain but is not a sealed roof, because its sides are open.
   - Caps close the 20 mm gaps between the modules (`pv_gap_seal_*`), and flashings join the strip cover to the modules and to the wall.
   - A rear gutter hangs under the low edge (x 0.87–1.04), so nothing drips on the light-well AC unit or the rear neighbour.
@@ -303,7 +307,7 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
 - **Cleaning and repairs:** there is no walkway, and nobody may step on the modules.
   - Wash the array from the main roof, standing behind the 1.1 m rear parapet, with a water-fed pole about 6 m long. The installer adds a hose tap on the roof and a fall-arrest anchor in the reinforced-concrete roof edge.
   - Swapping a module needs a scaffold tower on the terrace.
-- **Wind (the main open risk):** a rough screening figure is 4–8 t of uplift on the canopy in a typhoon, against about 0.8 t of steel and modules. The five column bases and the ledger must be designed as tension anchors into reinforced-concrete beams and columns, never into brick or the parapet. An engineer must calculate this before any steel is ordered (`sample_pv_layout.wind_uplift_screening`).
+- **Wind (the main open risk):** a rough screening figure is 4–8 t of uplift on the canopy in a typhoon, against about 1.2 t of steel and modules. The four post bases must be designed as tension anchors into the reinforced-concrete columns, never into brick or the parapet cap. The screening gives a factored uplift of up to ≈21 kN per rear post and ≈25 kN per front post. An engineer must calculate this before any steel is ordered (`sample_pv_layout.wind_uplift_screening`).
 - **Battery and inverter:** not on the terrace. `../rooftop` v3 put an outdoor cabinet along the grid-B parapet there, but this model uses the owner's later choice of a 16 kWh pack on the front terrace (see "Battery: chosen location" above). Its parameters are in the `BAT` dict.
 
 How it's built and shown:
@@ -312,11 +316,11 @@ How it's built and shown:
 - **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, its skid, the inverter and the isolators.
 - **Viewer toggles:** both have their own checkboxes under "Sample solar layout", as does the future front array ("Front PV (later)").
 - **Data:** a summary is in `house_data.json → sample_pv_layout`.
-- **Steel sizes:** trial sizes copied from rooftop's v2 screening check, **not checked** for this scheme. It is a concept, not a design.
+- **Steel sizes:** from `check_pergola_frame.py` (run `uv run --with numpy python check_pergola_frame.py` after a rebuild), a small 3D frame check with assumed wind coefficients. The highest use is ≈90% (posts). It doesn't cover connections, anchors, module clamps or the concrete, and it isn't an engineer's design.
 
 Two things I left out of the port: rooftop's louvred sun screen on side B, and its cable routes.
 
-The roof edge follows rooftop's (owner-confirmed) geometry. The roof slab overhangs the floor-3 back wall by 0.4 m (x 5.9–6.3), and the deep roof beam (z 10.70) sits only over the wall (x 6.3–6.5). The pergola ledger fixes below it.
+The roof edge follows rooftop's (owner-confirmed) geometry. The roof slab overhangs the floor-3 back wall by 0.4 m (x 5.9–6.3), and the deep roof beam (z 10.70) sits only over the wall (x 6.3–6.5). The overhang is a hollow box with its soffit at 10.65 (`roof_overhang_box`). The pergola no longer follows rooftop's supports: that project still has 5 columns and a wall ledger.
 
 ## Rear terrace concrete (for the steel frame)
 
@@ -336,10 +340,7 @@ The existing reinforced concrete that the pergola can anchor to. Code: `build_te
 - Beams are 200 mm wide. The slab is 120 mm, top +7.40, so anchors pass about 80 mm of tiles and waterproofing.
 - Columns C3 (200 × 300) stand under grids 5 and 4 on both sides and stop at +7.40. These four points are the strongest supports. Only the two at grid 5 continue up as parapet posts; **there are none at grid 4** (owner). The parapet is brick with a 100 mm concrete cap: don't anchor uplift into the cap between the corner posts.
 - The roof overhang (x 5.9–6.3) is a hollow box, soffit **+10.65**, with a 100 mm rib and a 100 mm bottom slab. Don't anchor uplift into it.
-- **Conflicts with the current pergola** (not redesigned yet):
-  - Rear columns (x 1.325) and mid posts (y 0.175 / 4.825): only about 50 mm of beam shows beside the parapet, so a normal base plate would anchor mostly into the slab.
-  - The mid posts load the side beams about 1.25 m from grid 4, not over a column.
-  - The wall ledger (z 10.74–10.84) falls inside the overhang box. The model's roof slab is drawn too thin there. Below +10.65 the wall is brick. Measure the soffit on site.
+- The pergola posts stand over the four columns (see "Sample PV layout"). The earlier 5-post scheme with a wall ledger was dropped: its bases sat mostly on the slab, and its ledger ran into the overhang box.
 
 ## Front PV option (future, layer "Solar Front")
 
