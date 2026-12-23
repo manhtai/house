@@ -9,7 +9,7 @@ Tấm pin mặt trời (solar panel, module) biến ánh sáng thành điện DC
 **Công suất đỉnh (Wp, watt-peak)** là công suất của tấm pin trong điều kiện thử nghiệm chuẩn: nắng gắt (1000 W/m²) và nhiệt độ cell 25 °C. Trên mái thực tế hiếm khi có cả hai cùng lúc, nên một tấm 600 Wp thường chỉ cho 400–500 W vào buổi trưa trời trong, và thấp hơn nhiều vào ngày nhiều mây. Điều quyết định tiền điện là **số kWh mỗi ngày**, không phải con số Wp trên nhãn.
 
 > **Trong ngôi nhà này**
-> - **Dàn pin phía sau (hiện tại):** 8 × 600 Wp = **4.8 kWp**, đặt trên giàn pergola thép phía trên sân thượng sau, nghiêng 10°, quay về hướng Nam-Tây Nam (195°). Lớp trong mô hình: "Solar".
+> - **Dàn pin phía sau (hiện tại):** 8 × 600 Wp = **4.8 kWp**, đặt trên giàn pergola thép phía trên sân thượng sau, nghiêng 8°, quay về hướng Nam-Tây Nam (195°). Lớp trong mô hình: "Solar".
 > - **Dàn pin phía trước (sau này):** 4 × 600 Wp = **2.4 kWp**, trên khung riêng đặt phía trên hai tường bên của sân thượng trước, cùng góc nghiêng và hướng. Lớp trong mô hình: "Front PV (later)".
 > - Kích thước tấm pin 2278 × 1134 mm; model chính xác TBC.
 
@@ -46,7 +46,7 @@ Mỗi tấm pin đều có nhãn và bảng thông số kỹ thuật (datasheet)
 Trong một chuỗi, cùng một dòng điện phải đi qua tất cả các tấm. Nếu một tấm bị che, nó có thể kéo cả chuỗi xuống. Tấm pin có **đi-ốt bypass (bypass diode)** cho dòng đi vòng qua phần bị che, nên tổn thất nhỏ hơn trước đây, nhưng bóng che vẫn làm mất nhiều hơn hẳn so với diện tích bị che.
 
 - **Bóng che (shading):** đây là lý do dàn pin phía trước được nâng lên trên đỉnh tường 12.0 m: nếu đặt ngang tầm giàn pergola, hai tường bên và lan can mái chính sẽ che bóng và làm mất khoảng 20–25 %.
-- **Bụi và muối:** bụi, phân chim và không khí mặn từ biển để lại một lớp màng. Ở góc nghiêng thấp 10°, mưa chỉ rửa trôi được một phần. Dàn pin bẩn có thể mất 5–15 %; một bãi phân chim phủ lên một cell có thể gây **điểm nóng (hot spot)**, lâu dần làm hỏng cell.
+- **Bụi và muối:** bụi, phân chim và không khí mặn từ biển để lại một lớp màng. Ở góc nghiêng thấp 8°, mưa chỉ rửa trôi được một phần. Dàn pin bẩn có thể mất 5–15 %; một bãi phân chim phủ lên một cell có thể gây **điểm nóng (hot spot)**, lâu dần làm hỏng cell.
 
 ## Sản lượng điện dự kiến ở Đà Nẵng
 

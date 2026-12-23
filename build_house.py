@@ -581,21 +581,25 @@ tube("rain_drain_TNM90_to_street", [(*B2, -0.6), (15.19, 4.21, -0.6), (21.8, 4.2
 # ================================================================= SAMPLE PV PERGOLA + BATTERY (from ../rooftop v3)
 # Ported from rooftop/scripts/build_pergola.py (Option D). That project works in mm with its
 # origin at grid 5 / grid A and Z = 0 on the terrace slab (+7.48), so x = 1.15 + X, z = 7.48 + Z.
-PV = dict(pitch=10.0, rear_x=-150, ref_x=5050, ref_z=3360,
+PV = dict(pitch=8.0, rear_x=-150, ref_x=5050, ref_z=3185,
           pv_long=2278, pv_short=1134, pv_t=35, pv_wp=600, rows=2, cols=4, gap=20, margin=30,
           rail_top=60,
           # typical for a 600 Wp module of this size (144 half cells); replace with the datasheet values
           voc=52.5, vmp=44.0, isc=14.5, imp=13.7, voc_cold_factor=1.025)
 
-# Trussed frame on four posts over the C3 columns (house metres); sized by check_pergola_frame.py, which reads the
-# member list from house_data.json. front_x stops the steel short of the roof edge (x 5.9), so nothing is fixed to the
-# house wall. purlin_x sits at 22 / 78 % of the quoted 2382 mm modules; truss joints are placed under the purlins.
-PVF = dict(post_x=(1.30, 5.45), truss_y=(0.09, 2.50, 4.91), rear_x=1.06, front_x=5.85, base_z=(8.42, 7.40), depth=0.30,
-           purlin_x=(1.546, 2.859, 3.911, 5.225), w_chord=-0.080, w_purlin=0.010, web_n=12)
+# Trussed frame on four posts (house metres); sized by check_pergola_frame.py, which reads the member list from
+# house_data.json. The front posts only rest on the parapet cap (owner: no breaking out there), so in uplift the
+# middle truss, whose top chord runs straight on, and short arms at front nodes arm_k press the bearing beam up against the roof overhang's soffit, close to the roof beam. purlin_x sits at 22 / 78 % of the quoted 2382 mm modules; truss joints are placed under the purlins.
+PVF = dict(post_x=(1.30, 5.45), truss_y=(0.09, 2.50, 4.91), rear_x=1.06, front_x=5.85, base_z=(8.42, 8.42), depth=0.33,
+           purlin_x=(1.546, 2.859, 3.911, 5.225), w_chord=-0.090, w_purlin=0.010, web_n=12,
+           arm_k=(2, 6, 10), bear_x=6.24, bear_z=10.580)
 # h, b, t of each member group
-PVS = dict(post=(0.12, 0.12, 0.004), side_top=(0.08, 0.04, 0.002), side_bottom=(0.04, 0.08, 0.0025),
-           cross_top=(0.06, 0.06, 0.003), cross_bottom=(0.06, 0.06, 0.004), web=(0.04, 0.04, 0.002),
-           web_corner=(0.06, 0.06, 0.003), purlin=(0.10, 0.05, 0.003), knee_brace=(0.04, 0.04, 0.002))
+PVS = dict(post=(0.12, 0.12, 0.003), side_top=(0.10, 0.05, 0.002), side_bottom=(0.05, 0.10, 0.003),
+           mid_top=(0.10, 0.05, 0.003), mid_bottom=(0.04, 0.08, 0.003),
+           cross_top=(0.06, 0.06, 0.002), cross_bottom=(0.06, 0.06, 0.0025), web=(0.04, 0.04, 0.002),
+           purlin=(0.10, 0.05, 0.002), knee_brace=(0.04, 0.04, 0.002),
+           front_top=(0.08, 0.08, 0.002), front_bottom=(0.08, 0.08, 0.004), front_web=(0.05, 0.05, 0.0025),
+           arm=(0.06, 0.06, 0.002), bearing=(0.08, 0.08, 0.004))
 
 # GoodWe GW16.1-BAT-LV-G10 (470 x 245 x 895 mm, 122 kg) + GW6000-ES-C10 (560 x 204 x 415 mm) on the front terrace, flat
 # against wall B and as far from the open street side as the altar-room door allows, to keep driven rain off them.
@@ -726,27 +730,34 @@ def pv_frame_members():
     def truss(name, kind, joints, ends=()):
         top = [(x, y, chord(x)) for x, y in joints]
         bottom = [(x, y, z - d) for x, y, z in top]
-        run = [(x, top[0][1], chord(x)) for x in (P["rear_x"], P["front_x"])] if kind == "side" else []
+        web = "front_web" if kind == "front" else "web"
+        run = [(x, top[0][1], chord(x)) for x in (P["rear_x"], P["front_x"])] if kind in ("side", "mid") else []
+        if kind == "mid":
+            run[1] = (P["bear_x"], ym, P["bear_z"])
         out.append((f"{name}_top", f"{kind}_top", run[:1] + top + run[1:]))
         out.append((f"{name}_bottom", f"{kind}_bottom", bottom))
         for a, b in zip(top, bottom):
             if a[:2] not in ends:
-                corner = kind == "side" and a[0] in (px[0], px[3])
-                out.append((f"{name}_web", "web_corner" if corner else "web", [a, b]))
+                out.append((f"{name}_web", web, [a, b]))
         for i in range(len(joints) - 1):
-            out.append((f"{name}_web", "web", [top[i], bottom[i + 1]] if i % 2 == 0 else [bottom[i], top[i + 1]]))
+            out.append((f"{name}_web", web, [top[i], bottom[i + 1]] if i % 2 == 0 else [bottom[i], top[i + 1]]))
 
     posts = [(x, y) for x in (xr, xf) for y in (y0, y1)]
     mid = [(x, ym) for x in (xr, xf)]
     for side, y in (("A", y0), ("mid", ym), ("B", y1)):
-        truss(f"pv_truss_{side}", "side", [(x, y) for x in panels], posts + mid)
+        truss(f"pv_truss_{side}", "mid" if side == "mid" else "side", [(x, y) for x in panels], posts + mid)
     for end, x in (("rear", xr), ("front", xf)):
-        truss(f"pv_truss_{end}", "cross", [(x, y) for y in ys], posts)
+        truss(f"pv_truss_{end}", "front" if end == "front" else "cross", [(x, y) for y in ys], posts)
+    bear = lambda k: (P["bear_x"], ys[k], P["bear_z"])
+    for k in P["arm_k"]:
+        for z in (chord(xf) - d, chord(xf))[:1 if ys[k] == ym else 2]:
+            out.append((f"pv_arm_{k}", "arm", [(xf, ys[k], z), bear(k)]))
+    out.append(("pv_bearing_beam", "bearing", [bear(k) for k in range(P["arm_k"][0], P["arm_k"][-1] + 1)]))
     for i, x in enumerate(px):
         out.append((f"pv_purlin_{i + 1}", "purlin", [(x, y, purlin(x)) for y in ys]))
         for y in (y0, ym, y1):
             out.append(("cleat", "cleat", [(x, y, chord(x)), (x, y, purlin(x))]))
-    for x in px[1:3]:
+    for x in px:
         for y, k in ((y0, 1), (ym, 5), (ym, 7), (y1, 11)):
             out.append(("pv_knee_brace", "knee_brace", [(x, ys[k], purlin(x)), (x, y, chord(x) - d)]))
     for end, x, zb in (("rear", xr, P["base_z"][0]), ("front", xf, P["base_z"][1])):
@@ -802,16 +813,16 @@ def build_sample_pv():
             parts.setdefault(name, []).append((pts[0], pts[-1], *PVS[g][:2]))
     for name, items in parts.items():
         bars(name, items, "steel", C, S)
-    for end, x, zb, half_y in (("rear", P["post_x"][0], P["base_z"][0], 0.075), ("front", P["post_x"][1], P["base_z"][1], 0.095)):
-        for side in "AB":
-            yb = {("rear", "A"): 0.075, ("rear", "B"): 4.925, ("front", "A"): 0.10, ("front", "B"): 4.90}[end, side]
-            box(f"pv_base_plate_{end}_{side}", x - 0.14, x + 0.14, yb - half_y, yb + half_y, zb, zb + 0.012, "steel", C, kind=S)
+    for end, x, zb in zip(("rear", "front"), P["post_x"], P["base_z"]):
+        for side, y in (("A", 0.075), ("B", 4.925)):
+            box(f"pv_base_plate_{end}_{side}", x - 0.14, x + 0.14, y - 0.075, y + 0.075, zb, zb + 0.012, "steel", C, kind=S)
+    grout = next(pts for n, _, pts in PV_MEMBERS if n == "pv_bearing_beam")
+    box("pv_bearing_grout", P["bear_x"] - 0.04, P["bear_x"] + 0.04, grout[0][1], grout[-1][1], P["bear_z"] + PVS["bearing"][0] / 2, 10.65,
+        "concrete", C, kind=S)["note"] = "Non-shrink grout between the bearing beam and the soffit: the frame pushes up on it and never hangs from it."
     # light bar on packers over the truss ends, only to hold the strip cover
     xe = P["front_x"] - 0.04
     bars("pv_edge_bar", [((xe, 0.2, pv_z(xe, 0.04)), (xe, 4.8, pv_z(xe, 0.04)), 0.04, 0.04)]
          + [((xe, y, pv_z(xe, -0.04)), (xe, y, pv_z(xe, 0.02)), 0.04, 0.04) for y in P["truss_y"]], "steel", C, S)
-    for side, y in (("A", (0.0, 0.153)), ("B", (4.847, 5.0))):
-        box(f"pv_parapet_infill_{side}", X4 - 0.1, X4 + 0.2, *y, L3, L3 + 0.923, "concrete", C, kind=S)
     arr_u = D["rows"] * D["pv_long"] + (D["rows"] - 1) * D["gap"]
     arr_y = D["cols"] * D["pv_short"] + (D["cols"] - 1) * D["gap"]
     y_pv0 = (5000 - arr_y) / 2
@@ -1014,7 +1025,7 @@ STRING_VMP = N_PV_MODULES * PV["vmp"]
 inv_zb = BAT["inverter_z"][0]
 BOX_Z0 = BAT["breaker_box_z"][0]
 TD = (13.75, 0.10)
-PV_DC_PTS = [(6.25, 4.60, L3 + 1.97), (6.25, 4.60, 10.62), (5.80, 4.72, 10.62), (5.80, 4.72, 12.30),
+PV_DC_PTS = [(6.25, 4.60, L3 + 1.97), (6.25, 4.60, 10.62), (5.87, 4.72, 10.62), (5.87, 4.72, 12.30),
              (6.20, 4.72, 12.30), (6.20, 4.65, 11.15), (13.55, 4.65, 11.15), (13.55, 4.65, 12.30),
              (13.88, 4.72, 12.30), (13.88, 4.74, 10.95), (16.85, 4.74, 10.95), (16.85, 4.74, 10.62),
              (inv_x0 - 0.06, 4.74, 10.62), (inv_x0 - 0.06, 4.74, BOX_Z0 - 0.06), (box_x0 + 0.10, 4.74, BOX_Z0 - 0.06),
@@ -1349,17 +1360,20 @@ def write_house_data():
             "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
             "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
             "high_edge": f"the top chords cantilever 0.4 m past the front posts and stop at x {PVF['front_x']}, short of the roof edge; "
-                         "only a flashing touches the house",
+                         "above it only a flashing touches the house. Below it, the middle truss and two short arms press a bearing beam up against the overhang's soffit",
             "frame": {
                 "type": "welded box-section trusses with a diagonal in every panel: three along the slope (A, middle, B) between a rear "
-                        "and a front cross truss, on four posts; four purlins on top",
+                        "and a front cross truss, on four posts; four purlins on top; the middle truss and two short arms carry a bearing beam under the roof overhang",
                 **{k: list(v) if isinstance(v, tuple) else v for k, v in PVF.items()},
                 "sections_h_b_t": {k: list(v) for k, v in PVS.items()},
                 "quantities": pv_frame_quantities(),
                 "members": [[n, g, [[round(c, 4) for c in q] for q in pts]] for n, g, pts in PV_MEMBERS],
                 "rear_posts": "stand on the parapet corner posts (top +8.42), over the grid-5 columns",
-                "front_posts": "go down through a 300 mm opening in each side parapet to the top of the grid-4 columns "
-                               "(+7.40); the opening and its concrete cap are then made good",
+                "front_posts": "stand on the parapet cap (+8.42) with locating bolts only: no concrete or parapet is broken out (owner, "
+                               "Dec 2026). The cap carries weight, not uplift",
+                "roof_contact": "in uplift the bearing beam (x 6.24, y 0.89-4.11) pushes up on the soffit (+10.65) through non-shrink "
+                                "grout, within ~0.1 m of the roof beam; it never hangs from it. Factored push ~41 kN in total, ~26 kN at the "
+                                "middle truss. An engineer must check the roof beam D2TM and the 100 mm soffit for this upward load",
                 "check": "check_pergola_frame.py (screening only, assumed wind coefficients)",
             },
             "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (GoodWe GW16.1-BAT-LV-G10, 470 x 245 x 895 mm, 122 kg) on a skid "
@@ -1433,14 +1447,14 @@ def write_house_data():
             "maintenance_access": (
                 "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main "
                 "roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and "
-                "1.4 m below the parapet top); the installer adds a hose tap on the roof and a fall-arrest anchor in "
-                "the RC roof edge. Module swaps need a scaffold tower on the terrace (2.3-3.3 m clear underneath); "
+                "1.5 m below the parapet top); the installer adds a hose tap on the roof and a fall-arrest anchor in "
+                "the RC roof edge. Module swaps need a scaffold tower on the terrace (2.1-2.7 m clear underneath); "
                 "the gutter is cleared from the terrace side"),
             "wind_uplift_screening": (
                 "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon "
-                "zone -> net uplift roughly 40-80 kN (4-8 t) against ~12 kN of steel and modules. The four post "
-                "bases must be designed as tension anchors into the RC columns (never "
-                "brick or the parapet), with the terrace waterproofing made good; module clamps and rails to the "
+                "zone -> net uplift roughly 40-80 kN (4-8 t) against ~9.5 kN of steel and modules. The two rear post "
+                "bases must be tension anchors into the RC corner posts (never brick or the parapet cap); at the front the "
+                "bearing beam pushes up on the roof overhang, which the engineer must check, with the terrace waterproofing made good; module clamps and rails to the "
                 "maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel"),
             "status": "concept only; steel sizes pass a screening check, not an engineer's design",
         },
@@ -1576,9 +1590,10 @@ def write_house_data():
             "slab": "120 mm, top +7.40; the tiled floor is +7.48, so anchors pass ~80 mm of finishes and waterproofing",
             "frame_supports": [
                 "rear posts: on the owner-reported corner posts. If a rebar scan shows they are not tied into the columns, "
-                "break them out and start the steel at +7.40 like the front",
-                "front posts: on the grid-4 column tops at +7.40, through the parapet",
-                "nothing is fixed to the slab alone, the brick, the parapet cap, the roof overhang or the back wall",
+                "the rear uplift has no support there and the anchors must go down to the columns",
+                "front posts: on the parapet cap, for weight and sideways load only, never uplift",
+                "front uplift: the bearing beam pushes up on the overhang soffit next to roof beam D2TM; nothing hangs from it",
+                "nothing is fixed to the slab alone, the brick or the back wall",
             ],
             "status": "design drawings, not as-built; the parapet corner posts (assumed size) and the 100 mm parapet cap are owner-reported; there are no parapet posts at grid 4 (owner). Engineer to design the anchors",
         },
@@ -1691,7 +1706,7 @@ if "--render" in ARGS:
     shoot("terrace", "08_rain_screen.png")
     shoot("terrace_in", "09_rain_screen_inside.png")
 
-    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "pv_module", "pv_gap", "pv_strip", "pv_flashing", "pv_gutter", "pv_downpipe", "pv_parapet_infill")
+    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "pv_module", "pv_gap", "pv_strip", "pv_flashing", "pv_gutter", "pv_downpipe")
     coll(RC_LAYER).hide_render = False
     # 8 mm proud of the walls they sit in, so shared faces don't flicker (the .blend and .glb are already saved)
     for ob in coll(RC_LAYER).objects:
@@ -1702,7 +1717,7 @@ if "--render" in ARGS:
     shoot("terrace_rc", "10_rear_terrace_concrete.png")
     coll(RC_LAYER).hide_render = True
 
-    set_hidden(lambda ob: not ob.name.startswith(("pv_post", "pv_base_plate", "pv_truss", "pv_purlin", "pv_knee_brace")))
+    set_hidden(lambda ob: not ob.name.startswith(("pv_post", "pv_base_plate", "pv_truss", "pv_purlin", "pv_knee_brace", "pv_arm", "pv_bearing")))
     shoot("frame", "11_rear_frame.png")
 
     set_hidden(lambda ob: ob.get("side_B"))

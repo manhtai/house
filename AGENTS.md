@@ -45,7 +45,7 @@ shadows, so you can check panel shading. A red arrow beside the street marks nor
 The **Roof & terrace dimensions** toggle draws lengths and widths on the rear terrace, the main roof and the front pergola roof.
 Its panel gives overall, clear and fixture-free areas, and a button copies them as text for a quote.
 
-The **Show only the steel frame** toggle (or `?frame` in the URL) hides everything except the rear PV frame's posts, base plates, trusses, purlins and knee braces.
+The **Show only the steel frame** toggle (or `?frame` in the URL) hides everything except the rear PV frame's posts, base plates, trusses, purlins, knee braces, arms and bearing beam.
 Turn on **Rear terrace concrete** as well to see what the frame stands on.
 
 ## Coordinate system (metres)
@@ -292,14 +292,17 @@ The routes are concept paths for sizing and quoting. Cable sizes, breakers and l
 
 The model includes a sample layout ported from the owner's **`../rooftop` v3 design** (Option D, `rooftop/scripts/build_pergola.py`). That project is the detailed design record for this terrace. Its README lists the owner's decisions and open items, so read it before proposing changes.
 - **Panels:** 8 × 600 Wp modules (2278 × 1134 mm, type TBC) = **4.8 kWp**, 2 rows × 4 in portrait.
-- **Pergola:** a steel pergola over the rear terrace, pitched 10° so the modules fall to the rear and face 195° (SSW).
+- **Pergola:** a steel pergola over the rear terrace, pitched 8° (owner, Dec 2026; was 10°) so the modules fall to the rear and face 195° (SSW).
   - **Low edge:** 150 mm over the light well (x 1.0).
-  - **High edge:** the trusses' top chords cantilever 0.4 m past the front posts and stop at x 5.85, just short of the roof edge (x 5.9). Only a flashing touches the house; there is no wall ledger.
-  - **Supports (owner, Dec 2026: posts above the columns):** four posts, SHS 120×120×4, over the C3 columns.
-    - Rear (x 1.30): on top of the parapet corner posts, z 8.42. If a rebar scan shows those posts aren't tied into the columns, break them out and start at +7.40.
-    - Front (x 5.45): down through a 300 mm opening in each side parapet to the column top at +7.40 (`pv_parapet_infill_*` is the opening made good, including its concrete cap).
-  - **Trusses (owner, Dec 2026: cheaper than solid boxes):** welded box-section trusses, 0.30 m deep between axes, with a diagonal in **every** panel. Three run along the slope (`pv_truss_A`, `_mid`, `_B`) between a rear and a front cross truss (`pv_truss_rear`, `_front`). Four purlins (50×100×3) lie on top, right over the truss joints, and 8 knee braces hold the bottom chords sideways. About 615 kg, or ≈ 685 kg with plates.
-    - Clear height is ≈ 2.09 m under the rear truss, 2.2 m at x 2.0 and 2.8 m under the front truss.
+  - **High edge:** the trusses' top chords cantilever 0.4 m past the front posts and stop at x 5.85, just short of the roof edge (x 5.9). Above it only a flashing touches the house; there is no wall ledger.
+  - **Supports (owner, Dec 2026: posts above the columns):** four posts, SHS 120×120×3, over the C3 columns, all starting on the parapet at z 8.42.
+    - Rear (x 1.30): on top of the parapet corner posts, z 8.42. They are drilled and anchored into that concrete (owner's decision) and carry all the rear uplift, so a rebar scan must show they are tied into the columns.
+    - Front (x 5.45): on the parapet cap with locating bolts only. **Owner's rule (Dec 2026): no concrete or parapet is broken out for the front posts.** The cap takes weight and a little sideways load, never uplift.
+    - Front uplift: the middle truss's top chord runs straight on under the overhang (this is why the pitch is 8°), with a strut below it. It and two short arms (`pv_arm_*`, y 0.89 / 2.50 / 4.11, clear of the service shaft) carry a bearing beam (`pv_bearing_beam`, x 6.24) that presses up on the roof overhang's soffit (+10.65) through non-shrink grout, about 0.1 m or less from roof beam D2TM. It only pushes; nothing hangs from the overhang. The push is up to ≈41 kN in total and ≈26 kN at the middle truss (factored). **This is the open risk:** the roof beam was designed for downward load, so an engineer must check it, the 100 mm soffit and the roof's own wind suction together.
+  - **Trusses (owner, Dec 2026: cheaper than solid boxes):** welded box-section trusses, 0.33 m deep between axes, with a diagonal in **every** panel. Three run along the slope (`pv_truss_A`, `_mid`, `_B`) between a rear and a front cross truss (`pv_truss_rear`, `_front`). Four purlins (50×100×2) lie on top, right over the truss joints, and 16 knee braces, at all four purlins, hold the bottom chords sideways and shorten the purlin spans. The middle truss's top chord is thicker, because it spans to the bearing beam. About 623 kg, or ≈ 695 kg with plates.
+    - Chosen by the owner (Dec 2026) as the best value: an earlier version of the same layout with 8 knee braces weighed ≈ 850 kg with plates.
+    - Dropped (Dec 2026): front posts anchored in the column tops at +7.40 through a cut in each parapet (≈ 685 kg with plates). Lighter and with a clearer load path, but it needs the breaking out the owner doesn't want.
+    - Clear height is ≈ 2.05 m under the rear truss, 2.15 m at x 2.0 and 2.6 m under the front truss.
     - Parameters: `PVF` (geometry) and `PVS` (sections). `pv_frame_members()` is the one member list: the model, the check, the quantities and `draw_frame.py` all use it.
     - The purlins sit at 22 / 78 % of the quoted 2382 mm Jinko modules; the drawn modules are still the 2278 mm ones.
     - Dropped: solid 150×100 side beams and rails (≈ 890 kg with plates), dropped on cost.
@@ -316,7 +319,7 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
 - **Cleaning and repairs:** there is no walkway, and nobody may step on the modules.
   - Wash the array from the main roof, standing behind the 1.1 m rear parapet, with a water-fed pole about 6 m long. The installer adds a hose tap on the roof and a fall-arrest anchor in the reinforced-concrete roof edge.
   - Swapping a module needs a scaffold tower on the terrace.
-- **Wind (the main open risk):** a rough screening figure is 4–8 t of uplift on the canopy in a typhoon, against about 1.2 t of steel and modules. The four post bases must be designed as tension anchors into the reinforced-concrete columns, never into brick or the parapet cap. The screening gives a factored uplift of up to ≈20 kN per rear post and ≈26 kN per front post. An engineer must calculate this before any steel is ordered (`sample_pv_layout.wind_uplift_screening`).
+- **Wind (the main open risk):** a rough screening figure is 4–8 t of uplift on the canopy in a typhoon, against about 0.95 t of steel and modules. The two rear post bases must be tension anchors into the reinforced-concrete corner posts, never into brick or the parapet cap: up to ≈25 kN each (factored, uneven wind). At the front the uplift goes into the roof (see "Front uplift" above). An engineer must calculate this before any steel is ordered (`sample_pv_layout.wind_uplift_screening`).
 - **Battery and inverter:** not on the terrace. `../rooftop` v3 put an outdoor cabinet along the grid-B parapet there, but this model uses the owner's later choice of a 16 kWh pack on the front terrace (see "Battery: chosen location" above). Its parameters are in the `BAT` dict.
 
 How it's built and shown:
@@ -325,7 +328,7 @@ How it's built and shown:
 - **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, its skid, the inverter and the isolators.
 - **Viewer toggles:** both have their own checkboxes under "Sample solar layout", as does the future front array ("Front PV (later)").
 - **Data:** a summary is in `house_data.json → sample_pv_layout`.
-- **Steel sizes:** from `check_pergola_frame.py` (run `uv run --with numpy python check_pergola_frame.py` after a rebuild), a 3D frame check with assumed wind coefficients. The highest use is ≈92% (purlins and front cross truss), with every member checked for bending, axial load and overall buckling. There is little reserve, so don't thin a section or drop a member without rerunning it. It doesn't cover connections, anchors, module clamps or the concrete, and it isn't an engineer's design.
+- **Steel sizes:** from `check_pergola_frame.py` (run `uv run --with numpy python check_pergola_frame.py` after a rebuild), a 3D frame check with assumed wind coefficients. The highest use is ≈98% (bottom chords of the side trusses). It includes an assumed uneven wind across the house (`SKEW`: 1.5× on one half, 0.5× on the other; `SKEW_HALF`: 1.25× / 0.75× when the wind is already concentrated on the front or rear half), which governs most sizes, with every member checked for bending, axial load and overall buckling. The front posts and the roof contact only push, so they are solved as contacts. There is little reserve, so don't thin a section or drop a member without rerunning it. It doesn't cover connections, anchors, module clamps or the concrete, and it isn't an engineer's design.
 
 Two things I left out of the port: rooftop's louvred sun screen on side B, and its cable routes.
 
@@ -348,7 +351,7 @@ The existing reinforced concrete that the pergola can anchor to. Code: `build_te
 
 - Beams are 200 mm wide. The slab is 120 mm, top +7.40, so anchors pass about 80 mm of tiles and waterproofing.
 - Columns C3 (200 × 300) stand under grids 5 and 4 on both sides and stop at +7.40. These four points are the strongest supports. Only the two at grid 5 continue up as parapet posts; **there are none at grid 4** (owner). The parapet is brick with a 100 mm concrete cap: don't anchor uplift into the cap between the corner posts.
-- The roof overhang (x 5.9–6.3) is a hollow box, soffit **+10.65**, with a 100 mm rib and a 100 mm bottom slab. Don't anchor uplift into it.
+- The roof overhang (x 5.9–6.3) is a hollow box, soffit **+10.65**, with a 100 mm rib and a 100 mm bottom slab. Don't hang or bolt anything loaded from it. The PV frame's bearing beam only pushes up on it, right beside the roof beam.
 - The pergola posts stand over the four columns (see "Sample PV layout"). The earlier 5-post scheme with a wall ledger was dropped: its bases sat mostly on the slab, and its ledger ran into the overhang box.
 
 ## Front PV option (future, layer "Solar Front")

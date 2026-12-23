@@ -69,7 +69,7 @@ Three images (not kept in this repo): the bare frame, the frame with panels, and
 **What works:** the location, the 8-module layout, the fall to the rear, the headroom (≈ 2.6 m under the rear truss), and the rear posts over the grid-5 columns.
 
 **What doesn't**
-1. **The house end has no sound support.** At that height the house face is the hollow overhang box (x 5.9–6.3, 100 mm rib and bottom slab) and, on side A, the brick service shaft. The real roof beam is 0.4 m further in. The drawing shows a plain solid wall, so SINPOWER probably doesn't know this. Fix: two front posts on the grid-4 columns (x 5.45, +7.40), as in our frame.
+1. **The house end has no sound support.** At that height the house face is the hollow overhang box (x 5.9–6.3, 100 mm rib and bottom slab) and, on side A, the brick service shaft. The real roof beam is 0.4 m further in. The drawing shows a plain solid wall, so SINPOWER probably doesn't know this. Fix: two front posts at x 5.45 on the parapet cap, plus a beam that only pushes up under the overhang beside the roof beam, as in our frame.
 2. **The steel is far too light, even with diagonals added.** Screened with the full set of load cases in `check_pergola_frame.py`, taking the quote's sizes as correct (posts 90 × 90 × 1.8, chords and purlins 40 × 80 × 1.8) and 40 × 40 × 1.8 for the truss members it doesn't size. "Use" is load over strength:
 
    | Variant | Steel | Highest use |
@@ -77,7 +77,7 @@ Three images (not kept in this repo): the bare frame, the frame with panels, and
    | As drawn | ≈ 190 kg | ≈ 6.9 (truss verticals); posts ≈ 2.2 |
    | + diagonals, middle beam also a truss | ≈ 250 kg | ≈ 3.4; pulls up to ≈ 48 kN on the roof edge |
    | + two front posts | ≈ 320–355 kg | ≈ 3.6–3.8 (posts); no pull on the roof edge |
-   | Our truss frame (`frame.md`) | ≈ 615 kg | ≈ 0.92 |
+   | Our truss frame (`frame.md`) | ≈ 623 kg | ≈ 0.98, also with uneven wind (the rows above were not checked for it) |
 
    This is a screening, not a design.
 3. **1.8 mm steel near the sea** leaves little margin for rust, above all at site welds and inside the boxes.
@@ -86,7 +86,7 @@ Three images (not kept in this repo): the bare frame, the frame with panels, and
 
 ## Questions to send
 
-- Add two front posts on the grid-4 columns and fix nothing to the roof overhang. Price our 4-post truss frame (`frame.md`), or send your own sizes with a signed calculation.
+- Add two front posts on the parapet cap (nothing broken out) and take the front uplift with a beam pressing up under the roof overhang, beside the roof beam; hang nothing from it. Have your engineer check the roof beam for this. Price our 4-post truss frame (`frame.md`), or send your own sizes with a signed calculation.
 - Send a dimensioned drawing: steel sizes, base plates, anchors, joints, corrosion protection, gutter and flashings.
 - What are the ladder and the two middle rails for?
 - Send the distribution-box spec and single-line diagram: ATS poles and interlock, surge arresters, the grid-only box for the hob and oven, the CT/meter.

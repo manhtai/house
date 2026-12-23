@@ -30,7 +30,7 @@ flowchart LR
 |---|---|
 | **Làm gì** | Xối bằng nước sạch hoặc nước mềm, dùng chổi mềm hoặc cây gạt nước. Không dùng xà phòng, không dùng máy xịt áp lực cao, không giẫm lên tấm pin. |
 | **Khi nào** | Sáng sớm hoặc chiều muộn, khi mặt kính còn mát (nước lạnh tạt lên kính nóng có thể làm nứt kính). Làm thường xuyên hơn vào mùa khô và sau khi gần đó có làm đường bụi bặm. |
-| **Vì sao** | Bụi và lớp màng muối làm giảm 5–15 % sản lượng; phân chim gây điểm nóng. Độ nghiêng 10° không đủ để mưa rửa sạch. |
+| **Vì sao** | Bụi và lớp màng muối làm giảm 5–15 % sản lượng; phân chim gây điểm nóng. Độ nghiêng 8° không đủ để mưa rửa sạch. |
 | **Kết quả đạt** | Sau khi vệ sinh, sản lượng kWh của một ngày trời quang trở lại ngang với những ngày tương tự trước đó. |
 | **Cách làm ở nhà mình** | Dàn pin sau không có lối đi. Người vệ sinh đứng trên mái chính, sau tường chắn mái cao 1.1 m phía sau, và rửa xuôi theo chiều dốc bằng cây chổi cấp nước dài khoảng 6 m, lấy nước từ vòi trên mái. Máng xối được dọn từ sân thượng sau. |
 | **An toàn** | Dàn pin sau nằm phía trên giếng trời; dàn pin trước (làm sau) cao ~12.4 m so với sàn nhà, lại sát mép hở. Không ai được giẫm lên tấm pin. Ai phải với người ra ngoài hoặc trèo qua tường chắn mái thì phải đeo dây an toàn móc vào điểm neo ở mép mái. |
