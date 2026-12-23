@@ -1373,7 +1373,7 @@ def write_house_data():
                                "Dec 2026). The cap carries weight, not uplift",
                 "roof_contact": "in uplift the bearing beam (x 6.24, y 0.89-4.11) pushes up on the soffit (+10.65) through non-shrink "
                                 "grout, within ~0.1 m of the roof beam; it never hangs from it. Factored push ~41 kN in total, ~26 kN at the "
-                                "middle truss. An engineer must check the roof beam D2TM and the 100 mm soffit for this upward load",
+                                "middle truss. Hand check: check_roof_beam.py (as-drawn bars, not an engineer's design)",
                 "check": "check_pergola_frame.py (screening only, assumed wind coefficients)",
             },
             "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (GoodWe GW16.1-BAT-LV-G10, 470 x 245 x 895 mm, 122 kg) on a skid "

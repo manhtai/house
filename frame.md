@@ -71,21 +71,10 @@ Nếu không có sẵn quy cách nào thì đề xuất loại **dày bằng ho�
 | Hàn 5 giàn tại xưởng | 5 giàn | Hàn kín quanh chu vi mối nối. Tim các thanh gặp nhau tại nút |
 | Nối giàn với cột và giàn dọc giữa với giàn ngang | 10 mối (8 ở cột, 2 ở giữa) | Ưu tiên bản mã và bu lông. Có bản mã ở cả thanh trên và thanh dưới |
 | Đỡ xà gồ trên lưng giàn | 12 điểm | Bản mã, bu lông. Xà gồ nằm **đúng nút giàn**, không đặt giữa ô |
-| Chân cột sau (trên góc lan can, cao +0,94 m so với sàn) | 2 | Khoan neo vào **trụ bê tông cốt thép** ở góc, chịu toàn bộ lực nhổ phía sau. Lan can chỉ rộng 150 mm, nên khoảng cách từ bu lông tới mép cần được tính kỹ |
+| Chân cột sau (trên góc lan can, cao +0,94 m so với sàn) | 2 | Khoan neo vào **trụ bê tông cốt thép** ở góc, chịu nhổ **25 kN mỗi cột** (đã nhân hệ số). **Dò cốt thép trước khi khoan**; nếu trụ không có thép nối xuống cột bên dưới thì dừng lại và báo chủ nhà. Lan can chỉ rộng 150 mm, nên khoảng cách từ bu lông tới mép cần được tính kỹ |
 | Chân cột trước (trên giằng bê tông của lan can, cao +0,94 m) | 2 | **Không đục lan can hay bê tông.** Bản đế kê vữa không co ngót, bu lông chỉ để định vị và giữ ngang, không tính chịu nhổ. Giằng chỉ dày 100 mm, dưới là gạch |
 | Dầm tì dưới mép mái | 1 dầm, dài 3,21 m | Tim cách mặt tường 60 mm, sát dầm mái. Chèn kín khe ≈ 30 mm tới đáy mép mái bằng **vữa không co ngót**, làm sau khi lắp xong khung và tấm pin. **Chỉ đẩy lên, không khoan treo vào mép mái** |
-| Bu lông neo hóa chất, inox 316 hoặc mạ kẽm nhúng nóng | tạm tính 16 (4 mỗi chân; 8 cái ở cột sau chịu nhổ) | Đường kính, chiều sâu, số lượng do kỹ sư quyết định |
-
-Lực nhổ sơ bộ do bão, đã nhân hệ số, để nhà thầu chọn neo khi báo giá:
-
-- cột sau: nhổ tới ≈ **25 kN mỗi cột** (khi gió lệch một bên)
-- cột trước: không nhổ; đè xuống tới ≈ **15 kN mỗi cột**, đẩy ngang tới ≈ 4 kN
-- dầm tì đẩy lên mép mái: tổng ≈ **41 kN**, riêng giàn giữa ≈ **26 kN**, mỗi tay bên tới ≈ **11 kN**
-
-Các số này dùng hệ số gió giả định; kỹ sư phải tính lại theo TCVN 2737.
-**Kỹ sư phải kiểm tra dầm mái (200 × 400, thép trên 2D16) và đáy mép mái dày 100 mm với lực đẩy ngược này**, cộng cả gió bốc trên mái, trước khi gia công.
-
-**Cột sau:** phải dò cốt thép trước để chắc trụ góc lan can liền với cột bê tông bên dưới. Nếu không liền, dừng lại và báo chủ nhà để kỹ sư đổi cách neo.
+| Bu lông neo hóa chất, inox 316 hoặc mạ kẽm nhúng nóng | tạm tính 16 (4 mỗi chân; 8 cái ở cột sau chịu nhổ) | Nhà thầu chọn đường kính, chiều sâu theo lực nhổ ở cột sau và ghi rõ trong báo giá |
 
 ## 4. Yêu cầu kỹ thuật
 
@@ -107,7 +96,7 @@ Các số này dùng hệ số gió giả định; kỹ sư phải tính lại t
 | Ống xuống D90 riêng, có kẹp | ≈ 11,4 m + co | Xuống tường sau, vượt qua mái poly, ra cống sau nhà. Không tựa lên mái poly |
 | Nẹp che khe giữa các tấm pin | ≈ 19 m | 3 khe dọc × 4,8 m và 1 khe ngang 4,6 m |
 | Diềm che khe giữa dàn pin và mép mái | ≈ 4,6 m | Chỉ che nước, không chịu lực |
-| Dò cốt thép tại 2 trụ sau và dầm mái | 3 vị trí | Làm trước khi chốt neo |
+| Dò cốt thép tại 2 trụ sau | 2 vị trí | Làm trước khi chốt neo |
 | Bảng tính và bản vẽ có kỹ sư ký | 1 bộ | TCVN 2737 (gió), TCVN 5575 (thép) |
 
 **Không gồm trong báo giá này:** tấm pin, kẹp pin, dây điện, biến tần, pin lưu trữ.
