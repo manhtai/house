@@ -1051,6 +1051,304 @@
       "carries": "front-terrace water risers (cold, hot, roof tank) and drain stack, against the altar-room wall"
     }
   ],
+  "rear_terrace_concrete": {
+    "layer": "Terrace RC",
+    "elements": [
+      {
+        "name": "rc_beam_D1T3_grid5",
+        "kind": "rc_beam",
+        "bbox": {
+          "x": [
+            1.15,
+            1.35
+          ],
+          "y": [
+            0.0,
+            5.0
+          ],
+          "z": [
+            7.05,
+            7.4
+          ]
+        },
+        "note": "From the structural drawings (2.KC). 200 x 350, top +7.40 (0.08 m under the tiles). Top bars 2D16, plus 2D16 within 1.8 m of each end; bottom 2D16 + 2D16 at midspan; links D6 @100 / @200."
+      },
+      {
+        "name": "rc_beam_D1T3_grid4",
+        "kind": "rc_beam",
+        "bbox": {
+          "x": [
+            5.3,
+            5.5
+          ],
+          "y": [
+            0.0,
+            5.0
+          ],
+          "z": [
+            7.05,
+            7.4
+          ]
+        },
+        "note": "From the structural drawings (2.KC). 200 x 350, top +7.40 (0.08 m under the tiles). Top bars 2D16, plus 2D16 within 1.8 m of each end; bottom 2D16 + 2D16 at midspan; links D6 @100 / @200."
+      },
+      {
+        "name": "rc_beam_D2T3_grid4p",
+        "kind": "rc_beam",
+        "bbox": {
+          "x": [
+            6.3,
+            6.5
+          ],
+          "y": [
+            0.0,
+            5.0
+          ],
+          "z": [
+            7.05,
+            7.45
+          ]
+        },
+        "note": "From the structural drawings (2.KC). 200 x 400, top +7.45, under the floor-3 back wall. Top bars 2D16, bottom 2D16 + 2D16 at midspan; links D6 @150."
+      },
+      {
+        "name": "rc_beam_D9T3_side_A",
+        "kind": "rc_beam",
+        "bbox": {
+          "x": [
+            1.15,
+            6.3
+          ],
+          "y": [
+            0.0,
+            0.2
+          ],
+          "z": [
+            7.05,
+            7.4
+          ]
+        },
+        "note": "From the structural drawings (2.KC). 200 x 350 between grids 5 and 4', top +7.40. Top bars 2D16 (3D16 at grid 4), bottom 2D16 + 1D16 at midspan; links D6 @100 / @200."
+      },
+      {
+        "name": "rc_beam_D6T3_side_B",
+        "kind": "rc_beam",
+        "bbox": {
+          "x": [
+            1.15,
+            6.3
+          ],
+          "y": [
+            4.8,
+            5.0
+          ],
+          "z": [
+            7.05,
+            7.4
+          ]
+        },
+        "note": "From the structural drawings (2.KC). 200 x 350 between grids 5 and 4', top +7.40. Top bars 2D16 (3D16 at grid 4), bottom 2D16 + 1D16 at midspan; links D6 @100 / @200."
+      },
+      {
+        "name": "rc_beam_D2TM_roof_grid4p",
+        "kind": "rc_beam",
+        "bbox": {
+          "x": [
+            6.3,
+            6.5
+          ],
+          "y": [
+            0.0,
+            5.0
+          ],
+          "z": [
+            10.65,
+            11.05
+          ]
+        },
+        "note": "From the structural drawings (2.KC). Roof beam over the floor-3 back wall, 200 x 400, +10.65 to +11.05. Top bars 2D16, bottom 3D16; links D6 @150."
+      },
+      {
+        "name": "rc_beam_D1TM_roof_edge",
+        "kind": "rc_beam",
+        "bbox": {
+          "x": [
+            5.9,
+            6.0
+          ],
+          "y": [
+            0.0,
+            5.0
+          ],
+          "z": [
+            10.65,
+            11.05
+          ]
+        },
+        "note": "From the structural drawings (2.KC). Roof edge rib, only 100 x 400 with 1D16 top and bottom: not an anchor for uplift."
+      },
+      {
+        "name": "rc_roof_overhang_soffit",
+        "kind": "rc_beam",
+        "bbox": {
+          "x": [
+            6.0,
+            6.3
+          ],
+          "y": [
+            0.2,
+            4.8
+          ],
+          "z": [
+            10.65,
+            10.75
+          ]
+        },
+        "note": "From the structural drawings (2.KC). 100 mm bottom slab of the hollow roof overhang (foam core above), soffit +10.65: not an anchor for uplift."
+      },
+      {
+        "name": "rc_post_parapet_5A",
+        "kind": "rc_post",
+        "bbox": {
+          "x": [
+            1.15,
+            1.45
+          ],
+          "y": [
+            0.0,
+            0.15
+          ],
+          "z": [
+            7.4,
+            8.32
+          ]
+        },
+        "note": "Reported by the owner (outer corner); not on the structural drawings. Size assumed: the 200 x 300 column C3 below it, cut to the 150 mm parapet. Check size, height and bars on site (rebar scan)."
+      },
+      {
+        "name": "rc_post_parapet_5B",
+        "kind": "rc_post",
+        "bbox": {
+          "x": [
+            1.15,
+            1.45
+          ],
+          "y": [
+            4.85,
+            5.0
+          ],
+          "z": [
+            7.4,
+            8.32
+          ]
+        },
+        "note": "Reported by the owner (outer corner); not on the structural drawings. Size assumed: the 200 x 300 column C3 below it, cut to the 150 mm parapet. Check size, height and bars on site (rebar scan)."
+      },
+      {
+        "name": "rc_cap_parapet_rear",
+        "kind": "rc_cap",
+        "bbox": {
+          "x": [
+            1.15,
+            1.3
+          ],
+          "y": [
+            0.0,
+            5.0
+          ],
+          "z": [
+            8.32,
+            8.42
+          ]
+        },
+        "note": "Reported by the owner: the top 100 mm of the parapet is reinforced concrete, on brick (section KT-10 shows it too). Bars unknown. It ties the parapet together; between the corner posts it is not an anchor for uplift."
+      },
+      {
+        "name": "rc_cap_parapet_A",
+        "kind": "rc_cap",
+        "bbox": {
+          "x": [
+            1.3,
+            5.9
+          ],
+          "y": [
+            0.0,
+            0.15
+          ],
+          "z": [
+            8.32,
+            8.42
+          ]
+        },
+        "note": "Reported by the owner: the top 100 mm of the parapet is reinforced concrete, on brick (section KT-10 shows it too). Bars unknown. It ties the parapet together; between the corner posts it is not an anchor for uplift."
+      },
+      {
+        "name": "rc_cap_parapet_B",
+        "kind": "rc_cap",
+        "bbox": {
+          "x": [
+            1.3,
+            6.3
+          ],
+          "y": [
+            4.85,
+            5.0
+          ],
+          "z": [
+            8.32,
+            8.42
+          ]
+        },
+        "note": "Reported by the owner: the top 100 mm of the parapet is reinforced concrete, on brick (section KT-10 shows it too). Bars unknown. It ties the parapet together; between the corner posts it is not an anchor for uplift."
+      },
+      {
+        "name": "rc_post_BT1_4pA",
+        "kind": "rc_post",
+        "bbox": {
+          "x": [
+            6.3,
+            6.5
+          ],
+          "y": [
+            0.0,
+            0.2
+          ],
+          "z": [
+            7.45,
+            10.65
+          ]
+        },
+        "note": "From the structural drawings (2.KC). Wall stiffener BT1-T3, 200 x 200, 4D14, links D6 @150, between beams D2T3 and D2TM."
+      },
+      {
+        "name": "rc_post_BT1_4pB",
+        "kind": "rc_post",
+        "bbox": {
+          "x": [
+            6.3,
+            6.5
+          ],
+          "y": [
+            4.8,
+            5.0
+          ],
+          "z": [
+            7.45,
+            10.65
+          ]
+        },
+        "note": "From the structural drawings (2.KC). Wall stiffener BT1-T3, 200 x 200, 4D14, links D6 @150, between beams D2T3 and D2TM."
+      }
+    ],
+    "columns_below": "C3, 200 x 300, 6D18, at grid 5 (x 1.15-1.45) and grid 4 (x 5.30-5.60) on both sides; they stop at +7.40",
+    "slab": "120 mm, top +7.40; the tiled floor is +7.48, so anchors pass ~80 mm of finishes and waterproofing",
+    "frame_conflicts": [
+      "rear columns pv_column_1-3 (x 1.265-1.385): their centre is 25 mm inside the grid-5 beam edge (x 1.35), and only 50 mm of the beam shows between the parapet (x 1.30) and that edge, so a normal base plate would anchor mostly into the 120 mm slab",
+      "mid posts pv_column_4-5 (x 4.05): the same 50 mm problem on the side beams, and they load them ~1.25 m from grid 4 instead of over a column",
+      "pv_ledger_on_wall (x 6.2-6.3, z 10.74-10.84) sits inside the roof overhang, which the structural set and section KT-10 draw as a 400 mm deep hollow box with its soffit at +10.65. The wall below +10.65 is brick. Measure the soffit on site before fixing the ledger level"
+    ],
+    "status": "design drawings, not as-built; the parapet corner posts (assumed size) and the 100 mm parapet cap are owner-reported; there are no parapet posts at grid 4 (owner). Engineer to design the anchors"
+  },
   "objects": [
     {
       "name": "rain_drain_TNM90_to_street",
@@ -3295,6 +3593,291 @@
       }
     },
     {
+      "name": "rc_beam_D1T3_grid5",
+      "kind": "rc_beam",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          1.15,
+          1.35
+        ],
+        "y": [
+          0.0,
+          5.0
+        ],
+        "z": [
+          7.05,
+          7.4
+        ]
+      }
+    },
+    {
+      "name": "rc_beam_D1T3_grid4",
+      "kind": "rc_beam",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          5.3,
+          5.5
+        ],
+        "y": [
+          0.0,
+          5.0
+        ],
+        "z": [
+          7.05,
+          7.4
+        ]
+      }
+    },
+    {
+      "name": "rc_beam_D2T3_grid4p",
+      "kind": "rc_beam",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          6.3,
+          6.5
+        ],
+        "y": [
+          0.0,
+          5.0
+        ],
+        "z": [
+          7.05,
+          7.45
+        ]
+      }
+    },
+    {
+      "name": "rc_beam_D9T3_side_A",
+      "kind": "rc_beam",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          1.15,
+          6.3
+        ],
+        "y": [
+          0.0,
+          0.2
+        ],
+        "z": [
+          7.05,
+          7.4
+        ]
+      }
+    },
+    {
+      "name": "rc_beam_D6T3_side_B",
+      "kind": "rc_beam",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          1.15,
+          6.3
+        ],
+        "y": [
+          4.8,
+          5.0
+        ],
+        "z": [
+          7.05,
+          7.4
+        ]
+      }
+    },
+    {
+      "name": "rc_beam_D2TM_roof_grid4p",
+      "kind": "rc_beam",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          6.3,
+          6.5
+        ],
+        "y": [
+          0.0,
+          5.0
+        ],
+        "z": [
+          10.65,
+          11.05
+        ]
+      }
+    },
+    {
+      "name": "rc_beam_D1TM_roof_edge",
+      "kind": "rc_beam",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          5.9,
+          6.0
+        ],
+        "y": [
+          0.0,
+          5.0
+        ],
+        "z": [
+          10.65,
+          11.05
+        ]
+      }
+    },
+    {
+      "name": "rc_roof_overhang_soffit",
+      "kind": "rc_beam",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          6.0,
+          6.3
+        ],
+        "y": [
+          0.2,
+          4.8
+        ],
+        "z": [
+          10.65,
+          10.75
+        ]
+      }
+    },
+    {
+      "name": "rc_post_parapet_5A",
+      "kind": "rc_post",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          1.15,
+          1.45
+        ],
+        "y": [
+          0.0,
+          0.15
+        ],
+        "z": [
+          7.4,
+          8.32
+        ]
+      }
+    },
+    {
+      "name": "rc_post_parapet_5B",
+      "kind": "rc_post",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          1.15,
+          1.45
+        ],
+        "y": [
+          4.85,
+          5.0
+        ],
+        "z": [
+          7.4,
+          8.32
+        ]
+      }
+    },
+    {
+      "name": "rc_cap_parapet_rear",
+      "kind": "rc_cap",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          1.15,
+          1.3
+        ],
+        "y": [
+          0.0,
+          5.0
+        ],
+        "z": [
+          8.32,
+          8.42
+        ]
+      }
+    },
+    {
+      "name": "rc_cap_parapet_A",
+      "kind": "rc_cap",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          1.3,
+          5.9
+        ],
+        "y": [
+          0.0,
+          0.15
+        ],
+        "z": [
+          8.32,
+          8.42
+        ]
+      }
+    },
+    {
+      "name": "rc_cap_parapet_B",
+      "kind": "rc_cap",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          1.3,
+          6.3
+        ],
+        "y": [
+          4.85,
+          5.0
+        ],
+        "z": [
+          8.32,
+          8.42
+        ]
+      }
+    },
+    {
+      "name": "rc_post_BT1_4pA",
+      "kind": "rc_post",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          6.3,
+          6.5
+        ],
+        "y": [
+          0.0,
+          0.2
+        ],
+        "z": [
+          7.45,
+          10.65
+        ]
+      }
+    },
+    {
+      "name": "rc_post_BT1_4pB",
+      "kind": "rc_post",
+      "layer": "Terrace RC",
+      "bbox": {
+        "x": [
+          6.3,
+          6.5
+        ],
+        "y": [
+          4.8,
+          5.0
+        ],
+        "z": [
+          7.45,
+          10.65
+        ]
+      }
+    },
+    {
       "name": "battery_shade_panel",
       "kind": "sun_shade",
       "layer": "Battery Shade",
@@ -4456,6 +5039,7 @@
   ],
   "sources": [
     "1.KT ... 14.12.23.pdf (architecture)",
+    "2.KC ... 3.4.24.pdf (structure, rear terrace only)",
     "3.ME ... 26.12.23.pdf (M&E)"
   ]
 }

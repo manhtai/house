@@ -69,6 +69,9 @@
   <label><input type="checkbox" id="layer-RainScreen" checked> Louvred rain screen (proposal)</label>
   <label><input type="checkbox" id="layer-Cables" checked> Cable routes (click one for length)</label>
   <h2>Overlays</h2>
+  <label><b><input type="checkbox" id="layer-TerraceRC"> Rear terrace concrete (for the steel frame)</b></label>
+  <div id="rcKey" style="display:none;color:#667;font-size:12px"><span style="color:#ff4d00">■</span> beams, from drawings
+    <span style="color:#c026ff">■</span> posts and 10 cm parapet cap (corner post size assumed)</div>
   <label><input type="checkbox" id="cutaway"> Cutaway (hide grid-B side)</label>
   <label><input type="checkbox" id="zones" checked> Solar candidate surfaces</label>
   <label><input type="checkbox" id="equipment" checked> Highlight equipment</label>
@@ -80,7 +83,7 @@
   <div id="sunInfo" style="color:#667;font-size:12px"></div>
   <h2>Views</h2>
   <button data-view="street">Street</button><button data-view="aerial">Aerial</button>
-  <button data-view="rear">Rear</button><button data-view="roof">Roof</button><button data-view="battery">Battery</button><button data-view="cables">Cables</button>
+  <button data-view="rear">Rear</button><button data-view="roof">Roof</button><button data-view="battery">Battery</button><button data-view="cables">Cables</button><button data-view="terraceRC">Terrace concrete</button>
 </div>
 
 <div id="legend" class="panel">
@@ -217,6 +220,7 @@ const VIEWS = {
   roof:   [[10, -9, 28], [10, 2.5, 11]],
   battery: [[17.3, 0.9, 9.9], [15.0, 4.5, 8.2]],
   cables: [[27, 17, 14], [15, 2.5, 4.5]],
+  terraceRC: [[-3.5, -5, 14.5], [4, 2.6, 8.2]],
   dims:   [[10.6, -10.5, 35], [10.6, 2.2, 9.5]],
 };
 function setView(name) {
@@ -239,6 +243,9 @@ const EQUIP_COLORS = {
 const LAYERS = ["Site", "Floor 1", "Floor 2", "Floor 3", "Roof"];
 const layerVisible = Object.fromEntries([...LAYERS, "Solar", "Battery", "Battery Shade", "Rain Screen", "Cables"].map(l => [l, true]));
 layerVisible["Solar Front"] = false;
+layerVisible["Terrace RC"] = false;
+// drawn through the slab and walls, which would otherwise hide the beams
+const RC_COLORS = { rc_beam: 0xff4d00, rc_post: 0xc026ff, rc_cap: 0xc026ff };
 const meshes = [];
 const zoneGroup = new THREE.Group();
 const gridGroup = new THREE.Group();
@@ -258,6 +265,7 @@ function refresh() {
   gridGroup.visible = document.getElementById("grid").checked;
   const dims = document.getElementById("dims").checked;
   dimGroup.visible = dims;
+  document.getElementById("rcKey").style.display = layerVisible["Terrace RC"] ? "" : "none";
   document.getElementById("metrics").classList.toggle("on", dims);
 }
 
@@ -273,6 +281,7 @@ for (const l of ["Solar", "Battery", "Cables"])
 document.getElementById("layer-BatteryShade").addEventListener("change", e => { layerVisible["Battery Shade"] = e.target.checked; refresh(); });
 document.getElementById("layer-RainScreen").addEventListener("change", e => { layerVisible["Rain Screen"] = e.target.checked; refresh(); });
 document.getElementById("layer-SolarFront").addEventListener("change", e => { layerVisible["Solar Front"] = e.target.checked; refresh(); });
+document.getElementById("layer-TerraceRC").addEventListener("change", e => { layerVisible["Terrace RC"] = e.target.checked; refresh(); });
 for (const id of ["cutaway", "zones", "equipment", "grid"])
   document.getElementById(id).addEventListener("change", refresh);
 document.getElementById("dims").addEventListener("change", e => {
@@ -284,6 +293,12 @@ document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click"
     document.getElementById("cutaway").checked = true;
     document.getElementById("layer-Cables").checked = true;
     layerVisible.Cables = true;
+    refresh();
+  }
+  if (b.dataset.view === "terraceRC") {
+    document.getElementById("layer-TerraceRC").checked = true;
+    document.getElementById("zones").checked = false;
+    layerVisible["Terrace RC"] = true;
     refresh();
   }
   setView(b.dataset.view);
@@ -301,6 +316,16 @@ new GLTFLoader().load("web/house.glb", gltf => {
       o.material.transparent = true;
       o.material.opacity = o.material.name === "glass" ? 0.3 : 0.35;
       o.castShadow = false;
+    }
+    const rc = RC_COLORS[o.userData.kind];
+    if (rc) {
+      o.material = new THREE.MeshBasicMaterial({ color: rc, transparent: true, opacity: 0.45, depthTest: false, depthWrite: false });
+      o.castShadow = o.receiveShadow = false;
+      o.renderOrder = 10;
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry),
+        new THREE.LineBasicMaterial({ color: rc, transparent: true, depthTest: false }));
+      edges.renderOrder = 11;
+      o.add(edges);
     }
     o.userData.baseMat = o.material;
     const c = EQUIP_COLORS[o.userData.kind];
@@ -489,7 +514,8 @@ renderer.domElement.addEventListener("pointerup", e => {
   ray.setFromCamera(p, camera);
   const targets = [...meshes.filter(m => m.visible), ...(zoneGroup.visible ? zoneGroup.children.filter(c => c.isMesh) : []),
                    ...(layerVisible.Cables ? cablePick.children.filter(c => layerVisible[c.userData.layer] !== false) : [])];
-  const hit = ray.intersectObjects(targets, false)[0];
+  // the concrete overlay is drawn on top of everything, so it is picked first too
+  const hit = ray.intersectObjects(targets.filter(m => RC_COLORS[m.userData.kind]), false)[0] || ray.intersectObjects(targets, false)[0];
   if (!hit) { info.textContent = "Click an object…"; return; }
   const o = hit.object;
   const cr = CABLES[o.userData.name || o.name];
@@ -509,6 +535,7 @@ renderer.domElement.addEventListener("pointerup", e => {
     `y: ${f(b.min.y)} … ${f(b.max.y)} m\n` +
     `z: ${f(b.min.z)} … ${f(b.max.z)} m\n` +
     `clicked at (${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}, ${pt.z.toFixed(2)})` +
+    (o.userData.note ? `\n\n${o.userData.note}` : "") +
     (o.userData.info ? `\n${o.userData.info.note}` : "");
 });
 

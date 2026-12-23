@@ -86,6 +86,9 @@ mat("polycarbonate", (0.82, 0.88, 0.94), 0.1, 0.0, 0.6, 0.35)
 mat("shade", (0.88, 0.89, 0.88), 0.6)
 mat("battery", (0.62, 0.68, 0.74), 0.4)
 mat("inverter", (0.16, 0.17, 0.19), 0.4)
+mat("rc_beam", (0.95, 0.20, 0.02), 0.6)
+mat("rc_post", (0.60, 0.02, 0.85), 0.6)
+mat("rc_cap", (0.60, 0.02, 0.85), 0.6)
 
 
 # ---------------------------------------------------------------- geometry helpers
@@ -756,6 +759,52 @@ def build_sample_pv():
 
 N_PV_MODULES = build_sample_pv()
 
+# Existing reinforced concrete the rear-terrace steel frame can anchor to. Beams and stiffener posts are from 2.KC
+# (sheets KC-22, 33, 36, 37, 39-41, 45, 46, 49); the parapet corner posts and cap are owner-reported (KT-10 also shows the cap).
+RC_LAYER = "Terrace RC"
+RC_TOP, RC_BOTTOM = 7.40, 7.05
+RC_ROOF_TOP, RC_ROOF_BOTTOM = 11.05, 10.65
+
+
+def build_terrace_rc():
+    def rc(name, x, y, z, kind, note):
+        box(name, *x, *y, *z, kind, RC_LAYER, kind=kind)["note"] = note
+
+    drawn = "From the structural drawings (2.KC). "
+    z = (RC_BOTTOM, RC_TOP)
+    d1 = "200 x 350, top +7.40 (0.08 m under the tiles). Top bars 2D16, plus 2D16 within 1.8 m of each end; bottom 2D16 + 2D16 at midspan; links D6 @100 / @200."
+    side = "200 x 350 between grids 5 and 4', top +7.40. Top bars 2D16 (3D16 at grid 4), bottom 2D16 + 1D16 at midspan; links D6 @100 / @200."
+    rc("rc_beam_D1T3_grid5", (X5, X5 + 0.2), (0, 5), z, "rc_beam", drawn + d1)
+    rc("rc_beam_D1T3_grid4", (X4 - 0.1, X4 + 0.1), (0, 5), z, "rc_beam", drawn + d1)
+    rc("rc_beam_D2T3_grid4p", (6.3, 6.5), (0, 5), (RC_BOTTOM, 7.45), "rc_beam",
+       drawn + "200 x 400, top +7.45, under the floor-3 back wall. Top bars 2D16, bottom 2D16 + 2D16 at midspan; links D6 @150.")
+    rc("rc_beam_D9T3_side_A", (X5, 6.3), (0, 0.2), z, "rc_beam", drawn + side)
+    rc("rc_beam_D6T3_side_B", (X5, 6.3), (4.8, 5.0), z, "rc_beam", drawn + side)
+    zr = (RC_ROOF_BOTTOM, RC_ROOF_TOP)
+    rc("rc_beam_D2TM_roof_grid4p", (6.3, 6.5), (0, 5), zr, "rc_beam",
+       drawn + "Roof beam over the floor-3 back wall, 200 x 400, +10.65 to +11.05. Top bars 2D16, bottom 3D16; links D6 @150.")
+    rc("rc_beam_D1TM_roof_edge", (5.9, 6.0), (0, 5), zr, "rc_beam",
+       drawn + "Roof edge rib, only 100 x 400 with 1D16 top and bottom: not an anchor for uplift.")
+    rc("rc_roof_overhang_soffit", (6.0, 6.3), (0.2, 4.8), (RC_ROOF_BOTTOM, RC_ROOF_BOTTOM + 0.10), "rc_beam",
+       drawn + "100 mm bottom slab of the hollow roof overhang (foam core above), soffit +10.65: not an anchor for uplift.")
+    z_cap = (L3 + 0.82, L3 + 0.92)
+    for side_, y in (("A", (0, 0.15)), ("B", (4.85, 5.0))):
+        rc(f"rc_post_parapet_5{side_}", (X5, X5 + 0.3), y, (RC_TOP, z_cap[0]), "rc_post",
+           "Reported by the owner (outer corner); not on the structural drawings. Size assumed: the 200 x 300 column C3 below "
+           "it, cut to the 150 mm parapet. Check size, height and bars on site (rebar scan).")
+    cap = ("Reported by the owner: the top 100 mm of the parapet is reinforced concrete, on brick (section KT-10 shows it too). "
+           "Bars unknown. It ties the parapet together; between the corner posts it is not an anchor for uplift.")
+    rc("rc_cap_parapet_rear", (X5, 1.3), (0, 5), z_cap, "rc_cap", cap)
+    rc("rc_cap_parapet_A", (1.3, 5.9), (0, 0.15), z_cap, "rc_cap", cap)
+    rc("rc_cap_parapet_B", (1.3, 6.3), (4.85, 5.0), z_cap, "rc_cap", cap)
+    for side_, y in (("A", (0, 0.2)), ("B", (4.8, 5.0))):
+        rc(f"rc_post_BT1_4p{side_}", (6.3, 6.5), y, (7.45, RC_ROOF_BOTTOM), "rc_post",
+           drawn + "Wall stiffener BT1-T3, 200 x 200, 4D14, links D6 @150, between beams D2T3 and D2TM.")
+    coll(RC_LAYER).hide_viewport = coll(RC_LAYER).hide_render = True  # still exported, off by default
+
+
+build_terrace_rc()
+
 # Opaque shade over the battery corner (proposal). Hung below the KT-41 frame (bottom 10.70) so air passes over it;
 # its B edge stops short of wall B to leave the PV conduits (y 4.74-4.77) their drop.
 SHADE = dict(x=(13.87, 16.78), y=(2.30, 4.68), z=(10.56, 10.58))
@@ -1394,8 +1443,27 @@ def write_house_data():
         },
         "cable_routes": CABLES,
         "service_shafts": SHAFTS,
+        "rear_terrace_concrete": {
+            "layer": RC_LAYER,
+            "elements": [{"name": ob.name, "kind": ob["kind"], "bbox": bbox(ob), "note": ob["note"]}
+                         for ob in coll(RC_LAYER).objects],
+            "columns_below": "C3, 200 x 300, 6D18, at grid 5 (x 1.15-1.45) and grid 4 (x 5.30-5.60) on both sides; they stop at +7.40",
+            "slab": "120 mm, top +7.40; the tiled floor is +7.48, so anchors pass ~80 mm of finishes and waterproofing",
+            "frame_conflicts": [
+                "rear columns pv_column_1-3 (x 1.265-1.385): their centre is 25 mm inside the grid-5 beam edge (x 1.35), "
+                "and only 50 mm of the beam shows between the parapet (x 1.30) and that edge, so a normal base plate would "
+                "anchor mostly into the 120 mm slab",
+                "mid posts pv_column_4-5 (x 4.05): the same 50 mm problem on the side beams, and they load them ~1.25 m from grid 4 "
+                "instead of over a column",
+                "pv_ledger_on_wall (x 6.2-6.3, z 10.74-10.84) sits inside the roof overhang, which the structural set and "
+                "section KT-10 draw as a 400 mm deep hollow box with its soffit at +10.65. The wall below +10.65 is brick. "
+                "Measure the soffit on site before fixing the ledger level",
+            ],
+            "status": "design drawings, not as-built; the parapet corner posts (assumed size) and the 100 mm parapet cap are owner-reported; there are no parapet posts at grid 4 (owner). Engineer to design the anchors",
+        },
         "objects": items,
-        "sources": ["1.KT ... 14.12.23.pdf (architecture)", "3.ME ... 26.12.23.pdf (M&E)"],
+        "sources": ["1.KT ... 14.12.23.pdf (architecture)", "2.KC ... 3.4.24.pdf (structure, rear terrace only)",
+                    "3.ME ... 26.12.23.pdf (M&E)"],
     }
     with open(os.path.join(OUT_DIR, "house_data.json"), "w") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
@@ -1444,6 +1512,7 @@ cams = {
     "cutaway": camera("Cam_Cutaway", (10.0, 24.0, 9.0), (9.5, 2.5, 4.5), lens=24),
     "terrace": camera("Cam_Terrace", (18.6, -0.6, 10.3), (14.9, 4.2, 9.2), lens=20),
     "terrace_in": camera("Cam_TerraceIn", (13.6, 0.9, 9.3), (16.0, 4.4, 8.9), lens=18),
+    "terrace_rc": camera("Cam_TerraceRC", (-3.2, -4.6, 13.2), (4.1, 2.6, 8.3), lens=30),
     "plan": camera("Cam_Plan", (10.0, 2.5, 30.0), (10.0, 2.5, 0.0), ortho=21.0),
 }
 scene.camera = cams["street"]
@@ -1499,6 +1568,17 @@ if "--render" in ARGS:
     set_hidden(lambda ob: ob.name in wall_A)
     shoot("terrace", "08_rain_screen.png")
     shoot("terrace_in", "09_rain_screen_inside.png")
+
+    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "pv_module", "pv_gap", "pv_strip", "pv_flashing", "pv_gutter", "pv_downpipe")
+    coll(RC_LAYER).hide_render = False
+    # 8 mm proud of the walls they sit in, so shared faces don't flicker (the .blend and .glb are already saved)
+    for ob in coll(RC_LAYER).objects:
+        mid = sum((v.co for v in ob.data.vertices), Vector()) / len(ob.data.vertices)
+        for v in ob.data.vertices:
+            v.co += Vector([math.copysign(0.008, a - b) for a, b in zip(v.co, mid)])
+    set_hidden(lambda ob: ob.name.startswith(rc_hides) or ob.get("layer") in ("Roof", "Cables"))
+    shoot("terrace_rc", "10_rear_terrace_concrete.png")
+    coll(RC_LAYER).hide_render = True
 
     set_hidden(lambda ob: ob.get("side_B"))
     shoot("cutaway", "04_cutaway.png")

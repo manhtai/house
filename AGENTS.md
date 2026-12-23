@@ -21,7 +21,7 @@ battery and inverter go, and how the cables run between them.
 The drawings are in `~/Library/Mobile Documents/com~apple~CloudDocs/House/`:
 - `1.KT … 14.12.23.pdf`: architecture (plans, elevation, section, door schedule).
 - `3.ME … 26.12.23.pdf`: M&E (power, lighting, HVAC, plumbing).
-- `2.KC …` is the structural set. It has not been used yet; check it before putting load on a slab or pergola.
+- `2.KC …` is the structural set. Used so far only for the rear-terrace beams (see "Rear terrace concrete"); check it before putting load on a slab or pergola.
 
 None of the PDFs have a usable text layer. Render pages to PNG (PyMuPDF via `uv run --with pymupdf`) and read them as images.
 
@@ -317,6 +317,29 @@ How it's built and shown:
 Two things I left out of the port: rooftop's louvred sun screen on side B, and its cable routes.
 
 The roof edge follows rooftop's (owner-confirmed) geometry. The roof slab overhangs the floor-3 back wall by 0.4 m (x 5.9–6.3), and the deep roof beam (z 10.70) sits only over the wall (x 6.3–6.5). The pergola ledger fixes below it.
+
+## Rear terrace concrete (for the steel frame)
+
+The existing reinforced concrete that the pergola can anchor to. Code: `build_terrace_rc()`; collection and viewer layer **"Terrace RC"**, off by default (button "Terrace concrete" in the viewer, which draws it through the slab and walls); render `10_rear_terrace_concrete.png`; data in `house_data.json → rear_terrace_concrete`.
+
+| Object | x | y | z | Source |
+|---|---|---|---|---|
+| `rc_beam_D1T3_grid5` (rear edge) | 1.15–1.35 | 0–5 | 7.05–7.40 | KC-33, 37, 39 |
+| `rc_beam_D1T3_grid4` (under the slab, 0.9 m from the back wall) | 5.30–5.50 | 0–5 | 7.05–7.40 | same |
+| `rc_beam_D2T3_grid4p` (under the back wall) | 6.30–6.50 | 0–5 | 7.05–7.45 | KC-37, 41 |
+| `rc_beam_D9T3_side_A` / `rc_beam_D6T3_side_B` | 1.15–6.30 | 0–0.2 / 4.8–5.0 | 7.05–7.40 | KC-37, 40, 41 |
+| `rc_beam_D2TM_roof_grid4p` (roof beam over the back wall) | 6.30–6.50 | 0–5 | 10.65–11.05 | KC-45, 46, 49 |
+| `rc_post_parapet_5A/5B` (outer corners) | 1.15–1.45 | in the parapets | 7.40–8.32 | **owner, Dec 2026**; not on the KC sheets, size assumed from column C3 below |
+| `rc_cap_parapet_rear/A/B` (top 100 mm of the parapets) | 1.15–5.9 (A), –6.3 (B) | in the parapets | 8.32–8.42 | **owner, Dec 2026**; also in section KT-10 |
+| `rc_post_BT1_4pA/B` (stiffener posts in the back wall) | 6.30–6.50 | 0–0.2 / 4.8–5.0 | 7.45–10.65 | KC-22 |
+
+- Beams are 200 mm wide. The slab is 120 mm, top +7.40, so anchors pass about 80 mm of tiles and waterproofing.
+- Columns C3 (200 × 300) stand under grids 5 and 4 on both sides and stop at +7.40. These four points are the strongest supports. Only the two at grid 5 continue up as parapet posts; **there are none at grid 4** (owner). The parapet is brick with a 100 mm concrete cap: don't anchor uplift into the cap between the corner posts.
+- The roof overhang (x 5.9–6.3) is a hollow box, soffit **+10.65**, with a 100 mm rib and a 100 mm bottom slab. Don't anchor uplift into it.
+- **Conflicts with the current pergola** (not redesigned yet):
+  - Rear columns (x 1.325) and mid posts (y 0.175 / 4.825): only about 50 mm of beam shows beside the parapet, so a normal base plate would anchor mostly into the slab.
+  - The mid posts load the side beams about 1.25 m from grid 4, not over a column.
+  - The wall ledger (z 10.74–10.84) falls inside the overhang box. The model's roof slab is drawn too thin there. Below +10.65 the wall is brick. Measure the soffit on site.
 
 ## Front PV option (future, layer "Solar Front")
 
