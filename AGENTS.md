@@ -305,7 +305,7 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
     - Clear height is ≈ 2.05 m under the rear truss, 2.15 m at x 2.0 and 2.6 m under the front truss.
     - Parameters: `PVF` (geometry) and `PVS` (sections). `pv_frame_members()` is the one member list: the model, the check, the quantities and `draw_frame.py` all use it.
     - The purlins sit at 22 / 78 % of the quoted 2382 mm Jinko modules; the drawn modules are still the 2278 mm ones.
-    - Dropped: solid 150×100 side beams and rails (≈ 890 kg with plates), dropped on cost.
+    - Dropped (owner, Dec 2026): plain box beams in place of the trusses, on the same posts and roof contact. ≈ 790 kg with plates, and ≈9 kN sideways on each front post, which stands on the brick parapet's cap (≈4 kN with trusses). An older solid version (≈ 890 kg) had different supports.
 - **Strip cover:** a plain metal sheet from the modules to the roof edge (x 5.53–5.85). The roof overhang covers the rest, and the sheet stops before the service shaft.
 - **Rain:** the pergola sheds rain but is not a sealed roof, because its sides are open.
   - Caps close the 20 mm gaps between the modules (`pv_gap_seal_*`), and flashings join the strip cover to the modules and to the wall.
@@ -328,7 +328,7 @@ How it's built and shown:
 - **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, its skid, the inverter and the isolators.
 - **Viewer toggles:** both have their own checkboxes under "Sample solar layout", as does the future front array ("Front PV (later)").
 - **Data:** a summary is in `house_data.json → sample_pv_layout`.
-- **Steel sizes:** from `check_pergola_frame.py` (run `uv run --with numpy python check_pergola_frame.py` after a rebuild), a 3D frame check with assumed wind coefficients. The highest use is ≈98% (bottom chords of the side trusses). It includes an assumed uneven wind across the house (`SKEW`: 1.5× on one half, 0.5× on the other; `SKEW_HALF`: 1.25× / 0.75× when the wind is already concentrated on the front or rear half), which governs most sizes, with every member checked for bending, axial load and overall buckling. The front posts and the roof contact only push, so they are solved as contacts. There is little reserve, so don't thin a section or drop a member without rerunning it. It doesn't cover connections, anchors, module clamps or the concrete, and it isn't an engineer's design.
+- **Steel sizes:** from `check_pergola_frame.py` (run `uv run --with numpy python check_pergola_frame.py` after a rebuild), a 3D frame check with assumed wind coefficients. The highest use is ≈99% (bottom chords of the side and front trusses). It includes an assumed uneven wind across the house (`SKEW`: 1.5× on one half, 0.5× on the other; `SKEW_HALF`: 1.25× / 0.75× when the wind is already concentrated on the front or rear half), which governs most sizes, with every member checked for bending, axial load, torsion and overall buckling. The front posts and the roof contact only push, so they are solved as contacts. There is little reserve, so don't thin a section or drop a member without rerunning it. It doesn't cover connections, anchors, module clamps or the concrete, and it isn't an engineer's design.
 
 Two things I left out of the port: rooftop's louvred sun screen on side B, and its cable routes.
 

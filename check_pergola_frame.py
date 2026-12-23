@@ -36,7 +36,7 @@ def props(h, b, t):
     hi, bi = h - 2 * t, b - 2 * t
     am = (h - t) * (b - t)
     return dict(A=h * b - hi * bi, Iy=(b * h ** 3 - bi * hi ** 3) / 12, Iz=(h * b ** 3 - hi * bi ** 3) / 12,
-                J=2 * am ** 2 * t / (h + b - 2 * t), h=h, b=b)
+                J=2 * am ** 2 * t / (h + b - 2 * t), Wt=2 * am * t, h=h, b=b)
 
 
 class Frame:
@@ -137,6 +137,7 @@ class Frame:
             p, f = self.P[e[2]], k @ T @ u[d]
             Kg[np.ix_(d, d)] += T.T @ (kg * f[6]) @ T
             s = max(abs(f[o]) / p["A"] + abs(f[o + 4]) * p["h"] / 2 / p["Iy"] + abs(f[o + 5]) * p["b"] / 2 / p["Iz"] for o in (0, 6))
+            s = math.hypot(s, math.sqrt(3) * f[3] / p["Wt"])
             if s / FD > util.get(e[2], (0,))[0]:
                 util[e[2]] = (s / FD, self.nodes[e[0]])
         ev = np.linalg.eigvals(-Ki @ Kg[np.ix_(free, free)]).real.max()
