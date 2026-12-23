@@ -18,7 +18,7 @@ SEC, FLOOR = FR["sections_h_b_t"], 7.48
 (XR, XF), (YA, YM, YB), PX = FR["post_x"], FR["truss_y"], FR["purlin_x"]
 BX, BZ = FR["bear_x"], FR["bear_z"]
 ARM_Y = [YA + (YB - YA) * k / FR["web_n"] for k in FR["arm_k"]]
-COLORS = {"post": "#6b7785", "purlin": "#5b7bd5", "web": "#c9d0d8", "knee_brace": "#7fb685", "arm": "#c0504d", "bearing": "#c0504d"}
+COLORS = {"post": "#6b7785", "rear_post": "#6b7785", "purlin": "#5b7bd5", "web": "#c9d0d8", "knee_brace": "#7fb685", "arm": "#c0504d", "bearing": "#c0504d"}
 
 
 def bar(ax, a, b, w, color):
@@ -54,6 +54,14 @@ ax.plot([5.9, 5.9, 6.3, 6.3], [4.3, 3.17, 3.17, 0], c="#888", lw=2)
 ax.add_patch(Rectangle((6.3, 3.17), 0.2, 0.40, fc="#ddd", ec="#888", hatch="//"))
 ax.text(6.56, 3.37, "dầm mái", fontsize=9, color="#555", va="center"); ax.text(5.95, 3.75, "hộp mép mái (rỗng)", fontsize=9, color="#555")
 draw(ax, ("pv_truss_A", "pv_post_rear_A", "pv_post_front_A", f"pv_arm_{FR['arm_k'][0]}"), X, Z, 0)
+sx, (sz0, sz1) = FR["strap_x"], (z - FLOOR for z in FR["strap_z"])
+ax.add_patch(Rectangle((1.15, -0.43), 0.30, 0.35, fc="#ddd", ec="#888", hatch="//")); ax.add_patch(Rectangle((1.15, -1.00), 0.30, 0.57, fc="#ddd", ec="#888", hatch="//"))
+ax.add_patch(Rectangle((sx - 0.012, sz0), 0.024, sz1 - sz0, fc="#e08a2e", ec="k", lw=0.6, zorder=7))
+ax.add_patch(Rectangle((sx, sz1 - 0.24), XR - sx, 0.24, fc="#e08a2e", ec="k", lw=0.6, zorder=2))
+for k in range(4):
+    ax.plot([sx - 0.03, 1.26], [sz0 + 0.07 + 0.15 * k] * 2, c="k", lw=1.6, zorder=8)
+ax.annotate("bản thép 120×8 ốp mặt sau,\n4 bu lông M12 khoan ngang\nvào cột bê tông dưới sàn", (sx, -0.50), (-0.55, -0.77), fontsize=9, color="#a55a00",
+            arrowprops=dict(arrowstyle="->", color="#a55a00"))
 bh = SEC["bearing"][0]
 ax.add_patch(Rectangle((BX - bh / 2, BZ - FLOOR - bh / 2), bh, bh, fc=COLORS["bearing"], ec="k", zorder=6))
 ax.annotate(f"dầm tì 80×80×4 + vữa chèn\nCHỈ ĐẨY LÊN, KHÔNG TREO\ntim cách mặt tường {round((6.3 - BX) * 1000)}", (BX, BZ - FLOOR - 0.05), (6.42, 2.45), fontsize=9,
@@ -64,16 +72,16 @@ for i, x in enumerate(PX):
     ax.text(x, z + 0.12, f"X{i + 1}", ha="center", fontsize=9)
 for x, zb in zip((XR, XF), FR["base_z"]):
     ax.add_patch(Rectangle((x - 0.14, zb - FLOOR - 0.012), 0.28, 0.03, fc="k"))
-dim(ax, (XR, -0.4), (XF, -0.4), f"{mm(XF - XR)} (tim cột)")
-dim(ax, (FR["rear_x"], -0.75), (FR["front_x"], -0.75), f"{mm(FR['front_x'] - FR['rear_x'])} (chiếu bằng); thanh trên dài {mm(math.dist(top[0], top[-1]))}")
+dim(ax, (XR, -1.15), (XF, -1.15), f"{mm(XF - XR)} (tim cột)")
+dim(ax, (FR["rear_x"], -1.42), (FR["front_x"], -1.42), f"{mm(FR['front_x'] - FR['rear_x'])} (chiếu bằng); thanh trên dài {mm(math.dist(top[0], top[-1]))}")
 dim(ax, (0.75, 0), (0.75, 0.94), "940", 90)
 dim(ax, (0.75, 0.94), (0.75, z_at(XR)), mm(z_at(XR) - 0.94), 90)
 dim(ax, (5.75, 0.94), (5.75, z_at(XF)), mm(z_at(XF) - 0.94), 90)
-dim(ax, (XF, -0.4), (BX, -0.4), mm(BX - XF))
+dim(ax, (XF, -1.15), (BX, -1.15), mm(BX - XF))
 dim(ax, (2.0, 0), (2.0, z_at(2.0) - d - 0.02), f"thông thủy ≈ {mm(z_at(2.0) - d - 0.02)}", 90)
 ax.text(3.0, 3.25, "dốc 8°", rotation=8, fontsize=11); ax.text(2.4, 0.08, "sàn hoàn thiện ±0", fontsize=9); ax.text(2.4, 1.0, "mặt lan can +940", fontsize=9, color="#555")
 ax.set_title(f"1. GIÀN DỌC (3 giàn: A, giữa, B), cao {mm(d)} tim–tim. X1–X4: xà gồ", fontsize=12)
-ax.set_xlim(0.3, 7.4); ax.set_ylim(-0.95, 4.35)
+ax.set_xlim(-0.6, 7.4); ax.set_ylim(-1.55, 4.35)
 
 ax = axes[1]
 draw(ax, ("pv_truss_rear", "pv_post_rear"), Yc, Z, 0)

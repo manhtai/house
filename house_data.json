@@ -202,11 +202,21 @@
       ],
       "bear_x": 6.24,
       "bear_z": 10.58,
+      "strap_x": 1.126,
+      "strap_z": [
+        6.63,
+        8.68
+      ],
       "sections_h_b_t": {
         "post": [
           0.12,
           0.12,
           0.003
+        ],
+        "rear_post": [
+          0.12,
+          0.12,
+          0.004
         ],
         "side_top": [
           0.1,
@@ -420,15 +430,25 @@
           "kg_per_m": 2.39,
           "kg": 22.5
         },
+        "rear_post": {
+          "section_mm": [
+            120.0,
+            120.0,
+            4.0
+          ],
+          "length_m": 2.93,
+          "kg_per_m": 14.57,
+          "kg": 42.7
+        },
         "post": {
           "section_mm": [
             120.0,
             120.0,
             3.0
           ],
-          "length_m": 7.03,
+          "length_m": 4.1,
           "kg_per_m": 11.02,
-          "kg": 77.5
+          "kg": 45.2
         }
       },
       "members": [
@@ -3625,7 +3645,7 @@
         ],
         [
           "pv_post_rear_A",
-          "post",
+          "rear_post",
           [
             [
               1.3,
@@ -3646,7 +3666,7 @@
         ],
         [
           "pv_post_rear_B",
-          "post",
+          "rear_post",
           [
             [
               1.3,
@@ -3859,7 +3879,7 @@
     "string_electrical": "typical values for a 600 Wp module of this size (replace with the datasheet): Voc ~52.5 V, Vmp ~44 V, Isc ~14.5 A, Imp ~13.7 A. String of 8: Vmp ~352 V, Voc ~420 V, ~430 V at 15 C. The inverter needs a PV input limit of at least 500 V (550-600 V gives margin) and at least 16 A per MPPT",
     "rain": "capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and to the wall, a rear gutter under the low edge (x 0.87-1.04), falling to side B, and its own D90 downpipe (pv_downpipe): down the rear wall at y 4.86, over the light-well canopy with a fall, past its edge (x -0.08) and down to the sewer behind the house. Not into the terrace floor drains, which already overflow in heavy rain (owner, Dec 2026). It sheds rain; the sides are open, so wind-driven rain still reaches the terrace. Gutter size, sewer position and sewer level TBC",
     "maintenance_access": "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and 1.5 m below the parapet top); the installer adds a hose tap on the roof and a fall-arrest anchor in the RC roof edge. Module swaps need a scaffold tower on the terrace (2.1-2.7 m clear underneath); the gutter is cleared from the terrace side",
-    "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~9.5 kN of steel and modules. The two rear post bases must be tension anchors into the RC corner posts (never brick or the parapet cap); at the front the bearing beam pushes up on the roof overhang, which the engineer must check, with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
+    "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~9.5 kN of steel and modules. The two rear post bases must be tied down to the columns below by the wall straps (never only the parapet posts, brick or cap); at the front the bearing beam pushes up on the roof overhang, which the engineer must check, with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
     "status": "concept only; steel sizes pass a screening check, not an engineer's design"
   },
   "shc_working_room": {
@@ -4768,7 +4788,7 @@
             8.32
           ]
         },
-        "note": "Reported by the owner (outer corner); not on the structural drawings. Size assumed: the 200 x 300 column C3 below it, cut to the 150 mm parapet. Check size, height and bars on site (rebar scan)."
+        "note": "Reported by the owner (outer corner); not on the structural drawings. Cast on short starter bars from the column below (~20-25 cm above the slab, site photo), so it is no anchor for uplift. Size assumed: the 200 x 300 column C3 below it, cut to the 150 mm parapet. Check size, height and bars on site (rebar scan)."
       },
       {
         "name": "rc_post_parapet_5B",
@@ -4787,7 +4807,7 @@
             8.32
           ]
         },
-        "note": "Reported by the owner (outer corner); not on the structural drawings. Size assumed: the 200 x 300 column C3 below it, cut to the 150 mm parapet. Check size, height and bars on site (rebar scan)."
+        "note": "Reported by the owner (outer corner); not on the structural drawings. Cast on short starter bars from the column below (~20-25 cm above the slab, site photo), so it is no anchor for uplift. Size assumed: the 200 x 300 column C3 below it, cut to the 150 mm parapet. Check size, height and bars on site (rebar scan)."
       },
       {
         "name": "rc_cap_parapet_rear",
@@ -4888,7 +4908,7 @@
     "columns_below": "C3, 200 x 300, 6D18, at grid 5 (x 1.15-1.45) and grid 4 (x 5.30-5.60) on both sides; they stop at +7.40",
     "slab": "120 mm, top +7.40; the tiled floor is +7.48, so anchors pass ~80 mm of finishes and waterproofing",
     "frame_supports": [
-      "rear posts: on the owner-reported corner posts. If a rebar scan shows they are not tied into the columns, the rear uplift has no support there and the anchors must go down to the columns",
+      "rear posts: on the owner-reported corner posts, for weight only; the uplift goes down a steel strap on the rear wall face into the grid-5 columns, because the starter bars into the parapet posts are short",
       "front posts: on the parapet cap, for weight and sideways load only, never uplift",
       "front uplift: the bearing beam pushes up on the overhang soffit next to roof beam D2TM; nothing hangs from it",
       "nothing is fixed to the slab alone, the brick or the back wall"
@@ -6360,6 +6380,272 @@
       }
     },
     {
+      "name": "pv_base_plate_strap_A",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.122,
+          1.13
+        ],
+        "y": [
+          0.03,
+          0.15
+        ],
+        "z": [
+          6.63,
+          8.68
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_A_gusset_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.126,
+          1.3
+        ],
+        "y": [
+          0.03,
+          0.038
+        ],
+        "z": [
+          8.44,
+          8.68
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_A_gusset_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.126,
+          1.3
+        ],
+        "y": [
+          0.142,
+          0.15
+        ],
+        "z": [
+          8.44,
+          8.68
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_A_bolt_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.108,
+          1.126
+        ],
+        "y": [
+          0.08,
+          0.1
+        ],
+        "z": [
+          6.69,
+          6.71
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_A_bolt_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.108,
+          1.126
+        ],
+        "y": [
+          0.08,
+          0.1
+        ],
+        "z": [
+          6.84,
+          6.86
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_A_bolt_3",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.108,
+          1.126
+        ],
+        "y": [
+          0.08,
+          0.1
+        ],
+        "z": [
+          6.99,
+          7.01
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_A_bolt_4",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.108,
+          1.126
+        ],
+        "y": [
+          0.08,
+          0.1
+        ],
+        "z": [
+          7.14,
+          7.16
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_B",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.122,
+          1.13
+        ],
+        "y": [
+          4.85,
+          4.97
+        ],
+        "z": [
+          6.63,
+          8.68
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_B_gusset_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.126,
+          1.3
+        ],
+        "y": [
+          4.85,
+          4.858
+        ],
+        "z": [
+          8.44,
+          8.68
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_B_gusset_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.126,
+          1.3
+        ],
+        "y": [
+          4.962,
+          4.97
+        ],
+        "z": [
+          8.44,
+          8.68
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_B_bolt_1",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.108,
+          1.126
+        ],
+        "y": [
+          4.9,
+          4.92
+        ],
+        "z": [
+          6.69,
+          6.71
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_B_bolt_2",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.108,
+          1.126
+        ],
+        "y": [
+          4.9,
+          4.92
+        ],
+        "z": [
+          6.84,
+          6.86
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_B_bolt_3",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.108,
+          1.126
+        ],
+        "y": [
+          4.9,
+          4.92
+        ],
+        "z": [
+          6.99,
+          7.01
+        ]
+      }
+    },
+    {
+      "name": "pv_base_plate_strap_B_bolt_4",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          1.108,
+          1.126
+        ],
+        "y": [
+          4.9,
+          4.92
+        ],
+        "z": [
+          7.14,
+          7.16
+        ]
+      }
+    },
+    {
       "name": "pv_bearing_grout",
       "kind": "pv_structure",
       "layer": "Solar",
@@ -7357,8 +7643,8 @@
           1.103
         ],
         "y": [
-          4.815,
-          4.905
+          4.675,
+          4.765
         ],
         "z": [
           -0.437,

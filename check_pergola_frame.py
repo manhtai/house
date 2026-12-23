@@ -5,7 +5,7 @@ Run: uv run --with numpy python check_pergola_frame.py
 Not a design. The engineer must replace the wind coefficients, connections and anchors.
 Wind basis (as ../rooftop/scripts/wind_loads.py): W0 1.25 kPa, 10-year factor 0.852, terrain B, Gf 0.85,
 load factor 2.1. The net canopy coefficients are ASSUMED round values for an open mono-pitch roof
-against a wall (blocked on one side). Joints are rigid, post bases pinned. The front posts rest on the parapet cap and
+against a wall (blocked on one side). Joints are rigid, post bases pinned, the rear ones at the strap on the wall face. The front posts rest on the parapet cap and
 the bearing beam under the roof overhang; both are contacts that only push, so they are solved by iteration.
 Units: kN, m.
 """
@@ -20,7 +20,7 @@ with open(os.path.join(HERE, "house_data.json")) as f:
     PVL = json.load(f)["sample_pv_layout"]
 FR = PVL["frame"]
 PITCH = math.radians(PVL["pitch_deg"])
-SECTIONS = {**{k: tuple(v) for k, v in FR["sections_h_b_t"].items()}, "cleat": (0.10, 0.05, 0.005)}
+SECTIONS = {**{k: tuple(v) for k, v in FR["sections_h_b_t"].items()}, "cleat": (0.10, 0.05, 0.005), "bracket": (0.20, 0.20, 0.02)}
 PURLINS = FR["purlin_x"]
 ARRAY_X, ARRAY_Y = (1.03, FR["front_x"]), 4.60  # wind area includes the cover strip
 E, G, FD = 210e6, 81e6, 235e3 / 1.05
@@ -44,10 +44,13 @@ class Frame:
         self.P = {k: props(*v) for k, v in sections.items()}
         self.nodes, self.index, self.el, self.tops, self.sup, self.purlin = [], {}, [], [], [], {}
         for name, g, pts in members:
-            if g == "post":
+            if g.endswith("post"):
                 (x, y, z0), (_, _, z1) = pts[0], pts[1]
                 pts = [(x, y, z) for z in np.linspace(z0, z1, 6)] + pts[2:]
                 self.sup.append(self.n(pts[0])); self.tops.append(self.n(pts[-1]))
+                if g == "rear_post":  # held at the strap on the rear wall face, off the post's axis
+                    self.sup[-1] = self.n((FR["strap_x"], y, z0))
+                    self.el.append((self.sup[-1], self.n(pts[0]), "bracket"))
             ids = [self.n(p) for p in pts]
             if g == "purlin":
                 self.purlin[pts[0][0]] = ids
@@ -62,7 +65,7 @@ class Frame:
         self.front = [s for s in self.sup if s not in self.rear]
         self.roof = [self.n(p) for _, g, pts in members if g == "bearing" for p in pts]
         self.inv = {}
-        self.kg = sum(self.P[e[2]]["A"] * 7850 * m[3] for e, m in zip(self.el, self.m) if e[2] != "cleat")
+        self.kg = sum(self.P[e[2]]["A"] * 7850 * m[3] for e, m in zip(self.el, self.m) if e[2] not in ("cleat", "bracket"))
 
     def hold(self, down, up):
         """Free DOFs and flexibility with the front posts in `down` standing and the roof points in `up` pressing."""

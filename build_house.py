@@ -592,9 +592,9 @@ PV = dict(pitch=8.0, rear_x=-150, ref_x=5050, ref_z=3185,
 # middle truss, whose top chord runs straight on, and short arms at front nodes arm_k press the bearing beam up against the roof overhang's soffit, close to the roof beam. purlin_x sits at 22 / 78 % of the quoted 2382 mm modules; truss joints are placed under the purlins.
 PVF = dict(post_x=(1.30, 5.45), truss_y=(0.09, 2.50, 4.91), rear_x=1.06, front_x=5.85, base_z=(8.42, 8.42), depth=0.33,
            purlin_x=(1.546, 2.859, 3.911, 5.225), w_chord=-0.090, w_purlin=0.010, web_n=12,
-           arm_k=(2, 6, 10), bear_x=6.24, bear_z=10.580)
+           arm_k=(2, 6, 10), bear_x=6.24, bear_z=10.580, strap_x=1.126, strap_z=(6.63, 8.68))
 # h, b, t of each member group
-PVS = dict(post=(0.12, 0.12, 0.003), side_top=(0.10, 0.05, 0.002), side_bottom=(0.05, 0.10, 0.003),
+PVS = dict(post=(0.12, 0.12, 0.003), rear_post=(0.12, 0.12, 0.004), side_top=(0.10, 0.05, 0.002), side_bottom=(0.05, 0.10, 0.003),
            mid_top=(0.10, 0.05, 0.003), mid_bottom=(0.04, 0.08, 0.003),
            cross_top=(0.06, 0.06, 0.002), cross_bottom=(0.06, 0.06, 0.0025), web=(0.04, 0.04, 0.002),
            purlin=(0.10, 0.05, 0.002), knee_brace=(0.04, 0.04, 0.002),
@@ -762,7 +762,7 @@ def pv_frame_members():
             out.append(("pv_knee_brace", "knee_brace", [(x, ys[k], purlin(x)), (x, y, chord(x) - d)]))
     for end, x, zb in (("rear", xr, P["base_z"][0]), ("front", xf, P["base_z"][1])):
         for side, y in (("A", y0), ("B", y1)):
-            out.append((f"pv_post_{end}_{side}", "post", [(x, y, zb), (x, y, chord(x) - d), (x, y, chord(x))]))
+            out.append((f"pv_post_{end}_{side}", "rear_post" if end == "rear" else "post", [(x, y, zb), (x, y, chord(x) - d), (x, y, chord(x))]))
     return out
 
 
@@ -816,6 +816,16 @@ def build_sample_pv():
     for end, x, zb in zip(("rear", "front"), P["post_x"], P["base_z"]):
         for side, y in (("A", 0.075), ("B", 4.925)):
             box(f"pv_base_plate_{end}_{side}", x - 0.14, x + 0.14, y - 0.075, y + 0.075, zb, zb + 0.012, "steel", C, kind=S)
+    # the rear uplift goes down a flat strap on the rear wall face into the grid-5 columns (owner: no deep drilling)
+    sx, (sz0, sz1), xp = P["strap_x"], P["strap_z"], P["post_x"][0] - 0.06
+    for side, y in (("A", 0.09), ("B", 4.91)):
+        box(f"pv_base_plate_strap_{side}", sx - 0.004, sx + 0.004, y - 0.06, y + 0.06, sz0, sz1, "steel", C, kind=S)["note"] = (
+            "120 x 8 strap, 4 anchors M12 x ~110 mm drilled horizontally into the column below the slab.")
+        for k, yg in enumerate((y - 0.056, y + 0.056)):
+            box(f"pv_base_plate_strap_{side}_gusset_{k + 1}", sx, xp + 0.06, yg - 0.004, yg + 0.004, sz1 - 0.24, sz1, "steel", C, kind=S)
+        for k in range(4):
+            z = sz0 + 0.07 + 0.15 * k
+            box(f"pv_base_plate_strap_{side}_bolt_{k + 1}", sx - 0.018, sx, y - 0.01, y + 0.01, z - 0.01, z + 0.01, "aluminium", C, kind=S)
     grout = next(pts for n, _, pts in PV_MEMBERS if n == "pv_bearing_beam")
     box("pv_bearing_grout", P["bear_x"] - 0.04, P["bear_x"] + 0.04, grout[0][1], grout[-1][1], P["bear_z"] + PVS["bearing"][0] / 2, 10.65,
         "concrete", C, kind=S)["note"] = "Non-shrink grout between the bearing beam and the soffit: the frame pushes up on it and never hangs from it."
@@ -858,7 +868,7 @@ def build_sample_pv():
         rbox(f"pv_gutter_rear_{k + 1}", X0, X1, 60, 4940, Z0, Z1, "aluminium", C, "pv_structure")
     # down the rear wall, over the light-well canopy with a fall, past its edge and down the back of the fence
     xg, _, zg = rt(R - 45, 0, gz - 110)
-    y, zc = 4.86, CANOPY3_Z + 0.11
+    y, zc = 4.72, CANOPY3_Z + 0.11  # clear of the strap on column 5B
     tube("pv_downpipe", [(xg, y, zg), (xg, y, zg - 0.15), (1.06, y, zg - 0.30), (1.06, y, zc + 0.24), (-0.08, y, zc + 0.11),
                          (-0.08, y, -0.28), (-0.25, y, -0.40)], 0.045, "aluminium", C, S)["note"] = (
         "D90, only for the PV gutter: over the light-well canopy (clipped, not resting on the sheet) and down to the sewer "
@@ -909,7 +919,8 @@ def build_terrace_rc():
     z_cap = (L3 + 0.82, L3 + 0.92)
     for side_, y in (("A", (0, 0.15)), ("B", (4.85, 5.0))):
         rc(f"rc_post_parapet_5{side_}", (X5, X5 + 0.3), y, (RC_TOP, z_cap[0]), "rc_post",
-           "Reported by the owner (outer corner); not on the structural drawings. Size assumed: the 200 x 300 column C3 below "
+           "Reported by the owner (outer corner); not on the structural drawings. Cast on short starter bars from the column below "
+           "(~20-25 cm above the slab, site photo), so it is no anchor for uplift. Size assumed: the 200 x 300 column C3 below "
            "it, cut to the 150 mm parapet. Check size, height and bars on site (rebar scan).")
     cap = ("Reported by the owner: the top 100 mm of the parapet is reinforced concrete, on brick (section KT-10 shows it too). "
            "Bars unknown. It ties the parapet together; between the corner posts it is not an anchor for uplift.")
@@ -1453,7 +1464,7 @@ def write_house_data():
             "wind_uplift_screening": (
                 "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon "
                 "zone -> net uplift roughly 40-80 kN (4-8 t) against ~9.5 kN of steel and modules. The two rear post "
-                "bases must be tension anchors into the RC corner posts (never brick or the parapet cap); at the front the "
+                "bases must be tied down to the columns below by the wall straps (never only the parapet posts, brick or cap); at the front the "
                 "bearing beam pushes up on the roof overhang, which the engineer must check, with the terrace waterproofing made good; module clamps and rails to the "
                 "maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel"),
             "status": "concept only; steel sizes pass a screening check, not an engineer's design",
@@ -1589,8 +1600,8 @@ def write_house_data():
             "columns_below": "C3, 200 x 300, 6D18, at grid 5 (x 1.15-1.45) and grid 4 (x 5.30-5.60) on both sides; they stop at +7.40",
             "slab": "120 mm, top +7.40; the tiled floor is +7.48, so anchors pass ~80 mm of finishes and waterproofing",
             "frame_supports": [
-                "rear posts: on the owner-reported corner posts. If a rebar scan shows they are not tied into the columns, "
-                "the rear uplift has no support there and the anchors must go down to the columns",
+                "rear posts: on the owner-reported corner posts, for weight only; the uplift goes down a steel strap on the rear wall face into "
+                "the grid-5 columns, because the starter bars into the parapet posts are short",
                 "front posts: on the parapet cap, for weight and sideways load only, never uplift",
                 "front uplift: the bearing beam pushes up on the overhang soffit next to roof beam D2TM; nothing hangs from it",
                 "nothing is fixed to the slab alone, the brick or the back wall",
@@ -1649,7 +1660,7 @@ cams = {
     "terrace": camera("Cam_Terrace", (18.6, -0.6, 10.3), (14.9, 4.2, 9.2), lens=20),
     "terrace_in": camera("Cam_TerraceIn", (13.6, 0.9, 9.3), (16.0, 4.4, 8.9), lens=18),
     "terrace_rc": camera("Cam_TerraceRC", (-3.2, -4.6, 13.2), (4.1, 2.6, 8.3), lens=30),
-    "frame": camera("Cam_Frame", (-5.5, -6.5, 16.3), (3.5, 2.5, 9.5), ortho=9.6),
+    "frame": camera("Cam_Frame", (-5.5, -6.5, 15.2), (3.5, 2.5, 8.4), ortho=11.6),
     "plan": camera("Cam_Plan", (10.0, 2.5, 30.0), (10.0, 2.5, 0.0), ortho=21.0),
 }
 scene.camera = cams["street"]
