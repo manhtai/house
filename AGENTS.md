@@ -17,6 +17,8 @@ battery and inverter go, and how the cables run between them.
 | `web/` | Copies of `house.glb` and `house_data.json` that the viewer loads, plus a redirect from the old viewer URL. |
 | `renders/` | PNG previews (street, aerial, rear, roof overhang, cutaway, floor plans). |
 | `docs/quotes/` | Installer quotes, one file each: line items, equipment checks against datasheets, gaps and questions to send. |
+| `frame.md` | Quote request (Vietnamese) for the rear PV frame: steel quantities, anchors, options. Its numbers come from `house_data.json → sample_pv_layout.frame.quantities`; update it when the frame changes. |
+| `draw_frame.py` | Draws the dimensioned sheet `renders/12_rear_frame_dimensions.png` from `house_data.json`. `build_house.py --render` makes `renders/11_rear_frame.png`. |
 | `docs/learn/` | Owner's course on the solar + battery system, in English (`en/`) and Vietnamese (`vi/`), with an owner card in `README.md`. It quotes the house facts here; when a system fact changes (equipment, circuits, routes, settings), update both languages. |
 
 The drawings are in `~/Library/Mobile Documents/com~apple~CloudDocs/House/`:
@@ -42,6 +44,9 @@ The date and time sliders place the sun with a NOAA approximation for the site a
 shadows, so you can check panel shading. A red arrow beside the street marks north.
 The **Roof & terrace dimensions** toggle draws lengths and widths on the rear terrace, the main roof and the front pergola roof.
 Its panel gives overall, clear and fixture-free areas, and a button copies them as text for a quote.
+
+The **Show only the steel frame** toggle (or `?frame` in the URL) hides everything except the rear PV frame's posts, base plates, trusses, purlins and knee braces.
+Turn on **Rear terrace concrete** as well to see what the frame stands on.
 
 ## Coordinate system (metres)
 
@@ -181,7 +186,7 @@ Both pergolas are light steel frames (KT-40 / KT-41 details). Their load capacit
 - **Quotes received** (`docs/quotes/`):
   - **SINPOWER, 21 Dec 2026** (`2026-12-21-sinpower-goodwe-6kw.md`): 126.4 M VND including VAT.
     - **Equipment:** 8 × Jinko Tiger Neo 640 W (5.12 kWp), GoodWe GW6000-ES-C10 and GW16.1-BAT-LV-G10. The equipment suits the house.
-    - **Not yet acceptable:** its 14.4 M "flat-roof frame" is not the rear-terrace pergola and comes with no wind design. Its wiring (ATS 100 A, CVV 4 × 10 mm², new earth rods, steel flexible conduit) differs from the plan here.
+    - **Not yet acceptable:** the frame drawing of 23 Dec 2026 (price unchanged) does put the array on the rear terrace, but it has only the two rear posts, hangs the house end on the hollow roof overhang, looks far too light, and comes with no wind design. Its wiring (ATS 100 A, CVV 4 × 10 mm², new earth rods, steel flexible conduit) differs from the plan here.
 - **DC run:** 22.6 m from the rear-terrace PV pergola, over the roof and around the street edge of the terrace's polycarbonate roof.
 - **Places considered and rejected:**
   - The front yard: it is the garage and the only exit.
@@ -289,16 +294,20 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
 - **Panels:** 8 × 600 Wp modules (2278 × 1134 mm, type TBC) = **4.8 kWp**, 2 rows × 4 in portrait.
 - **Pergola:** a steel pergola over the rear terrace, pitched 10° so the modules fall to the rear and face 195° (SSW).
   - **Low edge:** 150 mm over the light well (x 1.0).
-  - **High edge:** the side beams cantilever 0.4 m past the front posts and stop at x 5.85, just short of the roof edge (x 5.9). Only a flashing touches the house; there is no wall ledger.
-  - **Supports (owner, Dec 2026: posts above the columns):** four posts, SHS 120×120×6, over the C3 columns.
+  - **High edge:** the trusses' top chords cantilever 0.4 m past the front posts and stop at x 5.85, just short of the roof edge (x 5.9). Only a flashing touches the house; there is no wall ledger.
+  - **Supports (owner, Dec 2026: posts above the columns):** four posts, SHS 120×120×4, over the C3 columns.
     - Rear (x 1.30): on top of the parapet corner posts, z 8.42. If a rebar scan shows those posts aren't tied into the columns, break them out and start at +7.40.
     - Front (x 5.45): down through a 300 mm opening in each side parapet to the column top at +7.40 (`pv_parapet_infill_*` is the opening made good, including its concrete cap).
-  - **Beams:** two side beams RHS 150×100×5 along the slope (y 0.09 / 4.91), with four module rails and two ties RHS 150×100×4 flush between them. Clear height under the steel is 2.35 m at the low edge. Parameters: the `PVF` dict.
+  - **Trusses (owner, Dec 2026: cheaper than solid boxes):** welded box-section trusses, 0.30 m deep between axes, with a diagonal in **every** panel. Three run along the slope (`pv_truss_A`, `_mid`, `_B`) between a rear and a front cross truss (`pv_truss_rear`, `_front`). Four purlins (50×100×3) lie on top, right over the truss joints, and 8 knee braces hold the bottom chords sideways. About 615 kg, or ≈ 685 kg with plates.
+    - Clear height is ≈ 2.09 m under the rear truss, 2.2 m at x 2.0 and 2.8 m under the front truss.
+    - Parameters: `PVF` (geometry) and `PVS` (sections). `pv_frame_members()` is the one member list: the model, the check, the quantities and `draw_frame.py` all use it.
+    - The purlins sit at 22 / 78 % of the quoted 2382 mm Jinko modules; the drawn modules are still the 2278 mm ones.
+    - Dropped: solid 150×100 side beams and rails (≈ 890 kg with plates), dropped on cost.
 - **Strip cover:** a plain metal sheet from the modules to the roof edge (x 5.53–5.85). The roof overhang covers the rest, and the sheet stops before the service shaft.
 - **Rain:** the pergola sheds rain but is not a sealed roof, because its sides are open.
   - Caps close the 20 mm gaps between the modules (`pv_gap_seal_*`), and flashings join the strip cover to the modules and to the wall.
   - A rear gutter hangs under the low edge (x 0.87–1.04), so nothing drips on the light-well AC unit or the rear neighbour.
-  - Two downpipes cross the rear parapet into the terrace floor drains at x 1.45, y 0.33 and 4.68. The gutter size and the drains' capacity are TBC.
+  - One D90 downpipe of its own (`pv_downpipe`) on side B: down the rear wall (y 4.86), over the light-well canopy with a fall, about 0.1 m past its edge, then down the back of the fence to the sewer behind the house (owner's route, Dec 2026). **Nothing goes into the terrace floor drains:** in very heavy rain they already can't keep up, and the terrace overflows onto the canopy. The sewer's position and level, and the gutter size, are to be checked.
 - **String:** one string of 8. The `PV` dict holds typical values for a module of this size (Voc 52.5 V, Vmp 44 V, Isc 14.5 A); replace them with the datasheet's. That gives about 350 V working and about 430 V open-circuit on a cool morning, so the inverter needs a PV input limit of at least 500 V and at least 16 A per MPPT.
 - **Protection** (`house_data.json → electrical.retrofit.protection`):
   - `pv_dc_isolator_spd_array_end`: a DC switch and surge arrester on the floor-3 back wall, 1.8 m above the terrace floor, so the string can be switched off at the array.
@@ -307,7 +316,7 @@ The model includes a sample layout ported from the owner's **`../rooftop` v3 des
 - **Cleaning and repairs:** there is no walkway, and nobody may step on the modules.
   - Wash the array from the main roof, standing behind the 1.1 m rear parapet, with a water-fed pole about 6 m long. The installer adds a hose tap on the roof and a fall-arrest anchor in the reinforced-concrete roof edge.
   - Swapping a module needs a scaffold tower on the terrace.
-- **Wind (the main open risk):** a rough screening figure is 4–8 t of uplift on the canopy in a typhoon, against about 1.2 t of steel and modules. The four post bases must be designed as tension anchors into the reinforced-concrete columns, never into brick or the parapet cap. The screening gives a factored uplift of up to ≈21 kN per rear post and ≈25 kN per front post. An engineer must calculate this before any steel is ordered (`sample_pv_layout.wind_uplift_screening`).
+- **Wind (the main open risk):** a rough screening figure is 4–8 t of uplift on the canopy in a typhoon, against about 1.2 t of steel and modules. The four post bases must be designed as tension anchors into the reinforced-concrete columns, never into brick or the parapet cap. The screening gives a factored uplift of up to ≈20 kN per rear post and ≈26 kN per front post. An engineer must calculate this before any steel is ordered (`sample_pv_layout.wind_uplift_screening`).
 - **Battery and inverter:** not on the terrace. `../rooftop` v3 put an outdoor cabinet along the grid-B parapet there, but this model uses the owner's later choice of a 16 kWh pack on the front terrace (see "Battery: chosen location" above). Its parameters are in the `BAT` dict.
 
 How it's built and shown:
@@ -316,7 +325,7 @@ How it's built and shown:
 - **Collections:** `"Solar"` holds the pergola and modules, and `"Battery"` holds the battery, its skid, the inverter and the isolators.
 - **Viewer toggles:** both have their own checkboxes under "Sample solar layout", as does the future front array ("Front PV (later)").
 - **Data:** a summary is in `house_data.json → sample_pv_layout`.
-- **Steel sizes:** from `check_pergola_frame.py` (run `uv run --with numpy python check_pergola_frame.py` after a rebuild), a small 3D frame check with assumed wind coefficients. The highest use is ≈90% (posts). It doesn't cover connections, anchors, module clamps or the concrete, and it isn't an engineer's design.
+- **Steel sizes:** from `check_pergola_frame.py` (run `uv run --with numpy python check_pergola_frame.py` after a rebuild), a 3D frame check with assumed wind coefficients. The highest use is ≈92% (purlins and front cross truss), with every member checked for bending, axial load and overall buckling. There is little reserve, so don't thin a section or drop a member without rerunning it. It doesn't cover connections, anchors, module clamps or the concrete, and it isn't an engineer's design.
 
 Two things I left out of the port: rooftop's louvred sun screen on side B, and its cable routes.
 
@@ -379,7 +388,7 @@ box("battery_1", 14.4, 14.6, 0.25, 0.85, -0.05, 1.05, "battery", "Battery", kind
 - **Stairs**: drawn as an idealised U-stair. The real floor-1 stair has winder steps.
 - **Doors**: interior doors are openings only, with no door leaves.
 - **Not modelled**: furniture beyond a few boxes, beams and columns, plumbing fixtures.
-- **Not modelled**: the rear steel canopy over the light well ("mái che khung thép 03" on the ME floor-2 sheet).
+- **Light-well canopy** (`rear_canopy_*`): the rear steel canopy over the light well ("mái che khung thép 03", KT-07/10/41). The owner confirmed it is there (Dec 2026). Modelled as drawn and flat: x 0–1.15 × y 0–5, z ≈ 3.5–3.6, 10 mm polycarbonate on a light frame (50 × 100 × 1.2, 20 × 40 × 1.2). The KT sheets show no gutter or fall on it; the owner says it drains to the sewer in the 1 m strip behind the house. It lies about 6.5 m below the low edge of the rear PV array.
 - **Dimensions**: taken from 1:100 sheets, so small items may be off by about 0.1–0.2 m. The light-well AC unit's mounting height is assumed.
 - **Design renders vs drawings**: the designer's 3D renders (KT pages 1–3) differ from the drawings in places (a sloping top on one side wall, which fin is stone). The model follows the dimensioned drawings: KT-01…04 plans, KT-09 elevation, KT-10 section, KT-36 schedule, KT-37/40/41 details.
 - **Neighbours and trees**: none modelled. Shading from adjacent buildings is unknown.

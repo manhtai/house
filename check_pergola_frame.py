@@ -1,11 +1,11 @@
-"""Screening check of the rear-terrace PV frame: 3D elastic frame, gravity + typhoon wind.
+"""Screening check of the rear-terrace PV frame: 3D elastic frame and linear buckling, gravity + typhoon wind.
 
-Reads the frame from house_data.json, so rebuild the model first.
+Reads the member list and sections from house_data.json, so rebuild the model first.
 Run: uv run --with numpy python check_pergola_frame.py
 Not a design. The engineer must replace the wind coefficients, connections and anchors.
 Wind basis (as ../rooftop/scripts/wind_loads.py): W0 1.25 kPa, 10-year factor 0.852, terrain B, Gf 0.85,
 load factor 2.1. The net canopy coefficients are ASSUMED round values for an open mono-pitch roof
-against a wall (blocked on one side).
+against a wall (blocked on one side). Joints are rigid, post bases pinned.
 Units: kN, m.
 """
 import json
@@ -19,13 +19,13 @@ with open(os.path.join(HERE, "house_data.json")) as f:
     PVL = json.load(f)["sample_pv_layout"]
 FR = PVL["frame"]
 PITCH = math.radians(PVL["pitch_deg"])
-X_REAR, X_FRONT, X_POSTS, Y_BEAMS = FR["rear_x"], FR["front_x"], FR["post_x"], FR["beam_y"]
-Z_REAR_AXIS, Z_BASE, RAILS_X = FR["axis_z_at_rear_x"], FR["base_z"], FR["rails_x"]
-MODULE_X, MODULE_Y = (1.03, X_FRONT), 4.60  # wind area includes the cover strip
-SECTIONS = {k: tuple(FR[k]) for k in ("post", "side", "rail", "tie")}
+SECTIONS = {**{k: tuple(v) for k, v in FR["sections_h_b_t"].items()}, "cleat": (0.10, 0.05, 0.005)}
+PURLINS = FR["purlin_x"]
+ARRAY_X, ARRAY_Y = (1.03, FR["front_x"]), 4.60  # wind area includes the cover strip
 E, G, FD = 210e6, 81e6, 235e3 / 1.05
 Q = 1.25 * 0.852 * 2.01 * (11.0 / 274.32) ** (2 / 9.5) * 0.85
 GW = 2.1
+DEAD, LIVE = 0.17, 0.30
 
 
 def props(h, b, t):
@@ -35,131 +35,116 @@ def props(h, b, t):
                 J=2 * am ** 2 * t / (h + b - 2 * t), h=h, b=b)
 
 
-def z_at(x):
-    return Z_REAR_AXIS + (x - X_REAR) * math.tan(PITCH)
-
-
 class Frame:
-    def __init__(self, sections, base):
+    def __init__(self, sections=SECTIONS, members=FR["members"]):
         self.P = {k: props(*v) for k, v in sections.items()}
-        self.nodes, self.el, self.base = [], [], base
-        xs = sorted({X_REAR, X_FRONT, *X_POSTS, *RAILS_X})
-        for y in Y_BEAMS:
-            self.line([(x, y, z_at(x)) for x in xs], "side", 2)
-        for x in RAILS_X:
-            self.line([(x, y, z_at(x)) for y in np.linspace(*Y_BEAMS, 9)], "rail")
-        for x in X_POSTS:
-            self.line([(x, y, z_at(x)) for y in np.linspace(*Y_BEAMS, 9)], "tie")
-        self.sup = []
-        for x, zb in zip(X_POSTS, Z_BASE):
-            for y in Y_BEAMS:
-                self.line([(x, y, z) for z in np.linspace(zb, z_at(x), 5)], "post")
-                self.sup.append(self.n((x, y, zb)))
+        self.nodes, self.index, self.el, self.tops, self.sup, self.purlin = [], {}, [], [], [], {}
+        for name, g, pts in members:
+            if g == "post":
+                (x, y, z0), (_, _, z1) = pts[0], pts[1]
+                pts = [(x, y, z) for z in np.linspace(z0, z1, 6)] + pts[2:]
+                self.sup.append(self.n(pts[0])); self.tops.append(self.n(pts[-1]))
+            ids = [self.n(p) for p in pts]
+            if g == "purlin":
+                self.purlin[pts[0][0]] = ids
+            self.el += [(a, b, g) for a, b in zip(ids, ids[1:])]
+        N = 6 * len(self.nodes)
+        self.K, self.m = np.zeros((N, N)), []
+        for e in self.el:
+            T, k, kg, L, d = self.matrices(e)
+            self.K[np.ix_(d, d)] += T.T @ k @ T
+            self.m.append((T, k, kg, L, d))
+        self.free = np.setdiff1d(np.arange(N), [6 * s + i for s in self.sup for i in range(3)])
+        self.Ki = np.linalg.inv(self.K[np.ix_(self.free, self.free)])
+        self.kg = sum(self.P[e[2]]["A"] * 7850 * m[3] for e, m in zip(self.el, self.m) if e[2] != "cleat")
 
     def n(self, p):
-        for i, q in enumerate(self.nodes):
-            if max(abs(a - b) for a, b in zip(p, q)) < 1e-6:
-                return i
-        self.nodes.append(tuple(map(float, p)))
-        return len(self.nodes) - 1
-
-    def line(self, pts, group, sub=1):
-        for a, b in zip(pts, pts[1:]):
-            q = [tuple(np.array(a) + (np.array(b) - np.array(a)) * i / sub) for i in range(sub + 1)]
-            self.el += [(self.n(u), self.n(v), group) for u, v in zip(q, q[1:])]
+        key = tuple(round(float(v), 3) for v in p)
+        if key not in self.index:
+            self.index[key] = len(self.nodes)
+            self.nodes.append(tuple(map(float, p)))
+        return self.index[key]
 
     def matrices(self, e):
         i, j, g = e
         p, a, b = self.P[g], np.array(self.nodes[i]), np.array(self.nodes[j])
         L = np.linalg.norm(b - a)
         ex = (b - a) / L
-        up = np.array([1.0, 0, 0]) if g == "post" else np.array([-math.sin(PITCH), 0, math.cos(PITCH)])
+        up = np.array([1.0, 0, 0]) if abs(ex[2]) > 0.98 else np.array([0, 0, 1.0])
         ey = np.cross(up, ex); ey /= np.linalg.norm(ey)
-        ez = np.cross(ex, ey)
-        T = np.kron(np.eye(4), np.array([ex, ey, ez]))
-        k = np.zeros((12, 12))
+        T = np.kron(np.eye(4), np.array([ex, ey, np.cross(ex, ey)]))
+        k, kg = np.zeros((12, 12)), np.zeros((12, 12))
         for d, s in ((0, E * p["A"] / L), (3, G * p["J"] / L)):
             k[np.ix_((d, d + 6), (d, d + 6))] = s * np.array([[1, -1], [-1, 1]])
-        for (v, r, I, s) in ((1, 5, p["Iz"], 1), (2, 4, p["Iy"], -1)):
-            c = E * I / L ** 3
-            k[np.ix_((v, r, v + 6, r + 6), (v, r, v + 6, r + 6))] = c * np.array(
-                [[12, 6 * L * s, -12, 6 * L * s], [6 * L * s, 4 * L * L, -6 * L * s, 2 * L * L],
-                 [-12, -6 * L * s, 12, -6 * L * s], [6 * L * s, 2 * L * L, -6 * L * s, 4 * L * L]])
-        return T, k, L
+        for v, r, I, s in ((1, 5, p["Iz"], 1), (2, 4, p["Iy"], -1)):
+            f, l = np.ix_((v, r, v + 6, r + 6), (v, r, v + 6, r + 6)), L * s
+            k[f] = E * I / L ** 3 * np.array([[12, 6 * l, -12, 6 * l], [6 * l, 4 * L * L, -6 * l, 2 * L * L],
+                                              [-12, -6 * l, 12, -6 * l], [6 * l, 2 * L * L, -6 * l, 4 * L * L]])
+            kg[f] = 1 / (30 * L) * np.array([[36, 3 * l, -36, 3 * l], [3 * l, 4 * L * L, -3 * l, -L * L],
+                                             [-36, -3 * l, 36, -3 * l], [3 * l, -L * L, -3 * l, 4 * L * L]])
+        return T, k, kg, L, np.array([6 * n + t for n in (i, j) for t in range(6)])
 
     def solve(self, area, gsteel, sway):
         """area(x) -> (vertical kPa on plan, wind kPa normal to the slope), both + = up."""
-        N = len(self.nodes); K = np.zeros((6 * N, 6 * N)); F = np.zeros(6 * N)
-        for e in self.el:
-            T, k, L = self.matrices(e)
-            d = [6 * e[0] + i for i in range(6)] + [6 * e[1] + i for i in range(6)]
-            K[np.ix_(d, d)] += T.T @ k @ T
-            w = self.P[e[2]]["A"] * 78.5 * 1.1 * L * gsteel / 2
+        F = np.zeros(len(self.K))
+        for e, m in zip(self.el, self.m):
+            w = self.P[e[2]]["A"] * 78.5 * 1.1 * m[3] * gsteel / 2
             F[6 * e[0] + 2] -= w; F[6 * e[1] + 2] -= w
-        edges = [MODULE_X[0]] + [(a + b) / 2 for a, b in zip(RAILS_X, RAILS_X[1:])] + [MODULE_X[1]]
+        edges = [ARRAY_X[0]] + [(a + b) / 2 for a, b in zip(PURLINS, PURLINS[1:])] + [ARRAY_X[1]]
         nrm = np.array([-math.sin(PITCH), 0, math.cos(PITCH)])
-        for x, a, b in zip(RAILS_X, edges, edges[1:]):
-            ids = [self.n((x, y, z_at(x))) for y in np.linspace(*Y_BEAMS, 9)]
+        for ids, a, b in zip(self.purlin.values(), edges, edges[1:]):
             xm = np.linspace(a, b, 21)
             pv, pw = np.mean([area(t)[0] for t in xm]), np.mean([area(t)[1] for t in xm])
-            tot = np.array([0, 0, pv]) * (b - a) * MODULE_Y + nrm * pw * (b - a) / math.cos(PITCH) * MODULE_Y
+            tot = (np.array([0, 0, pv]) + nrm * pw / math.cos(PITCH)) * (b - a) * ARRAY_Y
             for m, i in enumerate(ids):
-                F[6 * i:6 * i + 3] += tot * (0.5 if m in (0, 8) else 1) / 8
-        for x in X_POSTS:
-            for y in Y_BEAMS:
-                i = self.n((x, y, z_at(x)))
-                F[6 * i] += sway[0] / 4; F[6 * i + 1] += sway[1] / 4
-        fix = [6 * s + i for s in self.sup for i in range(6 if self.base == "fixed" else 3)]
-        free = np.setdiff1d(np.arange(6 * N), fix)
-        u = np.zeros(6 * N); u[free] = np.linalg.solve(K[np.ix_(free, free)], F[free])
-        R = K @ u - F
-        util = {}
-        for e in self.el:
-            T, k, L = self.matrices(e); p = self.P[e[2]]
-            d = [6 * e[0] + i for i in range(6)] + [6 * e[1] + i for i in range(6)]
-            f = k @ T @ u[d]
-            for o in (0, 6):
-                s = abs(f[o]) / p["A"] + abs(f[o + 4]) / (p["Iy"] / (p["h"] / 2)) + abs(f[o + 5]) / (p["Iz"] / (p["b"] / 2))
-                util[e[2]] = max(util.get(e[2], 0), s / FD)
-        return u.reshape(-1, 6), {s: R[6 * s:6 * s + 6] for s in self.sup}, util
+                F[6 * i:6 * i + 3] += tot * (0.5 if m in (0, len(ids) - 1) else 1) / (len(ids) - 1)
+        for i in self.tops:
+            F[6 * i] += sway[0] / 4; F[6 * i + 1] += sway[1] / 4
+        u = np.zeros(len(F)); u[self.free] = self.Ki @ F[self.free]
+        R = self.K @ u - F
+        util, Kg = {}, np.zeros_like(self.K)
+        for e, (T, k, kg, L, d) in zip(self.el, self.m):
+            p, f = self.P[e[2]], k @ T @ u[d]
+            Kg[np.ix_(d, d)] += T.T @ (kg * f[6]) @ T
+            s = max(abs(f[o]) / p["A"] + abs(f[o + 4]) * p["h"] / 2 / p["Iy"] + abs(f[o + 5]) * p["b"] / 2 / p["Iz"] for o in (0, 6))
+            if s / FD > util.get(e[2], (0,))[0]:
+                util[e[2]] = (s / FD, self.nodes[e[0]])
+        ev = np.linalg.eigvals(-self.Ki @ Kg[np.ix_(self.free, self.free)]).real.max()
+        return u.reshape(-1, 6), [R[6 * s:6 * s + 3] for s in self.sup], util, 1 / ev if ev > 1e-9 else math.inf
 
 
-def run(sections=SECTIONS, base="pinned", verbose=True):
-    fr = Frame(sections, base)
-    dead, live, q = 0.17, 0.30, Q * GW
-    mid = (MODULE_X[0] + MODULE_X[1]) / 2
-    up = lambda c: (lambda x: (-0.9 * dead, c * q))
-    half = lambda c, rear: (lambda x: (-0.9 * dead, 2 * c * q if (x < mid) == rear else 0.0))
-    cases = {"gravity": (lambda x: (-1.1 * dead - 1.3 * live, 0), 1.05, (0, 0)),
-             "wind down": (lambda x: (-1.1 * dead - 0.9 * 1.3 * live, -0.5 * q), 1.05, (5, 0))}
-    for s, n in (((5, 0), "+x"), ((-5, 0), "-x"), ((0, 5), "+y")):
-        cases[f"uplift 1.4 {n}"] = (up(1.4), 0.9, s)
-    cases["uplift 1.4 rear half"] = (half(1.4, True), 0.9, (5, 0))
-    cases["uplift 1.4 front half"] = (half(1.4, False), 0.9, (-5, 0))
-    cases["local uplift 2.0"] = (up(2.0), 0.9, (0, 0))
-    best = {}; react = []
-    for name, (a, gs, sw) in cases.items():
-        u, R, util = fr.solve(a, gs, sw)
-        for g, v in util.items():
-            if v > best.get(g, (0,))[0]: best[g] = (v, name)
-        react.append((name, [tuple(round(float(v), 1) for v in r) for r in R.values()]))
-    u, _, _ = fr.solve(lambda x: (-dead, 1.4 * Q), 1.0, (5 / GW, 0))
-    u2, _, _ = fr.solve(lambda x: (-dead, 1.4 * Q), 1.0, (0, 5 / GW))
-    sag = {}
-    for g in ("rail", "side"):
-        ids = {i for e in fr.el if e[2] == g for i in e[:2]}
-        sag[g] = max(abs(u[i][2]) for i in ids) * 1000
-    drift = [max(abs(v[:, k])) * 1000 for v, k in ((u, 0), (u2, 1))]
-    kg = sum(fr.P[e[2]]["A"] * 7850 * fr.matrices(e)[2] for e in fr.el)
+def run(sections=SECTIONS, members=FR["members"], verbose=True):
+    fr = Frame(sections, members)
+    q, mid = Q * GW, sum(ARRAY_X) / 2
+    up = lambda c: (lambda x: (-0.9 * DEAD, c * q))
+    half = lambda c, rear: (lambda x: (-0.9 * DEAD, 2 * c * q if (x < mid) == rear else 0.0))
+    cases = {"gravity": (lambda x: (-1.1 * DEAD - 1.3 * LIVE, 0), 1.05, (0, 0)),
+             "wind down": (lambda x: (-1.1 * DEAD - 0.9 * 1.3 * LIVE, -0.5 * q), 1.05, (5, 0)),
+             **{f"uplift 1.4 {n}": (up(1.4), 0.9, s) for s, n in (((5, 0), "+x"), ((-5, 0), "-x"), ((0, 5), "+y"))},
+             "uplift 1.4 rear half": (half(1.4, True), 0.9, (5, 0)),
+             "uplift 1.4 front half": (half(1.4, False), 0.9, (-5, 0)),
+             "local uplift 2.0": (up(2.0), 0.9, (0, 0))}
+    best, lam, react = {}, (math.inf, ""), []
+    for name, c in cases.items():
+        _, R, util, l = fr.solve(*c)
+        lam = min(lam, (l, name))
+        amp = 1 / (1 - 1 / l) if 1 < l < math.inf else 1 if l == math.inf else math.inf
+        for g, (v, at) in util.items():
+            if v * amp > best.get(g, (0,))[0]:
+                best[g] = (v * amp, name, at)
+        react.append((name, [tuple(round(float(v), 1) for v in r) for r in R]))
     if verbose:
-        print(f"base {base}: q {Q:.2f} kPa characteristic, x{GW} = {q:.2f} kPa; steel {kg:.0f} kg (no plates)")
-        for g, (v, n) in best.items(): print(f"  {g:5s} {sections[g]} utilisation {v:.2f} ({n})")
-        print(f"  characteristic wind: vertical movement mm {({k: round(float(v), 1) for k, v in sag.items()})}, drift x/y mm {[round(float(d), 1) for d in drift]}")
-        print("  support reactions on the steel (Fx Fy Fz Mx My Mz), order rear A, rear B, front A, front B; Fz < 0 = holds down")
-        for n, r in react: print("   ", n, r)
-    return best, react, kg
+        print(f"q {Q:.2f} kPa characteristic, x{GW} = {q:.2f} kPa; steel {fr.kg:.0f} kg (no plates); lowest buckling factor {lam[0]:.1f} ({lam[1]})")
+        for g, (v, n, at) in best.items():
+            print(f"  {g:12s} {tuple(round(s * 1000, 1) for s in sections[g])} use {v:.2f} ({n}, near {tuple(round(a, 2) for a in at)})")
+        for s in ((5 / GW, 0), (0, 5 / GW)):
+            u = fr.solve(lambda x: (-DEAD, 1.4 * Q), 1.0, s)[0]
+            print(f"  characteristic wind, sway {'x' if s[0] else 'y'}: movement x/y/z mm {[round(float(abs(u[:, k]).max()) * 1000, 1) for k in range(3)]}")
+        print("  support reactions on the steel (Fx Fy Fz), order rear A, rear B, front A, front B; Fz < 0 = holds down")
+        for n, r in react:
+            print("   ", n, r)
+    return best, react, fr.kg
 
 
 if __name__ == "__main__":
-    for b in ("pinned", "fixed"):
-        run(base=b)
+    run()

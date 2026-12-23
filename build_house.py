@@ -243,6 +243,20 @@ box("rear_fence", 0, 0.15, 0, 5, -0.45, 2.35, "white", S, holes=[(-0.05, 0.2, 0.
 box("rear_fence_door_DTH", 0.05, 0.09, 0.55, 1.46, -0.15, 2.35, "metal", S)
 box("lightwell_wall_A", 0.15, X5, 0, 0.2, -0.45, 2.35, "white", S)
 box("lightwell_wall_B", 0.15, X5, 4.8, 5.0, -0.45, 2.35, "white", S, tags=B)
+# steel canopy over the light well (mái che khung thép 03, KT-07/10/41): 50x100 frame, 20x40 slats, 10 mm polycarbonate
+CANOPY3_Z = 3.5
+for j, y in enumerate((0.0, 4.95)):
+    box(f"rear_canopy_post_{j}", 0.0, 0.1, y, y + 0.05, 2.35, CANOPY3_Z, "metal", S)
+for name, x0, x1, y0, y1 in (("rear", 0, 0.05, 0, 5), ("house", X5 - 0.05, X5, 0, 5),
+                             ("A", 0.05, X5 - 0.05, 0, 0.05), ("B", 0.05, X5 - 0.05, 4.95, 5)):
+    box(f"rear_canopy_beam_{name}", x0, x1, y0, y1, CANOPY3_Z, CANOPY3_Z + 0.1, "metal", S, kind="pergola")
+for i in range(48):
+    y = 0.15 + i * 0.1
+    box(f"rear_canopy_slat_{i}", 0.05, X5 - 0.05, y - 0.01, y + 0.01, CANOPY3_Z + 0.06, CANOPY3_Z + 0.1, "metal", S, kind="pergola")
+box("rear_canopy_polycarbonate_10mm", 0, X5, 0, 5, CANOPY3_Z + 0.1, CANOPY3_Z + 0.11, "polycarbonate", S, kind="pergola")
+# owner: the sewer runs in the ~1 m strip behind the house; its exact position and level are assumed
+box("rear_sewer_strip", -1.0, 0, 0, 5, -0.46, -0.45, "paver", S)
+
 # KT-01 / KT-37: 150 brick yard walls from grid 1 to the street, H 2800 above the yard (-0.350)
 YARD_TOP = -0.35 + 2.8
 box("yard_wall_A", X1, 19.85, 0, 0.15, -0.45, YARD_TOP, "white", S)
@@ -570,15 +584,18 @@ tube("rain_drain_TNM90_to_street", [(*B2, -0.6), (15.19, 4.21, -0.6), (21.8, 4.2
 PV = dict(pitch=10.0, rear_x=-150, ref_x=5050, ref_z=3360,
           pv_long=2278, pv_short=1134, pv_t=35, pv_wp=600, rows=2, cols=4, gap=20, margin=30,
           rail_top=60,
-          floor_drains=((300, 4680), (300, 330)),
           # typical for a 600 Wp module of this size (144 half cells); replace with the datasheet values
           voc=52.5, vmp=44.0, isc=14.5, imp=13.7, voc_cold_factor=1.025)
 
-# Four posts over the C3 columns (house metres). Sections h, b, t; sized by check_pergola_frame.py.
-# front_x stops the steel short of the roof edge (x 5.9), so nothing is fixed to the house wall.
-PVF = dict(post_x=(1.30, 5.45), beam_y=(0.09, 4.91), rear_x=1.06, front_x=5.85, base_z=(8.42, 7.40),
-           post=(0.12, 0.12, 0.006), side=(0.15, 0.10, 0.005), rail=(0.15, 0.10, 0.004), tie=(0.15, 0.10, 0.004),
-           rail_at=(0.22, 0.78))
+# Trussed frame on four posts over the C3 columns (house metres); sized by check_pergola_frame.py, which reads the
+# member list from house_data.json. front_x stops the steel short of the roof edge (x 5.9), so nothing is fixed to the
+# house wall. purlin_x sits at 22 / 78 % of the quoted 2382 mm modules; truss joints are placed under the purlins.
+PVF = dict(post_x=(1.30, 5.45), truss_y=(0.09, 2.50, 4.91), rear_x=1.06, front_x=5.85, base_z=(8.42, 7.40), depth=0.30,
+           purlin_x=(1.546, 2.859, 3.911, 5.225), w_chord=-0.080, w_purlin=0.010, web_n=12)
+# h, b, t of each member group
+PVS = dict(post=(0.12, 0.12, 0.004), side_top=(0.08, 0.04, 0.002), side_bottom=(0.04, 0.08, 0.0025),
+           cross_top=(0.06, 0.06, 0.003), cross_bottom=(0.06, 0.06, 0.004), web=(0.04, 0.04, 0.002),
+           web_corner=(0.06, 0.06, 0.003), purlin=(0.10, 0.05, 0.003), knee_brace=(0.04, 0.04, 0.002))
 
 # GoodWe GW16.1-BAT-LV-G10 (470 x 245 x 895 mm, 122 kg) + GW6000-ES-C10 (560 x 204 x 415 mm) on the front terrace, flat
 # against wall B and as far from the open street side as the altar-room door allows, to keep driven rain off them.
@@ -690,33 +707,109 @@ def pv_zr(X):
     return PV["ref_z"] - (PV["ref_x"] - X) * math.tan(math.radians(PV["pitch"]))
 
 
-def pv_rails_u():
-    """Slope positions of the four module rails, mm."""
-    D = PV
-    return [D["margin"] + r * (D["pv_long"] + D["gap"]) + f * D["pv_long"] for r in range(D["rows"]) for f in PVF["rail_at"]]
+def pv_z(x, w):
+    """House z at house x on the plane w metres above the array plane."""
+    return 7.48 + pv_zr((x - X5) * 1000) / 1000 + w / math.cos(math.radians(PV["pitch"]))
+
+
+def pv_frame_members():
+    """[(name, group, axis points)] of the rear frame; the points are the joints, for the frame check."""
+    P = PVF
+    chord, purlin = (lambda x: pv_z(x, P["w_chord"])), (lambda x: pv_z(x, P["w_purlin"]))
+    (xr, xf), px, d = P["post_x"], P["purlin_x"], P["depth"]
+    split = lambda a, b, n: [a + (b - a) * i / n for i in range(1, n)]
+    panels = [xr, px[0], *split(px[0], px[1], 3), px[1], *split(px[1], px[2], 2), px[2], *split(px[2], px[3], 3), px[3], xf]
+    y0, ym, y1 = P["truss_y"]
+    ys = [y0 + (y1 - y0) * i / P["web_n"] for i in range(P["web_n"] + 1)]
+    out = []
+
+    def truss(name, kind, joints, ends=()):
+        top = [(x, y, chord(x)) for x, y in joints]
+        bottom = [(x, y, z - d) for x, y, z in top]
+        run = [(x, top[0][1], chord(x)) for x in (P["rear_x"], P["front_x"])] if kind == "side" else []
+        out.append((f"{name}_top", f"{kind}_top", run[:1] + top + run[1:]))
+        out.append((f"{name}_bottom", f"{kind}_bottom", bottom))
+        for a, b in zip(top, bottom):
+            if a[:2] not in ends:
+                corner = kind == "side" and a[0] in (px[0], px[3])
+                out.append((f"{name}_web", "web_corner" if corner else "web", [a, b]))
+        for i in range(len(joints) - 1):
+            out.append((f"{name}_web", "web", [top[i], bottom[i + 1]] if i % 2 == 0 else [bottom[i], top[i + 1]]))
+
+    posts = [(x, y) for x in (xr, xf) for y in (y0, y1)]
+    mid = [(x, ym) for x in (xr, xf)]
+    for side, y in (("A", y0), ("mid", ym), ("B", y1)):
+        truss(f"pv_truss_{side}", "side", [(x, y) for x in panels], posts + mid)
+    for end, x in (("rear", xr), ("front", xf)):
+        truss(f"pv_truss_{end}", "cross", [(x, y) for y in ys], posts)
+    for i, x in enumerate(px):
+        out.append((f"pv_purlin_{i + 1}", "purlin", [(x, y, purlin(x)) for y in ys]))
+        for y in (y0, ym, y1):
+            out.append(("cleat", "cleat", [(x, y, chord(x)), (x, y, purlin(x))]))
+    for x in px[1:3]:
+        for y, k in ((y0, 1), (ym, 5), (ym, 7), (y1, 11)):
+            out.append(("pv_knee_brace", "knee_brace", [(x, ys[k], purlin(x)), (x, y, chord(x) - d)]))
+    for end, x, zb in (("rear", xr, P["base_z"][0]), ("front", xf, P["base_z"][1])):
+        for side, y in (("A", y0), ("B", y1)):
+            out.append((f"pv_post_{end}_{side}", "post", [(x, y, zb), (x, y, chord(x) - d), (x, y, chord(x))]))
+    return out
+
+
+def bars(name, items, material, collection, kind):
+    """One mesh of straight box bars; items are (end a, end b, depth, width)."""
+    from mathutils import Vector
+    verts, faces = [], []
+    for a, b, h, w in items:
+        a, b = Vector(a), Vector(b)
+        ex = (b - a).normalized()
+        ey = (Vector((1, 0, 0)) if abs(ex.z) > 0.98 else Vector((0, 0, 1))).cross(ex).normalized()
+        ez, n = ex.cross(ey), len(verts)
+        verts += [p + ey * (sy * w / 2) + ez * (sz * h / 2) for p in (a, b) for sy, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        faces += [tuple(n + q for q in f) for f in ((3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    coll(collection).objects.link(ob)
+    me.materials.append(MATS[material])
+    ob["layer"], ob["kind"] = collection, kind
+    return ob
+
+
+PV_MEMBERS = pv_frame_members()
+
+
+def pv_frame_quantities():
+    """Length and weight per section group (nominal sections, joint to joint, without plates)."""
+    q = {}
+    for _, g, pts in PV_MEMBERS:
+        if g in PVS:
+            q[g] = q.get(g, 0) + sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+    kgm = {g: (h * b - (h - 2 * t) * (b - 2 * t)) * 7850 for g, (h, b, t) in PVS.items()}
+    return {g: {"section_mm": [round(v * 1000, 1) for v in PVS[g]], "length_m": round(L, 2),
+                "kg_per_m": round(kgm[g], 2), "kg": round(L * kgm[g], 1)} for g, L in q.items()}
 
 
 def build_sample_pv():
     C, D, P = "Solar", PV, PVF
     p = math.radians(D["pitch"])
     S = "pv_structure"
-    u_at = lambda x: ((x - X5) * 1000 - D["rear_x"]) / math.cos(p)
-    top, depth, bw = D["rail_top"], P["side"][0] * 1000, P["side"][1] * 1000
-    u_end = u_at(P["front_x"])
-    ys = [y * 1000 for y in P["beam_y"]]
-    for side, y in zip("AB", ys):
-        sloped_box(f"pv_side_beam_{side}", u_at(P["rear_x"]), u_end, y - bw / 2, y + bw / 2, top - depth, top, "steel", C, S)
-    inner = (ys[0] + bw / 2, ys[1] - bw / 2)
-    for i, u in enumerate(pv_rails_u()):
-        sloped_box(f"pv_rail_{i + 1}", u - bw / 2, u + bw / 2, *inner, top - depth, top, "steel", C, S)
+    top = D["rail_top"]
+    u_end = ((P["front_x"] - X5) * 1000 - D["rear_x"]) / math.cos(p)
+    parts = {}
+    for name, g, pts in PV_MEMBERS:
+        if g in PVS:
+            parts.setdefault(name, []).append((pts[0], pts[-1], *PVS[g][:2]))
+    for name, items in parts.items():
+        bars(name, items, "steel", C, S)
     for end, x, zb, half_y in (("rear", P["post_x"][0], P["base_z"][0], 0.075), ("front", P["post_x"][1], P["base_z"][1], 0.095)):
-        sloped_box(f"pv_tie_{end}", u_at(x) - bw / 2, u_at(x) + bw / 2, *inner, top - depth, top, "steel", C, S)
-        z_top = 7.48 + (pv_zr((x - X5) * 1000) + (top - depth) / math.cos(p)) / 1000
-        for side, y in zip("AB", P["beam_y"]):
-            h = P["post"][0] / 2
-            box(f"pv_post_{end}_{side}", x - h, x + h, y - h, y + h, zb + 0.012, z_top, "steel", C, kind=S)
+        for side in "AB":
             yb = {("rear", "A"): 0.075, ("rear", "B"): 4.925, ("front", "A"): 0.10, ("front", "B"): 4.90}[end, side]
             box(f"pv_base_plate_{end}_{side}", x - 0.14, x + 0.14, yb - half_y, yb + half_y, zb, zb + 0.012, "steel", C, kind=S)
+    # light bar on packers over the truss ends, only to hold the strip cover
+    xe = P["front_x"] - 0.04
+    bars("pv_edge_bar", [((xe, 0.2, pv_z(xe, 0.04)), (xe, 4.8, pv_z(xe, 0.04)), 0.04, 0.04)]
+         + [((xe, y, pv_z(xe, -0.04)), (xe, y, pv_z(xe, 0.02)), 0.04, 0.04) for y in P["truss_y"]], "steel", C, S)
     for side, y in (("A", (0.0, 0.153)), ("B", (4.847, 5.0))):
         box(f"pv_parapet_infill_{side}", X4 - 0.1, X4 + 0.2, *y, L3, L3 + 0.923, "concrete", C, kind=S)
     arr_u = D["rows"] * D["pv_long"] + (D["rows"] - 1) * D["gap"]
@@ -737,7 +830,7 @@ def build_sample_pv():
                 sloped_box(f"pv_module_{n:02d}_frame{side}", a0, a1, b0, b1, w0, w1, "aluminium", C, "pv_frame")
     sloped_box("pv_strip_cover", u_pv1 + 10, u_end, y_pv0, y_pv0 + arr_y, top, top + 30, "sheet", C, S)
 
-    # rain: capped module gaps, flashings at the high edge, a rear gutter and two downpipes
+    # rain: capped module gaps, flashings at the high edge, a rear gutter with its own downpipe
     for c in range(1, D["cols"]):
         y = y_pv0 + c * (D["pv_short"] + D["gap"]) - D["gap"] / 2
         sloped_box(f"pv_gap_seal_{c}", D["margin"], u_pv1, y - 20, y + 20, w1 - 2, w1 + 4, "aluminium", C, "pv_structure")
@@ -752,9 +845,13 @@ def build_sample_pv():
     for k, (X0, X1, Z0, Z1) in enumerate(((R - 130, R - 110, gz - 110, gz), (R - 130, R + 40, gz - 110, gz - 90),
                                           (R + 20, R + 40, gz - 110, gz))):
         rbox(f"pv_gutter_rear_{k + 1}", X0, X1, 60, 4940, Z0, Z1, "aluminium", C, "pv_structure")
-    for i, (dx, dy) in enumerate(D["floor_drains"]):
-        tube(f"pv_downpipe_{i + 1}", [rt(R - 45, dy, gz - 110), rt(R - 45, dy, 1250), rt(dx - 150, dy, 1050),
-                                      rt(dx, dy, 1000), rt(dx, dy, 60)], 0.04, "aluminium", C, "pv_structure")
+    # down the rear wall, over the light-well canopy with a fall, past its edge and down the back of the fence
+    xg, _, zg = rt(R - 45, 0, gz - 110)
+    y, zc = 4.86, CANOPY3_Z + 0.11
+    tube("pv_downpipe", [(xg, y, zg), (xg, y, zg - 0.15), (1.06, y, zg - 0.30), (1.06, y, zc + 0.24), (-0.08, y, zc + 0.11),
+                         (-0.08, y, -0.28), (-0.25, y, -0.40)], 0.045, "aluminium", C, S)["note"] = (
+        "D90, only for the PV gutter: over the light-well canopy (clipped, not resting on the sheet) and down to the sewer "
+        "behind the house. Nothing goes into the terrace floor drains. Sewer position and level assumed: check on site.")
     # switch-disconnector + surge arrester for the string, reachable from the terrace floor
     box("pv_dc_isolator_spd_array_end", 6.20, 6.30, 4.45, 4.70, L3 + 1.72, L3 + 1.97, "sheet", C, kind="pv_structure")
 
@@ -1251,18 +1348,19 @@ def write_house_data():
             "module_size_mm": f"{PV['pv_long']} x {PV['pv_short']} x {PV['pv_t']} (type TBC)",
             "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
             "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
-            "high_edge": f"side beams cantilever 0.4 m past the front posts and stop at x {PVF['front_x']}, short of the roof edge; "
+            "high_edge": f"the top chords cantilever 0.4 m past the front posts and stop at x {PVF['front_x']}, short of the roof edge; "
                          "only a flashing touches the house",
             "frame": {
+                "type": "welded box-section trusses with a diagonal in every panel: three along the slope (A, middle, B) between a rear "
+                        "and a front cross truss, on four posts; four purlins on top",
                 **{k: list(v) if isinstance(v, tuple) else v for k, v in PVF.items()},
-                "rails_x": [round(X5 + (PV["rear_x"] + u * math.cos(math.radians(PV["pitch"]))) / 1000, 3) for u in pv_rails_u()],
-                "axis_z_at_rear_x": round(7.48 + (pv_zr((PVF["rear_x"] - X5) * 1000)
-                                                  + (PV["rail_top"] - PVF["side"][0] * 500) / math.cos(math.radians(PV["pitch"]))) / 1000, 3),
+                "sections_h_b_t": {k: list(v) for k, v in PVS.items()},
+                "quantities": pv_frame_quantities(),
+                "members": [[n, g, [[round(c, 4) for c in q] for q in pts]] for n, g, pts in PV_MEMBERS],
                 "rear_posts": "stand on the parapet corner posts (top +8.42), over the grid-5 columns",
                 "front_posts": "go down through a 300 mm opening in each side parapet to the top of the grid-4 columns "
                                "(+7.40); the opening and its concrete cap are then made good",
-                "check": "check_pergola_frame.py (screening only, assumed wind coefficients): sections at most ~90 % used, "
-                         "~830 kg of steel without plates; factored uplift up to ~21 kN per rear post and ~25 kN per front post",
+                "check": "check_pergola_frame.py (screening only, assumed wind coefficients)",
             },
             "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (GoodWe GW16.1-BAT-LV-G10, 470 x 245 x 895 mm, 122 kg) on a skid "
                         "+ wall-mounted GW6000-ES-C10 hybrid inverter and isolators, on the front terrace in the grid-B corner "
@@ -1327,9 +1425,11 @@ def write_house_data():
                 f"Voc ~{STRING_VOC:.0f} V, ~{STRING_VOC_COLD:.0f} V at 15 C. The inverter needs a PV input limit of at least "
                 "500 V (550-600 V gives margin) and at least 16 A per MPPT"),
             "rain": ("capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and "
-                     "to the wall, a rear gutter under the low edge (x 0.87-1.04) and two downpipes over the rear "
-                     "parapet into the terrace floor drains at x 1.45, y 0.33 / 4.68. It sheds rain; the sides are "
-                     "open, so wind-driven rain still reaches the terrace. Gutter size and the drain capacity TBC"),
+                     "to the wall, a rear gutter under the low edge (x 0.87-1.04), falling to side B, and its own D90 "
+                     "downpipe (pv_downpipe): down the rear wall at y 4.86, over the light-well canopy with a fall, past "
+                     "its edge (x -0.08) and down to the sewer behind the house. Not into the terrace floor drains, which "
+                     "already overflow in heavy rain (owner, Dec 2026). It sheds rain; the sides are open, so wind-driven "
+                     "rain still reaches the terrace. Gutter size, sewer position and sewer level TBC"),
             "maintenance_access": (
                 "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main "
                 "roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and "
@@ -1534,6 +1634,7 @@ cams = {
     "terrace": camera("Cam_Terrace", (18.6, -0.6, 10.3), (14.9, 4.2, 9.2), lens=20),
     "terrace_in": camera("Cam_TerraceIn", (13.6, 0.9, 9.3), (16.0, 4.4, 8.9), lens=18),
     "terrace_rc": camera("Cam_TerraceRC", (-3.2, -4.6, 13.2), (4.1, 2.6, 8.3), lens=30),
+    "frame": camera("Cam_Frame", (-5.5, -6.5, 16.3), (3.5, 2.5, 9.5), ortho=9.6),
     "plan": camera("Cam_Plan", (10.0, 2.5, 30.0), (10.0, 2.5, 0.0), ortho=21.0),
 }
 scene.camera = cams["street"]
@@ -1600,6 +1701,9 @@ if "--render" in ARGS:
     set_hidden(lambda ob: ob.name.startswith(rc_hides) or ob.get("layer") in ("Roof", "Cables"))
     shoot("terrace_rc", "10_rear_terrace_concrete.png")
     coll(RC_LAYER).hide_render = True
+
+    set_hidden(lambda ob: not ob.name.startswith(("pv_post", "pv_base_plate", "pv_truss", "pv_purlin", "pv_knee_brace")))
+    shoot("frame", "11_rear_frame.png")
 
     set_hidden(lambda ob: ob.get("side_B"))
     shoot("cutaway", "04_cutaway.png")

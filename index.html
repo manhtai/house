@@ -63,6 +63,7 @@
   <div id="layers"></div>
   <h2>Sample solar layout</h2>
   <label><input type="checkbox" id="layer-Solar" checked> PV pergola · 8 × 600 Wp = 4.8 kWp</label>
+  <label><b><input type="checkbox" id="frameOnly"> Show only the steel frame</b></label>
   <label><input type="checkbox" id="layer-SolarFront"> Front PV (later) · 4 × 600 Wp = 2.4 kWp</label>
   <label><input type="checkbox" id="layer-Battery" checked> Battery 16 kWh + inverter (front terrace)</label>
   <label><input type="checkbox" id="layer-BatteryShade" checked> Battery sun shade (proposal)</label>
@@ -220,6 +221,7 @@ const VIEWS = {
   roof:   [[10, -9, 28], [10, 2.5, 11]],
   battery: [[17.3, 0.9, 9.9], [15.0, 4.5, 8.2]],
   cables: [[27, 17, 14], [15, 2.5, 4.5]],
+  frame: [[-3.5, -4.5, 13.5], [3.5, 2.5, 9.0]],
   terraceRC: [[-3.5, -5, 14.5], [4, 2.6, 8.2]],
   dims:   [[10.6, -10.5, 35], [10.6, 2.2, 9.5]],
 };
@@ -234,6 +236,10 @@ if (new URLSearchParams(location.search).has("dims")) {
   document.getElementById("dims").checked = true;
   setView("dims");
 }
+if (new URLSearchParams(location.search).has("frame")) {
+  document.getElementById("frameOnly").checked = true;
+  setView("frame");
+}
 
 const EQUIP_COLORS = {
   obstruction: 0xe5484d, ac_outdoor_unit: 0x3e8ef7,
@@ -246,6 +252,7 @@ layerVisible["Solar Front"] = false;
 layerVisible["Terrace RC"] = false;
 // drawn through the slab and walls, which would otherwise hide the beams
 const RC_COLORS = { rc_beam: 0xff4d00, rc_post: 0xc026ff, rc_cap: 0xc026ff };
+const FRAME_PARTS = /^pv_(post|base_plate|truss|purlin|knee_brace)/;
 const meshes = [];
 const zoneGroup = new THREE.Group();
 const gridGroup = new THREE.Group();
@@ -254,14 +261,17 @@ const cablePick = new THREE.Group();
 scene.add(zoneGroup, gridGroup, dimGroup, cablePick);
 
 function refresh() {
+  const frameOnly = document.getElementById("frameOnly").checked;
   const cut = document.getElementById("cutaway").checked;
   const hl = document.getElementById("equipment").checked;
   for (const m of meshes) {
     const d = m.userData;
-    m.visible = layerVisible[d.layer] !== false && !(cut && d.side_B);
+    m.visible = frameOnly
+      ? FRAME_PARTS.test(d.name || m.name) || (d.layer === "Terrace RC" && layerVisible["Terrace RC"])
+      : layerVisible[d.layer] !== false && !(cut && d.side_B);
     if (d.equipMat) m.material = hl ? d.equipMat : d.baseMat;
   }
-  zoneGroup.visible = document.getElementById("zones").checked;
+  zoneGroup.visible = !frameOnly && document.getElementById("zones").checked;
   gridGroup.visible = document.getElementById("grid").checked;
   const dims = document.getElementById("dims").checked;
   dimGroup.visible = dims;
@@ -284,6 +294,10 @@ document.getElementById("layer-SolarFront").addEventListener("change", e => { la
 document.getElementById("layer-TerraceRC").addEventListener("change", e => { layerVisible["Terrace RC"] = e.target.checked; refresh(); });
 for (const id of ["cutaway", "zones", "equipment", "grid"])
   document.getElementById(id).addEventListener("change", refresh);
+document.getElementById("frameOnly").addEventListener("change", e => {
+  if (e.target.checked) setView("frame");
+  refresh();
+});
 document.getElementById("dims").addEventListener("change", e => {
   if (e.target.checked) setView("dims");
   refresh();
@@ -513,7 +527,7 @@ renderer.domElement.addEventListener("pointerup", e => {
   const p = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(p, camera);
   const targets = [...meshes.filter(m => m.visible), ...(zoneGroup.visible ? zoneGroup.children.filter(c => c.isMesh) : []),
-                   ...(layerVisible.Cables ? cablePick.children.filter(c => layerVisible[c.userData.layer] !== false) : [])];
+                   ...(layerVisible.Cables && !document.getElementById("frameOnly").checked ? cablePick.children.filter(c => layerVisible[c.userData.layer] !== false) : [])];
   // the concrete overlay is drawn on top of everything, so it is picked first too
   const hit = ray.intersectObjects(targets.filter(m => RC_COLORS[m.userData.kind]), false)[0] || ray.intersectObjects(targets, false)[0];
   if (!hit) { info.textContent = "Click an object…"; return; }

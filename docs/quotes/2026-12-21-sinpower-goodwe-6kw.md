@@ -42,7 +42,7 @@ It claims 537.6 kWh/month (5.12 kWp × 3.5 kWh per kWp per day) and savings of 1
 
 ## Gaps to resolve before signing
 
-1. **The frame isn't the rear-terrace pergola.** 14.4 M for a 24 m² "flat-roof frame" is a low rack. The `../rooftop` estimate for the real pergola is 62–115 M before VAT. That estimate was for 5 columns and a wall ledger; our frame now has 4 posts over the house columns and no ledger (≈ 830 kg of steel, 120 × 120 × 6 posts, 150 × 100 beams and rails). It also has a gutter and downpipes, a strip cover, gap caps and flashings. The quote doesn't say which surface the panels go on. Its walkway line suggests the main roof, whose largest clear block (≈ 15 m²) can't take 8 modules (≈ 21.6 m²).
+1. **The frame as drawn can't be accepted.** SINPOWER's drawing (23 Dec 2026) puts the array on the rear terrace, at the same price. See "Frame drawing" below: the house end hangs on the hollow roof overhang, and the steel looks far too light. For comparison, the `../rooftop` estimate for a real pergola was 62–115 M before VAT, for an earlier 5-post design.
 2. **No structural design.** Typhoon uplift on the canopy screens at 4–8 t. The anchors must go into RC, never brick or the parapet. A warranty against gusts up to level 12 for 5 years is not a design. Ask for the TCVN 2737 wind load and the anchor calculation.
 3. **The wiring doesn't match the house plan.**
    - **ATS:** the quote's 100 A ATS can stand in for the manual bypass if it is 2-pole (switching L and N) and mechanically interlocked. A lockable manual maintenance bypass is still needed.
@@ -55,9 +55,40 @@ It claims 537.6 kWh/month (5.12 kWp × 3.5 kWh per kWp per day) and savings of 1
 8. **Not mentioned:** carrying the 122 kg battery to floor 3, scaffolding, the roof hose tap and fall-arrest anchor, the EVN paperwork, and a layout drawing.
 9. **Payment:** ask to hold the last 20% until commissioning, a measured earth test, a backup changeover test and the EVN paperwork.
 
+## Frame drawing (received 23 Dec 2026, quote unchanged)
+
+Three images (not kept in this repo): the bare frame, the frame with panels, and a top view. They carry no dimensions, steel sizes or connection details. The figures below are scaled from the images (±0.1 m).
+
+**What it shows**
+- 8 modules on the rear terrace, 2 rows × 4 in portrait, falling to the rear at about 8–9°. The array covers x ≈ 0.95–5.7, with a gap of about 0.24 m down the middle.
+- **Two posts only**, on the rear parapet corners. There are no front posts.
+- Two side trusses and one rear truss, about 0.28 m deep, with verticals but **no diagonals**. One single middle beam, 4 purlins, and two thin rails (a walkway?) along the middle gap.
+- The side trusses and the middle beam end on the house at z ≈ 10.8–11.1. No fixing is drawn.
+- A ladder (green) on the B side, standing on the parapet at the house end.
+
+**What works:** the location, the 8-module layout, the fall to the rear, the headroom (≈ 2.6 m under the rear truss), and the rear posts over the grid-5 columns.
+
+**What doesn't**
+1. **The house end has no sound support.** At that height the house face is the hollow overhang box (x 5.9–6.3, 100 mm rib and bottom slab) and, on side A, the brick service shaft. The real roof beam is 0.4 m further in. The drawing shows a plain solid wall, so SINPOWER probably doesn't know this. Fix: two front posts on the grid-4 columns (x 5.45, +7.40), as in our frame.
+2. **The steel is far too light, even with diagonals added.** Screened with the full set of load cases in `check_pergola_frame.py`, taking the quote's sizes as correct (posts 90 × 90 × 1.8, chords and purlins 40 × 80 × 1.8) and 40 × 40 × 1.8 for the truss members it doesn't size. "Use" is load over strength:
+
+   | Variant | Steel | Highest use |
+   |---|---|---|
+   | As drawn | ≈ 190 kg | ≈ 6.9 (truss verticals); posts ≈ 2.2 |
+   | + diagonals, middle beam also a truss | ≈ 250 kg | ≈ 3.4; pulls up to ≈ 48 kN on the roof edge |
+   | + two front posts | ≈ 320–355 kg | ≈ 3.6–3.8 (posts); no pull on the roof edge |
+   | Our truss frame (`frame.md`) | ≈ 615 kg | ≈ 0.92 |
+
+   This is a screening, not a design.
+3. **1.8 mm steel near the sea** leaves little margin for rust, above all at site welds and inside the boxes.
+4. **Rain:** no gutter, and the low edge drips past the rear parapet into the light well. The middle gap and the gap at the house are open.
+5. **The ladder** stands on a 150 mm parapet at the lot edge, three floors up. Ask what it is for. The panels can be washed from the main roof, so neither it nor a walkway is needed.
+
 ## Questions to send
 
-- Where exactly do the panels go? Send a drawing of the frame, its height and anchors, and price our rear-terrace pergola.
+- Add two front posts on the grid-4 columns and fix nothing to the roof overhang. Price our 4-post truss frame (`frame.md`), or send your own sizes with a signed calculation.
+- Send a dimensioned drawing: steel sizes, base plates, anchors, joints, corrosion protection, gutter and flashings.
+- What are the ladder and the two middle rails for?
 - Send the distribution-box spec and single-line diagram: ATS poles and interlock, surge arresters, the grid-only box for the hob and oven, the CT/meter.
 - Can the feeder be 2 × (2 × 16 mm²), or 10 mm² on 40 A breakers, with a 10 mm² earth, in UV-stable PVC conduit along our facade route?
 - Will you measure the existing earth before adding rods?
