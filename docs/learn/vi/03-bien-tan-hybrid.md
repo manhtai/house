@@ -66,7 +66,7 @@ Biến tần nào cũng có giới hạn công suất ngõ ra dự phòng, cho p
 
 Đó là lý do bếp từ (P6) và lò nướng (P5) chỉ dùng điện lưới: riêng một bếp từ đã có thể kéo 3–4 kW. Mọi mạch còn lại đều có dự phòng, nên khi cúp điện cả nhà dùng chung ngõ ra dự phòng. Quy ước của nhà là khi cúp điện bật tối đa hai máy lạnh cùng lúc. Hai máy lạnh và tủ lạnh kéo khoảng 2–3 kW; bật thêm máy nước nóng, ấm đun nước hay máy sấy tóc là biến tần có thể ngắt.
 
-> **Trong ngôi nhà này** — biến tần (`hybrid_inverter`) treo trên tường B của sân thượng trước, cạnh pin lưu trữ, phía trên là một hộp cầu dao IP65 có khóa (`breaker_box_ip65`) chứa các cầu dao cách ly và thiết bị chống sét. Tuyến dây của nó dài 16.3 m, đi xuống theo mặt tiền về TĐ-T1 (`cable_ac_TD_T1_to_inverter`). Bật lớp "Battery" và "Cables" trong mô hình 3D.
+> **Trong ngôi nhà này** — biến tần (`hybrid_inverter`) treo trên tường B của sân thượng trước, cạnh pin lưu trữ, phía trên là một hộp cầu dao IP65 có khóa (`breaker_box_ip65`) chứa các cầu dao cách ly và thiết bị chống sét. Tuyến dây của nó dài 17.0 m, đi xuống theo mặt tiền về TĐ-T1 (`cable_ac_TD_T1_to_inverter`). Bật lớp "Battery" và "Cables" trong mô hình 3D.
 
 ## Những điểm cần xem khi chọn biến tần (cùng bên lắp đặt)
 

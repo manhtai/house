@@ -24,7 +24,7 @@ flowchart LR
 
 **Công suất là tốc độ, điện năng là số lượng.** Ấm đun 1 kW chạy 2 giờ tốn 2 kWh. Tủ lạnh chỉ kéo khoảng 100–150 W, nhưng chạy suốt ngày, nên tốn khoảng 1–1.5 kWh mỗi ngày. Máy lạnh 9000 BTU khi chạy kéo khoảng 0.8–1 kW.
 
-Cùng một công suất có thể ở dạng điện áp cao, dòng thấp, hoặc điện áp thấp, dòng cao. 6 kW là 26 A ở 230 V, nhưng khoảng 120 A ở 51.2 V của pin. Vì vậy dây pin phải to và phải thật ngắn (trong nhà này là 0.9 m), và tấm pin được mắc nối tiếp để nâng điện áp lên (bài 02).
+Cùng một công suất có thể ở dạng điện áp cao, dòng thấp, hoặc điện áp thấp, dòng cao. 6 kW là 26 A ở 230 V, nhưng khoảng 120 A ở 51.2 V của pin. Vì vậy dây pin phải to và phải thật ngắn (trong nhà này là 0.8 m), và tấm pin được mắc nối tiếp để nâng điện áp lên (bài 02).
 
 ## Điện AC và DC
 
@@ -40,8 +40,8 @@ Dòng điện làm dây nóng lên. Dòng quá lớn so với cỡ dây thì l�
 > **Trong ngôi nhà này** (theo bản vẽ ME, tờ E 11)
 > - Dây cấp nguồn EVN vào TĐ-T1: 2 × 10 mm², bảo vệ bằng aptomat tổng 50 A.
 > - Từ TĐ-T1 lên tủ điện tầng 2 và tầng 3 (TĐ-T2, TĐ-T3): 2 × 6 mm², aptomat 32 A.
-> - Tuyến dây mới từ TĐ-T1 lên biến tần (16.3 m, đi trên mặt tiền): 2 × 16 mm² cho nguồn lưới vào, thêm 2 × 16 mm² cho ngõ ra dự phòng, cộng một dây tiếp địa.
-> - Chuỗi pin về biến tần: 2 × 6 mm² dây chuyên dụng cho điện mặt trời (PV1-F), dài 21.7 m.
+> - Tuyến dây mới từ TĐ-T1 lên biến tần (17.0 m, đi trên mặt tiền): 2 × 16 mm² cho nguồn lưới vào, thêm 2 × 16 mm² cho ngõ ra dự phòng, cộng một dây tiếp địa.
+> - Chuỗi pin về biến tần: 2 × 6 mm² dây chuyên dụng cho điện mặt trời (PV1-F), dài 22.6 m.
 
 Dây dài còn bị mất một phần điện áp trên đường đi ("sụt áp", voltage drop), đó cũng là lý do tuyến dây lên biến tần được chọn cỡ dư.
 

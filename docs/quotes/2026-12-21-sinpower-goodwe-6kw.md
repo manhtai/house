@@ -28,7 +28,7 @@ It claims 537.6 kWh/month (5.12 kWp × 3.5 kWh per kWp per day) and savings of 1
 
 ## Equipment check
 
-- **Battery:** this is shortlist #2 (`BAT_SHORTLIST`), at 48.89 M against the 56–58 M other sellers asked. It is on GoodWe's approved list for the ES Uniq.
+- **Battery:** this is shortlist #2 (`BAT_SHORTLIST`), at 48.89 M against the 56–58 M other sellers asked. It is on GoodWe's approved list for the ES Uniq. The quote leaves out its size: 470 × 895 × 245 mm without the base (GoodWe manual). It goes beside the altar-room door. Ask SINPOWER to confirm in writing that the C5-M coastal finish is included: the manual states it, the datasheet marks it as optional.
 - **Inverter: the GW6000-ES-C10 is enough for this house.** Checked against GoodWe's ES Uniq 3–6 kW datasheet (V2.0, 20 Aug 2026):
   - **Backup output, grid down:** 6.0 kVA nominal, 6.6 kVA max (30 A), 12 kVA for 10 s.
   - **Backup output, grid up:** 8.8 kVA (40 A).
@@ -47,11 +47,11 @@ It claims 537.6 kWh/month (5.12 kWp × 3.5 kWh per kWp per day) and savings of 1
 3. **The wiring doesn't match the house plan.**
    - **ATS:** the quote's 100 A ATS can stand in for the manual bypass if it is 2-pole (switching L and N) and mechanically interlocked. A lockable manual maintenance bypass is still needed.
    - **Not included:** the grid-only box for the hob and oven (P5, P6), the TĐ-T1 rework, and the CT/meter on the incoming main for zero export.
-   - **Protection missing:** the DC isolator and surge arrester at the array end (the DC run is 21.7 m) and the AC surge arrester at TĐ-T1.
-4. **Feeder size:** 20 m of CVV 4 × 10 mm² covers the 18 m route with slack. The plan is 2 × 16 mm² for grid-in and 2 × 16 mm² for load-out. With the inverter capped at 40 A, 10 mm² can work if the GRID and LOAD breakers are 40 A and the 4-core cable's rating holds in a sun-heated conduit. The electrician confirms this. The earth should be 10 mm², not 6 mm².
+   - **Protection missing:** the DC isolator and surge arrester at the array end (the DC run is 22.6 m) and the AC surge arrester at TĐ-T1.
+4. **Feeder size:** 20 m of CVV 4 × 10 mm² covers the 17.0 m route (18.7 m with slack). The plan is 2 × 16 mm² for grid-in and 2 × 16 mm² for load-out. With the inverter capped at 40 A, 10 mm² can work if the GRID and LOAD breakers are 40 A and the 4-core cable's rating holds in a sun-heated conduit. The electrician confirms this. The earth should be 10 mm², not 6 mm².
 5. **Earthing (4.53 M):** the house already has a ring of 4 rods tied to TĐ-T1. Measure it first. If it reads ≤ 4 Ω, drop this line. Any new rods must be bonded to the existing earth.
 6. **Conduit:** the quote has steel flexible conduit (630k), which rusts near the sea. Use UV-stable PVC D40–50, painted, on the facade route in `AGENTS.md`, plus one core hole through the pier above D1.
-7. **DC cable:** 4 mm² gives ≈ 1% drop over 21.7 m, which is acceptable. 6 mm² is the plan, and it carries the bonding wire in the same conduit.
+7. **DC cable:** 4 mm² gives ≈ 1% drop over 22.6 m, which is acceptable. 6 mm² is the plan, and it carries the bonding wire in the same conduit.
 8. **Not mentioned:** carrying the 122 kg battery to floor 3, scaffolding, the roof hose tap and fall-arrest anchor, the EVN paperwork, and a layout drawing.
 9. **Payment:** ask to hold the last 20% until commissioning, a measured earth test, a backup changeover test and the EVN paperwork.
 

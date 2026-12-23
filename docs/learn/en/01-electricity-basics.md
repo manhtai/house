@@ -24,7 +24,7 @@ flowchart LR
 
 **Power is a rate, energy is an amount.** A 1 kW kettle running for 2 hours uses 2 kWh. A fridge draws only ~100–150 W, but it runs all day, so it uses about 1–1.5 kWh per day. A 9,000 BTU air conditioner draws roughly 0.8–1 kW while running.
 
-The same power can come as high voltage and low current, or low voltage and high current. 6 kW is 26 A at 230 V, but about 120 A at the battery's 51.2 V. That is why the battery cable is thick and must stay short (0.9 m in this house), and why panels are wired in series to raise their voltage (lesson 02).
+The same power can come as high voltage and low current, or low voltage and high current. 6 kW is 26 A at 230 V, but about 120 A at the battery's 51.2 V. That is why the battery cable is thick and must stay short (0.8 m in this house), and why panels are wired in series to raise their voltage (lesson 02).
 
 ## AC and DC
 
@@ -40,8 +40,8 @@ Current heats a cable. Too much current for its size and the insulation melts. T
 > **In this house** (from the ME drawings, sheet E 11)
 > - Incoming EVN service to TĐ-T1: 2 × 10 mm², protected by the 50 A main.
 > - TĐ-T1 to the floor-2 and floor-3 sub-boards (TĐ-T2, TĐ-T3): 2 × 6 mm² on 32 A breakers.
-> - New feeder from TĐ-T1 to the inverter (16.3 m, down the front facade): 2 × 16 mm² for grid-in and another 2 × 16 mm² for the backup output, plus an earth wire.
-> - Panel string to the inverter: 2 × 6 mm² solar cable (PV1-F), 21.7 m.
+> - New feeder from TĐ-T1 to the inverter (17.0 m, down the front facade): 2 × 16 mm² for grid-in and another 2 × 16 mm² for the backup output, plus an earth wire.
+> - Panel string to the inverter: 2 × 6 mm² solar cable (PV1-F), 22.6 m.
 
 Long cables also lose some voltage along the way ("voltage drop"), which is another reason the feeder is sized generously.
 

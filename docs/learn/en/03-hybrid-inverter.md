@@ -66,7 +66,7 @@ Every inverter has a limit on its backup output, with a short surge allowance fo
 
 That is why the hob (P6) and the oven (P5) stay grid-only: one induction hob alone can draw 3–4 kW. Everything else is backed up, so during an outage the whole house shares the backup output. The house rule is at most two ACs at once during an outage. Two ACs and the fridge draw about 2–3 kW; add a water heater, a kettle or a hair dryer and the inverter can trip.
 
-> **In this house** — the inverter (`hybrid_inverter`) hangs on the B wall of the front terrace, next to the battery, with a lockable IP65 breaker box above it (`breaker_box_ip65`) that holds its isolators and surge arresters. Its feeder runs 16.3 m down the front facade to TĐ-T1 (`cable_ac_TD_T1_to_inverter`). Turn on the "Battery" and "Cables" layers in the viewer.
+> **In this house** — the inverter (`hybrid_inverter`) hangs on the B wall of the front terrace, next to the battery, with a lockable IP65 breaker box above it (`breaker_box_ip65`) that holds its isolators and surge arresters. Its feeder runs 17.0 m down the front facade to TĐ-T1 (`cable_ac_TD_T1_to_inverter`). Turn on the "Battery" and "Cables" layers in the viewer.
 
 ## What to look for when choosing one (with the installer)
 

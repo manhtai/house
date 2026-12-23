@@ -6,7 +6,7 @@
 
 The battery is a stack of lithium iron phosphate cells (**LFP**, LiFePO₄). LFP is the type used for homes because it is the hardest lithium chemistry to set on fire and it lasts thousands of cycles. Each cell is 3.2 V; 16 in series make the pack's **51.2 V**. The pack also contains a **BMS (battery management system)**: a small computer that watches every cell's voltage and temperature and opens a switch if anything goes out of range.
 
-> **In this house** — `battery_LFP_16kWh`, a floor-standing pack of about 0.65 × 0.45 × 0.95 m and ~140 kg, on a 0.1 m skid in the grid-B corner of the front terrace, next to the inverter. Model TBC (shortlist below). Viewer layer: "Battery".
+> **In this house** — `battery_LFP_16kWh`, the GoodWe GW16.1-BAT-LV-G10 from the SINPOWER quote: 470 × 245 × 895 mm, 122 kg, on a 0.1 m skid against wall B of the front terrace, right beside the altar-room door, where less rain blows in. The door still opens to 90°; a door stop keeps it from hitting the pack. Keep the door closed when nobody is using it, so the pack has air in front. Viewer layer: "Battery".
 
 ## The words on the datasheet
 
@@ -28,8 +28,8 @@ Buy the battery and the hybrid inverter as a **pair the inverter maker approves*
 | # | Battery | IP | Size (mm), weight | ≈ M VND | Inverter | ≈ M VND | Why |
 |---|---|---|---|---|---|---|---|
 | 1 | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55–61 | Solis S6-EH1P8K-L-PLUS | 27 | Meets every need, and the cheapest pair |
-| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 kg | 56–58 | GoodWe GW6000-ES-C10 or GW8000-ES-C10 (ES Uniq) | 19 (6 kW) / 34 (8 kW) | Plenty of headroom, also for the future front panels; first quote received (below) |
-| 3 | Pylontech FB-L-16 | IP65, C5-M (salt-air rated) | 435 × 900 × 240, 130 kg | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | The only one rated for salty air; on Deye's approved list |
+| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | 470 × 895 × 245, 122 kg | 56–58 | GoodWe GW6000-ES-C10 or GW8000-ES-C10 (ES Uniq) | 19 (6 kW) / 34 (8 kW) | Plenty of headroom, also for the future front panels; first quote received (below) |
+| 3 | Pylontech FB-L-16 | IP65, C5-M (salt-air rated) | 435 × 900 × 240, 130 kg | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | Rated for salty air (GoodWe's manual also says C5-M, but its datasheet lists that as optional); on Deye's approved list |
 | 4 | Deye SE-F16 Max | IP65 | 464 × 914 × 245, 118 kg | ? | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | No Vietnamese price yet; not on Deye's list yet |
 
 Sellers: EPC Solar (Ngũ Hành Sơn), Sunrise Solar (Hoà Khánh) and SinSolar (Cẩm Lệ) in Đà Nẵng, and Sunny Solar in HCMC. Not suitable outdoors: Deye RW-F16 (IP20, although one seller lists it as IP65), Deye SE-F16-E and Dyness PowerBrick SC.
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Why heat is the enemy
 
-Heat ages lithium cells faster: as a rule of thumb, every 10 °C above ~25 °C roughly halves calendar life. That is why the pack sits against the B wall of the front terrace, out of the hot WNW afternoon sun, on a skid so terrace water never reaches it. From April to August the morning sun still reaches that corner, partly through the clear polycarbonate roof, so an opaque shade panel is proposed under the roof (viewer layer: "Battery sun shade"). In June it would roughly halve the sun on the pack. Keep the pack's sides clear for air, and never cover the pack itself.
+Heat ages lithium cells faster: as a rule of thumb, every 10 °C above ~25 °C roughly halves calendar life. That is why the pack sits against the B wall of the front terrace, out of the hot WNW afternoon sun, on a skid so terrace water never reaches it. From April to August the morning sun still reaches that corner, partly through the clear polycarbonate roof, so an opaque shade panel is proposed under the roof (viewer layer: "Battery sun shade"). In June it would more than halve the sun on the pack. Keep the pack's sides clear for air, and never cover the pack itself.
 
 ## The outage reserve
 

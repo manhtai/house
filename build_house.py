@@ -572,13 +572,15 @@ PV = dict(pitch=10.0, rear_x=-150, wall_x=5150, ledger_d=100, ledger_top=3360, l
           # typical for a 600 Wp module of this size (144 half cells); replace with the datasheet values
           voc=52.5, vmp=44.0, isc=14.5, imp=13.7, voc_cold_factor=1.025)
 
-# 16 kWh LFP + hybrid inverter on the front terrace, grid-B corner: the B wall (to 12.0) blocks the WNW
-# afternoon sun, but April-August morning sun reaches it, hence build_battery_shade(). AC run to TD-T1 16.3 m,
-# out of the garage and the exit route. The A-side wall has the terrace tap (ME: voi nuoc H=600) and the
-# water risers, so the electrics stay off it. Clear of the altar-room door swing, behind grid 1.
-BAT = dict(kwh=16, x=(14.55, 15.20), y=(4.33, 4.78), skid=0.10, h=0.95,
-           inverter_x=(15.30, 15.78), inverter_y=(4.57, 4.80), inverter_z=(L3 + 0.55, L3 + 1.25),
-           breaker_box_z=(L3 + 1.60, L3 + 2.05))
+# GoodWe GW16.1-BAT-LV-G10 (470 x 245 x 895 mm, 122 kg) + GW6000-ES-C10 (560 x 204 x 415 mm) on the front terrace, flat
+# against wall B and as far from the open street side as the altar-room door allows, to keep driven rain off them.
+# Door D2's leaf stands at y ~4.30 when open 90 deg and its tip reaches x ~14.40: the pack fits behind it, the inverter
+# sits past the tip. GoodWe's clearances: battery 40 back / 300 sides and top / 500 front; inverter 200 sides, 300 top
+# and front, 500 below. x >= 13.80 also keeps the pack's wall brackets off the roof downpipe inside wall B (x ~13.6).
+BAT = dict(kwh=16, x=(13.80, 14.27), y=(4.515, 4.76), skid=0.10, h=0.895,
+           inverter_x=(14.57, 15.13), inverter_y=(4.596, 4.80), inverter_z=(L3 + 0.80, L3 + 1.215),
+           breaker_box_x=(14.65, 15.13), breaker_box_z=(L3 + 1.60, L3 + 2.05))
+D2_LEAF = dict(y=(4.27, 4.30), tip_x=14.40)  # B-side leaf open 90 deg, scaled from the KT door plan
 
 # Outdoor-rated 16 kWh packs and their matching single-phase LV hybrid inverters, checked against the makers'
 # datasheets and battery lists (Dec 2026); prices from Vietnamese sellers. 6 kW is enough (owner: at most two ACs in an
@@ -595,7 +597,8 @@ BAT_SHORTLIST = [
          note="passes every requirement and is the cheapest pair (~82-88 M VND); only weak point: the 500 V PV limit "
               "against the string's ~430 V cold Voc",
          sellers="Sunny Solar (HCMC) 55.0 M, SinSolar Da Nang 61.1 M; inverter at SinSolar"),
-    dict(rank=2, battery="GoodWe GW16.1-BAT-LV-G10 (Lynx Home A)", ip="IP65", size_mm="TBC", kg=122,
+    dict(rank=2, battery="GoodWe GW16.1-BAT-LV-G10 (Lynx Home A)", ip="IP65 (C5-M in the system manual; the datasheet marks C5M as optional)",
+         size_mm="470 x 895 x 245 (W x H x D, without base)", kg=122,
          battery_price_m_vnd=(55.8, 58.0),
          inverter="GoodWe GW6000-ES-C10 or GW8000-ES-C10 (ES Uniq)", inverter_ip="IP66",
          inverter_price_m_vnd={"GW6000-ES-C10": 18.82, "GW8000-ES-C10": 34.0},
@@ -746,8 +749,8 @@ def build_sample_pv():
     box("battery_skid", b["x"][0] + 0.03, b["x"][1] - 0.03, b["y"][0] + 0.03, b["y"][1] - 0.03, L3, z0, "aluminium", B, kind="pv_structure")
     box(f"battery_LFP_{b['kwh']}kWh", *b["x"], *b["y"], z0, z0 + b["h"], "battery", B, kind="battery")
     box("hybrid_inverter", *b["inverter_x"], *b["inverter_y"], *b["inverter_z"], "inverter", B, kind="inverter")
-    # 0.35 m above the inverter for its heat; every cable enters through glands in the bottom
-    box("breaker_box_ip65", *b["inverter_x"], 4.62, 4.80, *b["breaker_box_z"], "sheet", B, kind="electrical_panel")
+    # 0.38 m above the inverter for its heat; every cable enters through glands in the bottom
+    box("breaker_box_ip65", *b["breaker_box_x"], 4.62, 4.80, *b["breaker_box_z"], "sheet", B, kind="electrical_panel")
     return n
 
 
@@ -757,8 +760,12 @@ N_PV_MODULES = build_sample_pv()
 # its B edge stops short of wall B to leave the PV conduits (y 4.74-4.77) their drop.
 SHADE = dict(x=(13.87, 16.78), y=(2.30, 4.68), z=(10.56, 10.58))
 SHADE_LAYER = "Battery Shade"
+DOOR_NOTE = (f"altar-room door D2 opens outward; its B-side leaf stands at y {D2_LEAF['y'][0]}-{D2_LEAF['y'][1]} at 90 deg with its tip at "
+             f"x ~{D2_LEAF['tip_x']}, {BAT['y'][0] - D2_LEAF['y'][1]:.2f} m in front of the battery (less the handle). It touches the "
+             "battery past ~100 deg: fit a door stop at 90. An open leaf takes up part of GoodWe's 500 mm front clearance. "
+             "From the drawings: measure the 450 mm pier and the leaf on site")
 SUN_STUDY = ("clear sky, no neighbours, pergola slats ignored, before any loss in the polycarbonate; on the battery on 21 June: "
-             "6.7 h of sun / ~2.9 kWh a day without the shade, 3.8 h / ~1.4 kWh with it (what is left is mostly before 09:00, "
+             "6.5 h of sun / ~1.3 kWh a day without the shade, 3.8 h / ~0.6 kWh with it (what is left is mostly before 09:00, "
              "from the street side); almost none from October to February either way")
 
 
@@ -843,6 +850,7 @@ def cable(name, pts, radius, material, carries, spec, note, slack=0.10, layer="C
 
 
 inv_x0, inv_x1 = BAT["inverter_x"]
+box_x0 = BAT["breaker_box_x"][0]
 STRING_VOC = N_PV_MODULES * PV["voc"]
 STRING_VOC_COLD = STRING_VOC * PV["voc_cold_factor"]
 STRING_VMP = N_PV_MODULES * PV["vmp"]
@@ -852,7 +860,8 @@ TD = (13.75, 0.10)
 PV_DC_PTS = [(6.25, 4.60, L3 + 1.97), (6.25, 4.60, 10.62), (5.80, 4.72, 10.62), (5.80, 4.72, 12.30),
              (6.20, 4.72, 12.30), (6.20, 4.65, 11.15), (13.55, 4.65, 11.15), (13.55, 4.65, 12.30),
              (13.88, 4.72, 12.30), (13.88, 4.74, 10.95), (16.85, 4.74, 10.95), (16.85, 4.74, 10.62),
-             (15.24, 4.74, 10.62), (15.24, 4.74, BOX_Z0 - 0.06), (15.40, 4.74, BOX_Z0 - 0.06), (15.40, 4.74, BOX_Z0)]
+             (inv_x0 - 0.06, 4.74, 10.62), (inv_x0 - 0.06, 4.74, BOX_Z0 - 0.06), (box_x0 + 0.10, 4.74, BOX_Z0 - 0.06),
+             (box_x0 + 0.10, 4.74, BOX_Z0)]
 cable("cable_service_meter_to_TD_T1",
       [(POLE["x"] - 0.26, 0.0, POLE["meter_z"] - 0.25), (POLE["x"] - 0.2, 0.0, -1.05), (20.0, 0.6, -1.05),
        (19.6, 0.6, -0.75), (14.4, 0.6, -0.75), (TD[0], TD[1], -0.75), (TD[0], TD[1], 1.25)],
@@ -861,7 +870,8 @@ cable("cable_service_meter_to_TD_T1",
       "down the pole from the meter, buried across the sidewalk, along the grid-A side of the yard (ME sheet), "
       "up inside wall A into TD-T1")
 cable("cable_ac_TD_T1_to_inverter",
-      [(15.62, 4.77, BOX_Z0), (15.62, 4.77, BOX_Z0 - 0.12), (15.86, 4.77, BOX_Z0 - 0.12), (15.86, 4.77, 8.10),
+      [(inv_x1 - 0.16, 4.77, BOX_Z0), (inv_x1 - 0.16, 4.77, BOX_Z0 - 0.12), (inv_x1 + 0.08, 4.77, BOX_Z0 - 0.12),
+       (inv_x1 + 0.08, 4.77, 8.10),
        (16.67, 4.77, 8.10), (16.67, 1.93, 8.10), (16.49, 1.93, 8.10),
        (16.49, 1.93, 8.425), (16.49, 1.67, 8.425), (16.49, 1.67, 3.45), (14.35, 1.67, 3.45), (14.35, 0.48, 3.45),
        (13.75, 0.48, 3.45), (13.75, 0.30, 3.45), (13.75, 0.30, 1.85)],
@@ -889,15 +899,15 @@ cable("cable_pv_dc_array_to_isolator",
       "bonding wire ends on the inverter's earth bar, and the 10 mm2 PE in the feeder conduit takes it on to "
       "TD-T1 and the existing yard earth rods")
 cable("cable_inverter_to_breaker_box",
-      [(15.70, 4.68, BAT["inverter_z"][0]), (15.70, 4.68, BAT["inverter_z"][0] - 0.08),
-       (15.85, 4.68, BAT["inverter_z"][0] - 0.08), (15.85, 4.68, BOX_Z0 - 0.06), (15.70, 4.68, BOX_Z0 - 0.06),
-       (15.70, 4.68, BOX_Z0)],
+      [(inv_x1 - 0.08, 4.68, inv_zb), (inv_x1 - 0.08, 4.68, inv_zb - 0.08), (inv_x1 + 0.07, 4.68, inv_zb - 0.08),
+       (inv_x1 + 0.07, 4.68, BOX_Z0 - 0.06), (inv_x1 - 0.08, 4.68, BOX_Z0 - 0.06), (inv_x1 - 0.08, 4.68, BOX_Z0)],
       0.02, "cable_ac", "inverter tails to the breaker box: PV DC in, GRID in and LOAD/BACKUP out",
       "PVC trunking or conduit from the inverter's bottom glands up the street side into the box's bottom glands; "
       "2 x 6 mm2 PV1-F per string, 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out",
       "short tails beside the inverter; nothing enters the box from the top")
 cable("cable_battery_to_inverter",
-      [(14.95, 4.55, 8.55), (14.95, 4.55, 8.65), (15.26, 4.62, 8.65), (15.26, 4.62, 8.20), (inv_x0, 4.62, 8.20)],
+      [(BAT["x"][1], 4.64, 8.40), (BAT["x"][1] + 0.14, 4.64, 8.40), (BAT["x"][1] + 0.14, 4.64, inv_zb - 0.12),
+       (inv_x0 + 0.12, 4.64, inv_zb - 0.12), (inv_x0 + 0.12, 4.64, inv_zb)],
       0.02, "cable_battery", "battery DC (51.2 V, up to ~120 A) + CAN/RS485 BMS link",
       "2 x 35-50 mm2 as supplied by the battery maker; keep it this short",
       "battery and inverter stand side by side; low voltage / high current, so this run must stay ~1-2 m")
@@ -969,8 +979,8 @@ FPV_Y0, FPV_WIDTH = build_front_pv()
 coll(FRONT_PV).hide_viewport = coll(FRONT_PV).hide_render = True  # far-future option: still exported, off by default
 cable("cable_pv_dc_front_array_to_isolator",
       [(FPV["x_rear"] + 0.10, 4.70, FPV["z_rear"] + 0.04), (14.10, 4.77, FPV["z_rear"] + 0.04), (14.10, 4.77, 10.96),
-       (16.87, 4.77, 10.96), (16.87, 4.77, 10.60), (15.19, 4.77, 10.60), (15.19, 4.77, BOX_Z0 - 0.10),
-       (15.50, 4.77, BOX_Z0 - 0.10), (15.50, 4.77, BOX_Z0)],
+       (16.87, 4.77, 10.96), (16.87, 4.77, 10.60), (inv_x0 - 0.11, 4.77, 10.60), (inv_x0 - 0.11, 4.77, BOX_Z0 - 0.10),
+       (box_x0 + 0.20, 4.77, BOX_Z0 - 0.10), (box_x0 + 0.20, 4.77, BOX_Z0)],
       0.018, "cable_dc", "PV string 2 DC (+/-): 4 front modules into the inverter's second MPPT",
       "2 x 6 mm2 PV1-F (UV-rated) in UV-resistant conduit ~D25; needs an inverter with 2 MPPTs whose minimum "
       "operating voltage is below ~150 V (4 x 600 Wp in hot weather)",
@@ -1180,17 +1190,23 @@ def write_house_data():
             "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
             "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
             "high_edge": "ledger on the floor-3 back wall (x 6.2-6.3) below the roof slab, top z 10.84",
-            "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (~0.65 x 0.45 x 0.95 m, ~140 kg, model TBC: see battery_shortlist) on a skid "
-                        "+ wall-mounted hybrid inverter and isolators, on the front terrace in the grid-B corner "
-                        "(x 14.45-15.9, y 4.15-4.8, floor +7.48)"),
+            "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (GoodWe GW16.1-BAT-LV-G10, 470 x 245 x 895 mm, 122 kg) on a skid "
+                        "+ wall-mounted GW6000-ES-C10 hybrid inverter and isolators, on the front terrace in the grid-B corner "
+                        "(x 13.80-15.21, y 4.5-4.8, floor +7.48)"),
+            "battery_door_clearance": DOOR_NOTE,
+            "battery_rain_check": ("why beside the door (owner: less rain). Ray-cast, same GoodWe units, no rain screen, against x 14.45 / "
+                                   "inverter x 15.30: at 5 m/s wind almost nothing reaches either unit; at 8 m/s ~30-60% less on the "
+                                   "battery and up to 20% less on the inverter; from 12 m/s no gain, only the rain screen helps"),
             "battery_why": ("no sun after about 12:15: the B wall (to 12.0) blocks the WNW afternoon sun. April-August morning sun "
                             "does reach it, from the street side and through the polycarbonate, so it needs the opaque shade "
-                            "(battery_shade); 16.3 m AC run to TD-T1; out of the garage (front yard) and the only "
-                            "exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; clear of the "
-                            "altar-room door swing and the floor and planter drains; behind grid 1"),
-            "battery_fixing": ("battery is floor-standing on a skid: no wall anchors, and no floor anchors along the B wall, where the "
+                            "(battery_shade); 17.0 m AC run to TD-T1; out of the garage (front yard) and the only "
+                            "exit route; the A-side wall has the terrace tap and water risers, so the electrics stay off it; set back "
+                            "beside the altar-room door to keep driven rain off it; clear of the floor and planter drains; "
+                            "behind grid 1"),
+            "battery_fixing": ("battery is floor-standing on a skid, with GoodWe's two anti-tip brackets on wall B (10 mm holes, 80 mm deep, "
+                               "beside its top corners); no floor anchors along the B wall, where the "
                                "terrace rain drains run just under the slab (x 13.6-16.4, y ~4.66) and drop at x ~15.03. The only "
-                               "B-wall pipe above the terrace is the roof downpipe at x ~13.6, clear of the inverter; still locate "
+                               "B-wall pipe above the terrace is the roof downpipe at x ~13.6, ~0.17 m from the battery's house-side edge; locate it and other "
                                "pipes with the ME drawing and a detector before drilling"),
             "battery_enclosure": ("sheltered outdoor: the front terrace has a 10 mm polycarbonate roof (KT-41), but the street side "
                                   "is open above the 0.92 m parapet, so typhoon / NE-monsoon rain can drive in, and the air is "
@@ -1228,9 +1244,9 @@ def write_house_data():
                                          "capacity, that the battery is on the inverter maker's approved list, and "
                                          "whether the price includes VAT, "
                                          "delivery and carrying it up to floor 3"),
-            "battery_watch": ("carried up three floors (modular pack); ~140 kg point load on the floor-3 slab near wall B: "
+            "battery_watch": ("carried up three floors ; ~122 kg point load on the floor-3 slab near wall B: "
                               "engineer to confirm; keep the 0.1 m skid so terrace water never reaches it"),
-            "dc_route": "the PV string runs ~19 m from the rear-terrace pergola over the roof to the front terrace",
+            "dc_route": "the PV string runs ~23 m from the rear-terrace pergola over the roof to the front terrace",
             "string_electrical": (
                 f"typical values for a {PV['pv_wp']} Wp module of this size (replace with the datasheet): Voc ~{PV['voc']} V, "
                 f"Vmp ~{PV['vmp']:.0f} V, Isc ~{PV['isc']} A, Imp ~{PV['imp']} A. String of {N_PV_MODULES}: Vmp ~{STRING_VMP:.0f} V, "
@@ -1279,7 +1295,7 @@ def write_house_data():
             },
             "rough_cost_m_vnd": {"glass wall and slider": "20-28", "9000 BTU inverter split installed": "10-14"},
         },
-        "battery_location": {"name": "front_terrace_grid_B_corner", "bbox": {"x": [14.45, 15.9], "y": [4.15, 4.8], "z": [7.48, 9.3]}},
+        "battery_location": {"name": "front_terrace_grid_B_corner", "bbox": {"x": [13.8, 15.23], "y": [4.5, 4.8], "z": [7.48, 9.55]}},
         "battery_candidate_locations": [
             {"name": "porch", "bbox": {"x": [14.3, 15.5], "y": [0.2, 4.8], "z": [-0.05, 3.75]},
              "note": "covered outdoor porch right outside the front door, ~0.5 m from the main switchboard"},
@@ -1317,7 +1333,7 @@ def write_house_data():
                                   "TD-T1 busbar (the whole house) via a manual bypass / changeover switch; the hob and oven move to "
                                   "a small grid-only box ahead of the bypass; zero export until EVN approves"),
             "grid_connection": ("keep the existing buried service to TD-T1; the inverter feeder runs surface-mounted down "
-                                "the front facade (15.3 m) into TD-T1; a smart meter (CT) on TD-T1's incoming main lets "
+                                "the front facade (17.0 m) into TD-T1; a smart meter (CT) on TD-T1's incoming main lets "
                                 "the inverter offset whole-house use (zero export until EVN approves); the LOAD port "
                                 "feeds TD-T1's busbar through the bypass / changeover switch"),
             "retrofit": {
@@ -1347,7 +1363,7 @@ def write_house_data():
                     "pv_dc": "switch-disconnector + type 2 DC surge arrester at the array end (pv_dc_isolator_spd_array_end, "
                              "floor-3 back wall, 1.8 m above the terrace) and again in the IP65 breaker box above the inverter",
                     "ac": "type 2 AC surge arrester at TD-T1 and at the inverter's AC isolator (the feeder is longer than 10 m)",
-                    "breaker_box": ("breaker_box_ip65 on the B wall 0.35 m above the inverter (~0.48 x 0.45 x 0.18 m, "
+                    "breaker_box": ("breaker_box_ip65 on the B wall 0.38 m above the inverter (~0.48 x 0.45 x 0.18 m, "
                                     "handles ~1.8 m above the terrace floor, out of children's reach): a lockable IP65 "
                                     "polycarbonate or GRP enclosure, UV-stable, with a clear door and ~24 DIN modules. It "
                                     "holds the PV DC isolators (one per string), the DC SPD, the AC isolators for GRID in "

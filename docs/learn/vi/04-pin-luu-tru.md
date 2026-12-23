@@ -6,7 +6,7 @@
 
 Pin lưu trữ (battery) là một khối gồm nhiều cell pin lithium sắt phốt phát (**LFP**, LiFePO₄). LFP là loại dùng cho nhà ở vì đây là loại pin lithium khó bắt lửa nhất và chịu được hàng nghìn chu kỳ sạc-xả. Mỗi cell 3.2 V; 16 cell mắc nối tiếp tạo thành **51.2 V** của cả khối. Trong khối pin còn có **BMS (hệ thống quản lý pin, battery management system)**: một máy tính nhỏ theo dõi điện áp và nhiệt độ của từng cell, và ngắt một công tắc nếu có gì vượt ngưỡng.
 
-> **Trong ngôi nhà này** — `battery_LFP_16kWh`, khối pin đặt sàn kích thước khoảng 0.65 × 0.45 × 0.95 m, nặng khoảng 140 kg, kê trên đế cao 0.1 m ở góc phía trục B của sân thượng trước, cạnh biến tần. Model TBC (xem danh sách bên dưới). Lớp trong mô hình: "Battery".
+> **Trong ngôi nhà này** — `battery_LFP_16kWh`, là pin GoodWe GW16.1-BAT-LV-G10 trong báo giá SINPOWER: 470 × 245 × 895 mm, nặng 122 kg, kê trên đế cao 0.1 m, áp sát tường B của sân thượng trước, ngay cạnh cửa phòng thờ, nơi ít bị mưa tạt hơn. Cửa vẫn mở được 90°; cần lắp chặn cửa để cánh cửa không va vào pin. Khi không dùng thì đóng cửa lại để phía trước pin được thoáng. Lớp trong mô hình: "Battery".
 
 ## Các thuật ngữ trên datasheet
 
@@ -28,8 +28,8 @@ Hãy mua pin và biến tần hybrid theo **cặp được hãng biến tần ch
 | # | Pin | IP | Kích thước (mm), khối lượng | ≈ triệu VND | Biến tần | ≈ triệu VND | Vì sao |
 |---|---|---|---|---|---|---|---|
 | 1 | Solis IntelliHome-16kWh-OD | IP66 | 470 × 950 × 240, 126 kg | 55–61 | Solis S6-EH1P8K-L-PLUS | 27 | Đáp ứng mọi yêu cầu, và là cặp rẻ nhất |
-| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | TBC, 122 kg | 56–58 | GoodWe GW6000-ES-C10 hoặc GW8000-ES-C10 (ES Uniq) | 19 (6 kW) / 34 (8 kW) | Dư thông số, cả cho dàn pin phía trước sau này; đã có báo giá đầu tiên (bên dưới) |
-| 3 | Pylontech FB-L-16 | IP65, C5-M (chịu không khí mặn) | 435 × 900 × 240, 130 kg | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | Loại duy nhất có chứng nhận chịu không khí mặn; có trong danh sách pin Deye chấp thuận |
+| 2 | GoodWe GW16.1-BAT-LV-G10 | IP65 | 470 × 895 × 245, 122 kg | 56–58 | GoodWe GW6000-ES-C10 hoặc GW8000-ES-C10 (ES Uniq) | 19 (6 kW) / 34 (8 kW) | Dư thông số, cả cho dàn pin phía trước sau này; đã có báo giá đầu tiên (bên dưới) |
+| 3 | Pylontech FB-L-16 | IP65, C5-M (chịu không khí mặn) | 435 × 900 × 240, 130 kg | 48–52 | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | Chịu được không khí mặn (tài liệu hướng dẫn của GoodWe cũng ghi C5-M, nhưng datasheet ghi là tùy chọn); có trong danh sách pin Deye chấp thuận |
 | 4 | Deye SE-F16 Max | IP65 | 464 × 914 × 245, 118 kg | ? | Deye SUN-8K-SG05LP1-EU-SM2-P | 33 | Chưa có giá ở Việt Nam; chưa có trong danh sách của Deye |
 
 Nơi bán: EPC Solar (Ngũ Hành Sơn), Sunrise Solar (Hoà Khánh) và SinSolar (Cẩm Lệ) ở Đà Nẵng, và Sunny Solar ở TP.HCM. Không dùng ngoài trời được: Deye RW-F16 (IP20, dù có nơi bán ghi IP65), Deye SE-F16-E và Dyness PowerBrick SC.
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Vì sao nhiệt độ là kẻ thù
 
-Nhiệt làm cell lithium già nhanh hơn: theo kinh nghiệm, cứ mỗi 10 °C trên khoảng 25 °C thì tuổi thọ theo thời gian giảm gần một nửa. Đó là lý do khối pin được đặt sát tường B của sân thượng trước, tránh nắng chiều gắt hướng Tây-Tây Bắc, kê trên đế để nước trên sân thượng không chạm tới. Từ tháng 4 đến tháng 8, nắng sáng vẫn chiếu tới góc này, một phần xuyên qua mái polycarbonate trong, nên có đề xuất lắp một tấm che nắng không xuyên sáng ngay dưới mái (lớp "Battery sun shade" trong trình xem 3D). Vào tháng 6, tấm này giảm khoảng một nửa lượng nắng chiếu lên pin. Giữ hai bên pin thông thoáng, và không bao giờ trùm phủ lên chính khối pin.
+Nhiệt làm cell lithium già nhanh hơn: theo kinh nghiệm, cứ mỗi 10 °C trên khoảng 25 °C thì tuổi thọ theo thời gian giảm gần một nửa. Đó là lý do khối pin được đặt sát tường B của sân thượng trước, tránh nắng chiều gắt hướng Tây-Tây Bắc, kê trên đế để nước trên sân thượng không chạm tới. Từ tháng 4 đến tháng 8, nắng sáng vẫn chiếu tới góc này, một phần xuyên qua mái polycarbonate trong, nên có đề xuất lắp một tấm che nắng không xuyên sáng ngay dưới mái (lớp "Battery sun shade" trong trình xem 3D). Vào tháng 6, tấm này giảm hơn một nửa lượng nắng chiếu lên pin. Giữ hai bên pin thông thoáng, và không bao giờ trùm phủ lên chính khối pin.
 
 ## Mức pin dự phòng khi mất điện
 
