@@ -29,7 +29,7 @@ def worst(net, pushes):
 
 
 if __name__ == "__main__":
-    ys = [p[1] for p in next(pts for _, g, pts in frame.FR["members"] if g == "bearing")]
+    ys = [p[1] for _, g, pts in frame.FR["members"] if g == "bearing" for p in pts]
     pushes = [[(y, -r) for y, r in zip(ys, roof)] for _, _, roof in frame.run(verbose=False)[1]]
     mu = AS_TOP * RS * (H0 - AS_TOP * RS / (RB * B) / 2)
     vc = 0.5 * RBT * B * H0

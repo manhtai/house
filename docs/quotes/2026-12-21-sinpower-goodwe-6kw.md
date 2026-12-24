@@ -77,7 +77,7 @@ Three images (not kept in this repo): the bare frame, the frame with panels, and
    | As drawn | ≈ 190 kg | ≈ 6.9 (truss verticals); posts ≈ 2.2 |
    | + diagonals, middle beam also a truss | ≈ 250 kg | ≈ 3.4; pulls up to ≈ 48 kN on the roof edge |
    | + two front posts | ≈ 320–355 kg | ≈ 3.6–3.8 (posts); no pull on the roof edge |
-   | Our truss frame (`frame.md`) | ≈ 633 kg | ≈ 1.00, also with uneven wind (the rows above were not checked for it) |
+   | Our beam frame (`frame.md`) | ≈ 700 kg | ≈ 0.89, also with uneven wind (the rows above were not checked for it) |
 
    This is a screening, not a design.
 3. **1.8 mm steel near the sea** leaves little margin for rust, above all at site welds and inside the boxes.
@@ -86,7 +86,7 @@ Three images (not kept in this repo): the bare frame, the frame with panels, and
 
 ## Questions to send
 
-- Add two front posts on the parapet cap (nothing broken out) and take the front uplift with a beam pressing up under the roof overhang, beside the roof beam; hang nothing from it. Have your engineer check the roof beam for this. Price our 4-post truss frame (`frame.md`), or send your own sizes with a signed calculation.
+- Add two front posts on the parapet cap (nothing broken out) and take the front uplift with the main beams pressing up under the roof overhang, beside the roof beam; hang nothing from it. Have your engineer check the roof beam for this. Price our 4-post beam frame (`frame.md`), or send your own sizes with a signed calculation.
 - Send a dimensioned drawing: steel sizes, base plates, anchors, joints, corrosion protection, gutter and flashings.
 - Which exact Jinko version is quoted, `66HL4M-BDV` or `-BDX`? The BDX is rated for more uplift (−4000 Pa test against −2400 Pa); price it if you can supply it.
 - What are the ladder and the two middle rails for?
