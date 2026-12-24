@@ -1209,11 +1209,11 @@ box("power_point_water_treatment", 10.15, 10.25, 4.35, 4.45, LR, LR + 0.4, "meta
 # The SHC (x 5.4-7.8) is open to the stair well, which rises to skylight 2, so it is closed off on grid 3 with
 # a framed glass wall and a sliding glass door at the stair landing. It stays the way into bedroom 03, WC 03
 # and the laundry. Its AC goes back-to-back with bedroom 03's (ME HVAC T2: ID.03.T2 on the grid-4 wall above
-# the bedroom door) and shares its D21 drain and pipe route: laundry / WC 03 ceiling to the WC 03 shaft. The ME
-# is out of date above that: the owner says the outdoor units are on the roof and the pipes follow the service
-# shafts, so they cross the rear terrace along the A parapet and rise in the terrace-corner shaft.
+# the bedroom door) and shares its D21 drain and pipe route: the floor-2 ceiling to
+# the foot of the terrace-corner service shaft, then straight up it to the roof. The ME is out of date here: the
+# owner says the outdoor units are on the roof and the pipes follow the service shaft.
 OFF = dict(x=(X4, X3), y=(0.2, 4.8), glass_x=(7.74, 7.78), door_y=(0.22, 1.33), door_h=2.2,
-           idu_y=(2.0, 2.8), idu_z=(L2 + 2.6, L2 + 2.88), riser_xy=(6.2, 0.3), wc3_shaft_xy=(1.63, 0.25),
+           idu_y=(2.0, 2.8), idu_z=(L2 + 2.6, L2 + 2.88), riser_xy=(6.2, 0.3),
            odu_x=(6.15, 6.45), odu_bed3_y=(1.70, 2.38), odu_shc_y=(2.50, 3.18), odu_h=0.55)
 F2, CEIL2 = "Floor 2", L3 - SLAB
 gx0, gx1 = OFF["glass_x"]
@@ -1238,17 +1238,16 @@ iz0, iz1 = OFF["idu_z"]
 box("ac_indoor_bed3_T2", 5.07, 5.3, iy0, iy1, iz0, iz1, "white", F2, kind="ac_indoor_unit")
 box("ac_indoor_SHC_T2", X4, X4 + 0.23, iy0, iy1, iz0, iz1, "white", F2, kind="ac_indoor_unit")
 rx, ry = OFF["riser_xy"]
-wx, wy = OFF["wc3_shaft_xy"]
 ox0, ox1 = OFF["odu_x"]
 sy0, sy1 = OFF["odu_shc_y"]
 by0, by1 = OFF["odu_bed3_y"]
-zc, zt = CEIL2 - 0.12, L3 + 0.06
-AC_PTS = [(X4 + 0.1, iy0 + 0.08, iz0 + 0.06), (5.2, iy0 + 0.08, iz0 + 0.06), (5.2, iy0 + 0.08, zc), (5.2, 0.98, zc),
-          (wx, 0.98, zc), (wx, wy, zc), (wx, wy, zt), (wx, 0.3, zt), (5.95, 0.3, zt), (rx, ry, zt),
-          (rx, ry, LR + 0.15), (6.09, ry, LR + 0.15), (6.09, sy0 + 0.3, LR + 0.15), (ox0, sy0 + 0.3, LR + 0.3)]
+zc, xw = CEIL2 - 0.12, X4 + 0.16
+AC_PTS = [(5.2, iy0 + 0.08, iz0 + 0.06), (xw, iy0 + 0.08, iz0 + 0.06), (xw, iy0 - 0.08, iz0 + 0.06), (xw, iy0 - 0.08, zc),
+          (xw, ry, zc), (rx, ry, zc), (rx, ry, L3), (rx, ry, LR + 0.15), (6.09, ry, LR + 0.15),
+          (6.09, sy0 + 0.3, LR + 0.15), (ox0, sy0 + 0.3, LR + 0.3)]
 tube("ac_pipe_T2_f2", AC_PTS[:7], 0.035, "white", F2, "ac_pipe")
-tube("ac_pipe_T2_terrace", AC_PTS[6:11], 0.04, "white", "Floor 3", "ac_pipe")
-tube("ac_pipe_T2_roof", AC_PTS[10:], 0.035, "white", F, "ac_pipe")
+tube("ac_pipe_T2_shaft", AC_PTS[6:8], 0.035, "white", "Floor 3", "ac_pipe")
+tube("ac_pipe_T2_roof", AC_PTS[7:], 0.035, "white", F, "ac_pipe")
 tube("ac_pipe_bed3_roof_branch", [(6.09, by0 + 0.3, LR + 0.15), (ox0, by0 + 0.3, LR + 0.3)], 0.03, "white", F, "ac_pipe")
 tube("ac_condensate_T2", [(5.2, iy0 + 0.02, iz0 + 0.02), (5.45, iy0 + 0.02, iz0 + 0.02), (5.45, 1.8, iz0),
                           (5.45, 1.8, L2 - SLAB - 0.05)], 0.012, "white", F2, "ac_pipe")
@@ -1477,10 +1476,9 @@ def write_house_data():
                            "(ac_outdoor_bed3_T2, position approximate: owner says near the service shaft and the "
                            "water tank). Check the front clearance to the solar water heater on site",
                 "pipes": "shared with bedroom 03: two sets of Cu 6.4/9.5 + CV 5 x 2.5 mm2 (ME HVAC T2). "
-                         "ac_pipe_T2_f2 through the wall, in the laundry and WC 03 ceilings to the WC 03 shaft; "
-                         "ac_pipe_T2_terrace up through the terrace slab, in a cover along the A parapet (clear of "
-                         "the front PV post) into f3_service_shaft and up it; ac_pipe_T2_roof through the roof slab and "
-                         "along the rear parapet to both units (~17 m)",
+                         "ac_pipe_T2_f2 through the wall and along the SHC ceiling to the foot of f3_service_shaft; "
+                         "ac_pipe_T2_shaft straight up inside that shaft; ac_pipe_T2_roof through the roof slab and along "
+                         "the rear parapet to both units (~10 m). Nothing crosses the rear terrace (owner, Dec 2026)",
                 "condensate": "ac_condensate_T2: the existing D21 drain of bedroom 03 (concealed in the wall, "
                               "through the slab to the floor-1 kitchen drain); the SHC unit joins it",
                 "power": "new 16-20 A circuit from TD-T2 (x ~10.6, same floor); it is on backup, so the outage "

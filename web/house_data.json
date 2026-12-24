@@ -1429,7 +1429,7 @@
     "ac": {
       "indoor": "ac_indoor_SHC_T2, 9000 BTU inverter wall split on the SHC face of the grid-4 wall, above the bedroom-03 door, back-to-back with bedroom 03's ac_indoor_bed3_T2 (ME HVAC T2)",
       "outdoor": "ac_outdoor_SHC_T2 on the main roof along the rear parapet, beside bedroom 03's unit (ac_outdoor_bed3_T2, position approximate: owner says near the service shaft and the water tank). Check the front clearance to the solar water heater on site",
-      "pipes": "shared with bedroom 03: two sets of Cu 6.4/9.5 + CV 5 x 2.5 mm2 (ME HVAC T2). ac_pipe_T2_f2 through the wall, in the laundry and WC 03 ceilings to the WC 03 shaft; ac_pipe_T2_terrace up through the terrace slab, in a cover along the A parapet (clear of the front PV post) into f3_service_shaft and up it; ac_pipe_T2_roof through the roof slab and along the rear parapet to both units (~17 m)",
+      "pipes": "shared with bedroom 03: two sets of Cu 6.4/9.5 + CV 5 x 2.5 mm2 (ME HVAC T2). ac_pipe_T2_f2 through the wall and along the SHC ceiling to the foot of f3_service_shaft; ac_pipe_T2_shaft straight up inside that shaft; ac_pipe_T2_roof through the roof slab and along the rear parapet to both units (~10 m). Nothing crosses the rear terrace (owner, Dec 2026)",
       "condensate": "ac_condensate_T2: the existing D21 drain of bedroom 03 (concealed in the wall, through the slab to the floor-1 kitchen drain); the SHC unit joins it",
       "power": "new 16-20 A circuit from TD-T2 (x ~10.6, same floor); it is on backup, so the outage rule (at most two ACs at once) still applies"
     },
@@ -2942,16 +2942,16 @@
       "layer": "Floor 2",
       "bbox": {
         "x": [
-          1.597,
-          5.5
+          5.2,
+          6.233
         ],
         "y": [
-          0.217,
+          0.267,
           2.115
         ],
         "z": [
           6.525,
-          7.56
+          7.5
         ]
       }
     },
@@ -3507,20 +3507,20 @@
       }
     },
     {
-      "name": "ac_pipe_T2_terrace",
+      "name": "ac_pipe_T2_shaft",
       "kind": "ac_pipe",
       "layer": "Floor 3",
       "bbox": {
         "x": [
-          1.59,
-          6.24
+          6.165,
+          6.235
         ],
         "y": [
-          0.25,
-          0.34
+          0.265,
+          0.335
         ],
         "z": [
-          7.52,
+          7.5,
           11.25
         ]
       }
