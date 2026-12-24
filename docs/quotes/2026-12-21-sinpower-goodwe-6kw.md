@@ -84,10 +84,40 @@ Three images (not kept in this repo): the bare frame, the frame with panels, and
 4. **Rain:** no gutter, and the low edge drips past the rear parapet into the light well. The middle gap and the gap at the house are open.
 5. **The ladder** stands on a 150 mm parapet at the lot edge, three floors up. Ask what it is for. The panels can be washed from the main roof, so neither it nor a walkway is needed.
 
+## Second frame drawing (received Dec 2026, unit price unchanged)
+
+One 3D image (not kept in this repo), again without dimensions, steel sizes, anchors or a calculation.
+
+**Better:** four posts on the parapet (two front posts added), a gutter on the low edge, plain box beams instead of the trusses without diagonals, no ladder or walkway.
+
+**Still open**
+1. **No front cross beam.** The middle beam's house end runs to the house face, where the overhang is a hollow box. Either it hangs there (up to ≈ 15 kN of pull) or it is free.
+2. **Nothing takes the front uplift.** There are no bearing pads under the overhang, so the front posts pull up to ≈ 18 kN each (≈ 28 kN with a front beam or a free middle beam) on a 100 mm cap over brick.
+3. **The rear posts are drawn on base plates only**, with no straps to the columns: ≈ 25 kN each.
+4. **No sizes.** Screened with `check_pergola_frame.py`'s load cases, all posts taken as bolted down:
+
+   | Variant | Steel | Highest use |
+   |---|---|---|
+   | As drawn, sizes from the quote (90 × 90 × 1.8 posts and beams, 40 × 80 × 1.8 purlins), middle beam fixed to the house | ≈ 190 kg | ≈ 4.7 |
+   | Same, middle beam's end free | ≈ 190 kg | ≈ 7.4 |
+   | + front beam, same sizes | ≈ 215 kg | ≈ 5.7 |
+   | + front beam, 100 × 100 × 3 and 100 × 50 × 2 purlins | ≈ 365 kg | ≈ 2.8 |
+   | Our beam frame (`frame.md`) | ≈ 700 kg | ≈ 0.89 |
+
+   Beam sizes are assumed equal to the quoted posts; this is a screening, not a design.
+5. No downpipe is shown for the gutter.
+
+**Their reply (Dec 2026), not accepted as it stands**
+- "The two side beams carry the load; the middle one only stops the purlins sagging." Then the purlins span ≈ 4.8 m and the side beams take everything: ≈ 7.4 and ≈ 5.5 times their strength with the quoted sizes.
+- "The frame is small and airy, so uplift is no concern." The modules are a ≈ 22 m² closed surface. Lift passes the ≈ 4.4 kN of steel and modules at a gust of ≈ 16 m/s (58 km/h), and reaches ≈ 34 kN at 42 m/s (assumed coefficient 1.4, no load factor).
+- "Anchors down to the columns if the base proves insufficient, decided on site." It has to be decided and priced before signing.
+- The downpipe will be added; no route given. Steel sizes, weight, calculation and module version were not answered.
+
 ## Questions to send
 
 - Add two front posts on the parapet cap (nothing broken out) and take the front uplift with the main beams pressing up under the roof overhang, beside the roof beam; hang nothing from it. Have your engineer check the roof beam for this. Price our 4-post beam frame (`frame.md`), or send your own sizes with a signed calculation.
 - Send a dimensioned drawing: steel sizes, base plates, anchors, joints, corrosion protection, gutter and flashings.
+- Gutter: fall to side A, with one white D90 downpipe tight in the corner inside the parapets, ending above the terrace floor behind the A-corner drain.
 - Which exact Jinko version is quoted, `66HL4M-BDV` or `-BDX`? The BDX is rated for more uplift (−4000 Pa test against −2400 Pa); price it if you can supply it.
 - What are the ladder and the two middle rails for?
 - Send the distribution-box spec and single-line diagram: ATS poles and interlock, surge arresters, the grid-only box for the hob and oven, the CT/meter.
