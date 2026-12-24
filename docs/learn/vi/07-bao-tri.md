@@ -22,7 +22,7 @@ flowchart LR
 - **Sân thượng:** không có nước đọng gần đế kê pin; mái polycarbonate phía trên còn nguyên vẹn.
 - **Ống luồn dây và cáp:** ống trên mặt tiền không bị nứt, cáp không bị võng tuột khỏi kẹp, vỏ cách điện không bị gặm (chuột).
 - **Cầu dao cách ly và SPD:** cần gạt ở vị trí bình thường, ô cửa sổ SPD màu xanh (không đỏ).
-- **Tấm pin** (nhìn từ sân thượng sau và sân thượng trước): kính không nứt, không có nhiều phân chim, không có lá cây kẹt dọc mép thấp hoặc trong máng xối phía sau, và khi mưa ống xuống riêng của máng xối chảy thông.
+- **Tấm pin** (nhìn từ sân thượng sau và sân thượng trước): kính không nứt, không có nhiều phân chim, không có lá cây kẹt dọc mép thấp hoặc trong máng xối phía sau, và khi mưa ống xuống của máng xối cùng hai phễu thoát sàn sân thượng sau đều chảy thông (nhặt lá khỏi cầu chắn rác).
 
 ## 3–6 tháng một lần: vệ sinh tấm pin
 

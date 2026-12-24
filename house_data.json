@@ -1403,7 +1403,7 @@
     "battery_watch": "carried up three floors ; ~122 kg point load on the floor-3 slab near wall B: engineer to confirm; keep the 0.1 m skid so terrace water never reaches it",
     "dc_route": "the PV string runs ~23 m from the rear-terrace pergola over the roof to the front terrace",
     "string_electrical": "typical values for a 600 Wp module of this size (replace with the datasheet): Voc ~52.5 V, Vmp ~44 V, Isc ~14.5 A, Imp ~13.7 A. String of 8: Vmp ~352 V, Voc ~420 V, ~430 V at 15 C. The inverter needs a PV input limit of at least 500 V (550-600 V gives margin) and at least 16 A per MPPT",
-    "rain": "capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and to the wall, a rear gutter under the low edge (x 0.87-1.04), falling to side B, and its own D90 downpipe (pv_downpipe): down the rear wall at y 4.86, over the light-well canopy with a fall, past its edge (x -0.08) and down to the sewer behind the house. Not into the terrace floor drains, which already overflow in heavy rain (owner, Dec 2026). It sheds rain; the sides are open, so wind-driven rain still reaches the terrace. Gutter size, sewer position and sewer level TBC",
+    "rain": "capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and to the wall, a rear gutter under the low edge (x 0.87-1.04) falling to side A, and one D90 downpipe (pv_downpipe) tight in the A corner inside the parapets (x 1.355, y 0.205). It ends open above the terrace floor right behind the A-corner floor drain (floor_drain_rear_terrace_A; owner, Dec 2026). The owner first replaces the indoor-type drain covers, which can't keep up, with outdoor dome grates. It sheds rain; the sides are open, so wind-driven rain still reaches the terrace. Gutter size and drain capacity to be checked",
     "maintenance_access": "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and 1.5 m below the parapet top); the installer adds a hose tap on the roof and a fall-arrest anchor in the RC roof edge. Module swaps need a scaffold tower on the terrace (2.1-2.7 m clear underneath); the gutter is cleared from the terrace side",
     "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~9.5 kN of steel and modules. The two rear post bases must be tied down to the columns below by the wall straps (never only the parapet posts, brick or cap); at the front the bearing beam pushes up on the roof overhang, which the engineer must check, with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
     "status": "concept only; steel sizes pass a screening check, not an engineer's design"
@@ -3028,6 +3028,234 @@
         "z": [
           7.5,
           10.95
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_A",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.375,
+          1.525
+        ],
+        "y": [
+          0.225,
+          0.375
+        ],
+        "z": [
+          7.5,
+          7.505
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_A_dome_1",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.391,
+          1.509
+        ],
+        "y": [
+          0.296,
+          0.304
+        ],
+        "z": [
+          7.504,
+          7.564
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_A_dome_2",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.407,
+          1.493
+        ],
+        "y": [
+          0.257,
+          0.343
+        ],
+        "z": [
+          7.504,
+          7.564
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_A_dome_3",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.446,
+          1.454
+        ],
+        "y": [
+          0.241,
+          0.359
+        ],
+        "z": [
+          7.504,
+          7.564
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_A_dome_4",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.407,
+          1.493
+        ],
+        "y": [
+          0.257,
+          0.343
+        ],
+        "z": [
+          7.504,
+          7.564
+        ]
+      }
+    },
+    {
+      "name": "overflow_D27_rear_terrace_A",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.06,
+          1.4
+        ],
+        "y": [
+          0.532,
+          0.558
+        ],
+        "z": [
+          7.521,
+          7.549
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_B",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.375,
+          1.525
+        ],
+        "y": [
+          4.625,
+          4.775
+        ],
+        "z": [
+          7.5,
+          7.505
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_B_dome_1",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.391,
+          1.509
+        ],
+        "y": [
+          4.696,
+          4.704
+        ],
+        "z": [
+          7.504,
+          7.564
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_B_dome_2",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.407,
+          1.493
+        ],
+        "y": [
+          4.657,
+          4.743
+        ],
+        "z": [
+          7.504,
+          7.564
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_B_dome_3",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.446,
+          1.454
+        ],
+        "y": [
+          4.641,
+          4.759
+        ],
+        "z": [
+          7.504,
+          7.564
+        ]
+      }
+    },
+    {
+      "name": "floor_drain_rear_terrace_B_dome_4",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.407,
+          1.493
+        ],
+        "y": [
+          4.657,
+          4.743
+        ],
+        "z": [
+          7.504,
+          7.564
+        ]
+      }
+    },
+    {
+      "name": "overflow_D27_rear_terrace_B",
+      "kind": "plumbing",
+      "layer": "Floor 3",
+      "bbox": {
+        "x": [
+          1.06,
+          1.4
+        ],
+        "y": [
+          4.516,
+          4.544
+        ],
+        "z": [
+          7.521,
+          7.549
         ]
       }
     },
@@ -4951,20 +5179,58 @@
       }
     },
     {
+      "name": "pv_gutter_rear_end_A",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          0.87,
+          1.04
+        ],
+        "y": [
+          0.06,
+          0.062
+        ],
+        "z": [
+          9.854,
+          9.964
+        ]
+      }
+    },
+    {
+      "name": "pv_gutter_rear_end_B",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          0.87,
+          1.04
+        ],
+        "y": [
+          4.938,
+          4.94
+        ],
+        "z": [
+          9.854,
+          9.964
+        ]
+      }
+    },
+    {
       "name": "pv_downpipe",
       "kind": "pv_structure",
       "layer": "Solar",
       "bbox": {
         "x": [
-          -0.276,
-          1.103
+          0.91,
+          1.4
         ],
         "y": [
-          4.675,
-          4.765
+          0.16,
+          0.25
         ],
         "z": [
-          -0.437,
+          7.58,
           9.854
         ]
       }

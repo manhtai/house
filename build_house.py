@@ -546,6 +546,20 @@ def tube(name, pts, radius, material, layer, kind):
     return ob
 
 
+# ================================================================= rear-terrace floor drains (3.ME CTN-07)
+# Owner: indoor-type flat covers are fitted and can't keep up; outdoor dome grates will replace them.
+RTD = dict(x=1.45, y=(0.30, 4.70), overflow_y=(0.545, 4.53), pipe_x=1.355, pipe_y=0.205)
+for side, y, yo, stack in zip("AB", RTD["y"], RTD["overflow_y"], ("D90", "D60")):
+    n = f"floor_drain_rear_terrace_{side}"
+    box(n, RTD["x"] - 0.075, RTD["x"] + 0.075, y - 0.075, y + 0.075, L3, L3 + 0.005, "metal", "Floor 3", kind="plumbing")["note"] = (
+        f"Outdoor dome grate to be fitted by the owner; the ME shows a {stack} rainwater stack below. Position from CTN-07.")
+    for k, a in enumerate((0, 45, 90, 135)):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+        tube(f"{n}_dome_{k + 1}", [(RTD["x"] + r * c, y + r * s, L3 + h) for r, h in
+                                   ((-0.055, 0.005), (-0.045, 0.04), (0, 0.06), (0.045, 0.04), (0.055, 0.005))],
+             0.004, "metal", "Floor 3", "plumbing")
+    tube(f"overflow_D27_rear_terrace_{side}", [(1.40, yo, L3 + 0.035), (1.06, yo, L3 + 0.035)], 0.0135, "steel", "Floor 3", "plumbing")
+
 # ================================================================= plumbing on the front terrace (3.ME CTN-03 / CTN-07)
 # Concealed runs are modelled inside the walls or in the ceiling below the slab, so agents can see where not to drill.
 P = "Floor 3"
@@ -828,7 +842,7 @@ def build_sample_pv():
                 sloped_box(f"pv_module_{n:02d}_frame{side}", a0, a1, b0, b1, w0, w1, "aluminium", C, "pv_frame")
     sloped_box("pv_strip_cover", u_pv1 + 10, u_end, y_pv0, y_pv0 + arr_y, top, top + 30, "sheet", C, S)
 
-    # rain: capped module gaps, flashings at the high edge, a rear gutter with its own downpipe
+    # rain: capped module gaps, flashings at the high edge, a rear gutter with one downpipe to the terrace floor
     for c in range(1, D["cols"]):
         y = y_pv0 + c * (D["pv_short"] + D["gap"]) - D["gap"] / 2
         sloped_box(f"pv_gap_seal_{c}", D["margin"], u_pv1, y - 20, y + 20, w1 - 2, w1 + 4, "aluminium", C, "pv_structure")
@@ -843,13 +857,15 @@ def build_sample_pv():
     for k, (X0, X1, Z0, Z1) in enumerate(((R - 130, R - 110, gz - 110, gz), (R - 130, R + 40, gz - 110, gz - 90),
                                           (R + 20, R + 40, gz - 110, gz))):
         rbox(f"pv_gutter_rear_{k + 1}", X0, X1, 60, 4940, Z0, Z1, "aluminium", C, "pv_structure")
-    # down the rear wall, over the light-well canopy with a fall, past its edge and down the back of the fence
+    for side, y0, y1 in (("A", 60, 62), ("B", 4938, 4940)):
+        rbox(f"pv_gutter_rear_end_{side}", R - 130, R + 40, y0, y1, gz - 110, gz, "aluminium", C, S)
+    # one downpipe tucked into the A corner of the parapets, right behind the floor drain, open above the floor
     xg, _, zg = rt(R - 45, 0, gz - 110)
-    y, zc = 4.72, CANOPY3_Z + 0.11  # clear of the strap on column 5B
-    tube("pv_downpipe", [(xg, y, zg), (xg, y, zg - 0.15), (1.06, y, zg - 0.30), (1.06, y, zc + 0.24), (-0.08, y, zc + 0.11),
-                         (-0.08, y, -0.28), (-0.25, y, -0.40)], 0.045, "aluminium", C, S)["note"] = (
-        "D90, only for the PV gutter: over the light-well canopy (clipped, not resting on the sheet) and down to the sewer "
-        "behind the house. Nothing goes into the terrace floor drains. Sewer position and level assumed: check on site.")
+    xp, y = RTD["pipe_x"], RTD["pipe_y"]
+    tube("pv_downpipe", [(xg, y, zg), (xg, y, zg - 0.06), (xp, y, zg - 0.06 - (xp - xg)), (xp, y, L3 + 0.08)],
+         0.045, "white", C, S)["note"] = (
+        "D90 from the PV gutter, painted like the wall, in the A corner inside the parapets. It ends straight and open "
+        "80 mm above the terrace floor, behind the A-corner floor drain, whose grate can still be lifted out.")
     # switch-disconnector + surge arrester for the string, reachable from the terrace floor
     box("pv_dc_isolator_spd_array_end", 6.20, 6.30, 4.45, 4.70, L3 + 1.72, L3 + 1.97, "sheet", C, kind="pv_structure")
 
@@ -1428,11 +1444,11 @@ def write_house_data():
                 f"Voc ~{STRING_VOC:.0f} V, ~{STRING_VOC_COLD:.0f} V at 15 C. The inverter needs a PV input limit of at least "
                 "500 V (550-600 V gives margin) and at least 16 A per MPPT"),
             "rain": ("capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and "
-                     "to the wall, a rear gutter under the low edge (x 0.87-1.04), falling to side B, and its own D90 "
-                     "downpipe (pv_downpipe): down the rear wall at y 4.86, over the light-well canopy with a fall, past "
-                     "its edge (x -0.08) and down to the sewer behind the house. Not into the terrace floor drains, which "
-                     "already overflow in heavy rain (owner, Dec 2026). It sheds rain; the sides are open, so wind-driven "
-                     "rain still reaches the terrace. Gutter size, sewer position and sewer level TBC"),
+                     "to the wall, a rear gutter under the low edge (x 0.87-1.04) falling to side A, and "
+                     "one D90 downpipe (pv_downpipe) tight in the A corner inside the parapets (x 1.355, y 0.205). It ends open above the "
+                     "terrace floor right behind the A-corner floor drain (floor_drain_rear_terrace_A; owner, Dec 2026). The owner first replaces the indoor-type drain covers, which can't keep up, with outdoor "
+                     "dome grates. It sheds rain; the sides are open, so wind-driven rain still reaches the terrace. "
+                     "Gutter size and drain capacity to be checked"),
             "maintenance_access": (
                 "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main "
                 "roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and "

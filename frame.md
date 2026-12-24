@@ -92,8 +92,8 @@ Nếu không có sẵn quy cách nào thì đề xuất loại **dày bằng ho�
 
 | Hạng mục | Khối lượng | Ghi chú |
 |---|---|---|
-| Máng xối ở mép thấp, inox 304 hoặc nhôm, ≈ 170 × 110 mm | 4,9 m | Dốc về bên B, có lưới chắn lá |
-| Ống xuống D90 riêng, có kẹp | ≈ 11,4 m + co | Xuống tường sau, vượt qua mái poly, ra cống sau nhà. Không tựa lên mái poly |
+| Máng xối ở mép thấp, inox 304 hoặc nhôm, ≈ 170 × 110 mm | 4,9 m | Dốc về bên A, có lưới chắn lá, bịt kín hai đầu |
+| Ống xuống D90, có kẹp | 1 ống × ≈ 2,5 m + co | Ở đầu máng bên A: luồn dưới dầm ngang sau, đi sát góc trong lan can, sơn trắng cùng màu tường, xả hở cách sàn ≈ 80 mm ngay sau phễu thu ở góc A. Không che nắp phễu. Kẹp vào lan can bằng vít nở ngắn, trám keo |
 | Nẹp che khe giữa các tấm pin | ≈ 19 m | 3 khe dọc × 4,8 m và 1 khe ngang 4,6 m |
 | Diềm che khe giữa dàn pin và mép mái | ≈ 4,6 m | Chỉ che nước, không chịu lực |
 | Dò cốt thép và ống tại 2 cột sau, kéo thử neo | 2 vị trí | Dò trước khi khoan, kéo thử sau khi keo khô |

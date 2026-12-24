@@ -22,7 +22,7 @@ flowchart LR
 - **Terrace:** no water pooling near the battery skid; the polycarbonate roof above is intact.
 - **Conduits and cables:** no cracked conduit on the facade, no cable sagging out of its clips, no chewed insulation (rats).
 - **Isolators and SPDs:** handles in the normal position, SPD windows green (not red).
-- **Panels** (from the rear terrace and the front terrace): no cracked glass, no heavy bird droppings, no leaves trapped along the low edge or in the rear gutter, and the gutter's own downpipe runs freely in rain.
+- **Panels** (from the rear terrace and the front terrace): no cracked glass, no heavy bird droppings, no leaves trapped along the low edge or in the rear gutter, and the gutter downpipe and the two rear-terrace floor drains run freely in rain (clear leaves off the dome grates).
 
 ## Every 3–6 months: cleaning the panels
 
