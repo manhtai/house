@@ -425,7 +425,9 @@ for i in range(int((L3 + 0.9 - L2 + 0.4) / 0.12)):
 
 # white box frame around the balcony (KT-09): flush with the floor-2 front at x 16.9, from +3.500 to the top
 # of the floor-3 parapet (+8.400); opening y 1.9-4.8 up to +7.100, timber soffit; railing 855 on a 100 curb
-box("f2_box_jamb_B_end", 16.7, 16.9, 4.8, 5.0, L2 - 0.4, L2, "white", F, tags=B)
+# the side walls over the porch reach down to the bottom of the facade, past the end of the floor-1 walls
+box("f2_wall_A_porch_edge", X1, 16.9, 0, 0.2, L2 - 0.4, L2, "white", F)
+box("f2_wall_B_porch_edge", X1, 16.9, 4.8, 5.0, L2 - 0.4, L2, "white", F, tags=B)
 box("f2_box_bottom", 16.7, 16.9, BOX_JAMB_A[1], 4.8, L2 - 0.4, L2 - SLAB, "white", F)
 box("f2_box_head", 16.7, 16.9, BOX_JAMB_A[1], 4.8, 7.1, L3, "white", F)
 box("f2_box_beam", 15.5, 16.7, BOX_JAMB_A[1], 4.8, 7.1, L3 - SLAB, "white", F)
