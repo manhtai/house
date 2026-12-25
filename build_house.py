@@ -1,6 +1,8 @@
 """Build a 3D model of the house from drawing set 1.KT (SBS, 14.12.23).
 
-Run: Blender --background --python build_house.py -- [--render]
+Run: Blender --background --python build_house.py -- [--render] [--new-build] [--out DIR]
+--new-build routes the solar cables as if the house were still to be built (concealed conduits) and writes to
+dist/new-build, so the outputs for the real, finished house stay untouched.
 Coordinates in metres: X runs from the rear boundary (0) to the street (20),
 Y from grid A (0) to grid B (5), Z = 0 at finished floor level 1 (±0.000).
 """
@@ -12,6 +14,12 @@ import bpy
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+NEW_BUILD = "--new-build" in ARGS
+if "--out" in ARGS:
+    OUT_DIR = os.path.abspath(ARGS[ARGS.index("--out") + 1])
+elif NEW_BUILD:
+    OUT_DIR = os.path.join(OUT_DIR, "dist", "new-build")
+os.makedirs(OUT_DIR, exist_ok=True)
 
 L1, L2, L3, LR = 0.0, 3.9, 7.5, 11.1
 SLAB = 0.15
@@ -491,7 +499,8 @@ box("f3_guard", 8.7, 10.35, 1.33, 1.35, L3, L3 + 0.95, "glass", F)
 
 # ================================================================= MEP equipment (3.ME)
 box("ac_outdoor_OD01_T1", 0.75, 1.05, 1.6, 2.4, -0.15, 0.4, "white", "Floor 1", kind="ac_outdoor_unit")
-box("main_switchboard_TD_T1", 13.55, 13.95, 0.2, 0.32, 1.25, 1.85, "metal", "Floor 1",
+# new build: one larger board also holds the bypass switch and the grid-only section
+box("main_switchboard_TD_T1", 13.25 if NEW_BUILD else 13.55, 13.95, 0.2, 0.32, 1.25, 2.05 if NEW_BUILD else 1.85, "metal", "Floor 1",
     kind="electrical_panel")
 # ME sheet E 02/03: the floor boards stack at the front face of the stair core, fed from TD-T1 (E 11)
 box("sub_board_TD_T2", 10.40, 10.80, 1.73, 1.85, L2 + 1.2, L2 + 1.8, "metal", "Floor 2", kind="electrical_panel")
@@ -995,14 +1004,62 @@ box("evn_meter_box", POLE["x"] - 0.38, POLE["x"] - 0.14, -0.15, 0.15, POLE["mete
     "sheet", "Site", kind="evn_meter")
 for i, (x, y) in enumerate(((16.4, 0.8), (19.4, 0.8), (19.4, 4.2), (16.4, 4.2))):
     box(f"earth_rod_{i + 1}", x - 0.015, x + 0.015, y - 0.015, y + 0.015, -2.85, -0.35, "aluminium", "Site", kind="earthing")
-box("grid_only_box", 12.98, 13.32, 0.20, 0.30, 1.45, 1.85, "sheet", "Floor 1", kind="electrical_panel")
-box("bypass_changeover_switch", 12.98, 13.32, 0.20, 0.30, 1.95, 2.25, "metal", "Floor 1", kind="electrical_panel")
+if not NEW_BUILD:
+    box("grid_only_box", 12.98, 13.32, 0.20, 0.30, 1.45, 1.85, "sheet", "Floor 1", kind="electrical_panel")
+    box("bypass_changeover_switch", 12.98, 13.32, 0.20, 0.30, 1.95, 2.25, "metal", "Floor 1", kind="electrical_panel")
 
 CABLES = []
+
+# Routes for --new-build, replacing the retrofit ones by name. Where they sit:
+# - DC: z 10.50, under the roof beams (soffit +10.65) and beside wall B; it enters wall B only past the roof
+#   downpipe at x 13.59.
+# - AC: in wall B at x 14.40, between the battery and the inverter, clear of the downpipe at x 15.03; y 4.90 passes
+#   behind the drain line under the terrace slab.
+# - The floor-1 crossing at z 3.42 stays below the side beams.
+NEW_ROUTES = {
+    "cable_service_meter_to_TD_T1": dict(
+        note="down the pole from the meter, then in a duct laid with the yard works: under the sidewalk, along the grid-A "
+             "side of the yard, and up inside wall A into TD-T1"),
+    "cable_ac_TD_T1_to_inverter": dict(
+        pts=[(14.97, 4.77, 9.10), (14.97, 4.77, 8.94), (14.97, 4.90, 8.94), (14.40, 4.90, 8.94), (14.40, 4.90, 3.42),
+             (13.75, 4.90, 3.42), (13.75, 0.10, 3.42), (13.75, 0.10, 1.75), (13.75, 0.20, 1.75)],
+        spec="4 x 10 mm2 Cu (2 cores grid-in, 2 cores load-out; breakers of 40 A at most) + 10 mm2 PE in one heavy-duty PVC "
+             "conduit D40, the RS485 smart-meter pair in its own D20, and one empty D40 with a draw wire as a spare",
+        note="new-build route, all concealed: from the bottom of the breaker box into wall B, down inside the wall through a "
+             "sleeve cast in the terrace edge before waterproofing, past floor 2, across above the floor-1 ceiling with "
+             "a pull box at each end, and down inside wall A into TD-T1. Nothing shows on the facade"),
+    "cable_pv_dc_array_to_isolator": dict(
+        pts=[(6.25, 4.60, 9.47), (6.25, 4.60, 10.50), (6.25, 4.72, 10.50), (13.75, 4.72, 10.50), (13.75, 4.86, 10.50),
+             (14.54, 4.86, 10.50), (14.54, 4.86, 9.04), (14.54, 4.74, 9.04), (14.75, 4.74, 9.04), (14.75, 4.74, 9.10)],
+        spec="one bonded metal conduit D32 marked 'PV DC': 2 x 4 mm2 solar cable + 1 x 6 mm2 Cu bonding wire for the pergola "
+             "steel and module frames; one empty D32 beside it as a spare; DC surge arresters (type 2) at both ends, because the run is "
+             "longer than 10 m",
+        note="new-build route: from the array-end isolator through a sleeve in the floor-3 back wall under the roof beam, "
+             "along wall B just below the roof beams, behind the ceiling or a cornice with a pull box in the altar room, "
+             "then inside wall B down to the breaker box. It never goes over the roof, so it needs no hole in the waterproofing or the "
+             "polycarbonate sheet, and it cuts no column. Keep it apart from the AC conduits"),
+    "cable_earth_TD_T1_to_rods": dict(
+        carries="main earth: TD-T1 earth bar to the yard earth-rod ring (the inverter PE rides in the AC conduit)",
+        spec="10 mm2 earth cable (16 mm2 if a lightning rod system is fitted), 4 copper-plated rods D16, L = 2.4 m, R <= 4 ohm, "
+             "with a test joint",
+        note="down inside wall A and under the porch to the rod ring, laid with the foundations; also bond the foundation "
+             "reinforcement before the pour"),
+    "cable_pv_dc_front_array_to_isolator": dict(
+        pts=[(14.05, 4.70, 12.34), (14.62, 4.70, 12.34), (14.62, 4.86, 12.34), (14.62, 4.86, 8.99), (14.62, 4.70, 8.99),
+             (14.85, 4.70, 8.99), (14.85, 4.70, 9.10)],
+        spec="2 x 6 mm2 solar cable in a bonded metal conduit D25, built in empty now with a draw wire and a sealed cap; needs "
+             "an inverter with 2 MPPTs whose minimum operating voltage is below ~150 V",
+        note="new-build route: under the rear edge of the front array, into the top of wall B through a weatherproof "
+             "downturned entry, and down inside the wall to the bottom of the breaker box"),
+}
 
 
 def cable(name, pts, radius, material, carries, spec, note, slack=0.10, layer="Cables"):
     """Tube along a polyline, plus a record of its length for house_data.json."""
+    if NEW_BUILD:
+        new = NEW_ROUTES.get(name, {})
+        pts, carries, spec, note = (new.get(k, v) for k, v in
+                                    (("pts", pts), ("carries", carries), ("spec", spec), ("note", note)))
     ob = tube(name, pts, radius, material, layer, "cable")
     length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
     CABLES.append({"name": name, "layer": layer, "carries": carries, "spec": spec, "note": note,
@@ -1136,6 +1193,16 @@ def build_front_pv():
                    w_rail, "metal", "pv_frame")
     return y0, width
 
+
+if NEW_BUILD:
+    for name, *b in (("pull_box_dc_altar_room", 12.90, 13.10, 4.64, 4.80, 10.42, 10.58),
+                     ("pull_box_ac_ceiling_B", 13.65, 13.85, 4.45, 4.65, 3.34, 3.50),
+                     ("pull_box_ac_ceiling_A", 13.65, 13.85, 0.25, 0.45, 3.34, 3.50)):
+        box(name, *b, "sheet", "Cables", kind="conduit_fitting")["note"] = "Pull box: keep an access panel in the ceiling or cornice."
+    for name, pts, rad in (("sleeve_ac_terrace_edge", [(14.40, 4.90, 7.62), (14.40, 4.90, 6.95)], 0.032),
+                           ("sleeve_dc_back_wall", [(6.28, 4.72, 10.50), (6.52, 4.72, 10.50)], 0.026)):
+        tube(name, pts, rad, "metal", "Cables", "conduit_fitting")["note"] = (
+            "Sleeve set before the pour and the waterproofing. The structural engineer confirms its place in the beam or wall.")
 
 FPV_Y0, FPV_WIDTH = build_front_pv()
 coll(FRONT_PV).hide_viewport = coll(FRONT_PV).hide_render = True  # far-future option: still exported, off by default
@@ -1594,6 +1661,13 @@ def write_house_data():
         "sources": ["1.KT ... 14.12.23.pdf (architecture)", "2.KC ... 3.4.24.pdf (structure, rear terrace only)",
                     "3.ME ... 26.12.23.pdf (M&E)"],
     }
+    if NEW_BUILD:
+        e = data["electrical"]
+        del e["retrofit"]
+        e["grid_connection"] = ("buried service to TD-T1; the inverter feeder runs concealed in wall B and above the floor-1 "
+                                "ceiling. TD-T1 also holds the bypass switch and the grid-only section (hob, oven)")
+        e["proposed_topology"] = ("meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD port -> TD-T1 busbar through the "
+                                  "bypass switch; hob and oven on the grid-only section")
     with open(os.path.join(OUT_DIR, "house_data.json"), "w") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     with open(os.path.join(OUT_DIR, "web", "house_data.json"), "w") as f:

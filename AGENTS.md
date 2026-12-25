@@ -49,6 +49,19 @@ Its panel gives overall, clear and fixture-free areas, and a button copies them 
 The **Show only the steel frame** toggle (or `?frame` in the URL) hides everything except the rear PV frame's posts, base plates, beams, purlins and bearing pads.
 Turn on **Rear terrace concrete** as well to see what the frame stands on.
 
+### New-build variant (plainlab)
+
+https://plainlab.github.io/house/ shows the same house with the solar cables routed **as if it were still to be built**: concealed
+conduits, 11.4 m of PV DC and 13.6 m of AC feeder. It is a reference design, not a plan for this finished house; everything else in this
+guide describes the real one. The routes are in `NEW_ROUTES` in `build_house.py`.
+
+```fish
+/Applications/Blender.app/Contents/MacOS/Blender --background --python build_house.py -- --new-build   # writes dist/new-build
+python3 export_plainlab.py PATH_TO_PLAINLAB_CLONE   # viewer files only; stops if a quote or installer name would leak
+```
+
+Commit and push from a clone of `plainlab/house`, never from this repo: its history holds the quotes.
+
 ## Coordinate system (metres)
 
 - **x**: along the lot. `0` = rear boundary, `20` = street boundary. The house faces the street at **+x**.
