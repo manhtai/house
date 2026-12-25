@@ -4,7 +4,7 @@
 **Document:** "BG Trọn gói 6kw Goodwe.pdf" (báo giá trọn gói), dated 21 Dec 2026, valid 15 days.
 **Total:** **126,371,900 VND including 8% VAT.** The line items add up to this total.
 **Payment:** 30% deposit at signing, 50% when all materials are on site, 20% at the end.
-**Status:** under review; not accepted.
+**Status:** frame option chosen by the owner on 25 Dec 2026 (see "Owner's decision"); contract not signed.
 
 ## What it offers
 
@@ -112,6 +112,73 @@ One 3D image (not kept in this repo), again without dimensions, steel sizes, anc
 - "The frame is small and airy, so uplift is no concern." The modules are a ≈ 22 m² closed surface. Lift passes the ≈ 4.4 kN of steel and modules at a gust of ≈ 16 m/s (58 km/h), and reaches ≈ 34 kN at 42 m/s (assumed coefficient 1.4, no load factor).
 - "Anchors down to the columns if the base proves insufficient, decided on site." It has to be decided and priced before signing.
 - The downpipe will be added; no route given. Steel sizes, weight, calculation and module version were not answered.
+
+## Third frame drawing (received 25 Dec 2026)
+
+One 3D image (not kept in this repo), again without dimensions, steel sizes, anchors or a calculation. **The layout is now right in principle; the sizes and details are still open.**
+
+**Fixed since the second drawing**
+- Two middle beams (at about the third points) run over a new front cross beam to two pads under the roof overhang.
+- Both rear posts have a strap down the outer wall face.
+- The gutter has a downpipe on side A.
+
+**Still open**
+1. **No sizes.** Screened with `check_pergola_frame.py`'s load cases, middle beams at y ≈ 1.7 and 3.3, purlins also resting on the side beams:
+
+   | Sizes | Steel, no plates | Highest use |
+   |---|---|---|
+   | From the quote: 90 × 90 × 1.8 posts and beams, 40 × 80 × 1.8 purlins | ≈ 240 kg | ≈ 5.4 |
+   | 100 × 100 × 3, purlins 100 × 50 × 2 | ≈ 410 kg | ≈ 2.6 |
+   | Posts 120 × 120 × 5, middle and rear beams 200 × 100 × 4, front beam 150 × 100 × 4, side beams 100 × 100 × 4, purlins 100 × 50 × 2 | ≈ 665 kg | ≈ 0.88 |
+
+   Beam sizes in the first row are assumed equal to the quoted posts. This is a screening, not a design.
+2. **Straps look short.** Scaled from the image they end about 1.2–1.4 m below the parapet top. They need about 1.8 m (z ≈ 6.63) for four M12 anchors in the column, the top one 250 mm below the column top. Pull is ≈ 24 kN per rear post.
+3. **Pads look small** (≈ 0.2–0.25 m). Push is up to ≈ 25 kN each. Ask for at least 0.3 m along the wall, against the wall, on non-shrink grout, pushing only, with no bolts into the overhang.
+4. **Roof beam D2TM** takes the pads nearer midspan than in our frame: ≈ 56% in bending (≈ 77% with twice the roof suction), against 33% and 50%.
+5. **Front post bases** must be free to lift ≈ 10 mm, with nothing broken out.
+6. **Downpipe end** isn't clear: it should be inside the parapet, ending 80 mm above the floor behind the A-corner drain.
+7. Whether the price is unchanged was not stated.
+
+**Their sizes (Dec 2026), below our screening but chosen by the owner for cost (see "Owner's decision"):** frame 100 × 100 × 1.8, purlins 40 × 80 × 1.8, base plates 150 × 150 × 8.
+- ≈ 260 kg without plates. Highest use ≈ 4.3 (middle beams), posts ≈ 4.2, front beam ≈ 2.8, side beams and rear posts ≈ 2.5, rear beam ≈ 2.3, purlins ≈ 2.2. No member passes.
+- Without any load factor, the middle beams reach the steel's design strength at a gust of ≈ 28 m/s (≈ 100 km/h), and are at ≈ 1.9 times it at the 39 m/s design gust. Local buckling of the thin walls is not included, so the real figure is worse.
+- The base plate leaves ≈ 25 mm around a 100 mm post, so the bolts sit close to the edge of the 150 mm parapet. Ours is 280 × 150 × 12, long side along the parapet.
+- Straps, anchors, pads, calculation, module version and final price were not answered.
+
+**Storm limits by steel set** (same layout, 1.8 m straps, gust at 10 m; screening, connections not checked):
+
+| Steel | Weight, no plates | Highest use | Gust with the 2.1 load factor | Gust at the steel's design strength, no margin |
+|---|---|---|---|---|
+| Their sizes, all 1.8 mm | ≈ 260 kg | ≈ 4.3 | ≈ 68 km/h | ≈ 99 km/h |
+| Their outer sizes, thicker: posts 100 × 100 × 5, beams 100 × 100 × 4, purlins 40 × 80 × 2 | ≈ 515 kg | ≈ 2.0 (middle beams) | ≈ 111 km/h | ≈ 161 km/h |
+| Our proposal: posts 120 × 120 × 5, beams 200 / 150 × 100 × 4, sides 100 × 100 × 4, purlins 100 × 50 × 2 | ≈ 665 kg | ≈ 0.88 | ≈ 159 km/h | ≈ 231 km/h |
+
+With the last set the modules become the weak point: the BDV on 4 clamps reaches its design rating at the array edges at ≈ 140 km/h, the BDX at ≈ 180 km/h.
+
+## Owner's decision (25 Dec 2026)
+
+To keep the cost down, the owner takes **SINPOWER's frame as they sized it**, plus the 1.8 m rear straps, with their 5-year storm warranty. No steel upgrade.
+
+- **Frame:** 100 × 100 × 1.8, purlins 40 × 80 × 1.8, four posts, front cross beam, two middle beams and two pads, as in the third drawing.
+- **Straps:** 120 × 8 mm, down to 1.8 m below the parapet top, four M12 316 stainless anchors each, 110 mm into the grid-5 columns. **SINPOWER hasn't confirmed these or their price yet.**
+
+**Accepted risk** (screening, not a design): the steel reaches its design strength at a gust of about 100–105 km/h at 10 m, with no margin left.
+- The assumptions move this between about 80 and 145 km/h. Walls of 1.6 mm instead of 1.8, or local buckling, each bring it to about 80–85; both together to about 60.
+- Leaving the gaps open, as in their top view, adds only about 3–5 km/h.
+- Their top view shows one middle beam instead of two: about 95 km/h.
+- Da Nang station readings, via Vietnamese Wikipedia: Xangsane 2006 gust 44 m/s (158 km/h), Ketsana 2009 gust level 11, Nari 2013 gust level 10.
+
+**To settle before signing**
+1. One consistent set of dimensioned drawings with two middle beams, as a contract annex.
+2. The straps and anchors, priced, with bar detection, a pull test and photos.
+3. Warranty wording: "storm up to level 12" as stated in the bulletin, not "gusts up to level 12" (≈ 133 km/h). It should cover frame, anchors, clamps, modules and refitting, and damage to people and neighbours.
+4. The exact Jinko version, preferably BDX, and the final price.
+5. A price for taking the modules off before a storm and refitting them.
+
+**In use**
+- Measure the wall thickness on delivery: reject anything under 1.8 mm.
+- Take the modules off when the forecast for Da Nang is gusts of level 10 or more, at least a day ahead.
+- Check for rust every year before the storm season.
 
 ## Questions to send
 
