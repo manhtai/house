@@ -4,9 +4,37 @@
 **Document:** "BG Trọn gói 6kw Goodwe.pdf" (báo giá trọn gói), dated 21 Dec 2026, valid 15 days.
 **Total:** **126,371,900 VND including 8% VAT.** The line items add up to this total.
 **Payment:** 30% deposit at signing, 50% when all materials are on site, 20% at the end.
-**Status:** frame option chosen by the owner on 25 Dec 2026 (see "Owner's decision"); contract not signed.
+**Status:** final contract received 25 Dec 2026 at **126,460,000 VND** (see "Final contract"); not signed yet. The sections below it record the earlier versions.
 
-## What it offers
+## Final contract (25 Dec 2026)
+
+**Total 126,460,000 VND including 8% VAT.** The annex, the attached quote and the three payments all add up to it.
+
+| Item | VND |
+|---|---|
+| 8 × Jinko `JKM640N-66HL4M-BDV`, 640 W | 19,360,000 |
+| GoodWe GW6000-ES-C10 | 18,820,000 |
+| GoodWe GW16.1-BAT-LV-G10 | 48,890,000 |
+| Distribution box (100 A ATS, type II surge arrester, AC and DC breakers) | 4,000,000 |
+| Frame, 24 m² × 790,000 (was 600,000): 100 × 100 × 1.8 posts and beams, 40 × 80 × 1.8 purlins, 150 × 150 × 8 base plates | 18,960,000 |
+| Accessories: 24 stainless clamps, 40 + 40 m of 4 mm² solar cable, 20 m CVV 4 × 10 mm², 40 m CV 6 mm², conduit, sundries | 11,310,000 |
+| Installation, transport, services, remote monitoring | 5,120,000 |
+
+- **Payments:** 37.9 M at signing, 63.3 M when the panels, inverter and battery are on site, 25.26 M within 3 days of acceptance.
+- **Dropped since the first quote:** the new earth rods and their 30 m of CV 10 mm² (4.53 M). The house's own rods are used instead.
+- **Time:** 15 days from the deposit, bad-weather days excluded. They help with the EVN registration.
+- **Drawings:** four posts, front and rear cross beams, two middle beams with pads, four purlins, rear straps, gutter and downpipe. No dimensions are written on them. Scaled from the panels in the top view: posts 4.56 m apart along the slope, the front ones just short of the roof edge. The gaps between the modules and at the roof edge are open, so it is not a rain roof.
+
+**To fix in writing before paying the deposit**
+1. **Storm warranty (6.1):** 5 years up to gust level 12 *according to the forecast*, for "the panel system". It should go by the gust measured at the Da Nang station, and name the frame, anchors, clamps, refitting and damage to others.
+2. **Not itemised:** the 1.8 m straps and their anchors, the two pads, the gutter and the downpipe. Article 3 leaves anything outside the quote as an extra.
+3. **Earthing:** measure the existing rods (≤ 4 Ω) and connect the frame, modules, inverter, battery and surge arresters to TĐ-T1's earth bar, preferably with 10 mm².
+4. **No warranty** on the frame, welds, rust, waterproofing or distribution box.
+5. **Not mentioned:** the CT for zero export, a manual bypass, the grid-only box for the hob and oven, an array-end DC isolator, clamps bolted through the purlins.
+
+**Frame strength with the contract's positions** (screening, no margin left): a gust of ≈ 115 km/h with nobody on the roof, ≈ 82 km/h with the 0.3 kPa maintenance load. This replaces the 99–105 km/h below, which used posts placed 0.35 m further from the house.
+
+## What it offers (first quote, 21 Dec 2026)
 
 | Group | Item | Qty | Unit price | Total (VND) |
 |---|---|---|---|---|

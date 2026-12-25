@@ -8,7 +8,7 @@ Biến tần là bộ não của cả hệ thống. Nó quyết định, nhiều
 
 ```mermaid
 flowchart LR
-  PV1["Chuỗi phía sau<br/>4.8 kWp"] -->|DC| M1["Ngõ vào PV / MPPT 1"]
+  PV1["Chuỗi phía sau<br/>5.12 kWp"] -->|DC| M1["Ngõ vào PV / MPPT 1"]
   PV2["Chuỗi phía trước<br/>2.4 kWp (sau này)"] -->|DC| M2["Ngõ vào PV / MPPT 2"]
   subgraph INV["Biến tần hybrid"]
     M1
@@ -59,7 +59,7 @@ Khi lưới EVN mất, biến tần tách cổng GRID ra trong một phần nh�
 
 ## Khi tải quá lớn
 
-Biến tần nào cũng có giới hạn công suất ngõ ra dự phòng, cho phép vượt trong thời gian ngắn khi động cơ khởi động. Ví dụ, GoodWe GW6000-ES-C10 trong báo giá đầu tiên cấp 6.6 kVA (30 A) khi mất điện, 12 kVA trong 10 giây, và 40 A khi có lưới. Model TBC.
+Biến tần nào cũng có giới hạn công suất ngõ ra dự phòng, cho phép vượt trong thời gian ngắn khi động cơ khởi động. Ví dụ, GoodWe GW6000-ES-C10 trong hợp đồng cấp 6.6 kVA (30 A) khi mất điện, 12 kVA trong 10 giây, và 40 A khi có lưới.
 
 - **Khi có lưới:** phần tải của nhà vượt khả năng biến tần sẽ được bù từ lưới đi qua biến tần, tới giới hạn cho phép đi qua (pass-through) của nó. Không có gì bị tắt.
 - **Khi mất điện:** nếu cả nhà đòi nhiều hơn công suất dự phòng của biến tần, hoặc nhiều hơn mức pin có thể cấp, biến tần sẽ ngắt ngõ ra dự phòng để tự bảo vệ (cảnh báo "overload", quá tải), chờ một lúc rồi thử lại. Nếu cứ tiếp tục cắm thêm tải, nó sẽ ngắt liên tục.

@@ -34,7 +34,7 @@ Buy the battery and the hybrid inverter as a **pair the inverter maker approves*
 
 Sellers: EPC Solar (Ngũ Hành Sơn), Sunrise Solar (Hoà Khánh) and SinSolar (Cẩm Lệ) in Đà Nẵng, and Sunny Solar in HCMC. Not suitable outdoors: Deye RW-F16 (IP20, although one seller lists it as IP65), Deye SE-F16-E and Dyness PowerBrick SC.
 
-Prices change often: get two or three quotes. The first one, from SINPOWER (21 Dec 2026, 126.4 M VND with VAT, GoodWe 6 kW + 16 kWh + 8 × 640 W), is reviewed in [docs/quotes](../../quotes/2026-12-21-sinpower-goodwe-6kw.md). Before you pay, ask for:
+Prices change often: get two or three quotes. SINPOWER's final contract (25 Dec 2026, 126.46 M VND with VAT, GoodWe 6 kW + 16 kWh + 8 × 640 W, not signed yet) is reviewed in [docs/quotes](../../quotes/2026-12-21-sinpower-goodwe-6kw.md). Before you pay, ask for:
 - the official datasheet, showing the IP rating and charging up to at least 50 °C
 - whether the warranty covers an outdoor install near the sea, and whether the case has a C4/C5 coastal finish
 - the warranty years and the capacity promised at the end (for example 70 % after 10 years)

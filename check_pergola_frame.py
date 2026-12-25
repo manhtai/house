@@ -22,10 +22,11 @@ FR = PVL["frame"]
 PITCH = math.radians(PVL["pitch_deg"])
 SECTIONS = {**{k: tuple(v) for k, v in FR["sections_h_b_t"].items()}, "cleat": (0.10, 0.05, 0.005), "bracket": (0.20, 0.20, 0.02)}
 PURLINS = FR["purlin_x"]
-ARRAY_X, ARRAY_Y = (1.03, FR["front_x"]), 4.60  # wind area includes the cover strip
+ARRAY_X, ARRAY_Y = (0.92, FR["front_x"]), 4.60  # low to high edge of the modules
 E, G, FD = 210e6, 81e6, 235e3 / 1.05
 Q = 1.25 * 0.852 * 2.01 * (11.0 / 274.32) ** (2 / 9.5) * 0.85
 GW = 2.1
+GUST = 41.7 * 3.6  # km/h at 10 m that goes with Q
 DEAD, LIVE = 0.17, 0.30
 # ASSUMED uneven wind across the width: 1.5 x on one half and 0.5 x on the other; 1.25 / 0.75 when the wind is already
 # concentrated on the front or rear half, since both extremes together would double-count the same gust
@@ -147,23 +148,34 @@ class Frame:
         return u.reshape(-1, 6), [R[6 * s:6 * s + 3] for s in self.sup], [R[6 * s + 2] for s in self.roof], util, 1 / ev if ev > 1e-9 else math.inf
 
 
-def run(sections=SECTIONS, members=FR["members"], verbose=True):
-    fr = Frame(sections, members)
-    q, mid = Q * GW, sum(ARRAY_X) / 2
+def run(sections=SECTIONS, members=FR["members"], verbose=True, wind=1.0, fr=None, skip_unsettled=False, live=LIVE):
+    """wind scales the factored wind load, sway included.
+
+    skip_unsettled drops a case whose contacts keep flipping. That happens where the lift just balances the weight, so
+    the case is nearly unloaded there; a slightly stronger wind settles it."""
+    fr = fr or Frame(sections, members)
+    q, mid = Q * GW * wind, sum(ARRAY_X) / 2
     up = lambda c: (lambda x: (-0.9 * DEAD, c * q))
     half = lambda c, rear: (lambda x: (-0.9 * DEAD, 2 * c * q if (x < mid) == rear else 0.0))
-    cases = {"gravity": (lambda x: (-1.1 * DEAD - 1.3 * LIVE, 0), 1.05, (0, 0)),
-             "wind down": (lambda x: (-1.1 * DEAD - 0.9 * 1.3 * LIVE, -0.5 * q), 1.05, (5, 0)),
+    cases = {"gravity": (lambda x: (-1.1 * DEAD - 1.3 * live, 0), 1.05, (0, 0)),
+             "wind down": (lambda x: (-1.1 * DEAD - 0.9 * 1.3 * live, -0.5 * q), 1.05, (5, 0)),
              **{f"uplift 1.4 {n}": (up(1.4), 0.9, s) for s, n in (((5, 0), "+x"), ((-5, 0), "-x"), ((0, 5), "+y"), ((0, -5), "-y"))},
              "uplift 1.4 rear half": (half(1.4, True), 0.9, (5, 0)),
              "uplift 1.4 front half": (half(1.4, False), 0.9, (-5, 0)),
              "uplift 1.4 front half, +y": (half(1.4, False), 0.9, (0, 5)),
-             "wind down, +y": (lambda x: (-1.1 * DEAD - 0.9 * 1.3 * LIVE, -0.5 * q), 1.05, (0, 5)),
+             "wind down, +y": (lambda x: (-1.1 * DEAD - 0.9 * 1.3 * live, -0.5 * q), 1.05, (0, 5)),
              "local uplift 2.0": (up(2.0), 0.9, (0, 0))}
     cases |= {f"{n}, skew": (*cases[n], SKEW_HALF if "half" in n else SKEW) for n in cases if n.startswith(("uplift 1.4 +x", "uplift 1.4 rear", "uplift 1.4 front", "wind down"))}
     best, lam, react = {}, (math.inf, ""), []
     for name, c in cases.items():
-        _, R, roof, util, l = fr.solve(*c)
+        area, gsteel, sway, *skew = c
+        try:
+            _, R, roof, util, l = fr.solve(area, gsteel, tuple(wind * v for v in sway), *skew)
+        except RuntimeError:
+            if not skip_unsettled:
+                raise
+            react.append((name, None, None))
+            continue
         lam = min(lam, (l, name))
         amp = 1 / (1 - 1 / l) if 1 < l < math.inf else 1 if l == math.inf else math.inf
         for g, (v, at) in util.items():
@@ -183,5 +195,17 @@ def run(sections=SECTIONS, members=FR["members"], verbose=True):
     return best, react, fr.kg
 
 
+def gust_limit(members=FR["members"], live=LIVE):
+    """Gust (km/h, 10 m) at which the first member reaches its design strength: with the load factor, and with none left."""
+    fr, lo, hi = Frame(SECTIONS, members), 0.05, 2.0
+    for _ in range(8):
+        w = (lo + hi) / 2
+        ok = max(v[0] for v in run(members=members, verbose=False, wind=w, fr=fr, skip_unsettled=True, live=live)[0].values()) < 1
+        lo, hi = (w, hi) if ok else (lo, w)
+    return GUST * lo ** 0.5, GUST * (lo * GW) ** 0.5
+
+
 if __name__ == "__main__":
     run()
+    for what, live in (("nobody on the roof (a storm)", 0), (f"{LIVE} kPa maintenance load on the roof", LIVE)):
+        print("{}: first member at its design strength at a gust of {:.0f} km/h with the wind load factor, {:.0f} km/h without".format(what, *gust_limit(live=live)))

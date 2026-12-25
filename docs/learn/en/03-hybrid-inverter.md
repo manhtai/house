@@ -8,7 +8,7 @@ The inverter is the brain of the system. It decides, many times a second, where 
 
 ```mermaid
 flowchart LR
-  PV1["Rear string<br/>4.8 kWp"] -->|DC| M1["PV input / MPPT 1"]
+  PV1["Rear string<br/>5.12 kWp"] -->|DC| M1["PV input / MPPT 1"]
   PV2["Front string<br/>2.4 kWp (later)"] -->|DC| M2["PV input / MPPT 2"]
   subgraph INV["Hybrid inverter"]
     M1
@@ -59,7 +59,7 @@ When EVN fails, the inverter disconnects its GRID port within a fraction of a se
 
 ## When the load is too big
 
-Every inverter has a limit on its backup output, with a short surge allowance for motors starting. For example, the GoodWe GW6000-ES-C10 in the first quote gives 6.6 kVA (30 A) during an outage, 12 kVA for 10 seconds, and 40 A with the grid up. Model TBC.
+Every inverter has a limit on its backup output, with a short surge allowance for motors starting. For example, the GoodWe GW6000-ES-C10 in the contract gives 6.6 kVA (30 A) during an outage, 12 kVA for 10 seconds, and 40 A with the grid up.
 
 - **With the grid present:** house loads above what the inverter can supply are made up from the grid through the inverter, up to its pass-through limit. Nothing goes off.
 - **During an outage:** if the house asks for more than the inverter's backup rating, or more than the battery can give, the inverter shuts its backup output off to protect itself (alarm "overload"), waits, and tries again. If you keep adding load, it will keep tripping.

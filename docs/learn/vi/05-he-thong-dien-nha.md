@@ -14,14 +14,14 @@ flowchart TD
     MAIN --> INVCB["CB cổng GRID của biến tần"]
     MAIN -.->|"đường bypass"| BYP
   end
-  INVCB -->|"tuyến cáp mặt tiền, 17.0 m<br/>lưới vào 2 × 16 mm²"| ACISO
+  INVCB -->|"tuyến cáp mặt tiền, 17.0 m<br/>lưới vào 2 × 10 mm²"| ACISO
   subgraph TER["Sân thượng trước, tường trục B"]
     ACISO["Cầu dao cách ly AC<br/>(+ SPD AC)"] --> INV["Biến tần hybrid"]
     DCISO["Cầu dao cách ly DC<br/>+ SPD DC"] --> INV
     BAT["Pin LFP 16 kWh<br/>+ CB pin"] <--> INV
   end
-  PV["Chuỗi pin sau 4.8 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 6 mm² PV1-F, 22.6 m"| DCISO
-  INV -->|"ngõ ra dự phòng, 2 × 16 mm²<br/>chung ống luồn dây"| BYP["Công tắc chuyển nguồn (bypass)<br/>INVERTER · OFF · GRID"]
+  PV["Chuỗi pin sau 5.12 kWp<br/>(chuỗi trước 2.4 kWp, làm sau)"] -->|"2 × 4 mm², 22.6 m"| DCISO
+  INV -->|"ngõ ra dự phòng, 2 × 10 mm²<br/>chung ống luồn dây"| BYP["Công tắc chuyển nguồn (bypass)<br/>INVERTER · OFF · GRID"]
   BYP --> ESS["Thanh cái TĐ-T1: mọi mạch còn lại<br/>P1 tầng 2 · P2 tầng 3 · P7/P8 phòng ngủ 1 + máy lạnh<br/>P3 ổ cắm · P4 tủ lạnh · P9 đèn · P10 máy bơm · P11 wifi"]
   CT["CT"] -.-> INV
   EARTH["4 cọc tiếp địa, ≤ 4 Ω"] --- MAIN
@@ -29,7 +29,7 @@ flowchart TD
 
 Dây lưới vào và dây dự phòng ra đi chung **một** ống luồn dây PVC sơn màu chạy dọc mặt tiền, cùng với dây tiếp địa và cáp dữ liệu của đồng hồ thông minh. Trong ống, đó vẫn là hai mạch riêng biệt.
 
-**Tiếp địa: dùng lại hệ thống sẵn có của nhà.** Nhà đã có một vòng 4 cọc tiếp địa ở sân trước, nối về thanh tiếp địa của TĐ-T1 bằng cáp 10 mm². Hệ thống điện mặt trời không cần đóng thêm cọc: một dây tiếp địa 10 mm² mới, đi chung trong ống trên mặt tiền, nối biến tần, pin lưu trữ, khung tấm pin và khung thép pergola về thanh tiếp địa đó. Dây tiếp địa của tủ điện tầng 3 chỉ 2.5 mm², quá nhỏ cho việc này nên không dùng. Trước khi đóng điện, thợ điện đo điện trở cọc (≤ 4 Ω) và kiểm tra thanh tiếp địa của TĐ-T1 có thật sự thông với các cọc.
+**Tiếp địa: dùng lại hệ thống sẵn có của nhà.** Nhà đã có một vòng 4 cọc tiếp địa ở sân trước, nối về thanh tiếp địa của TĐ-T1 bằng cáp 10 mm². Hệ thống điện mặt trời không cần đóng thêm cọc: một dây tiếp địa mới (hợp đồng ghi 6 mm², nên dùng 10 mm²), đi chung trong ống trên mặt tiền, nối biến tần, pin lưu trữ, khung tấm pin và khung thép pergola về thanh tiếp địa đó. Dây tiếp địa của tủ điện tầng 3 chỉ 2.5 mm², quá nhỏ cho việc này nên không dùng. Trước khi đóng điện, thợ điện đo điện trở cọc (≤ 4 Ω) và kiểm tra thanh tiếp địa của TĐ-T1 có thật sự thông với các cọc.
 
 **Hộp cầu dao.** Các cầu dao cách ly và thiết bị chống sét trên sân thượng nằm chung trong một hộp IP65 có khóa phía trên biến tần (`breaker_box_ip65`). Dây của biến tần đi lên hộp trong một đoạn ống ngắn (`cable_inverter_to_breaker_box`), và tuyến cáp về TĐ-T1 đi ra từ hộp này, nên cáp đi **qua** cầu dao cách ly AC và có thể ngắt biến tần ngay tại sân thượng. Mọi dây đều vào hộp từ phía dưới, qua ốc siết cáp và có võng chống nước; dây vào từ phía trên sẽ dẫn nước mưa vào hộp. Nhớ kiểm tra điểm này lúc bàn giao.
 
@@ -62,6 +62,8 @@ Bếp từ và lò nướng cũng được giảm tiền điện: nhờ CT, bi�
 | Cọc tiếp địa | Sân trước | `earth_rod_1…4` |
 
 ## Cách dùng công tắc chuyển nguồn (bypass)
+
+> **Chưa có trong hợp đồng.** Hợp đồng SINPOWER có bộ chuyển nguồn tự động (ATS) 100 A trong tủ điện, không có công tắc gạt tay này và hộp chỉ dùng lưới. Các bước dưới đây áp dụng khi đã lắp bypass bằng tay; nếu không, làm theo hướng dẫn của bên lắp đặt.
 
 Công tắc chuyển nguồn là loại 3 vị trí: **1 = INVERTER, 0 = OFF, 2 = GRID**. Hai vị trí "đóng" được khóa liên động với nhau, nên ngõ ra biến tần và lưới điện không bao giờ bị nối chung.
 

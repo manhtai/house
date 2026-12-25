@@ -154,25 +154,25 @@
     },
     "structure": "own steel frame bearing on the tops of both front-terrace side walls (z 12.0): rear beam on the wall tops, front beam on two short posts, 3 rafters, 2 rails; it does not load the KT-41 polycarbonate pergola below. Trial sizes only; wall-top fixing and typhoon uplift need an engineer",
     "why_raised": "above the side walls (z 12.0) and the main-roof parapet (z 12.2), so they no longer shade it",
-    "yield_estimate": "~9-9.5 kWh/day average, ~3,300-3,500 kWh/yr; with the rear array (7.2 kWp total) ~29-33 kWh/day in the sunny months and ~17-21 in the rainy season",
+    "yield_estimate": "~9-9.5 kWh/day average, ~3,300-3,500 kWh/yr; with the rear array (7.5 kWp total) ~30-35 kWh/day in the sunny months and ~18-22 in the rainy season",
     "electrical": "own string into the inverter's 2nd MPPT; DC run ~3 m down the B wall (cable_pv_dc_front_array_to_isolator)",
     "load": "~160 kg modules + frame, ~12 kg/m2 over the terrace"
   },
   "sample_pv_layout": {
     "source": "../rooftop v3 (Option D), scripts/build_pergola.py",
     "modules": 8,
-    "module_wp": 600,
-    "kwp": 4.8,
-    "module_size_mm": "2278 x 1134 x 35 (type TBC)",
+    "module_wp": 640,
+    "kwp": 5.12,
+    "module_size_mm": "2382 x 1134 x 30 (Jinko JKM640N-66HL4M-BDV)",
     "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
     "pitch_deg": 8.0,
     "faces_bearing_deg": 195,
-    "high_edge": "the strip cover stops at x 5.85, short of the roof edge; above it only a flashing touches the house. Below it, the two main beams run on under the overhang and press their bearing pads up against its soffit",
+    "high_edge": "the modules stop at x 5.66, leaving an open gap of ~0.24 m to the roof edge (x 5.9), as in the contract's drawing. Below it, the two middle beams run on under the overhang and press their pads up against its soffit",
     "frame": {
-      "type": "solid box-section beams, 16 members: two main beams along the slope, about 1 m inside each side, between a rear and a front cross beam on four posts, with a side tie between the posts on each side; four purlins on top. The main beams run on under the roof overhang, each with a bearing pad under the soffit",
+      "type": "SINPOWER's frame as they sized it (owner, 25 Dec 2026) plus the 1.8 m rear straps: 100 x 100 x 1.8 posts and beams, 40 x 80 x 1.8 purlins. Four posts, rear and front cross beams, a side beam on each side, two middle beams running on to bearing pads under the roof overhang, four purlins, a light bar for the gutter. Layout scaled from the contract's top view, which carries no dimensions",
       "post_x": [
-        1.3,
-        5.45
+        1.24,
+        5.8
       ],
       "side_y": [
         0.09,
@@ -180,152 +180,168 @@
       ],
       "purlin_n": 24,
       "main_k": [
-        5,
-        19
+        8,
+        16
       ],
       "rear_x": 1.06,
-      "front_x": 5.85,
+      "front_x": 5.66,
       "base_z": [
         8.42,
         8.42
       ],
       "purlin_x": [
-        1.546,
-        2.859,
-        3.911,
-        5.225
+        1.494,
+        2.74,
+        3.88,
+        5.127
       ],
       "w_beam_top": -0.06,
-      "w_purlin": 0.0,
+      "w_purlin": -0.02,
       "bear_x": 6.24,
-      "pad_half": 0.3,
+      "pad_half": 0.15,
       "strap_x": 1.126,
       "strap_z": [
         6.63,
         8.68
       ],
+      "gutter_x": 1.0,
       "sections_h_b_t": {
         "post": [
-          0.12,
-          0.12,
-          0.004
+          0.1,
+          0.1,
+          0.0018
         ],
         "rear_post": [
-          0.12,
-          0.12,
-          0.004
+          0.1,
+          0.1,
+          0.0018
         ],
         "main": [
-          0.2,
           0.1,
-          0.004
+          0.1,
+          0.0018
         ],
         "rear_cross": [
-          0.2,
           0.1,
-          0.004
+          0.1,
+          0.0018
         ],
         "front_cross": [
-          0.15,
           0.1,
-          0.004
+          0.1,
+          0.0018
         ],
         "side": [
           0.1,
           0.1,
-          0.003
+          0.0018
         ],
         "purlin": [
-          0.12,
-          0.06,
-          0.003
+          0.08,
+          0.04,
+          0.0018
+        ],
+        "gutter_bar": [
+          0.08,
+          0.04,
+          0.0018
         ],
         "bearing": [
-          0.2,
           0.1,
-          0.004
+          0.1,
+          0.0018
         ]
       },
       "quantities": {
         "main": {
           "section_mm": [
-            200.0,
             100.0,
-            4.0
+            100.0,
+            1.8
           ],
-          "length_m": 9.98,
-          "kg_per_m": 18.34,
-          "kg": 183.0
+          "length_m": 10.1,
+          "kg_per_m": 5.55,
+          "kg": 56.0
         },
         "bearing": {
           "section_mm": [
-            200.0,
             100.0,
-            4.0
+            100.0,
+            1.8
           ],
-          "length_m": 1.2,
-          "kg_per_m": 18.34,
-          "kg": 22.0
+          "length_m": 0.6,
+          "kg_per_m": 5.55,
+          "kg": 3.3
         },
         "rear_cross": {
           "section_mm": [
-            200.0,
             100.0,
-            4.0
+            100.0,
+            1.8
           ],
           "length_m": 4.82,
-          "kg_per_m": 18.34,
-          "kg": 88.4
+          "kg_per_m": 5.55,
+          "kg": 26.8
         },
         "front_cross": {
           "section_mm": [
-            150.0,
             100.0,
-            4.0
+            100.0,
+            1.8
           ],
           "length_m": 4.82,
-          "kg_per_m": 15.2,
-          "kg": 73.3
+          "kg_per_m": 5.55,
+          "kg": 26.8
         },
         "side": {
           "section_mm": [
             100.0,
             100.0,
-            3.0
+            1.8
           ],
-          "length_m": 8.38,
-          "kg_per_m": 9.14,
-          "kg": 76.6
+          "length_m": 9.69,
+          "kg_per_m": 5.55,
+          "kg": 53.8
+        },
+        "gutter_bar": {
+          "section_mm": [
+            80.0,
+            40.0,
+            1.8
+          ],
+          "length_m": 4.82,
+          "kg_per_m": 3.29,
+          "kg": 15.9
         },
         "purlin": {
           "section_mm": [
-            120.0,
-            60.0,
-            3.0
+            80.0,
+            40.0,
+            1.8
           ],
           "length_m": 19.28,
-          "kg_per_m": 8.2,
-          "kg": 158.0
+          "kg_per_m": 3.29,
+          "kg": 63.4
         },
         "rear_post": {
           "section_mm": [
-            120.0,
-            120.0,
-            4.0
+            100.0,
+            100.0,
+            1.8
           ],
-          "length_m": 2.79,
-          "kg_per_m": 14.57,
-          "kg": 40.6
+          "length_m": 2.87,
+          "kg_per_m": 5.55,
+          "kg": 15.9
         },
         "post": {
           "section_mm": [
-            120.0,
-            120.0,
-            4.0
+            100.0,
+            100.0,
+            1.8
           ],
-          "length_m": 3.96,
-          "kg_per_m": 14.57,
-          "kg": 57.6
+          "length_m": 4.16,
+          "kg_per_m": 5.55,
+          "kg": 23.1
         }
       },
       "members": [
@@ -334,39 +350,39 @@
           "main",
           [
             [
-              1.3,
-              1.0942,
-              9.8148
+              1.24,
+              1.6967,
+              9.8568
             ],
             [
-              1.546,
-              1.0942,
-              9.8494
+              1.494,
+              1.6967,
+              9.8925
             ],
             [
-              2.859,
-              1.0942,
-              10.0339
+              2.74,
+              1.6967,
+              10.0676
             ],
             [
-              3.911,
-              1.0942,
-              10.1817
+              3.88,
+              1.6967,
+              10.2279
             ],
             [
-              5.225,
-              1.0942,
-              10.3664
+              5.127,
+              1.6967,
+              10.4031
             ],
             [
-              5.45,
-              1.0942,
-              10.398
+              5.8,
+              1.6967,
+              10.4977
             ],
             [
               6.24,
-              1.0942,
-              10.509
+              1.6967,
+              10.5595
             ]
           ]
         ],
@@ -376,18 +392,18 @@
           [
             [
               6.24,
-              0.7942,
-              10.509
+              1.5467,
+              10.5595
             ],
             [
               6.24,
-              1.0942,
-              10.509
+              1.6967,
+              10.5595
             ],
             [
               6.24,
-              1.3942,
-              10.509
+              1.8467,
+              10.5595
             ]
           ]
         ],
@@ -396,14 +412,14 @@
           "cleat",
           [
             [
-              1.546,
-              1.0942,
-              9.8494
+              1.494,
+              1.6967,
+              9.8925
             ],
             [
-              1.546,
-              1.0942,
-              10.0109
+              1.494,
+              1.6967,
+              9.9834
             ]
           ]
         ],
@@ -412,14 +428,14 @@
           "cleat",
           [
             [
-              2.859,
-              1.0942,
-              10.0339
+              2.74,
+              1.6967,
+              10.0676
             ],
             [
-              2.859,
-              1.0942,
-              10.1955
+              2.74,
+              1.6967,
+              10.1585
             ]
           ]
         ],
@@ -428,14 +444,14 @@
           "cleat",
           [
             [
-              3.911,
-              1.0942,
-              10.1817
+              3.88,
+              1.6967,
+              10.2279
             ],
             [
-              3.911,
-              1.0942,
-              10.3433
+              3.88,
+              1.6967,
+              10.3187
             ]
           ]
         ],
@@ -444,14 +460,14 @@
           "cleat",
           [
             [
-              5.225,
-              1.0942,
-              10.3664
+              5.127,
+              1.6967,
+              10.4031
             ],
             [
-              5.225,
-              1.0942,
-              10.528
+              5.127,
+              1.6967,
+              10.494
             ]
           ]
         ],
@@ -460,39 +476,39 @@
           "main",
           [
             [
-              1.3,
-              3.9058,
-              9.8148
+              1.24,
+              3.3033,
+              9.8568
             ],
             [
-              1.546,
-              3.9058,
-              9.8494
+              1.494,
+              3.3033,
+              9.8925
             ],
             [
-              2.859,
-              3.9058,
-              10.0339
+              2.74,
+              3.3033,
+              10.0676
             ],
             [
-              3.911,
-              3.9058,
-              10.1817
+              3.88,
+              3.3033,
+              10.2279
             ],
             [
-              5.225,
-              3.9058,
-              10.3664
+              5.127,
+              3.3033,
+              10.4031
             ],
             [
-              5.45,
-              3.9058,
-              10.398
+              5.8,
+              3.3033,
+              10.4977
             ],
             [
               6.24,
-              3.9058,
-              10.509
+              3.3033,
+              10.5595
             ]
           ]
         ],
@@ -502,18 +518,18 @@
           [
             [
               6.24,
-              3.6058,
-              10.509
+              3.1533,
+              10.5595
             ],
             [
               6.24,
-              3.9058,
-              10.509
+              3.3033,
+              10.5595
             ],
             [
               6.24,
-              4.2058,
-              10.509
+              3.4533,
+              10.5595
             ]
           ]
         ],
@@ -522,14 +538,14 @@
           "cleat",
           [
             [
-              1.546,
-              3.9058,
-              9.8494
+              1.494,
+              3.3033,
+              9.8925
             ],
             [
-              1.546,
-              3.9058,
-              10.0109
+              1.494,
+              3.3033,
+              9.9834
             ]
           ]
         ],
@@ -538,14 +554,14 @@
           "cleat",
           [
             [
-              2.859,
-              3.9058,
-              10.0339
+              2.74,
+              3.3033,
+              10.0676
             ],
             [
-              2.859,
-              3.9058,
-              10.1955
+              2.74,
+              3.3033,
+              10.1585
             ]
           ]
         ],
@@ -554,14 +570,14 @@
           "cleat",
           [
             [
-              3.911,
-              3.9058,
-              10.1817
+              3.88,
+              3.3033,
+              10.2279
             ],
             [
-              3.911,
-              3.9058,
-              10.3433
+              3.88,
+              3.3033,
+              10.3187
             ]
           ]
         ],
@@ -570,14 +586,14 @@
           "cleat",
           [
             [
-              5.225,
-              3.9058,
-              10.3664
+              5.127,
+              3.3033,
+              10.4031
             ],
             [
-              5.225,
-              3.9058,
-              10.528
+              5.127,
+              3.3033,
+              10.494
             ]
           ]
         ],
@@ -586,24 +602,24 @@
           "rear_cross",
           [
             [
-              1.3,
+              1.24,
               0.09,
-              9.8148
+              9.8568
             ],
             [
-              1.3,
-              1.0942,
-              9.8148
+              1.24,
+              1.6967,
+              9.8568
             ],
             [
-              1.3,
-              3.9058,
-              9.8148
+              1.24,
+              3.3033,
+              9.8568
             ],
             [
-              1.3,
+              1.24,
               4.91,
-              9.8148
+              9.8568
             ]
           ]
         ],
@@ -612,24 +628,24 @@
           "front_cross",
           [
             [
-              5.45,
+              5.8,
               0.09,
-              10.398
+              10.4977
             ],
             [
-              5.45,
-              1.0942,
-              10.398
+              5.8,
+              1.6967,
+              10.4977
             ],
             [
-              5.45,
-              3.9058,
-              10.398
+              5.8,
+              3.3033,
+              10.4977
             ],
             [
-              5.45,
+              5.8,
               4.91,
-              10.398
+              10.4977
             ]
           ]
         ],
@@ -638,14 +654,119 @@
           "side",
           [
             [
-              1.3,
+              1.0,
               0.09,
-              9.8148
+              9.8231
             ],
             [
-              5.45,
+              1.24,
               0.09,
-              10.398
+              9.8568
+            ],
+            [
+              1.494,
+              0.09,
+              9.8925
+            ],
+            [
+              2.74,
+              0.09,
+              10.0676
+            ],
+            [
+              3.88,
+              0.09,
+              10.2279
+            ],
+            [
+              5.127,
+              0.09,
+              10.4031
+            ],
+            [
+              5.8,
+              0.09,
+              10.4977
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              1.0,
+              0.09,
+              9.8231
+            ],
+            [
+              1.0,
+              0.09,
+              9.914
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              1.494,
+              0.09,
+              9.8925
+            ],
+            [
+              1.494,
+              0.09,
+              9.9834
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              2.74,
+              0.09,
+              10.0676
+            ],
+            [
+              2.74,
+              0.09,
+              10.1585
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              3.88,
+              0.09,
+              10.2279
+            ],
+            [
+              3.88,
+              0.09,
+              10.3187
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              5.127,
+              0.09,
+              10.4031
+            ],
+            [
+              5.127,
+              0.09,
+              10.494
             ]
           ]
         ],
@@ -654,14 +775,135 @@
           "side",
           [
             [
-              1.3,
+              1.0,
               4.91,
-              9.8148
+              9.8231
             ],
             [
-              5.45,
+              1.24,
               4.91,
-              10.398
+              9.8568
+            ],
+            [
+              1.494,
+              4.91,
+              9.8925
+            ],
+            [
+              2.74,
+              4.91,
+              10.0676
+            ],
+            [
+              3.88,
+              4.91,
+              10.2279
+            ],
+            [
+              5.127,
+              4.91,
+              10.4031
+            ],
+            [
+              5.8,
+              4.91,
+              10.4977
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              1.0,
+              4.91,
+              9.8231
+            ],
+            [
+              1.0,
+              4.91,
+              9.914
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              1.494,
+              4.91,
+              9.8925
+            ],
+            [
+              1.494,
+              4.91,
+              9.9834
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              2.74,
+              4.91,
+              10.0676
+            ],
+            [
+              2.74,
+              4.91,
+              10.1585
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              3.88,
+              4.91,
+              10.2279
+            ],
+            [
+              3.88,
+              4.91,
+              10.3187
+            ]
+          ]
+        ],
+        [
+          "cleat",
+          "cleat",
+          [
+            [
+              5.127,
+              4.91,
+              10.4031
+            ],
+            [
+              5.127,
+              4.91,
+              10.494
+            ]
+          ]
+        ],
+        [
+          "pv_beam_gutter_bar",
+          "gutter_bar",
+          [
+            [
+              1.0,
+              0.09,
+              9.914
+            ],
+            [
+              1.0,
+              4.91,
+              9.914
             ]
           ]
         ],
@@ -670,129 +912,129 @@
           "purlin",
           [
             [
-              1.546,
+              1.494,
               0.09,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               0.2908,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               0.4917,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               0.6925,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               0.8933,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               1.0942,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               1.295,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               1.4958,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               1.6967,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               1.8975,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               2.0983,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               2.2992,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               2.5,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               2.7008,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               2.9017,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               3.1025,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               3.3033,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               3.5042,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               3.705,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               3.9058,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               4.1067,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               4.3075,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               4.5083,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               4.7092,
-              10.0109
+              9.9834
             ],
             [
-              1.546,
+              1.494,
               4.91,
-              10.0109
+              9.9834
             ]
           ]
         ],
@@ -801,129 +1043,129 @@
           "purlin",
           [
             [
-              2.859,
+              2.74,
               0.09,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               0.2908,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               0.4917,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               0.6925,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               0.8933,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               1.0942,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               1.295,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               1.4958,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               1.6967,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               1.8975,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               2.0983,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               2.2992,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               2.5,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               2.7008,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               2.9017,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               3.1025,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               3.3033,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               3.5042,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               3.705,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               3.9058,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               4.1067,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               4.3075,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               4.5083,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               4.7092,
-              10.1955
+              10.1585
             ],
             [
-              2.859,
+              2.74,
               4.91,
-              10.1955
+              10.1585
             ]
           ]
         ],
@@ -932,129 +1174,129 @@
           "purlin",
           [
             [
-              3.911,
+              3.88,
               0.09,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               0.2908,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               0.4917,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               0.6925,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               0.8933,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               1.0942,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               1.295,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               1.4958,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               1.6967,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               1.8975,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               2.0983,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               2.2992,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               2.5,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               2.7008,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               2.9017,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               3.1025,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               3.3033,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               3.5042,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               3.705,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               3.9058,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               4.1067,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               4.3075,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               4.5083,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               4.7092,
-              10.3433
+              10.3187
             ],
             [
-              3.911,
+              3.88,
               4.91,
-              10.3433
+              10.3187
             ]
           ]
         ],
@@ -1063,129 +1305,129 @@
           "purlin",
           [
             [
-              5.225,
+              5.127,
               0.09,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               0.2908,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               0.4917,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               0.6925,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               0.8933,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               1.0942,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               1.295,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               1.4958,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               1.6967,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               1.8975,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               2.0983,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               2.2992,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               2.5,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               2.7008,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               2.9017,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               3.1025,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               3.3033,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               3.5042,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               3.705,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               3.9058,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               4.1067,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               4.3075,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               4.5083,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               4.7092,
-              10.528
+              10.494
             ],
             [
-              5.225,
+              5.127,
               4.91,
-              10.528
+              10.494
             ]
           ]
         ],
@@ -1194,14 +1436,14 @@
           "rear_post",
           [
             [
-              1.3,
+              1.24,
               0.09,
               8.42
             ],
             [
-              1.3,
+              1.24,
               0.09,
-              9.8148
+              9.8568
             ]
           ]
         ],
@@ -1210,14 +1452,14 @@
           "rear_post",
           [
             [
-              1.3,
+              1.24,
               4.91,
               8.42
             ],
             [
-              1.3,
+              1.24,
               4.91,
-              9.8148
+              9.8568
             ]
           ]
         ],
@@ -1226,14 +1468,14 @@
           "post",
           [
             [
-              5.45,
+              5.8,
               0.09,
               8.42
             ],
             [
-              5.45,
+              5.8,
               0.09,
-              10.398
+              10.4977
             ]
           ]
         ],
@@ -1242,21 +1484,21 @@
           "post",
           [
             [
-              5.45,
+              5.8,
               4.91,
               8.42
             ],
             [
-              5.45,
+              5.8,
               4.91,
-              10.398
+              10.4977
             ]
           ]
         ]
       ],
       "rear_posts": "stand on the parapet corner posts (top +8.42), over the grid-5 columns",
       "front_posts": "stand on the parapet cap (+8.42) with locating bolts only: no concrete or parapet is broken out (owner, Dec 2026). The cap carries weight, not uplift",
-      "roof_contact": "in uplift the two bearing pads (x 6.24, y 0.79-1.39 and 3.61-4.21) push up on the soffit (+10.65) through non-shrink grout, within ~0.1 m of the roof beam; they never hang from it. Factored push ~41 kN in total, ~22 kN at one point. Hand check: check_roof_beam.py (as-drawn bars, not an engineer's design)",
+      "roof_contact": "in uplift the two bearing pads (x 6.24, y 1.55-1.85 and 3.15-3.45) push up on the soffit (+10.65) through non-shrink grout, within ~0.1 m of the roof beam; they never hang from it. Factored push ~42 kN in total, ~25 kN at one pad. Hand check: check_roof_beam.py (as-drawn bars, not an engineer's design)",
       "check": "check_pergola_frame.py (screening only, assumed wind coefficients)"
     },
     "battery": "16 kWh LFP floor-standing pack (GoodWe GW16.1-BAT-LV-G10, 470 x 245 x 895 mm, 122 kg) on a skid + wall-mounted GW6000-ES-C10 hybrid inverter and isolators, on the front terrace in the grid-B corner (x 13.80-15.21, y 4.5-4.8, floor +7.48)",
@@ -1393,20 +1635,20 @@
         "date": "2026-12-21",
         "installer": "SINPOWER (Cam Le, Da Nang)",
         "doc": "docs/quotes/2026-12-21-sinpower-goodwe-6kw.md",
-        "total_m_vnd_incl_vat": 126.37,
-        "status": "under review",
+        "total_m_vnd_incl_vat": 126.46,
+        "status": "final contract received 25 Dec 2026, not signed yet",
         "equipment": "8 x Jinko Tiger Neo 640 W (5.12 kWp, 2382 x 1134 mm, 32.4 kg), GoodWe GW6000-ES-C10, GoodWe GW16.1-BAT-LV-G10",
-        "gaps": "14.4 M 'flat-roof frame' is not the rear-terrace pergola and has no wind design; ATS 100 A in place of the manual bypass, no grid-only box or CT; CVV 4 x 10 mm2 feeder with a 6 mm2 earth; 3 new earth rods instead of measuring the existing ring; steel flexible conduit; no array-end DC isolator / SPD"
+        "gaps": "the rear straps, anchors, pads and gutter are drawn but not itemised; storm warranty tied to the forecast; ATS 100 A in place of the manual bypass, no grid-only box or CT; 6 mm2 earth, and no connection to the existing rods stated; steel flexible conduit; no array-end DC isolator / SPD"
       }
     ],
     "battery_shortlist_checks": "before buying: the official datasheet (IP rating, charging up to >= 50 C), whether the warranty covers an outdoor coastal install and the case finish (C4/C5; no inverter datasheet states one), warranty years and end-of-warranty capacity, that the battery is on the inverter maker's approved list, and whether the price includes VAT, delivery and carrying it up to floor 3",
     "battery_watch": "carried up three floors ; ~122 kg point load on the floor-3 slab near wall B: engineer to confirm; keep the 0.1 m skid so terrace water never reaches it",
     "dc_route": "the PV string runs ~23 m from the rear-terrace pergola over the roof to the front terrace",
-    "string_electrical": "typical values for a 600 Wp module of this size (replace with the datasheet): Voc ~52.5 V, Vmp ~44 V, Isc ~14.5 A, Imp ~13.7 A. String of 8: Vmp ~352 V, Voc ~420 V, ~430 V at 15 C. The inverter needs a PV input limit of at least 500 V (550-600 V gives margin) and at least 16 A per MPPT",
-    "rain": "capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and to the wall, a rear gutter under the low edge (x 0.87-1.04) falling to side A, and one D90 downpipe (pv_downpipe) tight in the A corner inside the parapets (x 1.355, y 0.205). It ends open above the terrace floor right behind the A-corner floor drain (floor_drain_rear_terrace_A; owner, Dec 2026). The owner first replaces the indoor-type drain covers, which can't keep up, with outdoor dome grates. It sheds rain; the sides are open, so wind-driven rain still reaches the terrace. Gutter size and drain capacity to be checked",
+    "string_electrical": "Jinko 640 Wp module, values from the quote: Voc ~49.88 V, Vmp ~41 V, Isc ~16.26 A, Imp ~15.5 A. String of 8: Vmp ~330 V, Voc ~399 V, ~409 V at 15 C. The inverter needs a PV input limit of at least 500 V (550-600 V gives margin) and at least 16 A per MPPT",
+    "rain": "open 20 mm gaps between the modules and an open gap at the roof edge, as in the contract's drawing, so rain comes through onto the terrace; a rear gutter under the low edge (x 0.76-0.93) falling to side A, and one D90 downpipe (pv_downpipe) tight in the A corner inside the parapets (x 1.355, y 0.205). It ends open above the terrace floor right behind the A-corner floor drain (floor_drain_rear_terrace_A; owner, Dec 2026). The owner first replaces the indoor-type drain covers, which can't keep up, with outdoor dome grates. It is no rain roof. Gutter size and drain capacity to be checked",
     "maintenance_access": "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main roof, standing behind the 1.1 m rear parapet, with a ~6 m water-fed pole (high edge is 0.4 m out and 1.5 m below the parapet top); the installer adds a hose tap on the roof and a fall-arrest anchor in the RC roof edge. Module swaps need a scaffold tower on the terrace (2.1-2.7 m clear underneath); the gutter is cleared from the terrace side",
-    "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~9.5 kN of steel and modules. The two rear post bases must be tied down to the columns below by the wall straps (never only the parapet posts, brick or cap); at the front the bearing beam pushes up on the roof overhang, which the engineer must check, with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
-    "status": "concept only; steel sizes pass a screening check, not an engineer's design"
+    "wind_uplift_screening": "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon zone -> net uplift roughly 40-80 kN (4-8 t) against ~5.5 kN of steel and modules. The two rear post bases must be tied down to the columns below by the wall straps (never only the parapet posts, brick or cap); at the front the bearing beam pushes up on the roof overhang, which the engineer must check, with the terrace waterproofing made good; module clamps and rails to the maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel",
+    "status": "concept only. The chosen frame does not pass the screening check: the owner accepts that risk (docs/quotes, 25 Dec 2026)"
   },
   "shc_working_room": {
     "status": "owner's choice, Dec 2026 (concept; not on the KT/ME drawings)",
@@ -1536,7 +1778,7 @@
     "existing_earthing": {
       "source": "ME sheets E 01 (rod ring), E 11 (single-line diagrams) and the electrical quantities table",
       "electrode": "ring of 4 copper-plated rods D16 x 2.4 m in the front yard, target R <= 4 ohm, joined to TD-T1's earth bar by a 10 mm2 earth cable (15 m in the quantities)",
-      "reuse_for_solar": "yes: the solar system uses this electrode and TD-T1's earth bar; no new rods. The inverter, battery, PV frames and pergola steel reach it through a new 10 mm2 PE in the feeder conduit",
+      "reuse_for_solar": "yes: the solar system uses this electrode and TD-T1's earth bar; no new rods. The inverter, battery, PV frames and pergola steel reach it through a new PE in the feeder conduit (6 mm2 in the contract, 10 mm2 recommended)",
       "not_reusable": "the floor-3 board's earth: feeder P2 has only a 2.5 mm2 earth wire, too small for the inverter and the PV steel, so they do not earth through TD-T3",
       "circuits_drawn_without_earth_wire": [
         "P3 living-room sockets",
@@ -1549,7 +1791,7 @@
     },
     "roof_spare_power": "two spare power points on the roof (booster pump, water treatment)",
     "evn_pole": "on the sidewalk in line with wall A, 3.5 m out from the gate (x 23.5, y 0.0); EVN meter on the pole ~6 m above the ground (z 5.55) (owner, Dec 2026)",
-    "proposed_topology": "pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> TD-T1 busbar (the whole house) via a manual bypass / changeover switch; the hob and oven move to a small grid-only box ahead of the bypass; zero export until EVN approves",
+    "proposed_topology": "pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> TD-T1 busbar (the whole house) via a manual bypass / changeover switch (the contract has a 100 A ATS instead); the hob and oven move to a small grid-only box ahead of the bypass; zero export until EVN approves",
     "grid_connection": "keep the existing buried service to TD-T1; the inverter feeder runs surface-mounted down the front facade (17.0 m) into TD-T1; a smart meter (CT) on TD-T1's incoming main lets the inverter offset whole-house use (zero export until EVN approves); the LOAD port feeds TD-T1's busbar through the bypass / changeover switch",
     "retrofit": {
       "context": "house finished (Dec 2026): bill savings first; the whole house except the hob and oven kept on in outages; visible conduit OK",
@@ -1577,7 +1819,7 @@
         "pv_dc": "switch-disconnector + type 2 DC surge arrester at the array end (pv_dc_isolator_spd_array_end, floor-3 back wall, 1.8 m above the terrace) and again in the IP65 breaker box above the inverter",
         "ac": "type 2 AC surge arrester at TD-T1 and at the inverter's AC isolator (the feeder is longer than 10 m)",
         "breaker_box": "breaker_box_ip65 on the B wall 0.38 m above the inverter (~0.48 x 0.45 x 0.18 m, handles ~1.8 m above the terrace floor, out of children's reach): a lockable IP65 polycarbonate or GRP enclosure, UV-stable, with a clear door and ~24 DIN modules. It holds the PV DC isolators (one per string), the DC SPD, the AC isolators for GRID in and LOAD out, and the AC SPD. All cables enter through glands in the bottom, with a drip loop; keep a breather/drain plug at the lowest point against condensation. The battery's own DC breaker stays on the battery",
-        "bonding": "pergola steel and every module frame bonded to the inverter earth bar (the 6 mm2 bonding wire in the PV DC conduit, cable_pv_dc_array_to_isolator); 10 mm2 PE in the feeder conduit to TD-T1 and the existing earth rods",
+        "bonding": "pergola steel and every module frame bonded to the inverter earth bar (the 6 mm2 bonding wire in the PV DC conduit, cable_pv_dc_array_to_isolator); PE in the feeder conduit to TD-T1 and the existing earth rods",
         "backup_circuits": "30 mA RCDs on TD-T1 that still trip in backup mode (P3, P9 and P11 are drawn without an earth wire, so the RCD is their only shock protection); neutral-earth link in backup mode set up as the inverter manual says",
         "note": "for the licensed electrician to confirm"
       },
@@ -1655,7 +1897,7 @@
       "name": "cable_ac_TD_T1_to_inverter",
       "layer": "Cables",
       "carries": "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> bypass switch -> TD-T1 busbar) + PE + RS485 smart-meter link",
-      "spec": "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, 10 mm2 PE (it also earths the PV steel; same size as the house's main earth cable), shielded RS485 pair",
+      "spec": "as in SINPOWER's contract: CVV 4 x 10 mm2 (2 cores grid-in, 2 cores load-out; breakers of 40 A at most) and a CV 6 mm2 PE (10 mm2 recommended), plus a shielded RS485 pair, in one heavy-duty PVC conduit D40-50, UV-stable, painted to match (the contract has steel flexible conduit, which rusts near the sea)",
       "note": "surface-mounted retrofit route (house finished, visible conduit accepted): from the bottom of the IP65 breaker box (through the AC isolators), down the street side of the inverter, along the B wall face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white box's reinforced-concrete side wall and over its top (no coring), down the open void in the corner between the flat timber-clad window wall and the white box side, under the porch soffit to the front wall, one core through the pier above door D1, and down inside to TD-T1",
       "length_m": 17.0,
       "length_with_slack_m": 18.7,
@@ -1740,9 +1982,9 @@
     {
       "name": "cable_pv_dc_array_to_isolator",
       "layer": "Cables",
-      "carries": "PV string DC (+/-), 1 string of 8 modules, ~352 V / ~14 A working, open-circuit ~420 V (~430 V on a cool morning)",
-      "spec": "one UV-resistant conduit ~D25-32: 2 x 6 mm2 PV1-F (UV-rated) + the 1 x 6 mm2 Cu green/yellow bonding wire for the pergola steel and module frames (16 mm2 if a lightning rod system is ever fitted); sealed gland through the strip cover; DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
-      "note": "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, along the B wall above the polycarbonate roof to its street edge, around the edge with a drip loop (no hole in the roof sheet), back under the roof and down beside the inverter into the bottom of the IP65 breaker box; the bonding wire ends on the inverter's earth bar, and the 10 mm2 PE in the feeder conduit takes it on to TD-T1 and the existing yard earth rods",
+      "carries": "PV string DC (+/-), 1 string of 8 modules, ~330 V / ~16 A working, open-circuit ~399 V (~409 V on a cool morning)",
+      "spec": "one UV-resistant conduit ~D25-32: 2 x 4 mm2 solar cable (contract; ~1% drop) + the 1 x 6 mm2 Cu green/yellow bonding wire for the pergola steel and module frames (16 mm2 if a lightning rod system is ever fitted); DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
+      "note": "from the array-end isolator on the floor-3 back wall up through the open gap between the modules and the roof edge, past the overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), over the front parapet, along the B wall above the polycarbonate roof to its street edge, around the edge with a drip loop (no hole in the roof sheet), back under the roof and down beside the inverter into the bottom of the IP65 breaker box; the bonding wire ends on the inverter's earth bar, and the PE in the feeder conduit takes it on to TD-T1 and the existing yard earth rods",
       "length_m": 22.4,
       "length_with_slack_m": 24.7,
       "points": [
@@ -1832,7 +2074,7 @@
       "name": "cable_inverter_to_breaker_box",
       "layer": "Cables",
       "carries": "inverter tails to the breaker box: PV DC in, GRID in and LOAD/BACKUP out",
-      "spec": "PVC trunking or conduit from the inverter's bottom glands up the street side into the box's bottom glands; 2 x 6 mm2 PV1-F per string, 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out",
+      "spec": "PVC trunking or conduit from the inverter's bottom glands up the street side into the box's bottom glands; 2 x 4 mm2 solar cable per string, 2 x 10 mm2 Cu grid-in, 2 x 10 mm2 Cu load-out",
       "note": "short tails beside the inverter; nothing enters the box from the top",
       "length_m": 1.3,
       "length_with_slack_m": 1.4,
@@ -3531,16 +3773,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.286,
-          6.254
+          1.233,
+          6.247
         ],
         "y": [
-          1.044,
-          1.144
+          1.647,
+          1.747
         ],
         "z": [
-          9.716,
-          10.608
+          9.807,
+          10.609
         ]
       }
     },
@@ -3554,12 +3796,12 @@
           6.29
         ],
         "y": [
-          0.794,
-          1.394
+          1.547,
+          1.847
         ],
         "z": [
-          10.409,
-          10.609
+          10.51,
+          10.61
         ]
       }
     },
@@ -3569,16 +3811,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.286,
-          6.254
+          1.233,
+          6.247
         ],
         "y": [
-          3.856,
-          3.956
+          3.253,
+          3.353
         ],
         "z": [
-          9.716,
-          10.608
+          9.807,
+          10.609
         ]
       }
     },
@@ -3592,12 +3834,12 @@
           6.29
         ],
         "y": [
-          3.606,
-          4.206
+          3.153,
+          3.453
         ],
         "z": [
-          10.409,
-          10.609
+          10.51,
+          10.61
         ]
       }
     },
@@ -3607,16 +3849,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.25,
-          1.35
+          1.19,
+          1.29
         ],
         "y": [
           0.09,
           4.91
         ],
         "z": [
-          9.715,
-          9.915
+          9.807,
+          9.907
         ]
       }
     },
@@ -3626,16 +3868,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.4,
-          5.5
+          5.75,
+          5.85
         ],
         "y": [
           0.09,
           4.91
         ],
         "z": [
-          10.323,
-          10.473
+          10.448,
+          10.548
         ]
       }
     },
@@ -3645,16 +3887,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.293,
-          5.457
+          0.993,
+          5.807
         ],
         "y": [
           0.04,
           0.14
         ],
         "z": [
-          9.765,
-          10.448
+          9.774,
+          10.547
         ]
       }
     },
@@ -3664,16 +3906,35 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.293,
-          5.457
+          0.993,
+          5.807
         ],
         "y": [
           4.86,
           4.96
         ],
         "z": [
-          9.765,
-          10.448
+          9.774,
+          10.547
+        ]
+      }
+    },
+    {
+      "name": "pv_beam_gutter_bar",
+      "kind": "pv_structure",
+      "layer": "Solar",
+      "bbox": {
+        "x": [
+          0.98,
+          1.02
+        ],
+        "y": [
+          0.09,
+          4.91
+        ],
+        "z": [
+          9.874,
+          9.954
         ]
       }
     },
@@ -3683,16 +3944,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.516,
-          1.576
+          1.474,
+          1.514
         ],
         "y": [
           0.09,
           4.91
         ],
         "z": [
-          9.951,
-          10.071
+          9.943,
+          10.023
         ]
       }
     },
@@ -3702,16 +3963,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          2.829,
-          2.889
+          2.72,
+          2.76
         ],
         "y": [
           0.09,
           4.91
         ],
         "z": [
-          10.135,
-          10.255
+          10.119,
+          10.199
         ]
       }
     },
@@ -3721,16 +3982,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.881,
-          3.941
+          3.86,
+          3.9
         ],
         "y": [
           0.09,
           4.91
         ],
         "z": [
-          10.283,
-          10.403
+          10.279,
+          10.359
         ]
       }
     },
@@ -3740,16 +4001,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.195,
-          5.255
+          5.107,
+          5.147
         ],
         "y": [
           0.09,
           4.91
         ],
         "z": [
-          10.468,
-          10.588
+          10.454,
+          10.534
         ]
       }
     },
@@ -3759,16 +4020,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.24,
-          1.36
+          1.19,
+          1.29
         ],
         "y": [
-          0.03,
-          0.15
+          0.04,
+          0.14
         ],
         "z": [
           8.42,
-          9.815
+          9.857
         ]
       }
     },
@@ -3778,16 +4039,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.24,
-          1.36
+          1.19,
+          1.29
         ],
         "y": [
-          4.85,
-          4.97
+          4.86,
+          4.96
         ],
         "z": [
           8.42,
-          9.815
+          9.857
         ]
       }
     },
@@ -3797,16 +4058,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.39,
-          5.51
+          5.75,
+          5.85
         ],
         "y": [
-          0.03,
-          0.15
+          0.04,
+          0.14
         ],
         "z": [
           8.42,
-          10.398
+          10.498
         ]
       }
     },
@@ -3816,16 +4077,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.39,
-          5.51
+          5.75,
+          5.85
         ],
         "y": [
-          4.85,
-          4.97
+          4.86,
+          4.96
         ],
         "z": [
           8.42,
-          10.398
+          10.498
         ]
       }
     },
@@ -3835,8 +4096,8 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.16,
-          1.44
+          1.165,
+          1.315
         ],
         "y": [
           0.0,
@@ -3844,7 +4105,7 @@
         ],
         "z": [
           8.42,
-          8.432
+          8.428
         ]
       }
     },
@@ -3854,8 +4115,8 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.16,
-          1.44
+          1.165,
+          1.315
         ],
         "y": [
           4.85,
@@ -3863,7 +4124,7 @@
         ],
         "z": [
           8.42,
-          8.432
+          8.428
         ]
       }
     },
@@ -3873,8 +4134,8 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.31,
-          5.59
+          5.725,
+          5.875
         ],
         "y": [
           0.0,
@@ -3882,7 +4143,7 @@
         ],
         "z": [
           8.42,
-          8.432
+          8.428
         ]
       }
     },
@@ -3892,8 +4153,8 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.31,
-          5.59
+          5.725,
+          5.875
         ],
         "y": [
           4.85,
@@ -3901,7 +4162,7 @@
         ],
         "z": [
           8.42,
-          8.432
+          8.428
         ]
       }
     },
@@ -3931,11 +4192,11 @@
       "bbox": {
         "x": [
           1.126,
-          1.3
+          1.25
         ],
         "y": [
-          0.03,
-          0.038
+          0.04,
+          0.048
         ],
         "z": [
           8.44,
@@ -3950,11 +4211,11 @@
       "bbox": {
         "x": [
           1.126,
-          1.3
+          1.25
         ],
         "y": [
-          0.142,
-          0.15
+          0.132,
+          0.14
         ],
         "z": [
           8.44,
@@ -4064,11 +4325,11 @@
       "bbox": {
         "x": [
           1.126,
-          1.3
+          1.25
         ],
         "y": [
-          4.85,
-          4.858
+          4.86,
+          4.868
         ],
         "z": [
           8.44,
@@ -4083,11 +4344,11 @@
       "bbox": {
         "x": [
           1.126,
-          1.3
+          1.25
         ],
         "y": [
-          4.962,
-          4.97
+          4.952,
+          4.96
         ],
         "z": [
           8.44,
@@ -4181,11 +4442,11 @@
           6.29
         ],
         "y": [
-          0.794,
-          1.394
+          1.547,
+          1.847
         ],
         "z": [
-          10.609,
+          10.61,
           10.65
         ]
       }
@@ -4200,31 +4461,12 @@
           6.29
         ],
         "y": [
-          3.606,
-          4.206
+          3.153,
+          3.453
         ],
         "z": [
-          10.609,
+          10.61,
           10.65
-        ]
-      }
-    },
-    {
-      "name": "pv_edge_bar",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          5.79,
-          5.83
-        ],
-        "y": [
-          0.2,
-          4.8
-        ],
-        "z": [
-          10.55,
-          10.671
         ]
       }
     },
@@ -4234,16 +4476,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.045,
-          3.246
+          0.944,
+          3.248
         ],
         "y": [
           0.232,
           1.306
         ],
         "z": [
-          10.012,
-          10.352
+          9.957,
+          10.307
         ]
       }
     },
@@ -4253,16 +4495,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          3.276
+          0.914,
+          3.277
         ],
         "y": [
           0.202,
           0.232
         ],
         "z": [
-          10.008,
-          10.359
+          9.953,
+          10.314
         ]
       }
     },
@@ -4272,16 +4514,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          3.276
+          0.914,
+          3.277
         ],
         "y": [
           1.306,
           1.336
         ],
         "z": [
-          10.008,
-          10.359
+          9.953,
+          10.314
         ]
       }
     },
@@ -4291,16 +4533,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          1.05
+          0.914,
+          0.948
         ],
         "y": [
           0.202,
           1.336
         ],
         "z": [
-          10.008,
-          10.047
+          9.953,
+          9.987
         ]
       }
     },
@@ -4310,16 +4552,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.241,
-          3.276
+          3.243,
+          3.277
         ],
         "y": [
           0.202,
           1.336
         ],
         "z": [
-          10.321,
-          10.359
+          10.28,
+          10.314
         ]
       }
     },
@@ -4329,16 +4571,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.045,
-          3.246
+          0.944,
+          3.248
         ],
         "y": [
           1.386,
           2.46
         ],
         "z": [
-          10.012,
-          10.352
+          9.957,
+          10.307
         ]
       }
     },
@@ -4348,16 +4590,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          3.276
+          0.914,
+          3.277
         ],
         "y": [
           1.356,
           1.386
         ],
         "z": [
-          10.008,
-          10.359
+          9.953,
+          10.314
         ]
       }
     },
@@ -4367,16 +4609,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          3.276
+          0.914,
+          3.277
         ],
         "y": [
           2.46,
           2.49
         ],
         "z": [
-          10.008,
-          10.359
+          9.953,
+          10.314
         ]
       }
     },
@@ -4386,16 +4628,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          1.05
+          0.914,
+          0.948
         ],
         "y": [
           1.356,
           2.49
         ],
         "z": [
-          10.008,
-          10.047
+          9.953,
+          9.987
         ]
       }
     },
@@ -4405,16 +4647,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.241,
-          3.276
+          3.243,
+          3.277
         ],
         "y": [
           1.356,
           2.49
         ],
         "z": [
-          10.321,
-          10.359
+          10.28,
+          10.314
         ]
       }
     },
@@ -4424,16 +4666,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.045,
-          3.246
+          0.944,
+          3.248
         ],
         "y": [
           2.54,
           3.614
         ],
         "z": [
-          10.012,
-          10.352
+          9.957,
+          10.307
         ]
       }
     },
@@ -4443,16 +4685,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          3.276
+          0.914,
+          3.277
         ],
         "y": [
           2.51,
           2.54
         ],
         "z": [
-          10.008,
-          10.359
+          9.953,
+          10.314
         ]
       }
     },
@@ -4462,16 +4704,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          3.276
+          0.914,
+          3.277
         ],
         "y": [
           3.614,
           3.644
         ],
         "z": [
-          10.008,
-          10.359
+          9.953,
+          10.314
         ]
       }
     },
@@ -4481,16 +4723,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          1.05
+          0.914,
+          0.948
         ],
         "y": [
           2.51,
           3.644
         ],
         "z": [
-          10.008,
-          10.047
+          9.953,
+          9.987
         ]
       }
     },
@@ -4500,16 +4742,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.241,
-          3.276
+          3.243,
+          3.277
         ],
         "y": [
           2.51,
           3.644
         ],
         "z": [
-          10.321,
-          10.359
+          10.28,
+          10.314
         ]
       }
     },
@@ -4519,16 +4761,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.045,
-          3.246
+          0.944,
+          3.248
         ],
         "y": [
           3.694,
           4.768
         ],
         "z": [
-          10.012,
-          10.352
+          9.957,
+          10.307
         ]
       }
     },
@@ -4538,16 +4780,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          3.276
+          0.914,
+          3.277
         ],
         "y": [
           3.664,
           3.694
         ],
         "z": [
-          10.008,
-          10.359
+          9.953,
+          10.314
         ]
       }
     },
@@ -4557,16 +4799,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          3.276
+          0.914,
+          3.277
         ],
         "y": [
           4.768,
           4.798
         ],
         "z": [
-          10.008,
-          10.359
+          9.953,
+          10.314
         ]
       }
     },
@@ -4576,16 +4818,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.015,
-          1.05
+          0.914,
+          0.948
         ],
         "y": [
           3.664,
           4.798
         ],
         "z": [
-          10.008,
-          10.047
+          9.953,
+          9.987
         ]
       }
     },
@@ -4595,16 +4837,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.241,
-          3.276
+          3.243,
+          3.277
         ],
         "y": [
           3.664,
           4.798
         ],
         "z": [
-          10.321,
-          10.359
+          10.28,
+          10.314
         ]
       }
     },
@@ -4614,16 +4856,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.321,
-          5.522
+          3.323,
+          5.626
         ],
         "y": [
           0.232,
           1.306
         ],
         "z": [
-          10.332,
-          10.672
+          10.292,
+          10.641
         ]
       }
     },
@@ -4633,16 +4875,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          5.551
+          3.293,
+          5.656
         ],
         "y": [
           0.202,
           0.232
         ],
         "z": [
-          10.328,
-          10.679
+          10.287,
+          10.649
         ]
       }
     },
@@ -4652,16 +4894,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          5.551
+          3.293,
+          5.656
         ],
         "y": [
           1.306,
           1.336
         ],
         "z": [
-          10.328,
-          10.679
+          10.287,
+          10.649
         ]
       }
     },
@@ -4671,16 +4913,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          3.325
+          3.293,
+          3.327
         ],
         "y": [
           0.202,
           1.336
         ],
         "z": [
-          10.328,
-          10.366
+          10.287,
+          10.321
         ]
       }
     },
@@ -4690,16 +4932,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.517,
-          5.551
+          5.622,
+          5.656
         ],
         "y": [
           0.202,
           1.336
         ],
         "z": [
-          10.64,
-          10.679
+          10.615,
+          10.649
         ]
       }
     },
@@ -4709,16 +4951,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.321,
-          5.522
+          3.323,
+          5.626
         ],
         "y": [
           1.386,
           2.46
         ],
         "z": [
-          10.332,
-          10.672
+          10.292,
+          10.641
         ]
       }
     },
@@ -4728,16 +4970,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          5.551
+          3.293,
+          5.656
         ],
         "y": [
           1.356,
           1.386
         ],
         "z": [
-          10.328,
-          10.679
+          10.287,
+          10.649
         ]
       }
     },
@@ -4747,16 +4989,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          5.551
+          3.293,
+          5.656
         ],
         "y": [
           2.46,
           2.49
         ],
         "z": [
-          10.328,
-          10.679
+          10.287,
+          10.649
         ]
       }
     },
@@ -4766,16 +5008,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          3.325
+          3.293,
+          3.327
         ],
         "y": [
           1.356,
           2.49
         ],
         "z": [
-          10.328,
-          10.366
+          10.287,
+          10.321
         ]
       }
     },
@@ -4785,16 +5027,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.517,
-          5.551
+          5.622,
+          5.656
         ],
         "y": [
           1.356,
           2.49
         ],
         "z": [
-          10.64,
-          10.679
+          10.615,
+          10.649
         ]
       }
     },
@@ -4804,16 +5046,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.321,
-          5.522
+          3.323,
+          5.626
         ],
         "y": [
           2.54,
           3.614
         ],
         "z": [
-          10.332,
-          10.672
+          10.292,
+          10.641
         ]
       }
     },
@@ -4823,16 +5065,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          5.551
+          3.293,
+          5.656
         ],
         "y": [
           2.51,
           2.54
         ],
         "z": [
-          10.328,
-          10.679
+          10.287,
+          10.649
         ]
       }
     },
@@ -4842,16 +5084,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          5.551
+          3.293,
+          5.656
         ],
         "y": [
           3.614,
           3.644
         ],
         "z": [
-          10.328,
-          10.679
+          10.287,
+          10.649
         ]
       }
     },
@@ -4861,16 +5103,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          3.325
+          3.293,
+          3.327
         ],
         "y": [
           2.51,
           3.644
         ],
         "z": [
-          10.328,
-          10.366
+          10.287,
+          10.321
         ]
       }
     },
@@ -4880,16 +5122,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.517,
-          5.551
+          5.622,
+          5.656
         ],
         "y": [
           2.51,
           3.644
         ],
         "z": [
-          10.64,
-          10.679
+          10.615,
+          10.649
         ]
       }
     },
@@ -4899,16 +5141,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.321,
-          5.522
+          3.323,
+          5.626
         ],
         "y": [
           3.694,
           4.768
         ],
         "z": [
-          10.332,
-          10.672
+          10.292,
+          10.641
         ]
       }
     },
@@ -4918,16 +5160,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          5.551
+          3.293,
+          5.656
         ],
         "y": [
           3.664,
           3.694
         ],
         "z": [
-          10.328,
-          10.679
+          10.287,
+          10.649
         ]
       }
     },
@@ -4937,16 +5179,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          5.551
+          3.293,
+          5.656
         ],
         "y": [
           4.768,
           4.798
         ],
         "z": [
-          10.328,
-          10.679
+          10.287,
+          10.649
         ]
       }
     },
@@ -4956,16 +5198,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          3.291,
-          3.325
+          3.293,
+          3.327
         ],
         "y": [
           3.664,
           4.798
         ],
         "z": [
-          10.328,
-          10.366
+          10.287,
+          10.321
         ]
       }
     },
@@ -4975,149 +5217,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          5.517,
-          5.551
+          5.622,
+          5.656
         ],
         "y": [
           3.664,
           4.798
         ],
         "z": [
-          10.64,
-          10.679
-        ]
-      }
-    },
-    {
-      "name": "pv_strip_cover",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          5.559,
-          5.842
-        ],
-        "y": [
-          0.202,
-          4.798
-        ],
-        "z": [
-          10.636,
-          10.705
-        ]
-      }
-    },
-    {
-      "name": "pv_gap_seal_1",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          1.015,
-          5.547
-        ],
-        "y": [
-          1.326,
-          1.366
-        ],
-        "z": [
-          10.04,
-          10.683
-        ]
-      }
-    },
-    {
-      "name": "pv_gap_seal_2",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          1.015,
-          5.547
-        ],
-        "y": [
-          2.48,
-          2.52
-        ],
-        "z": [
-          10.04,
-          10.683
-        ]
-      }
-    },
-    {
-      "name": "pv_gap_seal_3",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          1.015,
-          5.547
-        ],
-        "y": [
-          3.634,
-          3.674
-        ],
-        "z": [
-          10.04,
-          10.683
-        ]
-      }
-    },
-    {
-      "name": "pv_gap_seal_row_1",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          3.26,
-          3.301
-        ],
-        "y": [
-          0.202,
-          4.798
-        ],
-        "z": [
-          10.356,
-          10.368
-        ]
-      }
-    },
-    {
-      "name": "pv_flashing_cover_to_modules",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          5.521,
-          5.606
-        ],
-        "y": [
-          0.202,
-          4.798
-        ],
-        "z": [
-          10.676,
-          10.692
-        ]
-      }
-    },
-    {
-      "name": "pv_flashing_roof_edge",
-      "kind": "pv_structure",
-      "layer": "Solar",
-      "bbox": {
-        "x": [
-          5.79,
-          5.9
-        ],
-        "y": [
-          0.202,
-          4.798
-        ],
-        "z": [
-          10.707,
-          10.711
+          10.615,
+          10.649
         ]
       }
     },
@@ -5127,16 +5236,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          0.87,
-          0.89
+          0.763,
+          0.783
         ],
         "y": [
           0.06,
           4.94
         ],
         "z": [
-          9.854,
-          9.964
+          9.799,
+          9.909
         ]
       }
     },
@@ -5146,16 +5255,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          0.87,
-          1.04
+          0.763,
+          0.933
         ],
         "y": [
           0.06,
           4.94
         ],
         "z": [
-          9.854,
-          9.874
+          9.799,
+          9.819
         ]
       }
     },
@@ -5165,16 +5274,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          1.02,
-          1.04
+          0.913,
+          0.933
         ],
         "y": [
           0.06,
           4.94
         ],
         "z": [
-          9.854,
-          9.964
+          9.799,
+          9.909
         ]
       }
     },
@@ -5184,16 +5293,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          0.87,
-          1.04
+          0.763,
+          0.933
         ],
         "y": [
           0.06,
           0.062
         ],
         "z": [
-          9.854,
-          9.964
+          9.799,
+          9.909
         ]
       }
     },
@@ -5203,16 +5312,16 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          0.87,
-          1.04
+          0.763,
+          0.933
         ],
         "y": [
           4.938,
           4.94
         ],
         "z": [
-          9.854,
-          9.964
+          9.799,
+          9.909
         ]
       }
     },
@@ -5222,7 +5331,7 @@
       "layer": "Solar",
       "bbox": {
         "x": [
-          0.91,
+          0.803,
           1.4
         ],
         "y": [
@@ -5231,7 +5340,7 @@
         ],
         "z": [
           7.58,
-          9.854
+          9.799
         ]
       }
     },

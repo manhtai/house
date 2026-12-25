@@ -597,24 +597,23 @@ tube("rain_drain_TNM90_to_street", [(*B2, -0.6), (15.19, 4.21, -0.6), (21.8, 4.2
 # ================================================================= SAMPLE PV PERGOLA + BATTERY (from ../rooftop v3)
 # Ported from rooftop/scripts/build_pergola.py (Option D). That project works in mm with its
 # origin at grid 5 / grid A and Z = 0 on the terrace slab (+7.48), so x = 1.15 + X, z = 7.48 + Z.
-PV = dict(pitch=8.0, rear_x=-150, ref_x=5050, ref_z=3185,
-          pv_long=2278, pv_short=1134, pv_t=35, pv_wp=600, rows=2, cols=4, gap=20, margin=30,
-          rail_top=60,
-          # typical for a 600 Wp module of this size (144 half cells); replace with the datasheet values
-          voc=52.5, vmp=44.0, isc=14.5, imp=13.7, voc_cold_factor=1.025)
+PV = dict(pitch=8.0, rear_x=-257, ref_x=5050, ref_z=3185,
+          pv_long=2382, pv_short=1134, pv_t=30, pv_wp=640, rows=2, cols=4, gap=20, margin=30,
+          rail_top=20,
+          # Jinko JKM640N-66HL4M-BDV, from SINPOWER's quote
+          voc=49.88, vmp=41.30, isc=16.26, imp=15.50, voc_cold_factor=1.025)
 
-# Beam frame on four posts (house metres); sized by check_pergola_frame.py, which reads the member list from
-# house_data.json. The front posts only rest on the parapet cap (owner: no breaking out there), so in uplift the two
-# main beams, which run straight on under the roof overhang, press their bearing pads up against its soffit, close to
-# the roof beam. The mains sit about 1 m inside the sides, clear of the service shaft, so the purlins balance over
-# them and the push lands near the ends of the roof beam. purlin_x sits at 22 / 78 % of the quoted 2382 mm modules.
-PVF = dict(post_x=(1.30, 5.45), side_y=(0.09, 4.91), purlin_n=24, main_k=(5, 19), rear_x=1.06, front_x=5.85,
-           base_z=(8.42, 8.42), purlin_x=(1.546, 2.859, 3.911, 5.225), w_beam_top=-0.060, w_purlin=0.0,
-           bear_x=6.24, pad_half=0.30, strap_x=1.126, strap_z=(6.63, 8.68))
+# SINPOWER's frame as they sized it (owner, 25 Dec 2026), plus the rear wall straps; layout scaled from the
+# contract's top view (25 Dec 2026), using the 2382 x 1134 modules drawn on it; it carries no dimensions. The front posts only rest on the parapet cap, so in uplift the two middle beams run
+# on under the roof overhang and press their pads up against its soffit. The purlins lie on the middle and side beams.
+# The side beams run on past the rear posts to carry a light bar for the gutter.
+PVF = dict(post_x=(1.24, 5.80), side_y=(0.09, 4.91), purlin_n=24, main_k=(8, 16), rear_x=1.06, front_x=5.66,
+           base_z=(8.42, 8.42), purlin_x=(1.494, 2.740, 3.880, 5.127), w_beam_top=-0.060, w_purlin=-0.020,
+           bear_x=6.24, pad_half=0.15, strap_x=1.126, strap_z=(6.63, 8.68), gutter_x=1.00)
 # h, b, t of each member group
-PVS = dict(post=(0.12, 0.12, 0.004), rear_post=(0.12, 0.12, 0.004), main=(0.20, 0.10, 0.004),
-           rear_cross=(0.20, 0.10, 0.004), front_cross=(0.15, 0.10, 0.004), side=(0.10, 0.10, 0.003),
-           purlin=(0.12, 0.06, 0.003), bearing=(0.20, 0.10, 0.004))
+PVS = dict(post=(0.10, 0.10, 0.0018), rear_post=(0.10, 0.10, 0.0018), main=(0.10, 0.10, 0.0018),
+           rear_cross=(0.10, 0.10, 0.0018), front_cross=(0.10, 0.10, 0.0018), side=(0.10, 0.10, 0.0018),
+           purlin=(0.08, 0.04, 0.0018), gutter_bar=(0.08, 0.04, 0.0018), bearing=(0.10, 0.10, 0.0018))
 
 # GoodWe GW16.1-BAT-LV-G10 (470 x 245 x 895 mm, 122 kg) + GW6000-ES-C10 (560 x 204 x 415 mm) on the front terrace, flat
 # against wall B and as far from the open street side as the altar-room door allows, to keep driven rain off them.
@@ -681,12 +680,12 @@ BAT_SHORTLIST = [
 # Installer quotes received; the full review of each is in docs/quotes/.
 QUOTES = [
     dict(date="2026-12-21", installer="SINPOWER (Cam Le, Da Nang)", doc="docs/quotes/2026-12-21-sinpower-goodwe-6kw.md",
-         total_m_vnd_incl_vat=126.37, status="under review",
+         total_m_vnd_incl_vat=126.46, status="final contract received 25 Dec 2026, not signed yet",
          equipment="8 x Jinko Tiger Neo 640 W (5.12 kWp, 2382 x 1134 mm, 32.4 kg), GoodWe GW6000-ES-C10, "
                    "GoodWe GW16.1-BAT-LV-G10",
-         gaps="14.4 M 'flat-roof frame' is not the rear-terrace pergola and has no wind design; ATS 100 A in place of "
-              "the manual bypass, no grid-only box or CT; CVV 4 x 10 mm2 feeder with a 6 mm2 earth; 3 new earth rods "
-              "instead of measuring the existing ring; steel flexible conduit; no array-end DC isolator / SPD"),
+         gaps="the rear straps, anchors, pads and gutter are drawn but not itemised; storm warranty tied to the forecast; ATS 100 A "
+              "in place of the manual bypass, no grid-only box or CT; 6 mm2 earth, and no connection to the existing rods "
+              "stated; steel flexible conduit; no array-end DC isolator / SPD"),
 ]
 
 
@@ -748,7 +747,10 @@ def pv_frame_members():
     for end, g, x in (("rear", "rear_cross", xr), ("front", "front_cross", xf)):
         out.append((f"pv_beam_{end}", g, [(x, y, axis(x, "main")) for y in (y0, *ym, y1)]))
     for side, y in zip("AB", (y0, y1)):
-        out.append((f"pv_beam_side_{side}", "side", [(x, y, axis(x, "main")) for x in (xr, xf)]))
+        out.append((f"pv_beam_side_{side}", "side", [(x, y, axis(x, "main")) for x in (P["gutter_x"], xr, *px, xf)]))
+        out += [("cleat", "cleat", [(x, y, axis(x, "main")), (x, y, purlin(x))]) for x in (P["gutter_x"], *px)]
+    xg = P["gutter_x"]
+    out.append(("pv_beam_gutter_bar", "gutter_bar", [(xg, y, purlin(xg)) for y in (y0, y1)]))
     for i, x in enumerate(px):
         out.append((f"pv_purlin_{i + 1}", "purlin", [(x, y, purlin(x)) for y in ys]))
     for end, x, zb in (("rear", xr, P["base_z"][0]), ("front", xf, P["base_z"][1])):
@@ -797,7 +799,6 @@ def build_sample_pv():
     p = math.radians(D["pitch"])
     S = "pv_structure"
     top = D["rail_top"]
-    u_end = ((P["front_x"] - X5) * 1000 - D["rear_x"]) / math.cos(p)
     parts = {}
     for name, g, pts in PV_MEMBERS:
         if g in PVS:
@@ -806,13 +807,13 @@ def build_sample_pv():
         bars(name, items, "steel", C, S)
     for end, x, zb in zip(("rear", "front"), P["post_x"], P["base_z"]):
         for side, y in (("A", 0.075), ("B", 4.925)):
-            box(f"pv_base_plate_{end}_{side}", x - 0.14, x + 0.14, y - 0.075, y + 0.075, zb, zb + 0.012, "steel", C, kind=S)
+            box(f"pv_base_plate_{end}_{side}", x - 0.075, x + 0.075, y - 0.075, y + 0.075, zb, zb + 0.008, "steel", C, kind=S)
     # the rear uplift goes down a flat strap on the rear wall face into the grid-5 columns (owner: no deep drilling)
-    sx, (sz0, sz1), xp = P["strap_x"], P["strap_z"], P["post_x"][0] - 0.06
+    sx, (sz0, sz1), xp = P["strap_x"], P["strap_z"], P["post_x"][0] - 0.05
     for side, y in (("A", 0.09), ("B", 4.91)):
         box(f"pv_base_plate_strap_{side}", sx - 0.004, sx + 0.004, y - 0.06, y + 0.06, sz0, sz1, "steel", C, kind=S)["note"] = (
             "120 x 8 strap, 4 anchors M12 x ~110 mm drilled horizontally into the column below the slab.")
-        for k, yg in enumerate((y - 0.056, y + 0.056)):
+        for k, yg in enumerate((y - 0.046, y + 0.046)):
             box(f"pv_base_plate_strap_{side}_gusset_{k + 1}", sx, xp + 0.06, yg - 0.004, yg + 0.004, sz1 - 0.24, sz1, "steel", C, kind=S)
         for k in range(4):
             z = sz0 + 0.07 + 0.15 * k
@@ -821,11 +822,6 @@ def build_sample_pv():
         if name.startswith("pv_bearing_pad"):
             box(name.replace("pad", "grout"), P["bear_x"] - 0.05, P["bear_x"] + 0.05, pts[0][1], pts[-1][1], pts[0][2] + PVS["bearing"][0] / 2, 10.65,
                 "concrete", C, kind=S)["note"] = "Non-shrink grout between the bearing pad and the soffit: the frame pushes up on it and never hangs from it."
-    # light bar on packers over the main beams, only to hold the strip cover
-    xe = P["front_x"] - 0.04
-    bars("pv_edge_bar", [((xe, 0.2, pv_z(xe, 0.04)), (xe, 4.8, pv_z(xe, 0.04)), 0.04, 0.04)]
-         + [((xe, pts[0][1], pv_z(xe, P["w_beam_top"])), (xe, pts[0][1], pv_z(xe, 0.02)), 0.04, 0.04)
-            for n, _, pts in PV_MEMBERS if n.startswith("pv_beam_main")], "steel", C, S)
     arr_u = D["rows"] * D["pv_long"] + (D["rows"] - 1) * D["gap"]
     arr_y = D["cols"] * D["pv_short"] + (D["cols"] - 1) * D["gap"]
     y_pv0 = (5000 - arr_y) / 2
@@ -842,18 +838,9 @@ def build_sample_pv():
             for side, (a0, a1, b0, b1) in enumerate(((u0, u1, y0, y0 + 30), (u0, u1, y1 - 30, y1),
                                                      (u0, u0 + 30, y0, y1), (u1 - 30, u1, y0, y1))):
                 sloped_box(f"pv_module_{n:02d}_frame{side}", a0, a1, b0, b1, w0, w1, "aluminium", C, "pv_frame")
-    sloped_box("pv_strip_cover", u_pv1 + 10, u_end, y_pv0, y_pv0 + arr_y, top, top + 30, "sheet", C, S)
 
-    # rain: capped module gaps, flashings at the high edge, a rear gutter with one downpipe to the terrace floor
-    for c in range(1, D["cols"]):
-        y = y_pv0 + c * (D["pv_short"] + D["gap"]) - D["gap"] / 2
-        sloped_box(f"pv_gap_seal_{c}", D["margin"], u_pv1, y - 20, y + 20, w1 - 2, w1 + 4, "aluminium", C, "pv_structure")
-    for r in range(1, D["rows"]):
-        u = D["margin"] + r * (D["pv_long"] + D["gap"]) - D["gap"] / 2
-        sloped_box(f"pv_gap_seal_row_{r}", u - 20, u + 20, y_pv0, y_pv0 + arr_y, w1 - 2, w1 + 4, "aluminium", C, "pv_structure")
-    sloped_box("pv_flashing_cover_to_modules", u_pv1 - 25, u_pv1 + 60, y_pv0, y_pv0 + arr_y, w1, w1 + 4, "aluminium", C, "pv_structure")
-    z_fl = 7.48 + (pv_zr((P["front_x"] - X5) * 1000) + (top + 30) / math.cos(p)) / 1000
-    box("pv_flashing_roof_edge", P["front_x"] - 0.06, 5.90, y_pv0 / 1000, (y_pv0 + arr_y) / 1000, z_fl, z_fl + 0.004, "aluminium", C, kind=S)
+    # rain: the module gaps and the gap at the house stay open, as in the contract's drawing; a rear gutter with one
+    # downpipe to the terrace floor takes what runs down the modules
     R = D["rear_x"]
     gz = pv_zr(R) + w0 - 40
     for k, (X0, X1, Z0, Z1) in enumerate(((R - 130, R - 110, gz - 110, gz), (R - 130, R + 40, gz - 110, gz - 90),
@@ -1051,8 +1038,9 @@ cable("cable_ac_TD_T1_to_inverter",
        (13.75, 0.48, 3.45), (13.75, 0.30, 3.45), (13.75, 0.30, 1.85)],
       0.025, "cable_ac",
       "GRID in (TD-T1 -> inverter) + LOAD/BACKUP out (inverter -> bypass switch -> TD-T1 busbar) + PE + RS485 smart-meter link",
-      "one heavy-duty PVC conduit D40-50, UV-stable, painted to match: 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out, "
-      "10 mm2 PE (it also earths the PV steel; same size as the house's main earth cable), shielded RS485 pair",
+      "as in SINPOWER's contract: CVV 4 x 10 mm2 (2 cores grid-in, 2 cores load-out; breakers of 40 A at most) and a CV 6 mm2 PE "
+      "(10 mm2 recommended), plus a shielded RS485 pair, in one heavy-duty PVC conduit D40-50, UV-stable, painted to match "
+      "(the contract has steel flexible conduit, which rusts near the sea)",
       "surface-mounted retrofit route (house finished, visible conduit accepted): from the bottom of the IP65 breaker "
       "box (through the AC isolators), down the street side of the inverter, along the B wall "
       "face and the planter-top / front-parapet corner (hidden by the plants), up the terrace face of the white "
@@ -1063,21 +1051,20 @@ cable("cable_pv_dc_array_to_isolator",
       PV_DC_PTS, 0.018, "cable_dc",
       f"PV string DC (+/-), 1 string of {N_PV_MODULES} modules, ~{STRING_VMP:.0f} V / ~{PV['imp']:.0f} A working, "
       f"open-circuit ~{STRING_VOC:.0f} V (~{STRING_VOC_COLD:.0f} V on a cool morning)",
-      "one UV-resistant conduit ~D25-32: 2 x 6 mm2 PV1-F (UV-rated) + the 1 x 6 mm2 Cu green/yellow bonding wire "
-      "for the pergola steel and module frames (16 mm2 if a lightning rod system is ever fitted); sealed gland "
-      "through the strip cover; DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
-      "from the array-end isolator on the floor-3 back wall up under the strip cover, out past the roof "
+      "one UV-resistant conduit ~D25-32: 2 x 4 mm2 solar cable (contract; ~1% drop) + the 1 x 6 mm2 Cu green/yellow bonding wire "
+      "for the pergola steel and module frames (16 mm2 if a lightning rod system is ever fitted); DC surge arresters (type 2) at both ends, because the run is longer than 10 m",
+      "from the array-end isolator on the floor-3 back wall up through the open gap between the modules and the roof edge, past the "
       "overhang, over the rear parapet, along the roof inside the B parapet (clear of the water-tank stand), "
       "over the front parapet, along the B wall above the polycarbonate roof to its street edge, around the "
       "edge with a drip loop (no hole in the roof sheet), back under the roof and down beside the inverter into the bottom of the IP65 breaker box; the "
-      "bonding wire ends on the inverter's earth bar, and the 10 mm2 PE in the feeder conduit takes it on to "
+      "bonding wire ends on the inverter's earth bar, and the PE in the feeder conduit takes it on to "
       "TD-T1 and the existing yard earth rods")
 cable("cable_inverter_to_breaker_box",
       [(inv_x1 - 0.08, 4.68, inv_zb), (inv_x1 - 0.08, 4.68, inv_zb - 0.08), (inv_x1 + 0.07, 4.68, inv_zb - 0.08),
        (inv_x1 + 0.07, 4.68, BOX_Z0 - 0.06), (inv_x1 - 0.08, 4.68, BOX_Z0 - 0.06), (inv_x1 - 0.08, 4.68, BOX_Z0)],
       0.02, "cable_ac", "inverter tails to the breaker box: PV DC in, GRID in and LOAD/BACKUP out",
       "PVC trunking or conduit from the inverter's bottom glands up the street side into the box's bottom glands; "
-      "2 x 6 mm2 PV1-F per string, 2 x 16 mm2 Cu grid-in, 2 x 16 mm2 Cu load-out",
+      "2 x 4 mm2 solar cable per string, 2 x 10 mm2 Cu grid-in, 2 x 10 mm2 Cu load-out",
       "short tails beside the inverter; nothing enters the box from the top")
 cable("cable_battery_to_inverter",
       [(BAT["x"][1], 4.64, 8.40), (BAT["x"][1] + 0.14, 4.64, 8.40), (BAT["x"][1] + 0.14, 4.64, inv_zb - 0.12),
@@ -1352,8 +1339,8 @@ def write_house_data():
                          "KT-41 polycarbonate pergola below. Trial sizes only; wall-top fixing and typhoon uplift "
                          "need an engineer",
             "why_raised": f"above the side walls (z {FT_TOP}) and the main-roof parapet (z {TOP}), so they no longer shade it",
-            "yield_estimate": "~9-9.5 kWh/day average, ~3,300-3,500 kWh/yr; with the rear array (7.2 kWp total) "
-                              "~29-33 kWh/day in the sunny months and ~17-21 in the rainy season",
+            "yield_estimate": "~9-9.5 kWh/day average, ~3,300-3,500 kWh/yr; with the rear array (7.5 kWp total) "
+                              "~30-35 kWh/day in the sunny months and ~18-22 in the rainy season",
             "electrical": "own string into the inverter's 2nd MPPT; DC run ~3 m down the B wall "
                           "(cable_pv_dc_front_array_to_isolator)",
             "load": "~160 kg modules + frame, ~12 kg/m2 over the terrace",
@@ -1361,15 +1348,15 @@ def write_house_data():
         "sample_pv_layout": {
             "source": "../rooftop v3 (Option D), scripts/build_pergola.py",
             "modules": N_PV_MODULES, "module_wp": PV["pv_wp"], "kwp": N_PV_MODULES * PV["pv_wp"] / 1000,
-            "module_size_mm": f"{PV['pv_long']} x {PV['pv_short']} x {PV['pv_t']} (type TBC)",
+            "module_size_mm": f"{PV['pv_long']} x {PV['pv_short']} x {PV['pv_t']} (Jinko JKM640N-66HL4M-BDV)",
             "arrangement": "2 rows x 4, portrait, on a steel pergola over the rear terrace",
             "pitch_deg": PV["pitch"], "faces_bearing_deg": (NORTH_BEARING_X + 180) % 360,
-            "high_edge": f"the strip cover stops at x {PVF['front_x']}, short of the roof edge; above it only a flashing touches the "
-                         "house. Below it, the two main beams run on under the overhang and press their bearing pads up against its soffit",
+            "high_edge": f"the modules stop at x {PVF['front_x']}, leaving an open gap of ~0.24 m to the roof edge (x 5.9), as in the "
+                         "contract's drawing. Below it, the two middle beams run on under the overhang and press their pads up against its soffit",
             "frame": {
-                "type": "solid box-section beams, 16 members: two main beams along the slope, about 1 m inside each side, between a "
-                        "rear and a front cross beam on four posts, with a side tie between the posts on each side; four purlins on "
-                        "top. The main beams run on under the roof overhang, each with a bearing pad under the soffit",
+                "type": "SINPOWER's frame as they sized it (owner, 25 Dec 2026) plus the 1.8 m rear straps: 100 x 100 x 1.8 posts and "
+                        "beams, 40 x 80 x 1.8 purlins. Four posts, rear and front cross beams, a side beam on each side, two middle "
+                        "beams running on to bearing pads under the roof overhang, four purlins, a light bar for the gutter. Layout scaled from the contract's top view, which carries no dimensions",
                 **{k: list(v) if isinstance(v, tuple) else v for k, v in PVF.items()},
                 "sections_h_b_t": {k: list(v) for k, v in PVS.items()},
                 "quantities": pv_frame_quantities(),
@@ -1377,9 +1364,9 @@ def write_house_data():
                 "rear_posts": "stand on the parapet corner posts (top +8.42), over the grid-5 columns",
                 "front_posts": "stand on the parapet cap (+8.42) with locating bolts only: no concrete or parapet is broken out (owner, "
                                "Dec 2026). The cap carries weight, not uplift",
-                "roof_contact": "in uplift the two bearing pads (x 6.24, y 0.79-1.39 and 3.61-4.21) push up on the soffit (+10.65) "
-                                "through non-shrink grout, within ~0.1 m of the roof beam; they never hang from it. Factored push ~41 kN "
-                                "in total, ~22 kN at one point. Hand check: check_roof_beam.py (as-drawn bars, not an engineer's design)",
+                "roof_contact": "in uplift the two bearing pads (x 6.24, y 1.55-1.85 and 3.15-3.45) push up on the soffit (+10.65) "
+                                "through non-shrink grout, within ~0.1 m of the roof beam; they never hang from it. Factored push ~42 kN "
+                                "in total, ~25 kN at one pad. Hand check: check_roof_beam.py (as-drawn bars, not an engineer's design)",
                 "check": "check_pergola_frame.py (screening only, assumed wind coefficients)",
             },
             "battery": (f"{BAT['kwh']} kWh LFP floor-standing pack (GoodWe GW16.1-BAT-LV-G10, 470 x 245 x 895 mm, 122 kg) on a skid "
@@ -1440,15 +1427,15 @@ def write_house_data():
                               "engineer to confirm; keep the 0.1 m skid so terrace water never reaches it"),
             "dc_route": "the PV string runs ~23 m from the rear-terrace pergola over the roof to the front terrace",
             "string_electrical": (
-                f"typical values for a {PV['pv_wp']} Wp module of this size (replace with the datasheet): Voc ~{PV['voc']} V, "
+                f"Jinko {PV['pv_wp']} Wp module, values from the quote: Voc ~{PV['voc']} V, "
                 f"Vmp ~{PV['vmp']:.0f} V, Isc ~{PV['isc']} A, Imp ~{PV['imp']} A. String of {N_PV_MODULES}: Vmp ~{STRING_VMP:.0f} V, "
                 f"Voc ~{STRING_VOC:.0f} V, ~{STRING_VOC_COLD:.0f} V at 15 C. The inverter needs a PV input limit of at least "
                 "500 V (550-600 V gives margin) and at least 16 A per MPPT"),
-            "rain": ("capped gaps between the modules (pv_gap_seal_*), flashings from the strip cover to the modules and "
-                     "to the wall, a rear gutter under the low edge (x 0.87-1.04) falling to side A, and "
+            "rain": ("open 20 mm gaps between the modules and an open gap at the roof edge, as in the contract's drawing, so rain comes "
+                     "through onto the terrace; a rear gutter under the low edge (x 0.76-0.93) falling to side A, and "
                      "one D90 downpipe (pv_downpipe) tight in the A corner inside the parapets (x 1.355, y 0.205). It ends open above the "
                      "terrace floor right behind the A-corner floor drain (floor_drain_rear_terrace_A; owner, Dec 2026). The owner first replaces the indoor-type drain covers, which can't keep up, with outdoor "
-                     "dome grates. It sheds rain; the sides are open, so wind-driven rain still reaches the terrace. "
+                     "dome grates. It is no rain roof. "
                      "Gutter size and drain capacity to be checked"),
             "maintenance_access": (
                 "no walkway: the array runs wall to wall and nobody may step on the modules. Wash it from the main "
@@ -1458,11 +1445,11 @@ def write_house_data():
                 "the gutter is cleared from the terrace side"),
             "wind_uplift_screening": (
                 "order of magnitude only, not a design: ~24 m2 open mono-pitch canopy at 10 m in the Da Nang typhoon "
-                "zone -> net uplift roughly 40-80 kN (4-8 t) against ~9.5 kN of steel and modules. The two rear post "
+                "zone -> net uplift roughly 40-80 kN (4-8 t) against ~5.5 kN of steel and modules. The two rear post "
                 "bases must be tied down to the columns below by the wall straps (never only the parapet posts, brick or cap); at the front the "
                 "bearing beam pushes up on the roof overhang, which the engineer must check, with the terrace waterproofing made good; module clamps and rails to the "
                 "maker's typhoon-zone spacing. Engineer's calculation and anchor pull-out tests before ordering steel"),
-            "status": "concept only; steel sizes pass a screening check, not an engineer's design",
+            "status": "concept only. The chosen frame does not pass the screening check: the owner accepts that risk (docs/quotes, 25 Dec 2026)",
         },
         "shc_working_room": {
             "status": "owner's choice, Dec 2026 (concept; not on the KT/ME drawings)",
@@ -1508,8 +1495,8 @@ def write_house_data():
                 "electrode": "ring of 4 copper-plated rods D16 x 2.4 m in the front yard, target R <= 4 ohm, joined to "
                              "TD-T1's earth bar by a 10 mm2 earth cable (15 m in the quantities)",
                 "reuse_for_solar": "yes: the solar system uses this electrode and TD-T1's earth bar; no new rods. The "
-                                   "inverter, battery, PV frames and pergola steel reach it through a new 10 mm2 PE in "
-                                   "the feeder conduit",
+                                   "inverter, battery, PV frames and pergola steel reach it through a new PE in the "
+                                   "feeder conduit (6 mm2 in the contract, 10 mm2 recommended)",
                 "not_reusable": "the floor-3 board's earth: feeder P2 has only a 2.5 mm2 earth wire, too small for the "
                                 "inverter and the PV steel, so they do not earth through TD-T3",
                 "circuits_drawn_without_earth_wire": ["P3 living-room sockets", "P9 living + kitchen lighting",
@@ -1523,7 +1510,7 @@ def write_house_data():
             "evn_pole": (f"on the sidewalk in line with wall A, 3.5 m out from the gate (x {POLE['x']}, y {POLE['y']}); "
                          f"EVN meter on the pole ~6 m above the ground (z {POLE['meter_z']:.2f}) (owner, Dec 2026)"),
             "proposed_topology": ("pole -> EVN meter -> TD-T1 main breaker -> inverter GRID port; inverter LOAD/BACKUP port -> "
-                                  "TD-T1 busbar (the whole house) via a manual bypass / changeover switch; the hob and oven move to "
+                                  "TD-T1 busbar (the whole house) via a manual bypass / changeover switch (the contract has a 100 A ATS instead); the hob and oven move to "
                                   "a small grid-only box ahead of the bypass; zero export until EVN approves"),
             "grid_connection": ("keep the existing buried service to TD-T1; the inverter feeder runs surface-mounted down "
                                 "the front facade (17.0 m) into TD-T1; a smart meter (CT) on TD-T1's incoming main lets "
@@ -1564,7 +1551,7 @@ def write_house_data():
                                     "drip loop; keep a breather/drain plug at the lowest point against condensation. "
                                     "The battery's own DC breaker stays on the battery"),
                     "bonding": "pergola steel and every module frame bonded to the inverter earth bar "
-                               "(the 6 mm2 bonding wire in the PV DC conduit, cable_pv_dc_array_to_isolator); 10 mm2 PE in the feeder conduit to TD-T1 and the existing earth rods",
+                               "(the 6 mm2 bonding wire in the PV DC conduit, cable_pv_dc_array_to_isolator); PE in the feeder conduit to TD-T1 and the existing earth rods",
                     "backup_circuits": "30 mA RCDs on TD-T1 that still trip in backup mode (P3, P9 and P11 are drawn "
                                        "without an earth wire, so the RCD is their only shock protection); neutral-earth "
                                        "link in backup mode set up as the inverter manual says",
@@ -1711,7 +1698,7 @@ if "--render" in ARGS:
     shoot("terrace", "08_rain_screen.png")
     shoot("terrace_in", "09_rain_screen_inside.png")
 
-    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "pv_module", "pv_gap", "pv_strip", "pv_flashing", "pv_gutter", "pv_downpipe")
+    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "pv_module", "pv_gutter", "pv_downpipe")
     coll(RC_LAYER).hide_render = False
     # 8 mm proud of the walls they sit in, so shared faces don't flicker (the .blend and .glb are already saved)
     for ob in coll(RC_LAYER).objects:

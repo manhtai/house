@@ -19,8 +19,8 @@ Each lesson takes about 10 minutes and ends with a self-check. Read them in orde
 | 08 | [Alarms and faults](en/08-alarms.md) | [Cảnh báo và lỗi](vi/08-canh-bao-loi.md) | Alarm families and what to do · Các nhóm lỗi và cách xử lý |
 | 09 | [Glossary EN ↔ VI](en/09-glossary.md) | [Thuật ngữ Anh ↔ Việt](vi/09-thuat-ngu.md) | ~70 terms · khoảng 70 thuật ngữ |
 
-The inverter and battery models are not chosen yet; brand-specific details are marked **TBC**. House facts come from [AGENTS.md](../../AGENTS.md) and `house_data.json`.
-Hãng biến tần và pin chưa chọn; các chi tiết riêng theo hãng được ghi **TBC** (sẽ bổ sung).
+The inverter and battery are the GoodWe models in SINPOWER's contract (not signed yet); details still to fill in are marked **TBC**. House facts come from [AGENTS.md](../../AGENTS.md) and `house_data.json`.
+Biến tần và pin là các model GoodWe trong hợp đồng SINPOWER (chưa ký); các chi tiết còn thiếu được ghi **TBC** (sẽ bổ sung).
 
 ---
 
@@ -52,6 +52,6 @@ Chế độ tự dùng · mức pin dự phòng 20–30 % (100 % trước bão) 
 | Installer / electrician · Đơn vị lắp đặt / thợ điện | ____________________ ☎ ____________ |
 | Inverter model + serial · Biến tần, số seri | ____________________ |
 | Battery model + serial · Pin, số seri | ____________________ |
-| Panels model · Tấm pin | 8 × 600 Wp (+ 4 later) · ____________ |
+| Panels model · Tấm pin | 8 × Jinko JKM640N-66HL4M-BDV, 640 Wp (+ 4 later) |
 | Monitoring app / login · Ứng dụng giám sát | ____________________ |
 | Commissioning date · Ngày nghiệm thu | ____________________ |

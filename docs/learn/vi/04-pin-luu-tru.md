@@ -34,7 +34,7 @@ Hãy mua pin và biến tần hybrid theo **cặp được hãng biến tần ch
 
 Nơi bán: EPC Solar (Ngũ Hành Sơn), Sunrise Solar (Hoà Khánh) và SinSolar (Cẩm Lệ) ở Đà Nẵng, và Sunny Solar ở TP.HCM. Không dùng ngoài trời được: Deye RW-F16 (IP20, dù có nơi bán ghi IP65), Deye SE-F16-E và Dyness PowerBrick SC.
 
-Giá thay đổi thường xuyên: nên lấy hai, ba báo giá. Báo giá đầu tiên của SINPOWER (21/12/2026, 126,4 triệu VND gồm VAT, GoodWe 6 kW + 16 kWh + 8 × 640 W) được nhận xét trong [docs/quotes](../../quotes/2026-12-21-sinpower-goodwe-6kw.md) (tiếng Anh). Trước khi trả tiền, hãy yêu cầu:
+Giá thay đổi thường xuyên: nên lấy hai, ba báo giá. Hợp đồng cuối của SINPOWER (25/12/2026, 126,46 triệu VND gồm VAT, GoodWe 6 kW + 16 kWh + 8 × 640 W, chưa ký) được nhận xét trong [docs/quotes](../../quotes/2026-12-21-sinpower-goodwe-6kw.md) (tiếng Anh). Trước khi trả tiền, hãy yêu cầu:
 - datasheet chính hãng, ghi rõ chuẩn IP và sạc được đến ít nhất 50 °C
 - bảo hành có áp dụng khi lắp ngoài trời gần biển không, và vỏ có lớp sơn phủ chịu môi trường ven biển C4/C5 không
 - số năm bảo hành và dung lượng cam kết khi hết bảo hành (ví dụ 70 % sau 10 năm)

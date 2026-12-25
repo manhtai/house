@@ -14,14 +14,14 @@ flowchart TD
     MAIN --> INVCB["Inverter GRID breaker"]
     MAIN -.->|"bypass path"| BYP
   end
-  INVCB -->|"facade feeder, 17.0 m<br/>grid-in 2 × 16 mm²"| ACISO
+  INVCB -->|"facade feeder, 17.0 m<br/>grid-in 2 × 10 mm²"| ACISO
   subgraph TER["Front terrace, B wall"]
     ACISO["AC isolator<br/>(+ AC SPD)"] --> INV["Hybrid inverter"]
     DCISO["DC isolator(s)<br/>+ DC SPD"] --> INV
     BAT["16 kWh LFP<br/>+ battery breaker"] <--> INV
   end
-  PV["Rear string 4.8 kWp<br/>(front 2.4 kWp later)"] -->|"2 × 6 mm² PV1-F, 22.6 m"| DCISO
-  INV -->|"backup out, 2 × 16 mm²<br/>same conduit"| BYP["Bypass / changeover switch<br/>INVERTER · OFF · GRID"]
+  PV["Rear string 5.12 kWp<br/>(front 2.4 kWp later)"] -->|"2 × 4 mm², 22.6 m"| DCISO
+  INV -->|"backup out, 2 × 10 mm²<br/>same conduit"| BYP["Bypass / changeover switch<br/>INVERTER · OFF · GRID"]
   BYP --> ESS["TĐ-T1 busbar: everything else<br/>P1 floor 2 · P2 floor 3 · P7/P8 bedroom 1 + AC<br/>P3 sockets · P4 fridge · P9 lights · P10 pump · P11 wifi"]
   CT["CT"] -.-> INV
   EARTH["4 earth rods, ≤ 4 Ω"] --- MAIN
@@ -29,7 +29,7 @@ flowchart TD
 
 Grid-in and backup-out run in **one** painted PVC conduit down the front facade, together with the earth wire and the smart meter's data cable. Inside the conduit they are two separate circuits.
 
-**Earthing: the house's own is reused.** The house already has a ring of 4 earth rods in the front yard, joined to TĐ-T1's earth bar by a 10 mm² cable. The solar system adds no rods: a new 10 mm² earth wire in the facade conduit carries the inverter, the battery, the panel frames and the pergola steel down to that earth bar. The floor-3 board's earth wire is only 2.5 mm², too thin for this job, so it is not used. Before the system is switched on, the electrician measures the rods (≤ 4 Ω) and checks that TĐ-T1's earth bar really connects to them.
+**Earthing: the house's own is reused.** The house already has a ring of 4 earth rods in the front yard, joined to TĐ-T1's earth bar by a 10 mm² cable. The solar system adds no rods: a new earth wire in the facade conduit (6 mm² in the contract, 10 mm² recommended) carries the inverter, the battery, the panel frames and the pergola steel down to that earth bar. The floor-3 board's earth wire is only 2.5 mm², too thin for this job, so it is not used. Before the system is switched on, the electrician measures the rods (≤ 4 Ω) and checks that TĐ-T1's earth bar really connects to them.
 
 **The breaker box.** The isolators and surge arresters on the terrace sit together in one lockable IP65 box above the inverter (`breaker_box_ip65`). The inverter's cables run up to it in a short conduit (`cable_inverter_to_breaker_box`), and the feeder to TĐ-T1 leaves from it, so the feeder passes **through** the AC isolator and the inverter can be cut off on the terrace. Every cable enters the box from below, through a gland with a drip loop; a cable entering from the top lets rain run in. Check this at handover.
 
@@ -62,6 +62,8 @@ The hob and oven get cheaper too: through the CT, the inverter covers them from 
 | Earth rods | Front yard | `earth_rod_1…4` |
 
 ## Using the bypass / changeover switch
+
+> **Not in the contract yet.** SINPOWER's contract has a 100 A automatic transfer switch (ATS) in its distribution box, not this manual switch or the grid-only box. The steps below apply once a manual bypass is fitted; otherwise follow the installer's own instructions.
 
 The bypass switch is a 3-position switch: **1 = INVERTER, 0 = OFF, 2 = GRID**. Its two "on" positions are interlocked so the inverter output and the grid can never be connected together.
 
