@@ -96,7 +96,7 @@ balcony inside a white box frame. On the A side, the front is one flat timber-cl
 enclosed core (storage room, stair, altar room; x 6.3–13.45) and a front terrace (x 13.45–16.9)
 under a steel pergola hung at z ≈ 10.8, between stone-clad side walls that rise to 12.0. The main roof slab covers x 5.9–13.85. It overhangs the rear
 terrace by 0.4 m: the floor-3 back wall is at x 6.3–6.5, and a full-height service shaft fills
-the A-side corner (x 5.9–6.5, y 0–0.5).
+the A-side corner (x 5.9–6.5, y 0–0.5). On the B side a 200 mm wall (x 5.9–6.3, y 4.8–5.0, `f3_wall_B_rear_return`) closes the space under the overhang, as on the KT floor-3 plans.
 The side walls at y=0 and y=5 are boundary walls: neighbours are built right up to them. Their heights are unknown, so they are not modelled.
 
 ## Solar-relevant facts (details and bounding boxes in `house_data.json`)
@@ -348,7 +348,7 @@ The existing reinforced concrete that the pergola can anchor to. Code: `build_te
 | `rc_beam_D9T3_side_A` / `rc_beam_D6T3_side_B` | 1.15–6.30 | 0–0.2 / 4.8–5.0 | 7.05–7.40 | KC-37, 40, 41 |
 | `rc_beam_D2TM_roof_grid4p` (roof beam over the back wall) | 6.30–6.50 | 0–5 | 10.65–11.05 | KC-45, 46, 49 |
 | `rc_post_parapet_5A/5B` (outer corners) | 1.15–1.45 | in the parapets | 7.40–8.32 | **owner, Dec 2026**: cast on short column starter bars (≈ 20–25 cm above the slab, from a site photo) with extra bars added; not on the KC sheets, size assumed from column C3 below |
-| `rc_cap_parapet_rear/A/B` (top 100 mm of the parapets) | 1.15–5.9 (A), –6.3 (B) | in the parapets | 8.32–8.42 | **owner, Dec 2026**; also in section KT-10 |
+| `rc_cap_parapet_rear/A/B` (top 100 mm of the parapets) | 1.15–5.9 | in the parapets | 8.32–8.42 | **owner, Dec 2026**; also in section KT-10 |
 | `rc_post_BT1_4pA/B` (stiffener posts in the back wall) | 6.30–6.50 | 0–0.2 / 4.8–5.0 | 7.45–10.65 | KC-22 |
 
 - Beams are 200 mm wide. The slab is 120 mm, top +7.40, so anchors pass about 80 mm of tiles and waterproofing.

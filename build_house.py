@@ -448,10 +448,11 @@ box("f3_slab", X5, 16.9, 0.2, 4.8, L3 - SLAB, L3, "terrace", F,
 # rear terrace (sân thượng) with 920 parapets
 box("f3_rear_parapet", X5, 1.3, 0, 5, L3, L3 + 0.92, "white", F)
 box("f3_rear_parapet_A", 1.3, 5.9, 0, 0.15, L3, L3 + 0.92, "white", F)
-box("f3_rear_parapet_B", 1.3, 6.3, 4.85, 5.0, L3, L3 + 0.92, "white", F, tags=B)
+box("f3_rear_parapet_B", 1.3, 5.9, 4.85, 5.0, L3, L3 + 0.92, "white", F, tags=B)
 
 box("f3_wall_A", 6.5, 13.45, 0, 0.2, L3, LR - SLAB, "white", F)
 box("f3_wall_B", 6.5, 13.45, 4.8, 5.0, L3, LR - SLAB, "white", F, tags=B)
+box("f3_wall_B_rear_return", 5.9, 6.3, 4.8, 5.0, L3, 10.65, "white", F, tags=B)  # KT floor-3 plans: 400 x 200 under the overhang
 # rear wall sits 400 behind the roof edge (x 5.9), so the roof overhangs the terrace
 # D4 to the rear terrace; the storage room has window S4 (800 x 1800, sill 900), not a door (KT-36)
 box("f3_rear_wall", 6.3, 6.5, 0.5, 5.0, L3, 10.7, "white", F, holes=[
@@ -908,7 +909,7 @@ def build_terrace_rc():
            "Bars unknown. It ties the parapet together; between the corner posts it is not an anchor for uplift.")
     rc("rc_cap_parapet_rear", (X5, 1.3), (0, 5), z_cap, "rc_cap", cap)
     rc("rc_cap_parapet_A", (1.3, 5.9), (0, 0.15), z_cap, "rc_cap", cap)
-    rc("rc_cap_parapet_B", (1.3, 6.3), (4.85, 5.0), z_cap, "rc_cap", cap)
+    rc("rc_cap_parapet_B", (1.3, 5.9), (4.85, 5.0), z_cap, "rc_cap", cap)
     for side_, y in (("A", (0, 0.2)), ("B", (4.8, 5.0))):
         rc(f"rc_post_BT1_4p{side_}", (6.3, 6.5), y, (7.45, RC_ROOF_BOTTOM), "rc_post",
            drawn + "Wall stiffener BT1-T3, 200 x 200, 4D14, links D6 @150, between beams D2T3 and D2TM.")
@@ -1698,7 +1699,7 @@ if "--render" in ARGS:
     shoot("terrace", "08_rain_screen.png")
     shoot("terrace_in", "09_rain_screen_inside.png")
 
-    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "pv_module", "pv_gutter", "pv_downpipe")
+    rc_hides = ("f3_slab", "f3_rear_parapet", "f3_rear_wall", "f3_wall_B_rear_return", "pv_module", "pv_gutter", "pv_downpipe")
     coll(RC_LAYER).hide_render = False
     # 8 mm proud of the walls they sit in, so shared faces don't flicker (the .blend and .glb are already saved)
     for ob in coll(RC_LAYER).objects:
