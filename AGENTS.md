@@ -18,6 +18,7 @@ battery and inverter go, and how the cables run between them.
 | `web/` | Copies of `house.glb` and `house_data.json` that the viewer loads, plus a redirect from the old viewer URL. |
 | `renders/` | PNG previews (street, aerial, rear, roof overhang, cutaway, floor plans). |
 | `docs/quotes/` | Installer quotes, one file each: line items, equipment checks against datasheets, gaps and questions to send. |
+| `docs/payback.md` | Payback estimate (Vietnamese) for the SINPOWER contract with zero export. Update it when the price, tariff or monthly use changes. |
 | `frame.md` | Spec (Vietnamese) of the chosen rear PV frame: steel quantities, required fixings. Its numbers come from `house_data.json → sample_pv_layout.frame.quantities`; update it when the frame changes. |
 | `draw_frame.py` | Draws the dimensioned sheet `renders/12_rear_frame_dimensions.png` from `house_data.json`. `build_house.py --render` makes `renders/11_rear_frame.png`. |
 | `docs/learn/` | Owner's course on the solar + battery system, in English (`en/`) and Vietnamese (`vi/`), with an owner card in `README.md`. It quotes the house facts here; when a system fact changes (equipment, circuits, routes, settings), update both languages. |
